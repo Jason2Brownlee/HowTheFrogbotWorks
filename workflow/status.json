@@ -1,0 +1,18 @@
+{
+  "project": "HowFrogbotWorks",
+  "mode": "synthesis",
+  "question": "How does Frogbot 0.12c turn each server frame into the movement, aim and fire commands a player would give, and which parts of that machinery are Field's own rather than id Software's original QuakeC?",
+  "completed": 1,
+  "last": "seed",
+  "next": "boundary",
+  "remaining": 36,
+  "open": [
+    "Confirm the anchor release (0.12c recommended over 0.13) on the decision card; the inventory diff can reopen it.",
+    "Conflict: the seed notes say development took about 6 months; Brownlee's essay says about one year in 1998 and dates work from Nov 1997 to Apr 1999. The history task resolves it with dated facts.",
+    "Current use in engines, distributions and mods (C05) is unverified and attributed to Brownlee in the introduction; the usage task checks it.",
+    "Pre-0.12 releases ship without source, so lessons from earlier versions are limited to readmes and announcements.",
+    "GPL permission text has only been seen as quoted in the essay; the inventory task must find it in the archives or the original announcement before storing source in the repository.",
+    "Proposed repository and site URLs are not created or verified.",
+    "The Hugo site has not been rendered in this chat; run make test-site and make site locally."
+  ]
+}

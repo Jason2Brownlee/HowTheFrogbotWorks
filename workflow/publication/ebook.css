@@ -1,0 +1,41 @@
+body { line-height: 1.5; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { margin-top: 1.8em; margin-bottom: 1em; }
+h2 { margin-top: 1.4em; }
+.chapter-kicker { display: block; font-size: 0.65em; font-weight: normal; margin-bottom: .45em; }
+p { margin: .65em 0; }
+a { color: #165a9e; }
+img { max-width: 100%; height: auto; }
+.figure-block { text-align: center; margin: 1.3em 0; break-inside: avoid; }
+.object-title { font-weight: bold; margin-top: 1.2em; break-after: avoid; }
+.figure-block p:last-child { font-size: .9em; text-align: left; }
+table { border-collapse: collapse; width: 100%; margin: .7em 0 1em; font-size: .9em; }
+th, td { padding: .28em .35em; border-bottom: 1px solid #999; vertical-align: top; overflow-wrap: anywhere; }
+th { border-top: 1px solid #999; font-weight: bold; }
+math[display="block"] { margin: .8em 0; }
+hr { border: 0; border-top: 1px solid #aaa; margin: 1.5em 0; }
+.titlepage { text-align: left; margin-top: 15vh; }
+.titlepage .title { font-size: 2em; line-height: 1.15; }
+.titlepage .author { margin-top: 1.7em; font-size: 1.1em; }
+.titlepage .date { margin-top: 2em; }
+.titlepage .rights { font-size: .8em; }
+
+code {
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+pre {
+    font-family: monospace;
+    font-size: 0.85em;
+    line-height: 1.4;
+    margin: 1em 0;
+    padding: 0.8em;
+    border: 1px solid #cccccc;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+pre code {
+    font-size: inherit;
+}

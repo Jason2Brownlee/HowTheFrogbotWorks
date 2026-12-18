@@ -1,0 +1,26 @@
+make setup         Show the one-time Hugo and Git setup procedure
+make next          Show the copy-ready prompt and attachments
+make prompt        Print the single prompt block for copying
+make zip           Write build/project.zip for the next task
+make zip-full      Include layouts in build/project_full.zip
+make inspect       List changes in ~/Downloads/update.zip
+make apply         Install that update, checking the previous file hashes
+make check         Check the workflow, manuscript, links and figures
+make test          Exercise handoffs in a temporary project
+make test-site     Test Hugo math, title headings and chapter order
+make serve         Preview at http://localhost:8888/
+make site          Render Hugo into build/site/
+make test-model    Check the current model against independent controls
+make reproduce     Regenerate evidence in build/reproduction/
+make compare       Reproduce and check against the recorded evidence
+make record        Preserve a new, uniquely named run
+make figures       Regenerate only generator-owned figures
+make manuscript    Assemble build/manuscript.md
+make pdf           Build the linked 6 x 9 build/manuscript.pdf
+make epub          Build the reflowable build/ebook.epub
+make paperback     Produce a print-only build/paperback.pdf
+make books         Build both reader editions
+make epubcheck     Run the optional external EPUBCheck validator
+make downloads     Rebuild and stage reader files in static/downloads/
+make tag           Annotate the clean local edition commit
+make push-tag      Publish just that tag to origin

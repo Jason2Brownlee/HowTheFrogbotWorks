@@ -1,0 +1,46 @@
+{
+  "project": "HowFrogbotWorks",
+  "mode": "synthesis",
+  "question": "How does Frogbot 0.12c turn each server frame into the movement, aim and fire commands a player would give, and which parts of that machinery are Field's own rather than id Software's original QuakeC?",
+  "reader": "A programmer with an interest in Quake who reads C-like code, and an experienced QuakeC programmer who wants to change or adapt the bot",
+  "decision": "Where in the 0.12c code a given behavior lives, and what changing it or porting it to another mod would involve",
+  "success": "A reader can follow the bot from the engine's per-frame entry points to the commands it issues, each step tied to a named 0.12c function, and can tell Field's code from id's. A precise statement that a part resists explanation, depends on hand-tuned data or has no recoverable rationale also counts as success.",
+  "in_scope": [
+    "QuakeC source of Frogbot 0.12c as the canonical text",
+    "Diff against id Software's QuakeC (NetQuake 1.06 and/or QuakeWorld) to separate reused, modified and new code",
+    "0.13 test source and earlier readmes only where they explain a 0.12c design choice",
+    "Frogbot Physics 0.00 and 0.01 as the origin of the movement code",
+    "A compact release history appendix derived from Brownlee's essay",
+    "A short, bounded, evidence-limited account of current use"
+  ],
+  "out_of_scope": [
+    "Line-by-line diffs of every release as book content",
+    "Decompiling binary-only releases 0.00 to 0.11b",
+    "Later Frogbot modifications, other Quake bots and modern ports' own changes, beyond the usage note",
+    "FBEdit internals, except its output format where 0.12c depends on it",
+    "Quake engine C code, except where QuakeC hands control to it",
+    "New features, benchmarks or AI experiments"
+  ],
+  "competing_answers": [
+    "A clean layered design: physics emulation, navigation over static waypoints, goal choice and combat, each a separable subsystem that maps onto chapters",
+    "A tangle: behavior emerges from interleaved code paths, so the useful unit is a behavior traced across files rather than a file or subsystem",
+    "A disappointing answer: much of what makes the bot good lives in hand-placed per-map waypoint data and tuned constants rather than in general logic",
+    "Most of the bot is id's QuakeC with modest additions, so the interesting part is small"
+  ],
+  "preface_notes": [
+    "Jason is a programmer with a basic understanding of algorithms who wants to know how the Frogbot works.",
+    "He has gathered almost all released versions and reconstructed the release history in his Quake Bot Archive essay on the Frogbot.",
+    "He wants an explanation grounded in the GPL source code, because the code is the most reliable account of what the bot does."
+  ],
+  "assumptions": [
+    "A1. 0.12c is the canonical text; 0.13 appears only as contrast. Asked Jason to confirm; the inventory diff can reopen it.",
+    "A2. Primary mode is synthesis.",
+    "A3. The base QuakeC is undetermined between id's 1.06 and the QuakeWorld QuakeC; the lineage task decides by diff.",
+    "A4. Current community use is a bounded section; a partial or negative answer is acceptable.",
+    "A5. Chapters follow subsystems found in the code inventory; the map task fixes them.",
+    "A6. One diagram vocabulary for the whole book, fixed in the running-example task.",
+    "A7. Lean plan at Jason's request: no literature search or computation branch; one explicit code check per chapter.",
+    "A8. Identity HowFrogbotWorks, repository github.com/Jason2Brownlee/HowFrogbotWorks and site jasonbrownlee.me/HowFrogbotWorks/ are proposals, not verified."
+  ],
+  "chapters": []
+}

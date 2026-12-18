@@ -1,0 +1,14 @@
+from: markdown-implicit_figures
+to: latex
+standalone: true
+template: workflow/publication/paperback.tex
+# All visible section numbers are already in the manuscript.
+number-sections: true
+highlight-style: null
+variables:
+  documentclass: book
+  fontsize: 10pt
+  geometry: 'paperwidth=6in,paperheight=9in,inner=0.8in,outer=0.55in,top=0.75in,bottom=0.75in,headheight=14pt,headsep=13pt,footskip=24pt'
+  secnumdepth: 0
+  toc-depth: 1
+  linkcolor: 'blue!65!black'

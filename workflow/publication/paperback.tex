@@ -1,0 +1,82 @@
+\documentclass[$fontsize$,twoside,openright]{$documentclass$}
+\usepackage[$geometry$]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+% Standard TeX Live fonts, embedded by XeLaTeX.
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\setmathfont{latinmodern-math.otf}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,longtable,array,calc}
+\usepackage{etoolbox,footnotehyper}
+\makesavenoteenv{longtable}
+\usepackage{titlesec,fancyhdr,needspace,emptypage,newunicodechar}
+\newunicodechar{β}{\ensuremath{\beta}}
+\usepackage{xcolor,xurl}
+\usepackage{hyperref}
+\hypersetup{unicode,colorlinks=true,linkcolor=$linkcolor$,urlcolor=$linkcolor$,
+  pdftitle={$title$$if(subtitle)$: $subtitle$$endif$},pdfauthor={$for(author)$$author$$sep$, $endfor$},pdfdisplaydoctitle=true}
+\usepackage{bookmark}
+\urlstyle{same}
+\setcounter{secnumdepth}{$secnumdepth$}
+\setcounter{tocdepth}{$toc-depth$}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{3pt}
+\setlength{\heavyrulewidth}{0.85pt}
+\setlength{\lightrulewidth}{0.75pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\titleformat{\chapter}[display]{\normalfont\sffamily\bfseries\huge\raggedright}{\large\mdseries\chaptertitlename\ \thechapter}{8pt}{}
+\titleformat{name=\chapter,numberless}[display]{\normalfont\sffamily\bfseries\huge\raggedright}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{12pt}{22pt}
+\titleformat{\section}{\normalfont\sffamily\bfseries\Large}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\large}{\thesubsection}{0.5em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\sffamily $shorttitle$}
+\fancyhead[RO]{\small\sffamily\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.1em}
+% Short running heads for numbered chapters; unnumbered headings get their title.
+\renewcommand{\chaptermark}[1]{\markboth{\if@mainmatter\chaptertitlename\ \thechapter\else #1\fi}{}}
+\makeatother
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>.67\textheight .67\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newcommand{\booklabel}[2]{\Needspace{5\baselineskip}\par\phantomsection\label{#1}\noindent\textbf{#2}\par\nobreak}
+\newenvironment{bookfigure}{\par\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\medskip}
+% Pandoc-generated syntax highlighting definitions.
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.19\textheight}
+{\sffamily\bfseries\fontsize{31}{36}\selectfont $title$\par}
+\vspace{8pt}
+{\sffamily\Large $subtitle$\par}
+\vspace{28pt}
+{\large $for(author)$$author$$sep$, $endfor$\par}
+\vfill
+{\sffamily\small $date$\par}
+\end{titlepage}
+$body$
+\cleardoublepage
+\end{document}

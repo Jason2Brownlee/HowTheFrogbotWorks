@@ -1,0 +1,340 @@
+[
+  {
+    "id": "boundary",
+    "phase": "01_scope",
+    "title": "Draw the boundary of the code walkthrough",
+    "task": "Challenge the seed scope before any chapter is written. Test the question in workflow/research/brief.json against its competing answers, including the disappointing one that most of the bot's skill lives in hand-placed waypoint data and tuned constants rather than general logic. Say how a reader could tell these apart in the code, what the unit of analysis should be (subsystem, behavior or file) and how deep a chapter should go before it stops. Check each exclusion and assumption in workflow/project.md, especially the anchor release, the base QuakeC and the community-use question, and cut any adjacent project. Use brief.json as the contract and bring the introduction and synopsis into line with the resulting promise.",
+    "done": "a finite answer would be useful, the anchor release is settled or has a named test, and a stopping rule prevents scope drift",
+    "attach": [
+      "Only if needed, corrections to the seed or a nonnegotiable example.",
+      "Optional: frogbot012c.zip, if you want the boundary to use the real file list rather than the essay's."
+    ]
+  },
+  {
+    "id": "identity",
+    "phase": "01_scope",
+    "title": "Settle the title and repository identity",
+    "task": "Judge the working title How the Frogbot Works and subtitle against the actual question and likely outcome. Choose one concise title and descriptive subtitle, explaining only a meaningful trade-off. Keep the CamelCase project name HowFrogbotWorks unless there is a strong reason. Confirm or revise the proposed GitHub URL and site base, distinguishing a proposed location from a live link. Synchronize book.json, hugo.toml, project.md, the README and both landing pages. Capture any title decision that genuinely requires my input.",
+    "done": "the title makes an honest promise and the identity is consistent across the working copy",
+    "attach": [
+      "If already decided, include your preferred title, GitHub owner, repository or site URL. Otherwise use the proposed defaults."
+    ]
+  },
+  {
+    "id": "search",
+    "phase": "02_evidence",
+    "title": "Inventory the releases and source code",
+    "task": "Inspect the supplied Frogbot archives. For each, record the file list, sizes, SHA-256 digests, readme and srcnotes.txt contents relevant to building and licensing, and any GPL or permission text, in sources.json and a new workflow/research/code_inventory.md. If redistribution is permitted, copy the plain-text QuakeC source and build files of 0.12c (and 0.13 if supplied) into workflow/code/<release>/ unchanged, excluding binaries. For 0.12c, count lines per .qc file and list every function with a one-line provisional role read from its body. Identify the entry points the engine calls each frame and on connect or spawn, and how control reaches the bot's thinking and movement. Diff 0.12c against 0.13 at file and function level and either confirm the anchor release or queue the decision. Record which releases have no source. Write no chapters.",
+    "done": "every 0.12c source file and function has an inventory row, the source is stored in the ZIP or the reason it cannot be is recorded, and the anchor release is confirmed or a decision is queued",
+    "attach": [
+      "frogbot012c.zip (0.12c, Oct 1998) exactly as you hold it, with a one-line note on where the copy came from.",
+      "frogbot013.zip (0.13 test, Apr 1999) and, if you have them, frogbot012b.zip, frogphys00.zip and frogphys001.zip, each with its origin."
+    ]
+  },
+  {
+    "id": "lineage",
+    "phase": "02_evidence",
+    "title": "Separate Field's code from id's QuakeC",
+    "task": "Diff the stored 0.12c source against id Software's QuakeC to determine which base Field started from (the NetQuake 1.06 progs source, the QuakeWorld progs source or both for the two builds). Classify each file and each function as unchanged, modified, replaced or new, and summarize the classification in workflow/research/lineage.md with the method used. Store the base source under workflow/code/ only if its license permits. Record claims with exact file and function locators. Do not write chapters; note where in the book the lineage table should eventually live.",
+    "done": "every 0.12c function has a lineage class backed by a diff, and the base version is identified or the ambiguity is stated precisely",
+    "attach": [
+      "The id Software QuakeC 1.06 source you hold, with its file name and where it came from.",
+      "The QuakeWorld QuakeC (qwprogs) source if you hold it, with its origin. If you do not, say so and the chat will use the copy in id Software's GPL QuakeWorld release if it can retrieve it."
+    ]
+  },
+  {
+    "id": "history",
+    "phase": "02_evidence",
+    "title": "Write the release history appendix",
+    "task": "Using Brownlee's essay (L01) and the readmes stored or recorded by the inventory task, write a finished appendix with a compact table of releases (version, file, date, source included, headline changes) and short notes on design changes that the readmes describe. Resolve the conflict between 'about 6 months' in the seed notes and 'about one year in 1998' in the essay by stating dated facts. Do not diff releases. Verify any quoted readme text against the archive where available, otherwise attribute it to the essay. Add the bibliography entries the appendix needs.",
+    "done": "the appendix gives a reader a correct, sourced timeline and the duration conflict is resolved in the records",
+    "attach": [
+      "No extra files if the inventory task stored the readmes. Otherwise attach the readme files of the releases you hold."
+    ]
+  },
+  {
+    "id": "usage",
+    "phase": "02_evidence",
+    "title": "Check where the Frogbot is used today",
+    "task": "Test the claims that the Frogbot is still the preferred bot of QuakeWorld players and is built into current engines, distributions or mods. Search primary sources such as project repositories, readmes, changelogs and release notes, and identify which codebase each use derives from (0.12c, 0.13 or a later fork) where the evidence allows. Record queries, dates and exclusions in workflow/research/search.md and sources in sources.json. A partial or negative answer is acceptable. Write at most one short reader-ready section or appendix note and correct the introduction's attribution if the evidence changes it. Do not survey the community or the many Frogbot mods.",
+    "done": "each current-use statement in the book is supported, narrowed or removed, with the search recorded",
+    "attach": [
+      "Any links you already know to engines, distributions, mods or forum threads that ship or discuss the Frogbot.",
+      "Optional: replies if you asked the question on a Quake forum."
+    ]
+  },
+  {
+    "id": "map",
+    "phase": "03_framework",
+    "title": "Map the code onto chapters",
+    "task": "Using the code inventory and lineage, design the shortest dependency-ordered sequence of chapters that follows the bot from the engine's entry points to the commands it issues. Give each chapter one answerable question about the code, the files and functions it owns, the excerpts and diagrams it will need, its reader payoff for both reading paths and a stable numbered Markdown filename. Each function should have one canonical home. Decide what belongs in appendices, such as the release history, lineage tables and a function index. Record this in brief.chapters and report.chapters with enough detail in each focus to drive a fresh chat. Do not add empty chapters or links to absent pages.",
+    "done": "the map covers the full question and expands into one prompt per chapter for each pass",
+    "attach": []
+  },
+  {
+    "id": "example",
+    "phase": "03_framework",
+    "title": "Fix a running example and the diagram vocabulary",
+    "task": "Choose one supported map and one short scenario, for example a bot spawning, choosing a goal, routing, jumping and engaging, that exercises the main subsystems. Trace it through the stored 0.12c code by function and record the trace, the assumptions and any variants in workflow/research/example.md. Refine the visual roles in the style guide once and draw a legend SVG under static/figures/ showing function, id code, engine boundary, data, decision, call and data-flow arrows. Render and inspect it. Later chapters must reuse these shapes and colors without drift.",
+    "done": "later chapters can reuse the same scenario, names and diagram vocabulary without silent drift",
+    "attach": []
+  },
+  {
+    "id": "core",
+    "phase": "03_framework",
+    "title": "Write the chapter's code walkthrough",
+    "task": "Build the technical core of this chapter directly in Hugo from the stored 0.12c source. State the chapter's question, the entry point and callers, the data and fields involved, and the decisive functions with short exact excerpts and marked omissions. Explain what each excerpt does and why, including constants and their units where the code allows, and say plainly when the rationale cannot be recovered. Mark which code is Field's and which is id's using the lineage record. Use 0.13 only as labeled contrast. Add claims with file and function locators. Sketch any needed call graph or state diagram in text if a finished SVG would be premature. Avoid polishing prose that may change.",
+    "done": "a programmer can trace every statement in the chapter to a named function in the stored source",
+    "repeat": "chapters",
+    "attach": []
+  },
+  {
+    "id": "code_check",
+    "phase": "03_framework",
+    "gate": true,
+    "repeat": "chapters",
+    "title": "Check the chapter against the code",
+    "task": "Act as a skeptical QuakeC programmer with the stored source open. Verify that every excerpt matches the source exactly apart from marked omissions, that every call-graph edge and caller exists, that each behavioral claim follows from the code path rather than a comment or readme, that nothing from 0.13 or id's base is presented as 0.12c or as Field's, and that no relevant caller, branch or special case is missing. File the review under workflow/research/reviews/.",
+    "done": "every excerpt and claim in the chapter is confirmed against the code or a repair is queued",
+    "attach": []
+  },
+  {
+    "id": "compute",
+    "phase": "03_framework",
+    "title": "Decide whether running the bot would change the explanation",
+    "task": "Name any claim in the current chapters that reading the code cannot settle, such as the effect of a jump-prediction formula or a timing constant. Decide whether a bounded executable check would settle it, for example compiling 0.12c with a QuakeC compiler, an instrumented run that prints traces, or a small re-implementation of one formula under workflow/models. Set report.experiment to false. If a check is worth doing, add one bounded task to insert with exact commands for me to run locally, otherwise record why the book can proceed without one.",
+    "done": "each code-unsettled claim is either scheduled for one bounded check or narrowed in the book",
+    "attach": []
+  },
+  {
+    "id": "integrate",
+    "phase": "05_stability",
+    "title": "Reconcile the whole walkthrough",
+    "task": "Read all current pages and research records. Check that the chapters together follow one complete path from the engine entry points to issued commands without gaps or duplicate treatments. Reconcile names, fields, constants, lineage labels, cross-references and diagrams. Give each function one canonical home and record any moved, narrowed or dropped material in workflow/research/argument.md.",
+    "done": "the chapter sequence explains the bot end to end without depending on the research notes",
+    "attach": []
+  },
+  {
+    "id": "foundation_review",
+    "phase": "05_stability",
+    "title": "Retrace the bot from the code",
+    "task": "Without reading the chapters first, reconstruct from the stored source the path of one server frame for one bot and the main decisions it makes. Then compare with the book. Look for a missing subsystem, a misattributed function (Field's or id's), a claim drawn from a comment rather than code and any 0.13 behavior presented as 0.12c. Check chapters against the claims ledger. Queue corrections until the remaining limits can be stated honestly.",
+    "done": "the logic is stable enough for a reader-facing explanatory pass",
+    "gate": true,
+    "attach": []
+  },
+  {
+    "id": "author_framework",
+    "phase": "05_stability",
+    "title": "Reconcile my reading of the argument",
+    "task": "Use my end-to-end notes as hypotheses. Check them against the manuscript and evidence. Address small issues together. Queue substantial changes separately and revisit the stability review only for affected claims. If I have no notes, check the transition that carries the largest inferential burden.",
+    "done": "my concerns have recorded dispositions and unresolved material issues precede the explanatory pass",
+    "attach": [
+      "Read the current book end to end. Paste any notes in your own words or attach a notes file. No formal review form is needed."
+    ]
+  },
+  {
+    "id": "teach",
+    "phase": "06_explanation",
+    "title": "Explain this chapter to a programmer",
+    "task": "Rewrite this chapter for a programmer who has not written QuakeC. Begin with the behavior a player would notice, show the mechanism on the running example, then walk the excerpts. Introduce QuakeC conventions where first needed. Draw the chapter's central idea as a call graph, state diagram or abstracted flow using the book's diagram vocabulary, as an editable SVG with lead-in, alt text and caption, rendered and inspected at actual size. For the QuakeC reader, say where to change this behavior and what depends on it. Keep exact excerpts unchanged and reconcile links.",
+    "done": "the mechanism and its key decisions are understandable from the prose and one diagram without reading every excerpt",
+    "repeat": "chapters",
+    "attach": []
+  },
+  {
+    "id": "author_chapter",
+    "phase": "06_explanation",
+    "title": "Work through my chapter notes",
+    "task": "Treat my notes as a reader report. For this chapter address confusing jumps and unearned implications, resolve the smallest local edits and record disputed points. If no notes are supplied, walk through the example as a first-time engineer. Schedule a separate task for a substantial new line of investigation.",
+    "done": "the chapter can be read from its motivating question through its practical consequence",
+    "repeat": "chapters",
+    "attach": [
+      "Read this chapter and paste any reactions or a marked passage. Only that chapter and its linked explanation need your attention."
+    ]
+  },
+  {
+    "id": "transfer",
+    "phase": "06_explanation",
+    "title": "Show how to change or adapt the bot",
+    "task": "Write for the QuakeC programmer. Work through two or three realistic changes, such as supporting a new map's waypoints, changing item priorities or porting the bot into another mod, from the requirement to the functions and data that must change, what else depends on them and what is likely to break. Distinguish documented derivations, if the usage task found any, from illustrative ones. Do not claim a change compiles or works unless it was actually built and run. Use the final technical chapter or a natural existing home.",
+    "done": "a QuakeC programmer can plan a change or port and knows what would prove it wrong",
+    "attach": []
+  },
+  {
+    "id": "reader_review",
+    "phase": "06_explanation",
+    "title": "Read as a programmer new to the code",
+    "task": "Read the complete manuscript, including the appendices and entry pages. Identify the first place a competent programmer without QuakeC loses the thread, excerpts that are too long or unexplained, missing or inconsistent diagrams, unexplained QuakeC conventions and any qualifications lost in simplification. Check that the QuakeC reader can find where each behavior lives. Give concrete reader tests.",
+    "done": "the main path teaches the answer and every supporting result remains verifiable",
+    "gate": true,
+    "attach": []
+  },
+  {
+    "id": "plain",
+    "phase": "07_plain_language",
+    "title": "Write the short route through this chapter",
+    "task": "Give the chapter an italic opening question followed immediately by one plain paragraph that previews the actual answer and its key condition. Finish with exactly “## What this means in practice {#practical-meaning}”. Explain what the reader can now decide, where it breaks and what to try. Use no notation in this short route. Add a brief grounding passage only at a real conceptual jump.",
+    "done": "the opening and ending read alone as a useful, accurate explanation",
+    "repeat": "chapters",
+    "attach": []
+  },
+  {
+    "id": "summary",
+    "phase": "07_plain_language",
+    "title": "Write What We Know",
+    "task": "Write content/docs/00-summary.md as an unnumbered answer before the introduction. Lead with the question and a direct answer. Organize findings by what the reader can do or infer. Pair promising opportunities with decisive limitations and ordinary Markdown links to their canonical explanations. Avoid notation and a chapter-by-chapter recap.",
+    "done": "a reader can explain the answer and its most important condition without the derivations",
+    "attach": []
+  },
+  {
+    "id": "preface",
+    "phase": "07_plain_language",
+    "title": "Write the personal preface",
+    "task": "Use only the author’s recorded motivation and supplied details to write content/docs/00-preface.md. Recover the puzzle that made it hard to let go of the subject. Keep the personal voice grounded. If no anecdote is verified, use a candid question-led opening. Keep project mechanics out.",
+    "done": "the reader understands why this question deserves a book without invented biography",
+    "attach": [
+      "Optional personal recollection or correction. The original motivation is already in the ZIP."
+    ]
+  },
+  {
+    "id": "closing",
+    "phase": "07_plain_language",
+    "title": "Write A Final Word",
+    "task": "Create content/docs/90-conclusion.md immediately after the last numbered chapter. Return to the preface’s puzzle in an appropriately personal voice. Explain what remains interesting, which alternatives win under which conditions, what an engineer should try first and what confidence is justified. Keep it free of notation, unsupported claims and new results.",
+    "done": "the closing answer stands on its own and pays off the original motivation",
+    "attach": []
+  },
+  {
+    "id": "introduction",
+    "phase": "07_plain_language",
+    "title": "Build the reading guide",
+    "task": "Rewrite the introduction as an invitation to the problem and a usable guide. Link the short route through What We Know, the chapter openings and practical endings, and A Final Word. Show a full reading route and precise paths to technical support. Keep the synopsis separate.",
+    "done": "a reader can choose a path and follow it without guessing where material lives",
+    "attach": []
+  },
+  {
+    "id": "short_review",
+    "phase": "07_plain_language",
+    "title": "Read only the short path, then verify it",
+    "task": "First read only the summary, each opening and practical ending in order, then the final word. Write down the answer this route implies. Only then compare with the full manuscript, proofs, evidence and results. Look for overclaims, contradictions and missing conditions. Check that this route still conveys why the idea is interesting.",
+    "done": "the short and full paths make the same qualified promise",
+    "gate": true,
+    "attach": []
+  },
+  {
+    "id": "author_book",
+    "phase": "08_editorial",
+    "title": "Resolve my end-to-end reading notes",
+    "task": "Assess each note against the finished argument. Incorporate straightforward changes. Give each consequential disagreement a reason and each new investigation its own bounded task. Recheck the short path for affected claims and preserve useful author phrasing.",
+    "done": "each concern has a disposition and the book is ready for a final editorial audit",
+    "attach": [
+      "Read the whole book. Paste or attach your notes, even if rough. If there are none, say so and use the ZIP alone."
+    ]
+  },
+  {
+    "id": "references",
+    "phase": "08_editorial",
+    "title": "Audit citations and supporting material",
+    "task": "Reconcile claims, inline author–year citations, inspected editions, exact locators, the alphabetical bibliography, glossary and thematic evidence appendix. Preserve visible URLs and DOI links for print. Verify disputed material against supplied or retrieved originals. Flag unavailable material and narrow unsupported assertions. Keep the public book independent of the ledger.",
+    "done": "each citation has one matching entry and every consequence-changing qualification is visible",
+    "attach": [
+      "Only attach a disputed source if named in the current open issues. Include the edition or file origin unless already recorded."
+    ]
+  },
+  {
+    "id": "continuity",
+    "phase": "08_editorial",
+    "title": "Copyedit and verify navigation",
+    "task": "Read in order and remove duplicate motivation, unexplained terms, weak transitions and project history. Audit chapter and appendix weights, numbered sections, figures, tables, captions, filenames, notes, return links, internal destinations and chapter titles. Run make check and inspect the assembled Markdown. Preserve scientific meaning.",
+    "done": "the whole manuscript reads continuously and every navigational reference has the right destination",
+    "attach": []
+  },
+  {
+    "id": "public",
+    "phase": "08_editorial",
+    "title": "Finish the three public entry points",
+    "task": "Write an inviting repository README, a digital title page and a distinct Kindle-style synopsis. Keep the active-draft notice on README and home until release. Link only existing destinations. Ensure the repository still has a short route to the workflow dashboard, code, results and figures. Write for a prospective reader rather than the author. Keep {{< chapter-toc >}} exactly once in content/_index.md. Let the layout provide the page titles.",
+    "done": "each entry page serves its own purpose and gives a clear first action",
+    "with_layouts": true,
+    "attach": []
+  },
+  {
+    "id": "final_review",
+    "phase": "08_editorial",
+    "title": "Red-team the complete manuscript",
+    "task": "Read every page, ledger, material source assessment, result and figure as an independent reviewer. Reconstruct the answer before consulting old verdicts. Find the strongest scientific and editorial objections. Check that essential reasoning and limitations survived relocation, that reproducibility works and that publication would not mislead a reader. Separate real defects from preferences.",
+    "done": "remaining limits are honestly disclosed, and corrections take priority over publication",
+    "gate": true,
+    "attach": []
+  },
+  {
+    "id": "metadata",
+    "phase": "09_publication",
+    "title": "Set the edition metadata",
+    "task": "Confirm exact title, subtitle, author, ISO date, rights wording, identifier, website, repository, release version and optional cover. Use workflow/publication/book.json as the edition record. Reconcile front matter, byline, copyright, author biography, citations, URLs, Hugo and both landings. Use a confirmed stable website as identifier if appropriate. Never invent a date, DOI, ISBN, permission or biography. Keep ready false for missing items and queue only the necessary decision.",
+    "done": "the edition is internally consistent and ready is true only with confirmed values",
+    "attach": [
+      "Confirm the publication date, rights wording, release tag and any changed byline or URLs. A short note is enough.",
+      "Optional cover JPEG or PNG, confirmed identifiers and approved author bio if absent."
+    ]
+  },
+  {
+    "id": "ebook",
+    "phase": "09_publication",
+    "title": "Proof the reflowable EPUB",
+    "task": "Build make epub and run make epubcheck when available. Inspect the package and reading order, linked navigation, cover or title treatment, notes and return links, bibliography, equations, image scaling and tables. Inspect representative pages on an available reader. Correct format-specific defects at their source. If tools are missing, request the exact local build and diagnostics as a separate follow-up.",
+    "done": "the EPUB has been built and checked, with untested reader behavior explicitly recorded",
+    "attach": [
+      "If the build is local, attach build/ebook.epub and any actionable validator or device notes. Otherwise no extra file."
+    ]
+  },
+  {
+    "id": "pdf",
+    "phase": "09_publication",
+    "title": "Proof the linked PDF",
+    "task": "Run make pdf. Check title and copyright, contents, reading order, headings, running heads, footnotes, printed URLs, internal links, table breaks, glyphs, math, vector labels, grayscale and margins on the rendered pages. Resolve warnings in source. If a print interior is wanted, queue a separate make paperback proof. Recheck EPUB only where the shared source changed.",
+    "done": "a readable 6 × 9 linked PDF has been inspected and residual print risks recorded",
+    "attach": [
+      "If the build is local, attach build/manuscript.pdf and relevant typesetting warnings. Mention whether a separate print interior is wanted."
+    ]
+  },
+  {
+    "id": "package",
+    "phase": "09_publication",
+    "title": "Prepare the release files and download links",
+    "task": "Use make downloads to stage the two final reader files. Link the actual artifacts from the README and Hugo home. Replace draft notices with confirmed edition and citation details. Leave an optional print interior out of the reader downloads. Do not publish anything externally. If building locally, keep the generated files in my working copy and include them in make zip.",
+    "done": "both downloads exist at the linked paths and the public pages identify the correct edition",
+    "attach": [
+      "If built on your machine, run make downloads before make zip. Both editions then travel inside the project ZIP."
+    ]
+  },
+  {
+    "id": "release_review",
+    "phase": "09_publication",
+    "title": "Verify the proposed release independently",
+    "task": "Inspect the final source snapshot, rendered book, linked downloads, release metadata, EPUB and PDF as a matched set. Check for stale links, missing assets, unintended private materials, placeholders, unreviewed changes and contradictory qualifiers. Distinguish checked files from services or readers not tested. Queue fixes and fresh proofs as necessary.",
+    "done": "the exact files are ready for the author to publish",
+    "gate": true,
+    "with_layouts": true,
+    "attach": []
+  },
+  {
+    "id": "release",
+    "phase": "09_publication",
+    "title": "Prepare the edition commit and tag",
+    "task": "Return the exact local repository commands from workflow/publication/README.md, populated with the confirmed version and branch if known. Explain how to inspect the staged file list, commit, tag, push the branch and push only this tag. Include the update ZIP in the handoff before the author commits. Never claim a remote action from a ZIP. Never push, publish or replace a tag without a direct instruction authorizing that action.",
+    "done": "the author has the release procedure and the next prompt requests actual publication evidence",
+    "attach": []
+  },
+  {
+    "id": "verify_release",
+    "phase": "09_publication",
+    "title": "Verify the published edition",
+    "task": "Verify the live edition, tag target, download URLs, file hashes and correct version against the supplied evidence or accessible public pages. Record the exact released commit and residual limitations. If publication is incomplete, queue the smallest remaining check. Later administrative receipts may follow the edition commit. Never move the tag to include them.",
+    "done": "the evidence supports a published edition or a specific follow-up remains queued",
+    "attach": [
+      "Supply the live book URL and tag or commit link, or paste the local and remote verification output from the release procedure. Include deployment errors if any."
+    ]
+  }
+]

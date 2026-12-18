@@ -1,0 +1,42 @@
+{{- $body := .Content -}}
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+  <style>{{ partial "styles.html" . | safeCSS }}</style>
+  {{ partial "docs/inject/head.html" . }}
+</head>
+<body>
+  {{ $pages := (where site.RegularPages "Section" "docs").ByWeight }}
+  <header><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    {{ with site.GetPage "/docs" }}<a href="{{ .RelPermalink }}">About the book</a>{{ end }}
+  </header>
+  <div class="spread{{ if .IsHome }} home{{ end }}">
+    {{ if not .IsHome }}
+    <nav aria-label="Book contents"><details open><summary>Contents</summary>
+      {{ range $pages }}<a href="{{ .RelPermalink }}" {{ if eq .RelPermalink $.RelPermalink }}aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+    </details></nav>
+    {{ end }}
+    <main>
+      <article>
+        {{ if .IsHome }}
+          <h1>{{ .Title }}</h1>
+        {{ else }}
+          {{ partial "docs/inject/content-before.html" . }}
+        {{ end }}
+        {{ $body }}
+      </article>
+      {{ if .IsPage }}
+        <footer>
+          {{ with $pages.Next . }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+          {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+        </footer>
+      {{ end }}
+    </main>
+  </div>
+  <script>if(matchMedia('(max-width: 850px)').matches) document.querySelector('nav details')?.removeAttribute('open');</script>
+</body>
+</html>

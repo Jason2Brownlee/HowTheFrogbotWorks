@@ -1,0 +1,15 @@
+Use any of these as starting points. A paragraph of unstructured thoughts is enough. Delete the questions if you prefer.
+
+What keeps bringing me back to this idea? Is there a personal memory I would want in the preface?
+
+What is the smallest question I really want answered? What explanation do I suspect, and what makes me doubt it?
+
+Who has the problem? What would a reader like to understand, choose, implement or test afterward?
+
+What would make the book worth finishing even if the proposed method fails or the idea is already known?
+
+Any example, paper, competing method, observation or counterexample that should anchor the investigation? For a file, include its source or URL if you know it.
+
+What should we leave out? Any firm preference about the title, repository name, depth, experiments or length?
+
+Private context can inform the discussion. Say what must stay out of the repository and the book.

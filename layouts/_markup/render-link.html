@@ -1,0 +1,12 @@
+{{- $dest := .Destination -}}
+{{- $url := urls.Parse $dest -}}
+{{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
+  {{- with .Page.GetPage (strings.TrimSuffix ".md" $url.Path) -}}
+    {{- $dest = .RelPermalink -}}
+    {{- with $url.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+  {{- else -}}
+    {{- errorf "Unresolved book link %s from %s" $dest .Page.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}
