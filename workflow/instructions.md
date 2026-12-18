@@ -51,6 +51,24 @@ Start with the answer or discovery. Then include only useful items from the foll
 - **Edits** with each path, unique heading or quoted anchor, operation and exact replacement text. For a bulk change, give the changed files and the reason for each group.
 - **Download** with the generated ZIP. Say which files it installs and which manual edits it excludes.
 - **Run** with only the commands Jason must execute, what successful execution leaves behind and what to attach. Routine success is silent.
-- **Next chat** with the task title and required extra input. The complete prompt is already in the update.
+- **Next chat** with the task title, recommended thinking level (Medium, High or Extra High) and a short list of required attachments, including direct source links where available. Default to Medium for well-defined tasks, High for synthesis, consequential decisions and adversarial reviews, and Extra High for unusually difficult reasoning. Keep this brief. Jason reads workflow/next.md for the full instructions.
 
 Avoid process narration and long audit dumps. Keep the review, decision record and evidence in the ZIP. State tests actually run and any relevant unverified behavior. Never claim a file was installed, a test passed, a source inspected or a release published without evidence.
+
+## Context and execution efficiency
+
+Use the smallest reading set sufficient to complete the task rigorously.
+
+- Trust the bundled workflow tools unless modifying or debugging them.
+- Run make begin and make finish. Do not duplicate their checks.
+- Read only relevant manuscript sections and research records.
+- Consult detailed style rules only when applicable.
+- Prefer extracted publication text. Inspect rendered pages for figures,
+  tables, equations, ambiguous passages and extraction errors.
+- Trust previously verified evidence unless the current task requires
+  independent verification.
+- Suppress routine command output. Inspect failures and unexpected results.
+- Reserve comprehensive validation for scheduled reviews, workflow
+  changes and publication preparation.
+
+Economize on administration, never on evidence or critical reasoning.
