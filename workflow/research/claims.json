@@ -112,7 +112,7 @@
     "claim": "Field replaces several builtins with QuakeC wrappers (sound, remove, sprint, bprint, stuffcmd calling renamed *_apply builtins); the sound wrapper is how bots hear players within 1,000 units.",
     "kind": "code reading",
     "basis": "L02, defs.qc remove, stuffcmd, sprint, bprint; botai.qc sound, check_sound",
-    "limit": "Builtin renaming in defs.qc not listed in full; lineage task to confirm against id's defs.qc. Lineage task: classed new (Field's code); id declares the same names as builtins.",
+    "limit": "Builtin renaming in defs.qc not listed in full; lineage task to confirm against id's defs.qc. Lineage task: classed new (Field's code); id declares the same names as builtins. Chapter 3 core: hearing only turns a listener toward a source that is already its enemy, within 1000 units and in line of sight (C50); it never chooses an enemy.",
     "home": "workflow/research/code_inventory.md",
     "status": "supported"
   },
@@ -328,8 +328,8 @@
     "claim": "FrameAI's think pass also runs for human clients on Field's list: a living human relocates its waypoint after 5 s without a touch, gets AWARE_SURROUNDINGS once markers are loaded, and gets a BestEnemy when its .enemy_time runs out.",
     "kind": "code reading",
     "basis": "L02, botai.qc FrameAI 1793-1827, 2181-2191, 2202-2210",
-    "limit": "What other code reads a human's .enemy is for Chapter 3 to establish.",
-    "home": "content/docs/01-one-server-frame.md#sec-1-4",
+    "limit": "Answered by the Chapter 3 core (C53): a human's .enemy is read by check_sound (as listener), UpdateGoal (enemy_.enemy == self) and ResetItems; its .touch_marker by BestEnemy, UpdateGoal and NonTeleport.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-4; content/docs/03-noticing-an-enemy.md#sec-3-4",
     "status": "supported"
   },
   {
@@ -429,6 +429,69 @@
     "basis": "L02, world.qc 34-39, 255-261; botimp.qc 124",
     "limit": "Inference that worldspawn precedes the first StartFrame; not run.",
     "home": "content/docs/02-the-waypoint-graph.md#sec-2-1",
+    "status": "inferred"
+  },
+  {
+    "id": "C49",
+    "claim": "BestEnemy scores each player of another .realteam by the route time from the bot's touch marker to the candidate's (over 5 s replaced by 5 + random()), plus the route time back when an eye-height traceline between them is blocked; lowest wins, held 1 s; .enemy_dist = smallest term x sv_maxspeed/2, else 600. It reads every candidate's .touch_marker with no visibility, life or invisibility test, and its 'spare the current enemy' test (test_enemy != enemy_) is always true because every caller passes enemy_ = world.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc BestEnemy 107-164; callers 1881-1882, 1896-1897, 1903, 2185-2189; botimp.qc 553",
+    "limit": "The 'predicted threat' reading of the second term is our inference from names.",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-3",
+    "status": "supported"
+  },
+  {
+    "id": "C50",
+    "claim": "Field's sound (botai.qc 94) replaces builtin #8 (renamed sound_apply), takes the source from msg_entity, and calls check_sound, which sets .look_object = source for each listener that is not NOTARGET_ENEMY, already has the source as .enemy, is not already looking at it, is under 1000 units away (3-D, volume ignored) and passes Visible_360. Hearing never chooses an enemy and does not cross walls unless lookcheat is on. All 106 live sound calls (11 files) assign msg_entity earlier in their function; button_fire, multi_trigger and play_teleport credit their sound to the activating player.",
+    "kind": "code reading",
+    "basis": "L02, defs.qc 1160-1161; botai.qc 65-99; buttons.qc 43-46; triggers.qc 26-29, 232-235; scan of all .qc files outside comments",
+    "limit": "Call-site check confirms an assignment in the function, not that it names the right entity in every branch.",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-6",
+    "status": "supported"
+  },
+  {
+    "id": "C51",
+    "claim": "Visible_360 and Visible_infront see a target that can take damage, is not invisible (or is within its refire delay), and is reached by an eye-to-eye traceline at 22 units ignoring monsters; Visible_infront also needs v_forward . direction > 0.5 (a 120-degree cone, pitch included) unless a sighting in the last 3 s is remembered. No skill field is read anywhere on the noticing path.",
+    "kind": "code reading",
+    "basis": "L02, botutil.qc 102-168; client.qc 658; botai.qc 1846-1904",
+    "limit": "Engine nomonsters contract taken from the engine source read for Chapter 2, not rechecked.",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-5",
+    "status": "supported"
+  },
+  {
+    "id": "C52",
+    "claim": "With lookcheat (game_look_cheat, bit 512 of samelevel) both visibility tests succeed through NonTeleport, which fails only when either player has no touch marker or the member of the bot's zone nearest the target's marker is a teleporter entrance (touch = teleport_touch); so the bot sees through walls only with this server option. The 0.12 readme calls it experimental.",
+    "kind": "code reading",
+    "basis": "L02, botutil.qc 82-94, 112-116, 145-149; botimp.qc 81; defs.qc 1107; readme.txt 'What's new in version 0.12' and command list",
+    "limit": "Purpose of the teleporter test inferred; no comment.",
+    "home": "content/docs/03-noticing-an-enemy.md#the-look-cheat-and-nonteleport",
+    "status": "supported"
+  },
+  {
+    "id": "C53",
+    "claim": "SetEnemy never re-chooses while the enemy (or a look target that is a player) is visible; it calls BestEnemy only with no enemy or an enemy unseen past .enemy_time. Enemies also change through T_Damage (attacker with higher .firepower than the look target; other team becomes .enemy for 1 s, a teammate gets 2.5 s as .friend) and SetMouse's aim trace (an enemy client blocking the aim). NOTARGET_ENEMY, set by frogbot_marker_touch for DIFFICULT or DM6_DOOR, disables SetEnemy and hearing until the next marker, PlayerPain or the open dm6 door.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc 1078-1093, 1846-1904, 2043, 2071-2081, 2181-2191; combat.qc 144-158; player.qc 354; client.qc 115-128",
+    "limit": "none",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-4",
+    "status": "supported"
+  },
+  {
+    "id": "C54",
+    "claim": "In 0.13 sound and check_sound are identical in botenemy.qc; BestEnemy (40% similar) scores each direction separately via BestEnemy_apply and keeps the lower, adds random() with no 5 s cap, and sets .enemy_dist from a marker distance (default 600); NonTeleport and lookcheat are gone; Visible_360/Visible_infront return enemy_visible, trace at 32 units, drop the 3 s memory and use cosine 0.7071067 (90 degrees) under the comment '120 degree fov'.",
+    "kind": "code reading",
+    "basis": "L03, 0.13 botenemy.qc 93-193; botutil.qc 78-133; grep for lookcheat",
+    "limit": "sight_from_marker and SightMarker not read.",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-11",
+    "status": "supported"
+  },
+  {
+    "id": "C55",
+    "claim": "In the dm6 duel BestEnemy's first term runs from the bot's marker to the opponent's (example.md beat 2 had the direction reversed), and because the opponent is also the goal at the shot, hearing advances the bot's look target by at most one think (about 0.2 s) over SetEnemy's Visible_360.",
+    "kind": "derivation",
+    "basis": "L02, botai.qc 117-122, 1873-1876; example.md beats 2, 4, 7",
+    "limit": "Hand trace under example assumptions E6-E8; not run.",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-8",
     "status": "inferred"
   }
 ]

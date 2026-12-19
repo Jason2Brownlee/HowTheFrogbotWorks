@@ -96,6 +96,8 @@ Stage: second think, `FrameAI`'s SetEnemy block (`botai.qc` 1850–1904).
 
 Decisive branches reached: the teammate test (`realteam`), the route-time score and its 5-second cap (general logic over Chapter 2's tables; the 5 is a tuned constant).
 
+*Correction, 19 December 2026 (Chapter 3 technical core):* the first term of the score runs the other way, from the bot's `touch_marker` (`from_marker = touch_marker_`) to the opponent's (`to_marker`); the time added when the trace is blocked is the one from the opponent's marker to the bot's (`botai.qc` 117-122, 135-142). `.enemy_dist` is the smaller term over all candidates times 160, which is half the route length to the nearest enemy. With one candidate the choice is unaffected. The bot picks the opponent without seeing or hearing it (C49, C55).
+
 ### Beat 3: the first goal and the pickup (Chapter 4)
 
 Stage: same think, SetGoalentity block (`goal_refresh_time` was reset to 0).
@@ -146,6 +148,8 @@ At m57, `frogbot_marker_touch` clears `NOTARGET_ENEMY` and `EvalPath` scores P0 
 E6 has the opponent fire near m58, 414.8 units away. id's `W_Attack` as replaced by Field (`weapons.qc` 961) calls `sound` with `msg_entity` = opponent. Field's wrapper (`botai.qc` 94) plays it through `sound_apply` and calls `check_sound` (65): the bot is not `NOTARGET_ENEMY`, its `.enemy` is the opponent, it is not already looking at the opponent, and 414.8 < 1000, so `Visible_360` (`botutil.qc` 102) traces from eye height (22) to the opponent and, with E8, sets `.look_object` = opponent. On the next think the SetEnemy block confirms visibility with `Visible_360` and sets `.enemy_dist` to the true distance. The opponent's rocket also gets `RocketAlert` as its think (V4).
 
 Decisive branches reached: the hearing radius 1000 (tuned), the line-of-sight test, the absence of a field-of-view test when hearing (`Visible_360`; seeing uses `Visible_infront`, V3), the look cheat path not taken (server option off).
+
+*Note, 19 December 2026 (Chapter 3 technical core):* at this point the opponent is the bot's goal (beat 4), so SetEnemy's next think would test it with `Visible_360` anyway (`botai.qc` 1873-1876). Under E8, hearing moves the change of look object earlier by at most one think interval (about 0.2 s); the new look object is read by the next think's SetMouse and by the fire think (C55).
 
 ### Beat 8: weapon, aim and fire (Chapter 6)
 

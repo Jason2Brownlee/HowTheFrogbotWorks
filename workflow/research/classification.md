@@ -85,3 +85,39 @@ Recorded by the Chapter 2 technical core (20 December 2026) from the stored 0.12
 **Counts (excluding server options):** map data 9, tuned constant 7, derived constant 4, skill setting 0, general logic 7. Server options 1 row (`FL_REMOVE` by `deathmatch` mode; rune precaching). Table sizes are one tuned-constant row. Row classes were counted by script from the chapter's Table 2.5.
 
 **Map data counts.** The per-map counts of markers, links, descriptions by bit, zones, goals, `.T` and `.view_ofs_z` that map-data rows cite are in [waypoints.md §2](waypoints.md#2-counts-script-output), reproducible with `workflow/tools/waypoints.py`; the format is in [Appendix B](../../content/docs/appendix-b-waypoint-format.md). They are counts, not new rows: each chapter still records its own decisive inputs here.
+
+## Chapter 3
+
+Recorded by the Chapter 3 technical core (19 December 2026) from the stored 0.12c source; nothing in these functions branches on the build. Chapter text: [Chapter 3, §3.9 and Table 3.3](../../content/docs/03-noticing-an-enemy.md#sec-3-9). Claims C49-C55. The `T_Damage` block (home Chapter 6) and SetMouse's aim-trace switch (home Chapter 6) are classified here because they write `.enemy` ([chapter_map.md §3](chapter_map.md#3-blocks-explained-outside-their-functions-home)). No skill field is read on any of these paths.
+
+| Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
+|---|---|---|---|---|---|---|
+| `check_sound` | `botai.qc`:76 | `vlen(enemy_.origin - self.origin) < 1000` | hearing radius | tuned constant | 1000 units, straight line in 3-D | comment "ear shot"; the figure none recoverable; volume, attenuation and sample ignored |
+| `check_sound` | `botai.qc`:67, 74 | `enemy_.client_`; `enemy_ == self.enemy` | the source is a player and already the listener's enemy | general logic | | |
+| `sound` | `botai.qc`:94-99; 106 call sites | `enemy_ = msg_entity` | source named by `msg_entity` | general logic | | every live call assigns `msg_entity` earlier in its function |
+| `Visible_360`, `Visible_infront`, `BestEnemy` | `botutil.qc`:118, 151; `botai.qc`:132 | `origin + '0 0 22'` at both ends | eye height | derived constant | 22 units | `PutClientInServer` sets `.view_ofs_z = 22` (`client.qc`:658) |
+| `Visible_360`, `Visible_infront`, `BestEnemy` | same | `traceline(..., TRUE, self)`; `trace_fraction == 1` | world and brush entities block, players and items do not | general logic | | engine contract for nomonsters |
+| `Visible_360`, `Visible_infront` | `botutil.qc`:104, 137 | `visible_object.takedamage` | target can take damage | general logic | | |
+| `Visible_360`, `Visible_infront` | `botutil.qc`:106-110, 139-143 | `invisible_finished` and `attack_finished` | ring of shadows, visible within the refire delay | general logic | | comment "invisible and not shooting" |
+| `Visible_infront` | `botutil.qc`:155 | `v_forward * normalize(...) > 0.5` | field of view | tuned constant | cosine 0.5 = 60° half-angle, a 120° cone including pitch | header comment "120 degree fov" restates it; why 120, none recoverable |
+| `Visible_360`, `Visible_infront` | `botutil.qc`:121, 157, 160-163 | `visible_object_time = time + 3` | memory of a sighting | tuned constant | 3 s | none recoverable |
+| SetEnemy (`FrameAI`) | `botai.qc`:1873-1900 | `goalentity_ == enemy_` selects `Visible_360`, else `Visible_infront` | whether the enemy is the goal | general logic | | over Chapter 4's goal |
+| SetEnemy, `check_sound` | `botai.qc`:1850, 73; set 1078-1093 | `NOTARGET_ENEMY` | chosen link's `DIFFICULT` or `DM6_DOOR` | map data | description bits | none in the code; we infer concentration on a hard move; cleared by `PlayerPain`, the next marker, or the open dm6 door |
+| SetEnemy | `botai.qc`:1859 | `enemy_dist = vlen(...)` | true distance when the enemy is in view | general logic | units | |
+| `BestEnemy` | `botai.qc`:115 | `realteam_ != test_enemy.realteam` | teammate test | general logic | | |
+| `BestEnemy` | `botai.qc`:117-126 | route time from the bot's marker to the candidate's | route time | general logic over map data | s | Chapter 2's tables |
+| `BestEnemy` | `botai.qc`:132-142 | route time back added when the trace is blocked | line of sight | general logic over map data | s, weight 1 | no literal weights the two terms |
+| `BestEnemy` | `botai.qc`:123-124, 138-139 | `> 5` → `5 + random()` | cap and tie-break | tuned constant | 5 s, plus [0, 1) s | none recoverable |
+| `BestEnemy` | `botai.qc`:130 | `test_enemy != enemy_` | spare the current enemy | general logic | never false in 0.12c | dead: every caller passes `enemy_` = world (1881, 1896, 1903, 2185) |
+| `BestEnemy` | `botai.qc`:158 | `enemy_time = time + 1` | hold the choice | tuned constant | 1 s | none recoverable |
+| `BestEnemy` | `botai.qc`:161; `botimp.qc`:553 | `predict_time * half_sv_maxspeed` | `sv_maxspeed` | derived constant | 320-400 units/s | the engine's run speed (C40) |
+| `BestEnemy` | `botimp.qc`:553 | `sv_maxspeed * 0.5` | factor | tuned constant | 0.5 | none recoverable; makes `.enemy_dist` half the route length to the nearest enemy |
+| `BestEnemy` | `botai.qc`:163 | `enemy_dist = 600` | no enemy | tuned constant | 600 units | none recoverable; equals `DesiredWeapon`'s threshold (1456, 1500) |
+| `T_Damage` | `combat.qc`:144 | `targ.look_object.firepower < attacker.firepower` | attacker's weapon rating | general logic | | over Chapter 4's `UpdateWeapons` |
+| `T_Damage` | `combat.qc`:151 | `enemy_time = time + 1` | hold after a hit by an enemy | tuned constant | 1 s | none recoverable |
+| `T_Damage` | `combat.qc`:156 | `enemy_time = time + 2.5` | attention to a teammate who hurt the bot | tuned constant | 2.5 s | comment "being shot by this friend"; figure none recoverable |
+| SetMouse (`FrameAI`) | `botai.qc`:2075-2081 | aim trace hits a client of another team | enemy blocking the aim | general logic | | Chapter 6 owns the block |
+| `Visible_360`, `Visible_infront`, `NonTeleport` | `botutil.qc`:112-116, 145-149, 82-94 | `game_look_cheat` | `lookcheat` | server option | bit 512 of `samelevel`, off by default | readme 0.12: "experimental lookcheat command" |
+| `Add_client` | `lists.qc`:76-82 | `.realteam` = team, else a counter | `teamplay` | server option | | |
+
+*Counts at default settings: map data 1, tuned constant 9, derived constant 2, skill setting 0, general logic 13; server option 2.*

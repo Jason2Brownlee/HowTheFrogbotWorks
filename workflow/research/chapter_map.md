@@ -39,8 +39,12 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `FrameAI` (Ch. 1) | Pre-think emulation and gravity correction | Ch. 7 |
 | `FrameAI` (Ch. 1) | Stuck-bot recovery in the pre-think pass (lines 2263–2281: `JUMPSPEED`, `unstick_time` against `numberofclients`, impulse 11) | Ch. 7 (classification); `ClientKill` stays in Ch. 1 |
 | `FrameAI` (Ch. 1) | Think pass for human clients (`LocateMarker`, `BestEnemy` when `.enemy_time` runs out, lines 1823–1827, 2181–2191, 2202–2210) | Ch. 3 says what reads a human's `.enemy` |
+| `T_Damage` (Ch. 6) | Turning the victim to its attacker and switching `.enemy` (`combat.qc` 144–158) | Ch. 3 (explained and classified); the rest of `T_Damage` in Ch. 6 |
+| `FrameAI` (Ch. 1) | SetMouse's aim trace making a blocking enemy client the new enemy (lines 2071–2081) | Ch. 3 (classified, one paragraph); Ch. 6 explains SetMouse |
 | `PlayerPostThink_apply` (Ch. 7) | Turning: `yawspeed`, `mouse_friction`, `stop_turn_speed` (lines 1355–1366) | Ch. 6 |
 | `PlayerPostThink_apply` (Ch. 7) | Weapon fire through `W_Attack` | Ch. 6 |
+
+*Chapter 3 core (19 December 2026):* the `T_Damage` and SetMouse rows were added because both write `.enemy`, so the noticing chapter classifies them; their homes do not move. The chapter's brief said every sound can alert bots; the code shows hearing only turns a listener toward a source that is already its enemy, so the brief and the later Chapter 3 prompts were reworded.
 
 *Chapter 1 core (19 December 2026):* the two rows above were added from the reading of `FrameAI`; the `CopyToBodyQue` row below was corrected, because the generator had taken the NetQuake definition's label although the QuakeWorld build has its own `CopyToBodyQue` on the frame path.
 

@@ -562,3 +562,67 @@ Chapter 2 (content/docs/02-the-waypoint-graph.md, weight 20) written: 12 section
 - Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.
 - Chapter 2: 0.13 Calc_G_time_3_path to _14 and route_lookup.qc beyond the S lookups are unread.
 
+## 13. [Write the chapter's code walkthrough — Chapter 3 — Noticing and choosing an enemy](prompts/03_framework/core_03.md)
+
+Wrote Chapter 3, Noticing and choosing an enemy ([content/docs/03-noticing-an-enemy.md](../content/docs/03-noticing-an-enemy.md), weight 30), from the stored 0.12c source: the question and answer; three ways in (FrameAI's SetEnemy block at a think, Field's sound wrapper at a sound, T_Damage's block at a hit) as a six-node text sketch; Table 3.1 naming every function with file, caller, stage and lineage; Table 3.2 of fields and globals; BestEnemy's scoring lines; the SetEnemy block in two excerpts; Visible_infront whole; NonTeleport and the lookcheat path; the sound wrapper with check_sound and the renamed builtin; the T_Damage block; the dm6 duel; Table 3.3 of decisive inputs; one In 0.13 paragraph. Findings: the bot chooses its enemy without perceiving anyone, because BestEnemy reads every candidate's last touched waypoint with no visibility test (C49); hearing never chooses an enemy and does not cross walls, it only turns a listener toward a source that is already its enemy, within 1000 units and in line of sight (C50), so the brief's wording was corrected; BestEnemy's 'spare the current enemy' test is dead at every call site, yet SetEnemy never re-chooses while the enemy is seen, so choice is sticky (C49, C53); enemies also change through T_Damage and SetMouse's aim trace (C53); no skill field is read on the noticing path (C51); the look cheat succeeds unless the target's way into the bot's zone starts at a teleporter entrance (C52); example.md beat 2 had the route direction reversed, and in the duel hearing gains at most one think (C55). Ledger: classification.md gains a Chapter 3 section (map data 1, tuned 9, derived 2, skill 0, general logic 13; server options 2). Claims C49-C55 added; C13 and C37 updated.
+
+**Decisions**
+
+- NOTARGET_ENEMY is classified as map data, because it comes from the DIFFICULT and DM6_DOOR bits of the chosen link (reversible).
+- The T_Damage enemy switch (combat.qc 144-158) and SetMouse's aim-trace switch (botai.qc 2071-2081) are explained or classified in Chapter 3 because they write .enemy; their homes stay in Chapter 6 (chapter_map.md section 3).
+- BestEnemy's two route-time terms carry an implicit weight of 1; with no literal to classify, the sum is recorded as general logic over map data.
+- The flow is a text sketch; the visual pass draws it.
+- The brief and the four later Chapter 3 prompts were reworded: hearing turns a listener toward its existing enemy; it does not alert bots to new enemies.
+
+**Checks**
+
+- make begin before edits; workflow/tools/check_excerpts.py on Chapter 3: 11 segments match, 0 do not.
+- workflow/publication/book.py check passes.
+- Scanned every .qc file of 0.12c outside comments: 106 calls to sound in 11 files, each in a function that assigns msg_entity earlier; 5 more five-argument calls lie in comments in teamplay.qc.
+- Lineage classes read from lineage.json for check_sound, sound, BestEnemy, NonTeleport, Visible_360, Visible_infront (new), T_Damage (replaced, 274 of 615 tokens id's), button_fire, multi_trigger, play_teleport (modified).
+- Read 0.13 botenemy.qc (check_sound, sound, BestEnemy) and botutil.qc (Visible_360, Visible_infront); grep of the 0.13 tree finds no lookcheat.
+- Hugo is not installed here; the chapter was not rendered.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: thud_touch and the FL_THUD/FL_ONGROUND handshake with MOVETYPE_STEP remain untraced; Chapter 7 owns them.
+- Map: F labels over-include; Chapters 5 and 6 confirm which id movers and traps a bot reaches on the three maps before naming them.
+- Map: the server-option rule is new; if option-gated branches are numerous Chapter 9 reports a second partition.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- C29: Chapters 5 and 6 should state once that any non-zero chosen description skips BestLook, and say whether it matters on dm6 (88 links with only unnamed bits).
+- C30: goals 19-24 come from item spawn code in items.qc; the chapter that owns item spawn functions (Chapter 4) classifies them.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+- Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.
+- Chapter 1: the bot life cycle is a text sketch; the teaching pass draws it (or folds it into the chapter's main diagram).
+- C31: FrogbotPostPhysics running after the bots move is inferred from entity order, not checked against engine source; MOVETYPE_STEP's engine move and thud_touch are Chapter 7's.
+- C34: above skill 100 .accuracy is not set by SetAttribs; Chapter 6 should state what SetFireButton then does at skill 101-200 (fresh entity: 0; reused entity: stale value).
+- Chapter 7 classifies the stuck-bot recovery in FrameAI's third pass (unstick_time against numberofclients, JUMPSPEED, impulse 11).
+- C48: the QuakeWorld dropper/world-think timing is inferred (worldspawn assumed before the first StartFrame); Chapter 1 line 60 holds for NetQuake only. Needs a run to confirm.
+- Chapter 2 rendering is unchecked in Hugo (Tables 2.1-2.5, text sketches); run make test-site and make site locally.
+- Chapter 2: positions and identities of m1-m51 need the BSP entity lists; entity order affects Calc_G_time_1 relative to other loaders (inferred).
+- Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.
+- Chapter 2: 0.13 Calc_G_time_3_path to _14 and route_lookup.qc beyond the S lookups are unread.
+- Chapter 3 rendering is unchecked in Hugo (Tables 3.1-3.3, the text sketch); run make test-site and make site locally.
+- Chapter 3: the sound wrapper overwrites the global enemy_; no caller was checked for a sound played while another think still uses enemy_.
+- Chapter 3/6: in T_Damage a bot hurt by its own weapon passes the firepower test with attacker == targ and may set .look_object to itself; untraced, for Chapter 6.
+- Chapter 3: 0.13's sight_from_marker and SightMarker (used by BestEnemy_apply) are unread.
+- Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server.
+
