@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 20,
-  "last": "code_check_01",
-  "next": "follow_0020_01",
-  "remaining": 63,
+  "completed": 21,
+  "last": "follow_0020_01",
+  "next": "follow_0020_02",
+  "remaining": 62,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -29,7 +29,6 @@
     "Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.",
     "Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.",
     "Chapter 1: the bot life cycle is a text sketch; the teaching pass draws it (or folds it into the chapter's main diagram).",
-    "C48: the QuakeWorld dropper/world-think timing is inferred (worldspawn assumed before the first StartFrame); Chapter 1 line 60 holds for NetQuake only. Needs a run to confirm.",
     "Chapter 2 rendering is unchecked in Hugo (Tables 2.1-2.5, text sketches); run make test-site and make site locally.",
     "Chapter 2: positions and identities of m1-m51 need the BSP entity lists; entity order affects Calc_G_time_1 relative to other loaders (inferred).",
     "Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.",
@@ -72,6 +71,10 @@
     "Chapter 9: the counts measure how often a kind of input decides something, not its contribution to play; sizing that would need runs that vary one class at a time (not planned).",
     "Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only).",
     "Chapter 1/C32: EntityAt(first_frogbot, k) assumes the pool is contiguous; ED_Alloc reuses any slot freed before 2 s of server time, so an entity freed between map load and InitFrogbots would let EntityAt step onto a map entity. Needs the dm4, dm6 and ztndm3 entity lists or a run (review 001 §7).",
-    "Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. Derivation, not run (review 001 §7)."
+    "Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. Derivation, not run (review 001 §7).",
+    "C48: in QuakeWorld InitFrogbots is the world entity's think (Chapter 1 now says so); that the engine runs the world's think 0.2 s later is inferred. Needs a run to confirm.",
+    "Chapter 1 now counts tuned 9 (QuakeWorld player cap of 24); Chapter 9's Table 9.1 row 1, its totals and the prose (276 rows, 92 tuned, 293 ledger rows, 'at most four of the 92') are stale until code_check_09 reruns partition.py (277 counted, 93 tuned).",
+    "Chapter 1: the QuakeWorld pool of 24 (InitParameters' cap always firing) is derived from Field's code and id's engine source, not run.",
+    "Chapter 1: the life-cycle figure the teaching pass draws must include the RemoveBot edge back to the pool."
   ]
 }

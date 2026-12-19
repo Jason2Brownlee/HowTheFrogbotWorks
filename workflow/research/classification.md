@@ -23,6 +23,7 @@ Recorded by the Chapter 1 technical core (19 December 2026) from the stored 0.12
 | `StartFrame` | `world.qc`:269 | `mouse_friction = 5400 * real_frametime` | 5400 | tuned constant | degrees/s² | none recoverable; the same 5400 offsets nonzero turning accelerations in `FrameAI` 2164-2172 (Chapter 6) |
 | `StartFrame` | `world.qc`:279 | `if (postphysics)` | load state | general logic | true once `InitFrogbots` has run | not map data: true on every map (C33) |
 | `worldspawn` | `world.qc`:38 | `dropper.nextthink = time + 0.2` → `InitFrogbots` | delay | tuned constant | 0.2 s | none recoverable (load time, not per frame) |
+| `InitParameters` | `botimp.qc`:120-121 | QW: `if (maxplayers > 24) maxplayers = 24`; the count (104-110) runs on the first `StartFrame` over every in-use entity, so the cap always applies | `maxplayers` | tuned constant | 24 entities (pool size and the limit on humans and bots together) | none recoverable; QuakeWorld only. In NetQuake the count runs in `worldspawn` and equals the server's player limit (review 001 F2; C32) |
 | `LoadMarkers` | `marker.qc`:336-352 | `mapname` is dm6, dm4 or ztndm3, else `invalid_map` | map name | map data | 3 maps | waypoint files exist only for these (C07) |
 | `AddBot` | `botimp.qc`:789, 791 | `markers_loaded`; `scoreboardsize >= maxplayers` | load state, player count | general logic | | |
 | `FrameAI` | `botai.qc`:1808-1810 | next think `+ 0.19 + 0.02 * random()`, else `time + 0.2` | interval | tuned constant | 0.19 s, 0.02 s, 0.2 s | comment restates the range; we infer the jitter desynchronizes bots |
@@ -45,7 +46,7 @@ Recorded by the Chapter 1 technical core (19 December 2026) from the stored 0.12
 | `ClientConnect_apply` | `client.qc`:1548 | `deathmatch <= 3` → `goal_client`, else `goal_client6` | `deathmatch` | server option | 1 in the example | outside the count |
 | `NewItems` | `client.qc`:147, 156 | `pre_game`; `deathmatch <= 3` start inventory | `deathmatch`, match state | server option | 1 in the example | outside the count |
 
-**Counts (excluding server options):** map data 1, tuned constant 8 (marker period, mouse friction, `InitFrogbots` delay, think interval, dead-bot jump, touch-marker timeout, id's spawn radius, cheat threshold), derived constant 4 (accelerate product, friction product, stop speed, water gravity), skill setting 10, general logic 4 (frame length, `postphysics` gate, add-bot gates, first-think reset). Server options 2. The stuck-bot recovery (`FrameAI` 2273-2280) and ground flags are left to Chapter 7, which owns the pre-think emulation.
+**Counts (excluding server options):** map data 1, tuned constant 9 (marker period, mouse friction, `InitFrogbots` delay, QuakeWorld player cap, think interval, dead-bot jump, touch-marker timeout, id's spawn radius, cheat threshold), derived constant 4 (accelerate product, friction product, stop speed, water gravity), skill setting 10, general logic 4 (frame length, `postphysics` gate, add-bot gates, first-think reset). Server options 2. The stuck-bot recovery (`FrameAI` 2273-2280) and ground flags are left to Chapter 7, which owns the pre-think emulation.
 
 ## Chapter 2
 
