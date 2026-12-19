@@ -211,7 +211,7 @@ If the bot is already looking at a player, it checks that player with `Visible_3
                         }
 ```
 
-If the bot has an enemy but is not looking at it, the test depends on the goal. When the enemy is also the bot's goal (Chapter 4 decides that), `Visible_360` suffices: a bot hunting someone notices them in any direction. Otherwise the enemy must pass `Visible_infront`, which adds the field of view. Either way, an enemy found becomes the look target. An enemy not found is kept until `.enemy_time` passes, then `BestEnemy` chooses again; when the new choice is not the goal, `.goal_refresh_time = 0` makes Chapter 4's `UpdateGoal` run at the next think. With no enemy at all, `BestEnemy` runs.
+If the bot has an enemy but is not looking at it, the test depends on the goal. When the enemy is also the bot's goal ([Chapter 4](04-choosing-a-goal.md) decides that), `Visible_360` suffices: a bot hunting someone notices them in any direction. Otherwise the enemy must pass `Visible_infront`, which adds the field of view. Either way, an enemy found becomes the look target. An enemy not found is kept until `.enemy_time` passes, then `BestEnemy` chooses again; when the new choice is not the goal, `.goal_refresh_time = 0` makes Chapter 4's `UpdateGoal` run at the next think. With no enemy at all, `BestEnemy` runs.
 
 The consequence is a strong bias toward the current enemy, even though `BestEnemy` itself has none. While the bot can see its enemy, nothing in this block chooses again, so a nearer player cannot take its attention except by hurting it ([§3.7](#sec-3-7)) or by stepping into its aim ([§3.1](#sec-3-1)).
 
@@ -373,7 +373,7 @@ Three of id's functions make a sound on behalf of a player and call `check_sound
             }
 ```
 
-This runs for every player that takes damage. `.firepower` is a rating of a player's weapons that Chapter 4's `UpdateWeapons` keeps. If the attacker's rating is higher than that of whatever the victim is looking at (a waypoint rates 0), the victim looks at the attacker. An attacker on another team also becomes the enemy at once, held for one second, without any visibility test, and if the victim was hunting its old enemy, its goal is refreshed. A teammate who hurts the bot gets 2.5 seconds of attention as `.friend`. Field gives no reason for 1 or 2.5 seconds. Chapter 6 explains the rest of `T_Damage`.
+This runs for every player that takes damage. `.firepower` is a 0–100 rating of a player's weapons and ammunition, multiplied by 4 under quad damage, that `UpdateWeapons` keeps ([§4.4](04-choosing-a-goal.md#sec-4-4)). If the attacker's rating is higher than that of whatever the victim is looking at (a waypoint rates 0), the victim looks at the attacker. An attacker on another team also becomes the enemy at once, held for one second, without any visibility test, and if the victim was hunting its old enemy, its goal is refreshed. A teammate who hurts the bot gets 2.5 seconds of attention as `.friend`. Field gives no reason for 1 or 2.5 seconds. Chapter 6 explains the rest of `T_Damage`.
 
 ## 3.8 The dm6 duel: the bot notices its opponent {#sec-3-8}
 

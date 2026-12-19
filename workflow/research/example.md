@@ -106,6 +106,8 @@ Stage: same think, SetGoalentity block (`goal_refresh_time` was reset to 0).
 
 Decisive branches reached: the desire formulas and their literals (tuned), the desire-over-time score (general logic), `prediction_error` 0 (skill setting), item respawn timing.
 
+*Correction, 19 December 2026 (Chapter 4 technical core):* the launcher is not the strongest desire at spawn. With both players at 100 health, no armor and the shotgun with 25 shells, the bot's desires (own plus the opponent's) are red armor 400, yellow armor 300, quad and ring 300 each, rocket launcher 180, lightning gun 135, megahealth 100, green armor 85.7, grenade launcher 80, rockets 40. E5's pickup therefore also assumes the launcher's score wins: for example, against a yellow armor 10 s away (score 400) the launcher must be under 5.9 s away. The opponent's `.enemy` *is* the bot, because `FrameAI` runs `BestEnemy` for humans (2181-2190, C37); there is no repulsion only because the opponent's desire is 0 (C63).
+
 ### Beat 4: the goal changes to the opponent (Chapter 4)
 
 Stage: the think after the pickup (`UpdateGoalEntity` set `goal_refresh_time` to 0).
@@ -113,6 +115,8 @@ Stage: the think after the pickup (`UpdateGoalEntity` set `goal_refresh_time` to
 `goal_client` now gives `enemy_desire` = (100 · 100 − 100 · 10) · 0.01 = 90 while the bot is not looking at the opponent, and (200 · 100 − 100 · 10) · 0.01 = 190 once it is. With route time t_e to the opponent the score is 90 · (30 − t_e) / (t_e + 5). E6 assumes this beats every item; the launcher itself drops out because its 30 s respawn exceeds `lookahead_time`. `EvalClient2` and `EvalGoal2` then test chaining the opponent with the best item and keep the opponent. `self.goalentity` = opponent; `goal_respawn_time = time` (finding 7).
 
 Decisive branches reached: `goal_client` (not `goal_client6`: `deathmatch` is 1, a server option), the chaining test, the respawn wait (none for a client).
+
+*Correction, 19 December 2026 (Chapter 4 technical core):* the launcher does not drop out. Its 30 s respawn is counted from the pickup, so a think later the wait is just under 30 s, below `lookahead_time`, and the launcher stays a candidate through its own marker at desire 50 + 90 = 140 with a score below 1. E6 must also beat the yellow armor (300), red armor (400), powerups (300) and rockets (70), whose desires exceed the opponent's 90. Once the opponent is the best goal and within 5 s, `EvalClient2` pairs it with itself and no item can be chained first (C61).
 
 ### Beat 5: choosing the link at m121 (Chapter 5)
 

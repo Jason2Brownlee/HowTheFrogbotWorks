@@ -265,8 +265,8 @@
     "claim": "Goal numbers 19-24 are assigned by item spawn functions (item_cells 19, weapon_supernailgun 20, weapon_supershotgun 21, weapon_nailgun 22, item_spikes 23, item_shells 24, and item_weapon's shells and nails), and SaveMarkers omits a goal equal to the item's default, so the goals written in a map file (dm4 18, dm6 16, ztndm3 20) are not all the goals present at run time.",
     "kind": "code reading",
     "basis": "L02, items.qc lines 624, 662, 700, 942, 982, 1062, 1108, 1130; marker.qc SavePaths goal block; counts by workflow/tools/waypoints.py.",
-    "limit": "Which items each map has is unknown without the BSP files.",
-    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-5",
+    "limit": "Which items each map has is unknown without the BSP files. Classified by the Chapter 4 core: the built-in numbers are general logic (same on every map); numbers 1-18 are map data.",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-5; content/docs/04-choosing-a-goal.md#sec-4-3",
     "status": "supported"
   },
   {
@@ -493,5 +493,95 @@
     "limit": "Hand trace under example assumptions E6-E8; not run.",
     "home": "content/docs/03-noticing-an-enemy.md#sec-3-8",
     "status": "inferred"
+  },
+  {
+    "id": "C56",
+    "claim": "UpdateGoal considers three kinds of candidate: for each goal number 1-24 only touch_marker_.Gk_.virtual_goal, the member nearest in route time to the bot's waypoint or its respawn stand-in; every dynamic_item (dropped backpack) with a waypoint; and the bot's current enemy if it has a waypoint. Goal numbers 1-18 come only from the map file and 19-24 from six item kinds' spawn code, so an item the map file does not number (including the rocket launcher, armor, health and powerups) is never a goal, and items sharing a number compete only by distance. No player other than the enemy is ever a goal.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc UpdateGoal 317-411, 478-533; items.qc 624, 662, 700, 942, 982, 1062, 1108, 1130; map_dm6.qc G calls",
+    "limit": "Which dm6 entities carry which numbers is unknown without the BSP.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-3",
+    "status": "supported"
+  },
+  {
+    "id": "C57",
+    "claim": "Health and armor desires are derived, not tuned: UpdateTotalDamage sets .total_damage = min(health/(1-armortype), health+armorvalue), the damage absorbable under T_Damage's armor rule, and each armor or health desire is the gain in that quantity from the item under id's pickup rules (armor 1-armortype 0.2/0.4/0.7, armorvalue 200/150/100, cut-offs at total_armor 160/90/30; megahealth +100 to 250; health box +25 to 100). Two tuned weights double the green armor's and the health box's gain. Weapon, ammunition, powerup (200 + total_damage) and enemy desires are tuned literals with no recoverable rationale beyond continuity at their floors.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc UpdateTotalDamage 565-657, UpdateWeapons 665-804; combat.qc T_Damage 99-106; items.qc item_armor1/2/Inv, health_touch, armor_touch 317",
+    "limit": "ceil rounding in T_Damage ignored; the rotten 15-point box is priced as 25.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-4",
+    "status": "supported"
+  },
+  {
+    "id": "C58",
+    "claim": "Every item desire reads the bot's own .desire_* field and, for most items, adds the enemy's (virtual_enemy) desire for it: weight 1 for the grenade and rocket launchers, rockets, yellow and red armor; 0.5 for the super shotgun, nailguns, lightning gun and cells; 0 for green armor, health, shells, nails and powerups. With no enemy, virtual_enemy is dropper, which NewItems gave a start inventory, so denial is priced against a fresh player. Yellow and red armor are fetched for the enemy's gain alone when the bot holds a loaded launcher, has health >= 50 and no quad (yellow also own total_armor <= 100), and armor_touch then sets HURT_SELF. The pentagram and biosuit have goal_NULL and are never goals.",
+    "kind": "code reading",
+    "basis": "L02, items.qc goal_* 50-1586, 317-329, 1331, 1372; botai.qc UpdateGoal 319, 354; botimp.qc 124-131; client.qc NewItems 145-210",
+    "limit": "Purpose of the denial-only branch and HURT_SELF inferred; Chapter 6 traces the firing.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-4",
+    "status": "supported"
+  },
+  {
+    "id": "C59",
+    "claim": "EvalGoal scores a candidate desire x (L - t)/(t + 5), with t the route time from the bot's waypoint raised to the predicted respawn wait (goal_respawn_time + t x prediction_error x random() - time) and L = .lookahead_time (5-30 s by skill); a candidate with t >= L is skipped and the highest score wins. At L = 30 the factor is 6 at t = 0, 2.5 at 5 s and 4/3 at 10 s.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc EvalGoal 187-233, UpdateGoal 328-345; botimp.qc SetAttribs 64-65",
+    "limit": "The 5 s offset has no recoverable rationale.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-5",
+    "status": "supported"
+  },
+  {
+    "id": "C60",
+    "claim": "EvalGoal zeroes a candidate when a teammate touched it in the last 2.5 s while it respawns (check_marker samples 1 touch in 4), which never fires without teamplay because every .realteam is then unique; adds a stronger enemy's negative desire to items that enemy reaches at least 1.25 s sooner, when that enemy's .enemy is the bot; and on dm6 drops zone-1 items while the door is shut, the route needs it and the bot faces an enemy with firepower >= 50.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc EvalGoal 176-215, UpdateGoal 347-351; marker.qc check_marker 46-50; lists.qc Add_client 76-82",
+    "limit": "The door test's purpose is inferred.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-6",
+    "status": "supported"
+  },
+  {
+    "id": "C61",
+    "claim": "EvalGoal2 and the inline EvalClient2 let a goal within 5 s (wait included) come before the best goal when that pair outscores the best goal alone and every best-goal-first pair. EvalClient2 lacks the 'don't pick twice' guard, so when the enemy is the best goal and within 5 s it pairs the enemy with itself (self lookup 0 s), setting the bar at twice the enemy's score; an item can then come first only where the zone lookup overstates the direct route to the enemy.",
+    "kind": "derivation",
+    "basis": "L02, botai.qc UpdateGoal 413-536, EvalGoal2 243-295; marker.qc Z1_marker 976-980, sub-zone defaults 520-551",
+    "limit": "Not run; whether intended is not recorded.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-7",
+    "status": "supported"
+  },
+  {
+    "id": "C62",
+    "claim": "UpdateGoal runs at a think every 2 + random() s, and at the next think after .goal_refresh_time is set 0: any pickup of the bot's goal (UpdateGoalEntity), the bot touching its goal item while present, SetEnemy choosing an enemy that is not the goal, an enemy's hit while hunting its enemy, ResetItems for the enemy, and the reset after respawn. A respawn does not refresh. Desires update at the next think after a pickup (UPDATE_WEAPONS) and with probability 0.2 per think after firing (DELAY_UPDATE_WEAPONS), for humans too.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc 305, 548-557, 1812-1819, 1883-1884, 1906-1911, 2198; combat.qc 149-150; client.qc 125-126; items.qc touch functions",
+    "limit": "none",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-8",
+    "status": "supported"
+  },
+  {
+    "id": "C63",
+    "claim": "In the dm6 duel at spawn both players rate 10 and the bot's desires are red armor 400, yellow 300, quad and ring 300, rocket launcher 180, lightning gun 135, megahealth 100, green armor 85.7, grenade launcher 80, rockets 40, opponent 0; so the launcher is the first goal only if its score wins (for example under 5.9 s against a yellow armor 10 s away). The human opponent's .enemy is the bot, but its desire is 0, so there is no repulsion. After the pickup the opponent is worth 90 (190 when looked at) and the launcher remains a candidate at 140 with a wait just under 30 s (score below 1). Corrects example.md beats 3 and 4.",
+    "kind": "derivation",
+    "basis": "L02, botai.qc UpdateWeapons, UpdateTotalDamage, EvalGoal, FrameAI 2181-2190; client.qc goal_client; items.qc goal functions; example.md E5, E6",
+    "limit": "Item positions on dm6 unknown; hand trace, not run.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-9",
+    "status": "inferred"
+  },
+  {
+    "id": "C64",
+    "claim": "DropBackpack (Field's code replacing id's, keeping id's toss, ammunition copy and 120 s removal) makes a backpack a dynamic_item goal outside deathmatch 4 when it holds a weapon other than axe or shotgun (that weapon's goal_*1 desire) or, else, cells > 5 x rockets, any rockets, or >= 50 nails; its .goal_respawn_time is the drop time. InitDynamicItem and LocateDynamicItem give it a waypoint (every 1 s while it moves, again at rest) and clear its classname if none. In deathmatch 4 every backpack is a goal priced 20 by goal_health_backpack.",
+    "kind": "code reading",
+    "basis": "L02, items.qc 1517-1586, 1726-1820; L09 id_qw items.qc DropBackpack",
+    "limit": "Lineage label follows the lineage.md section 10 mapping (replaced); id text survives in the skeleton.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-3",
+    "status": "supported"
+  },
+  {
+    "id": "C65",
+    "claim": "In 0.13 UpdateGoal, EvalGoal and EvalGoal2 move to botgoals.qc and UpdateWeapons to botweap.qc; the enemy is never a goal (EvalClient and EvalClient2 commented out), goal_client is used only for repulsion, the teammate test, the 1.25 s rule and the dm6 door test are commented out, and under #define _runaway_ a weaker hunted bot drops any goal with enemy-to-goal time squared <= enemy-to-bot squared + bot-to-goal squared; a .teamflag bit on the chosen goal is read only by a FIXME debug print in check_marker. Desire functions and goal_client are identical.",
+    "kind": "code reading",
+    "basis": "L03, 0.13 botgoals.qc 9-485, marker_util.qc check_marker; code_inventory.json in_013",
+    "limit": "0.13 is an unpolished test build; read, not compiled.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-12",
+    "status": "supported"
   }
 ]

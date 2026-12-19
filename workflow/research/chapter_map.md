@@ -34,6 +34,7 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `FrameAI` (Ch. 1) | Remove_Obstacles / Restore_Obstacles around `AvoidHazards` (lines 1673, 1780) | Ch. 8 |
 | `FrameAI` (Ch. 1) | SetEnemy | Ch. 3 |
 | `FrameAI` (Ch. 1) | SetGoalentity | Ch. 4 |
+| `FrameAI` (Ch. 1) | Weapon update, `UPDATE_WEAPONS` and `DELAY_UPDATE_WEAPONS` (lines 1812–1819) | Ch. 4 |
 | `FrameAI` (Ch. 1) | SetPath, SetArrows and dodging (lines 1970–1982) | Ch. 5 |
 | `FrameAI` (Ch. 1) | SetMouse, SelectWeapon, fire think every `firing_reflex` | Ch. 6 |
 | `FrameAI` (Ch. 1) | Pre-think emulation and gravity correction | Ch. 7 |
@@ -43,6 +44,8 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `FrameAI` (Ch. 1) | SetMouse's aim trace making a blocking enemy client the new enemy (lines 2071–2081) | Ch. 3 (classified, one paragraph); Ch. 6 explains SetMouse |
 | `PlayerPostThink_apply` (Ch. 7) | Turning: `yawspeed`, `mouse_friction`, `stop_turn_speed` (lines 1355–1366) | Ch. 6 |
 | `PlayerPostThink_apply` (Ch. 7) | Weapon fire through `W_Attack` | Ch. 6 |
+
+*Chapter 4 core (19 December 2026):* the weapon-update row was added (Chapter 1's Table 1.2 already sends it to Chapter 4), and `LocateDynamicItem`, the dropped backpack's think, was given a home here. The item touch functions (`health_touch`, `armor_touch`, `weapon_touch`, `ammo_touch`, `powerup_touch`, `BackpackTouch`) and the item spawn functions get their lineage labels in Chapter 4's Table 4.1 and no home of their own, as decision 7 says for id's game machinery. The brief's "teammate discount" is a zeroing that fires only under `teamplay`, so it is recorded as a server option.
 
 *Chapter 3 core (19 December 2026):* the `T_Damage` and SetMouse rows were added because both write `.enemy`, so the noticing chapter classifies them; their homes do not move. The chapter's brief said every sound can alert bots; the code shows hearing only turns a listener toward a source that is already its enemy, so the brief and the later Chapter 3 prompts were reworded.
 
@@ -238,7 +241,8 @@ Every function on a bot's frame path in either build (211 names; label F in [cod
 | Ch. 4 | `items.qc` | `lose_artifact_super_damage` | F/F | Field's code |
 | Ch. 4 | `items.qc` | `InitDynamicItem` | F/F | Field's code |
 | Ch. 4 | `items.qc` | `goal_health_backpack` | F/F | Field's code |
-| Ch. 4 | `items.qc` | `DropBackpack` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `DropBackpack` | F/F | Field's code (replaces id's; id's toss and two-minute removal survive) |
+| Ch. 4 | `items.qc` | `LocateDynamicItem` | E/E | Field's code |
 | Ch. 5 | `botai.qc` | `EvalPath` | F/F | Field's code |
 | Ch. 5 | `botai.qc` | `frogbot_marker_touch` | F/F | Field's code |
 | Ch. 5 | `botai.qc` | `ExplodeAlert` | E/E | Field's code |

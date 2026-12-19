@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 13,
-  "last": "core_03",
-  "next": "core_04",
-  "remaining": 66,
+  "completed": 14,
+  "last": "core_04",
+  "next": "core_05",
+  "remaining": 65,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -30,7 +30,6 @@
     "The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.",
     "Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.",
     "C29: Chapters 5 and 6 should state once that any non-zero chosen description skips BestLook, and say whether it matters on dm6 (88 links with only unnamed bits).",
-    "C30: goals 19-24 come from item spawn code in items.qc; the chapter that owns item spawn functions (Chapter 4) classifies them.",
     "Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.",
     "Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.",
     "Chapter 1: the bot life cycle is a text sketch; the teaching pass draws it (or folds it into the chapter's main diagram).",
@@ -46,6 +45,11 @@
     "Chapter 3: the sound wrapper overwrites the global enemy_; no caller was checked for a sound played while another think still uses enemy_.",
     "Chapter 3/6: in T_Damage a bot hurt by its own weapon passes the firepower test with attacker == targ and may set .look_object to itself; untraced, for Chapter 6.",
     "Chapter 3: 0.13's sight_from_marker and SightMarker (used by BestEnemy_apply) are unread.",
-    "Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server."
+    "Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server.",
+    "Chapter 4 rendering is unchecked in Hugo (Tables 4.1-4.5, the KaTeX display in §4.5, the text sketch); run make test-site and make site locally.",
+    "Chapter 4: dm6 item identities and positions are unknown, so whether the launcher is the first goal (E5) and whether the opponent outscores every armor and powerup (E6) are assumptions; a dm6 entity list would settle both.",
+    "Chapter 4/6: armor_touch sets HURT_SELF when the bot touches armor that is its goal but cannot be taken (reached through goal_armor2/goal_armorInv's denial branch); Chapter 6 should trace what SetFireButton and SelectWeapon then do.",
+    "Chapter 4: C61 (the enemy self-pair blocks chaining) is a derivation from the zone lookup's self time of 0; not run.",
+    "Chapter 4: the teaching pass should draw the scoring flow and may want a small worked table of (L - t)/(t + 5)."
   ]
 }

@@ -567,7 +567,7 @@ void() AssignVirtualGoal =
 
 The item that was just taken or respawned is `self`, and the function walks every marker in its zone (`.Z_head`, `.Z_next`). A marker that is not waiting on a think is its own virtual goal. One that is waiting (`.nextthink` non-zero, which is how items count down to respawning) is replaced by the first of its six links, in slot order, that has the same goal number and is not waiting. If none qualifies, a marker whose think is `SUB_regen` stays its own virtual goal, so a bot may wait for it, and anything else gets `dropper`, whose desire is `goal_NULL` (`botimp.qc` 127–128) and so is worth nothing. A goal number that no marker on the map has also resolves to `dropper`: `Calc_G_time_1` points those `.Gk_` at it. Only the markers of the item's own zone are updated, and an item in no zone has no `.Z_head`, so the function then updates nothing.
 
-Items are the callers: the touch functions call it after setting a respawn time, `SUB_regen` calls it when the item comes back, `PlaceItem` calls it once, and `MatchStartItem` calls it at the start of a match. Chapter 4 explains what `UpdateGoal` does with the result.
+Items are the callers: the touch functions call it after setting a respawn time, `SUB_regen` calls it when the item comes back, `PlaceItem` calls it once, and `MatchStartItem` calls it at the start of a match. [Chapter 4](04-choosing-a-goal.md#sec-4-3) explains what `UpdateGoal` does with the result: it prices only the nearest member of each goal number, or that member's stand-in.
 
 ## 2.9 The dm6 duel: what the bot has before its first move {#sec-2-9}
 
