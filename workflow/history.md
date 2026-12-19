@@ -441,3 +441,65 @@ Wrote Appendix B, Waypoint file format ([content/docs/appendix-b-waypoint-format
 - C30: goals 19-24 come from item spawn code in items.qc; the chapter that owns item spawn functions (Chapter 4) classifies them.
 - Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
 
+## 11. [Write the chapter's code walkthrough — Chapter 1 — One server frame for one bot](prompts/03_framework/core_01.md)
+
+Wrote Chapter 1, One server frame for one bot ([content/docs/01-one-server-frame.md](../content/docs/01-one-server-frame.md), weight 10), from the stored 0.12c source: the opening question and answer; the frame as a timeline (new Figure 1.2, static/figures/f01_frame_timeline.svg, generator workflow/tools/frame_timeline_svg.py, rendered and checked in color, grayscale and at print width) preceded by the legend as Figure 1.1; Table 1.1 naming every function on the path with file, caller, stage and lineage; how a bot is a pool entity on Field's client list (InitFrogbots, AddBot, EntityAt, ClientConnect_apply, Add_client, AddToList); StartFrame's QuakeWorld branch with each constant classified; a 39-line FrameAI skeleton and Table 1.2 sending each inline block to its chapter with line ranges; SetAttribs whole with Table 1.3 (formula, range, unit, consumer, chapter); the bot branch of PutClientInServer; death and respawn as a text state sketch with id's death machinery by contract; the dm6 duel from AddBot to the first think; Table 1.4 of decisive inputs; one sentence each for the cut code; and one 0.13 paragraph. Findings: the `if (postphysics)` gate is load order, true on every map, not map data (C33; the brief, four future prompts and example.md corrected); a bot's first think does not call LocateMarker, because its waypoint is the spawn spot for 5 s (C36, example.md beat 1 corrected); above skill 100 SetAttribs leaves .accuracy unset, so it keeps the pool entity's previous value (C34, for Chapter 6); .firing_reflex is exactly 1/.mouse_accel; the think pass also serves human clients (C37); the QuakeWorld CopyToBodyQue is id's code as modified by Field, not Field's (chapter_map.md row corrected). Ledger: classification.md gains a Chapter 1 section (map data 1, tuned 8, derived 4, skill 10, general logic 4; server options 2). Claims C31-C38 added; C08 and C09 point to the chapter. Introduction: one sentence corrected manually (a bot is not a connected client).
+
+**Decisions**
+
+- The frame timeline is drawn as a finished SVG now, so that the legend (Figure 1.1) sits where the reader meets the first diagram; the bot life cycle stays a text sketch for the teaching pass (teach_01) to draw.
+- Excerpts show the source's leading tabs as four spaces and drop CRLF line ends; recorded in the style guide's code-excerpt convention.
+- Classified StartFrame's `if (postphysics)` as general logic rather than map data (C33) and edited the Chapter 1 focus in brief.json and the four remaining Chapter 1 rows of plan.json to match; core_01's own row is left as issued.
+- The stuck-bot recovery inside FrameAI's third pass and the ground-flag handling are classified by Chapter 7, which owns the pre-think emulation; added to chapter_map.md §3 with the human-client think branch (Chapter 3).
+- Corrected chapter_map.md §4: CopyToBodyQue has a separate QuakeWorld definition on the frame path, labeled id's code as modified by Field.
+- Introduction sentence about player slots changed by manual edit (a Frogbot counts against the player limit and shows on the scoreboard but is not a connected client), to agree with C08 and Chapter 1.
+
+**Checks**
+
+- make begin; python3 workflow/publication/book.py check passes on the staged book (figures, tables, anchors, links).
+- Every excerpt is assembled by script from the stored source by line range (world.qc 234-290, botai.qc 1662-2347, botimp.qc 32-68, client.qc 601-669), with omissions marked; FrameAI skeleton 39 lines.
+- Every line range in Table 1.2 and every file:line in the classification rows re-read against the stored 0.12c source.
+- 0.13 statements re-read in workflow/code/0.13/src world.qc, botimp.qc, botphys.qc, botthink.qc and client.qc.
+- Figure f01_frame_timeline.svg rendered with headless Chrome and inspected in color, grayscale and at 446 px (118 mm) wide; labels fit.
+- Hugo not available here: the chapter's rendering (tables, KaTeX in Table 1.3, the text sketch) is unchecked.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: thud_touch and the FL_THUD/FL_ONGROUND handshake with MOVETYPE_STEP remain untraced; Chapter 7 owns them.
+- Map: F labels over-include; Chapters 5 and 6 confirm which id movers and traps a bot reaches on the three maps before naming them.
+- Map: the server-option rule is new; if option-gated branches are numerous Chapter 9 reports a second partition.
+- Map: whether item spawn functions serve as goal markers is to be confirmed by the Chapter 2 core.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the claim that a marker's point equals its origin (absmin + view_ofs) rests on the engine's one-unit box widening read from memory; Chapter 2 confirms it.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- C29: Chapters 5 and 6 should state once that any non-zero chosen description skips BestLook, and say whether it matters on dm6 (88 links with only unnamed bits).
+- C30: goals 19-24 come from item spawn code in items.qc; the chapter that owns item spawn functions (Chapter 4) classifies them.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+- Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.
+- Chapter 1: the bot life cycle is a text sketch; the teaching pass draws it (or folds it into the chapter's main diagram).
+- C31: FrogbotPostPhysics running after the bots move is inferred from entity order, not checked against engine source; MOVETYPE_STEP's engine move and thud_touch are Chapter 7's.
+- C34: above skill 100 .accuracy is not set by SetAttribs; Chapter 6 should state what SetFireButton then does at skill 101-200 (fresh entity: 0; reused entity: stale value).
+- C37: Chapter 3 should say what reads a human client's .enemy and touch marker, which FrameAI's think pass maintains.
+- Chapter 7 classifies the stuck-bot recovery in FrameAI's third pass (unstick_time against numberofclients, JUMPSPEED, impulse 11).
+
+**Manual**
+
+- content/docs/00-introduction.md
+

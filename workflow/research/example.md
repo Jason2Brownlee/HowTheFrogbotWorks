@@ -86,6 +86,8 @@ Stage: connect and spawn, then the bot's first thinks.
 
 Decisive branches reached: the think interval; `marker_time`; the per-frame products; the `if (postphysics)` gate (true because dm6 is supported); the QuakeWorld `real_frametime`; every `SetAttribs` formula.
 
+*Correction, 19 December 2026 (Chapter 1 technical core), to steps 4 and 5 and the line above:* the `if (postphysics)` gate does not depend on the map; it is true on every map once `InitFrogbots` has run, and map support is tested by `invalid_map`, which keeps `markers_loaded` false so that `AddBot` refuses (C33). At the first think `.touch_marker_time` has *not* passed: `PutClientInServer` sets `.touch_marker` to the spawn spot and `.touch_marker_time` to `time + 5`, so `LocateMarker` is not called; the think only runs the reset block. A fresh pool entity has `.frogbot_nextthink` 0, so the first think comes on the first `FrameAI` after `AddBot`, and the next is set `time + 0.2` (C36). Step 2's list omits nothing, but above skill 100 `.accuracy` is not set (C34, variant V7).
+
 ### Beat 2: the bot picks its enemy (Chapter 3)
 
 Stage: second think, `FrameAI`'s SetEnemy block (`botai.qc` 1850–1904).

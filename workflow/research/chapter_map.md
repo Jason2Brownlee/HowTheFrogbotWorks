@@ -37,8 +37,12 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `FrameAI` (Ch. 1) | SetPath, SetArrows and dodging (lines 1970–1982) | Ch. 5 |
 | `FrameAI` (Ch. 1) | SetMouse, SelectWeapon, fire think every `firing_reflex` | Ch. 6 |
 | `FrameAI` (Ch. 1) | Pre-think emulation and gravity correction | Ch. 7 |
+| `FrameAI` (Ch. 1) | Stuck-bot recovery in the pre-think pass (lines 2263–2281: `JUMPSPEED`, `unstick_time` against `numberofclients`, impulse 11) | Ch. 7 (classification); `ClientKill` stays in Ch. 1 |
+| `FrameAI` (Ch. 1) | Think pass for human clients (`LocateMarker`, `BestEnemy` when `.enemy_time` runs out, lines 1823–1827, 2181–2191, 2202–2210) | Ch. 3 says what reads a human's `.enemy` |
 | `PlayerPostThink_apply` (Ch. 7) | Turning: `yawspeed`, `mouse_friction`, `stop_turn_speed` (lines 1355–1366) | Ch. 6 |
 | `PlayerPostThink_apply` (Ch. 7) | Weapon fire through `W_Attack` | Ch. 6 |
+
+*Chapter 1 core (19 December 2026):* the two rows above were added from the reading of `FrameAI`; the `CopyToBodyQue` row below was corrected, because the generator had taken the NetQuake definition's label although the QuakeWorld build has its own `CopyToBodyQue` on the frame path.
 
 ## 4. Function homes
 
@@ -75,7 +79,7 @@ Every function on a bot's frame path in either build (211 names; label F in [cod
 | Ch. 1 | `player.qc` | `player_diee1` | F/F | id's code |
 | Ch. 1 | `player.qc` | `player_die_ax1` | F/F | id's code |
 | Ch. 1 | `world.qc` | `StartFrame` | F/F | Field's code |
-| Ch. 1 | `world.qc` | `CopyToBodyQue` | F/- | Field's code |
+| Ch. 1 | `world.qc` | `CopyToBodyQue` | F/F | id's code as modified by Field (QW version, `world.qc` 425); the NetQuake version (348) is Field's code |
 | Ch. 2 | `client.qc` | `info_player_deathmatch` | L/L | Field's code |
 | Ch. 2 | `map_dm4.qc` | `map_dm4` | L/L | Field's code |
 | Ch. 2 | `map_dm6.qc` | `map_dm6` | L/L | Field's code |

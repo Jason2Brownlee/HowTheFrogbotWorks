@@ -15,7 +15,7 @@ This book asks one question of the source code.
 
 *How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?*
 
-The first part is literal. A Frogbot occupies one of the server's player slots, but the engine does not move it. Each frame the bot sets a handful of fields that stand for a direction key, the jump button, the fire button and the crosshair, and Field's own QuakeC then works out how a player with those inputs would accelerate, slide and fall.
+The first part is literal. A Frogbot counts against the server's player limit and appears on the scoreboard, but it is not a connected client, and the engine does not move it as a player. Each frame the bot sets a handful of fields that stand for a direction key, the jump button, the fire button and the crosshair, and Field's own QuakeC then works out how a player with those inputs would accelerate, slide and fall.
 
 The second part allows a disappointing answer. The bot only plays on maps that someone has annotated by hand. It carries waypoint data for exactly three maps, dm4, dm6 and ztndm3, and refuses to load bots anywhere else. Much of what looks like skill could live in those annotations and in numbers chosen by trial, rather than in general logic. We will not assume either way. For each behavior we follow the condition that changes what the bot does and ask what it reads: the map's waypoints, a hand-tuned number, the bot's skill setting or something the code computes from the game.
 

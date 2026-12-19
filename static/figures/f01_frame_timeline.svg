@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Arial, Helvetica, sans-serif">
+<title>One server frame for a Frogbot, in order</title>
+<desc>Timeline of one server frame in the QuakeWorld build, left to right in two rows. The engine starts the frame and calls StartFrame, Field's code, which sets the frame's timers and products and calls FrameAI. FrameAI makes three passes over Field's client list: pass 1 moves bots and checks hazards, pass 2 runs the think of each client that is due, pass 3 runs the bots' pre-think emulation. The engine then moves every entity. Last, the postphysics entity's think, FrogbotPostPhysics, runs the bots' post-think. Engine steps are gray boxes with a heavy top rule; Field's code is teal rounded boxes.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="300" fill="#FFFFFF"/>
+<rect x="28" y="40" width="148" height="64" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
+<rect x="28" y="40" width="148" height="6" fill="#182532"/>
+<text x="102.0" y="69" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Engine</text>
+<text x="102.0" y="90" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">starts the frame</text>
+<rect x="200" y="40" width="148" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="274.0" y="69" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">StartFrame()</text>
+<text x="274.0" y="90" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">timers, products</text>
+<polyline points="176,72.0 198,72.0" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="372" y="40" width="148" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="446.0" y="69" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">FrameAI() 1</text>
+<text x="446.0" y="90" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">bots: move</text>
+<polyline points="348,72.0 370,72.0" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="544" y="40" width="148" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="618.0" y="69" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">FrameAI() 2</text>
+<text x="618.0" y="90" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">think when due</text>
+<polyline points="520,72.0 542,72.0" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="28" y="196" width="200" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="128.0" y="225" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">FrameAI() 3</text>
+<text x="128.0" y="246" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">bots: pre-think</text>
+<rect x="260" y="196" width="200" height="64" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
+<rect x="260" y="196" width="200" height="6" fill="#182532"/>
+<text x="360.0" y="225" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Engine</text>
+<text x="360.0" y="246" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">moves every entity</text>
+<polyline points="228,228.0 258,228.0" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="492" y="196" width="200" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="592.0" y="225" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">FrogbotPostPhysics()</text>
+<text x="592.0" y="246" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">bots: post-think</text>
+<polyline points="460,228.0 490,228.0" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="618.0,104 618.0,150.0 128.0,150.0 128.0,194" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="692" y="286" font-size="15" fill="#182532" text-anchor="end">FrameAI() runs inside StartFrame(); its three passes are numbered</text>
+</svg>
