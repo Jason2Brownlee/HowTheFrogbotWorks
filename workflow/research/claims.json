@@ -283,7 +283,7 @@
     "claim": "AddBot takes the pool entity EntityAt(first_frogbot, maxplayers - numberofbots), so bots take scoreboard positions from the top while humans fill them from the bottom; it refuses until markers_loaded and while scoreboardsize >= maxplayers, sets .flags = FL_FROGBOT, and calls ClientConnect_apply (Add_client, .desire, .T), SetAttribs and PutClientInServer in that order. Add_client links the entity at the head of Field's doubly linked list (AddToList).",
     "kind": "code reading",
     "basis": "L02, botimp.qc AddBot 776-870; lists.qc InitFrogbots 146-173, Add_client 64-83, AddToList 15-26, EntityAt 129-138; client.qc ClientConnect_apply 1535-1562, ClientConnect 1564-1570",
-    "limit": "none",
+    "limit": "none Code check 1 (review 001): in QuakeWorld maxplayers is counted on the first StartFrame over every in-use entity (32 reserved client edicts and the map) and capped at 24 (botimp.qc 104-121; QW sv_init.c 328-334, pr_cmds.c PF_nextent), so the QW pool and the full limit are 24 whatever maxclients is (derived, not run). The add-bot impulse reaches AddBot through AddBots after an admin check, and an unnamed bot first goes through AddRandomBot's console round trip (init, botN .bot profile, addbot again). Repairs queued. Untested: EntityAt assumes a contiguous pool; ED_Alloc reuses slots freed before 2 s of server time.",
     "home": "content/docs/01-one-server-frame.md#sec-1-2",
     "status": "supported"
   },
@@ -292,7 +292,7 @@
     "claim": "StartFrame's if (postphysics) gate is general logic (load order): it is false until InitFrogbots runs 0.2 s after worldspawn and true afterwards on any map, supported or not. Map support is decided by invalid_map in LoadMarkers, which leaves markers_loaded false so that AddBot refuses every bot.",
     "kind": "code reading",
     "basis": "L02, world.qc worldspawn 38-39, StartFrame 279; lists.qc InitFrogbots 159; marker.qc LoadMarkers 336-352, 730; botimp.qc AddBot 778-789",
-    "limit": "Corrects the map task's brief, which classed the gate as map data, and example.md beat 1 ('true because dm6 is supported'). Whether the freed postphysics entity still passes the test after intermission (execute_changelevel removes it) is not traced.",
+    "limit": "Corrects the map task's brief, which classed the gate as map data, and example.md beat 1 ('true because dm6 is supported'). Whether the freed postphysics entity still passes the test after intermission (execute_changelevel removes it) is not traced. Code check 1 traced the intermission case: execute_changelevel frees postphysics (client.qc 277) but the global still names the freed edict, so the test stays true and FrameAI keeps running while the engine, which skips free edicts, stops running FrogbotPostPhysics; the slot can be reallocated after 0.5 s (QW pr_edict.c ED_Alloc 78-108). Derived, not run; intermission stays out of the book (chapter_map.md §6). LoadFrogbot runs at the start of every level, not only after a map change (botimp.qc 339-413; marker.qc 351, 730); repair queued.",
     "home": "content/docs/01-one-server-frame.md#sec-1-3",
     "status": "supported"
   },
@@ -301,7 +301,7 @@
     "claim": "SetAttribs sets ten per-bot fields by straight lines in skill from 0 to 100 (Table 1.3); above skill 100 it sets .cheat_aim = (skill - 100) * 0.01 and clamps skill to 100 for the other formulas, but does not set .accuracy, which keeps the pool entity's previous value (0 for an entity that never held a bot). .firing_reflex equals 1 / .mouse_accel. 0.5729578 = (180/pi)/100: SetMouse divides .mouse_vel by target distance and multiplies by target velocity, so at skill 100 it converts radians per second into degrees per second.",
     "kind": "code reading",
     "basis": "L02, botimp.qc SetAttribs 32-68; consumers botai.qc SetFireButton 1353-1377, UpdateGoal 217-226, BestLook 1109, FrameAI 1841, 1976-1978, 2098-2162, 2238-2244; client.qc PlayerPostThink_apply 1362",
-    "limit": "Readme: skill 0-200, 100 'the hardest noncheating skill'. The effect of the unset .accuracy on firing is derived in Chapter 6 (C83).",
+    "limit": "Readme: skill 0-200, 100 'the hardest noncheating skill'. The effect of the unset .accuracy on firing is derived in Chapter 6 (C83). Code check 1: the consumers of .lookahead_time and .prediction_error are EvalGoal (botai.qc 217, 224-226, via globals copied in FrameAI 1841 and UpdateGoal 307), not UpdateGoal; .lookahead_time is also read by EvalPath (botai.qc 880, Chapter 5). Table 1.3 repair queued.",
     "home": "content/docs/01-one-server-frame.md#sec-1-5",
     "status": "supported"
   },
@@ -427,7 +427,7 @@
     "claim": "In the QuakeWorld build InitParameters (which creates dropper) runs from the first StartFrame and from worldspawn only under #ifdef QUAKE, so worldspawn's think for InitFrogbots sits on the world entity; Chapter 1 line 60's 'helper entity' holds for NetQuake.",
     "kind": "code reading",
     "basis": "L02, world.qc 34-39, 255-261; botimp.qc 124",
-    "limit": "Inference that worldspawn precedes the first StartFrame; not run.",
+    "limit": "Inference that worldspawn precedes the first StartFrame; not run. Code check 1 confirmed the code side (world.qc 34-39; botimp.qc 124; world.qc 254-261); Chapter 1 §1.2 and Table 1.1 still state the NetQuake mechanism for QW; repair queued. The engine running the world's think remains unrun.",
     "home": "content/docs/02-the-waypoint-graph.md#sec-2-1",
     "status": "inferred"
   },

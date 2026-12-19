@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 19,
-  "last": "core_09",
-  "next": "code_check_01",
-  "remaining": 60,
+  "completed": 20,
+  "last": "code_check_01",
+  "next": "follow_0020_01",
+  "remaining": 63,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -70,6 +70,8 @@
     "Chapter 9 rendering is unchecked in Hugo (Tables 9.1 and 9.2, wide; numbered list in §9.7); run make test-site and make site locally.",
     "Chapter 9 sums the ledger and lineage records as they stand; code checks 1-8 may change rows, so code_check_09 reruns workflow/tools/partition.py and reconciles the counts in the prose.",
     "Chapter 9: the counts measure how often a kind of input decides something, not its contribution to play; sizing that would need runs that vary one class at a time (not planned).",
-    "Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only)."
+    "Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only).",
+    "Chapter 1/C32: EntityAt(first_frogbot, k) assumes the pool is contiguous; ED_Alloc reuses any slot freed before 2 s of server time, so an entity freed between map load and InitFrogbots would let EntityAt step onto a map entity. Needs the dm4, dm6 and ztndm3 entity lists or a run (review 001 §7).",
+    "Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. Derivation, not run (review 001 §7)."
   ]
 }
