@@ -2,17 +2,16 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 18,
-  "last": "core_08",
-  "next": "core_09",
-  "remaining": 61,
+  "completed": 19,
+  "last": "core_09",
+  "next": "code_check_01",
+  "remaining": 60,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
     "Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.",
     "Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).",
     "Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.",
-    "The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.",
     "Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.",
     "The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.",
     "The Hugo site has not been rendered in this chat; run make test-site and make site locally.",
@@ -23,7 +22,6 @@
     "Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.",
     "The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.",
     "Map: F labels over-include; Chapter 5 confirmed only the dm6 door chain on a supported map (C76); Chapter 6 found no trap or button function on the look-aim-fire path, so which traps a bot reaches still needs the BSP entity lists for dm4, dm6 and ztndm3.",
-    "Map: the server-option rule is new; if option-gated branches are numerous Chapter 9 reports a second partition.",
     "Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.",
     "Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).",
     "The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.",
@@ -68,6 +66,10 @@
     "Chapter 8: C106 (the bot refuses landings within 84 units of itself, so it turns back from gaps of roughly 32-80 units) is a derivation; whether such gaps lie on routes of dm4, dm6 or ztndm3 needs the BSPs or a run.",
     "Chapter 8: the trace counts (C110) and the reverse-key stopping distance (C109) are derived from the code, not measured.",
     "Chapter 8: whether the dm6 jump m121 -> m57 meets the ledge face and uses the airborne step retry depends on E7 (C111).",
-    "Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were located, not traced (C112)."
+    "Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were located, not traced (C112).",
+    "Chapter 9 rendering is unchecked in Hugo (Tables 9.1 and 9.2, wide; numbered list in §9.7); run make test-site and make site locally.",
+    "Chapter 9 sums the ledger and lineage records as they stand; code checks 1-8 may change rows, so code_check_09 reruns workflow/tools/partition.py and reconciles the counts in the prose.",
+    "Chapter 9: the counts measure how often a kind of input decides something, not its contribution to play; sizing that would need runs that vary one class at a time (not planned).",
+    "Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only)."
   ]
 }

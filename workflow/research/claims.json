@@ -86,7 +86,7 @@
     "kind": "code reading",
     "basis": "L02, botai.qc EvalLook, EvalGoal, EvalPath and frogbot_marker_touch; defs.qc DM6_DOOR; Chapter 6: botai.qc EvalLook 36-47, FrameAI SetMouse 2032-2045, SetFireButton 1220-1232, SelectWeapon 1573",
     "limit": "Traced by Chapter 5: the door marker is refused while the door is open and DM6_DOOR links while origin_x > -64; the 64-unit threshold is dm6's geometry; the -x opening direction is inferred.",
-    "home": "content/docs/05-following-a-route.md#sec-5-5; content/docs/06-looking-and-firing.md#sec-6-3",
+    "home": "content/docs/05-following-a-route.md#sec-5-5; content/docs/06-looking-and-firing.md#sec-6-3; content/docs/09-logic-data-and-constants.md#sec-9-3",
     "status": "supported"
   },
   {
@@ -112,7 +112,7 @@
     "claim": "Field replaces several builtins with QuakeC wrappers (sound, remove, sprint, bprint, stuffcmd calling renamed *_apply builtins); the sound wrapper is how bots hear players within 1,000 units.",
     "kind": "code reading",
     "basis": "L02, defs.qc remove, stuffcmd, sprint, bprint; botai.qc sound, check_sound",
-    "limit": "Builtin renaming in defs.qc not listed in full; lineage task to confirm against id's defs.qc. Lineage task: classed new (Field's code); id declares the same names as builtins. Chapter 3 core: hearing only turns a listener toward a source that is already its enemy, within 1000 units and in line of sight (C50); it never chooses an enemy.",
+    "limit": "Builtin renaming in defs.qc not listed in full; lineage task to confirm against id's defs.qc. Lineage task: classed new (Field's code); id declares the same names as builtins. Chapter 3 core: hearing only turns a listener toward a source that is already its enemy, within 1000 units and in line of sight (C50); it never chooses an enemy. Chapter 9: the centerprint wrapper is commented out in 0.12c (defs.qc 1239-1246), and sound is defined in botai.qc 94-99.",
     "home": "workflow/research/code_inventory.md",
     "status": "supported"
   },
@@ -140,7 +140,7 @@
     "kind": "measurement",
     "basis": "workflow/tools/lineage.py over workflow/code/0.12c/src against L05 and L09; output workflow/research/lineage.json summary.frame_path",
     "limit": "Token similarity, not authorship; frame-path labels over-include; CTF split rests on Field's markers.",
-    "home": "workflow/research/lineage.md#6-how-much-of-the-frame-path-is-fields; headline in content/docs/00-introduction.md (How we will read the code)",
+    "home": "workflow/research/lineage.md#6-how-much-of-the-frame-path-is-fields; headline in content/docs/00-introduction.md (How we will read the code); content/docs/09-logic-data-and-constants.md#sec-9-5",
     "status": "supported"
   },
   {
@@ -149,7 +149,7 @@
     "kind": "measurement",
     "basis": "SHA-256 of frogphys00.zip entries (code_inventory.json) against L05; items.qc 1590, client.qc 509-520, weapons.qc 1417, doors.qc 715 against L05 and L08",
     "limit": "QuakeWorld progs also carry the 1.06 changes.",
-    "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
+    "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from; content/docs/09-logic-data-and-constants.md#sec-9-5",
     "status": "supported"
   },
   {
@@ -158,7 +158,7 @@
     "kind": "measurement",
     "basis": "lineage.json sim_own_base and sim_other_base; weapons.qc 101, 493-497; client.qc 376, 1710; server.qc",
     "limit": "The QuakeWorld progs version Field used is unidentified; compared with id's 1999 GPL release only.",
-    "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
+    "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from; content/docs/09-logic-data-and-constants.md#sec-9-5",
     "status": "supported"
   },
   {
@@ -203,7 +203,7 @@
     "kind": "cited result",
     "basis": "L19 whatsnew.txt 'Using Frogbot 0.13 Test as base instead of 0.12c'; L20 fbca101kt_eng.txt; L15 headers 'Converted from .qc on 05/02/2016', 21 of 22 copyright blocks identical to L20; 46 KTX names only in 0.13, none only in 0.12c.",
     "limit": "Lineage by readmes, headers, file identity and names; KTX logic not diffed line by line against FBCA.",
-    "home": "content/docs/appendix-a-release-history.md#sec-a-4",
+    "home": "content/docs/appendix-a-release-history.md#sec-a-4; content/docs/09-logic-data-and-constants.md#sec-9-8",
     "status": "supported"
   },
   {
@@ -212,7 +212,7 @@
     "kind": "cited result",
     "basis": "L15 src/bot_blocked.c opening comment, src/bot_movement.c, src/bot_botphys.c; bots/maps/*.bot in L16.",
     "limit": "Read, not run.",
-    "home": "content/docs/appendix-a-release-history.md#sec-a-4; content/docs/07-moving-like-a-player.md#sec-7-13",
+    "home": "content/docs/appendix-a-release-history.md#sec-a-4; content/docs/07-moving-like-a-player.md#sec-7-13; content/docs/09-logic-data-and-constants.md#sec-9-8",
     "status": "supported"
   },
   {
@@ -1005,6 +1005,78 @@
     "basis": "L03 0.13 bothazd.qc 118-525; botutil.qc 141-337; route_calc.qc 180-190; botthink.qc 165-172; code_inventory.json in_013.",
     "limit": "0.13's hazard prediction itself was located, not traced. Corrects the brief's 'RunAlongEdge and FallSpot are removed' (removed as functions only).",
     "home": "content/docs/08-avoiding-hazards.md#sec-8-12",
+    "status": "supported"
+  },
+  {
+    "id": "C113",
+    "claim": "Summed over Chapters 1-8 at default settings (QuakeWorld build, deathmatch 1), the classification ledger has 276 counted decisive inputs: map data 32 (11.6%), tuned constant 92 (33.3%), derived constant 45 (16.3%), skill setting 21 (7.6%), general logic 86 (31.2%, 8 of them computed over map data or the BSP); 17 more rows are server options. Map data and tuned constants together are 124 rows (45%); derived constants and general logic 131 (47%).",
+    "kind": "measurement",
+    "basis": "workflow/tools/partition.py over workflow/research/classification.md; each chapter's sum checked against its section's Counts line",
+    "limit": "Rows are unequal units (one map-data row stands for hundreds of links; one tuned row may hold a dozen literals); a skill field is counted where SetAttribs sets it and again where it is read; counts are of kinds of dependence, not of contribution to play. The sums inherit any error the code checks of Chapters 1-8 find.",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-2",
+    "status": "supported"
+  },
+  {
+    "id": "C114",
+    "claim": "The 32 map-data rows split into: whether the map has waypoints (LoadMarkers, 1); what the loader reads from a map file (8); run-time reads of goal numbers, links, marker positions and UNREACHABLE markers (UpdateGoal, EvalPath and frogbot_marker_touch, BestLook, VelocityForArrow, AvoidHazards, CanJumpOver; 6); description bits on hard links (DIFFICULT twice, WAIT_GROUND, HIGH_ENOUGH, LOOKAHEAD, NO_LOOK, JUMP_LEDGE, any description, NOTARGET_ENEMY; 9); a func_train at run time (FL_ONTRAIN, 1); and the dm6 door (map_dm6, EvalGoal, EvalPath, frogbot_marker_touch, EvalLook, SetMouse in FrameAI, SetFireButton with SelectWeapon; 7). The three map files are 13,436 tokens of QuakeC against 28,735 on the QuakeWorld frame path.",
+    "kind": "measurement",
+    "basis": "classification.md rows by chapter, grouped by hand; map_dm4.qc, map_dm6.qc, map_ztndm3.qc token counts from lineage.json (QUAKEWORLD functions in map_* files)",
+    "limit": "The grouping is ours; the NOTARGET_ENEMY row is set by DIFFICULT or DM6_DOOR and is counted with the description bits.",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-3",
+    "status": "supported"
+  },
+  {
+    "id": "C115",
+    "claim": "Of the 21 skill rows, 10 are the SetAttribs formulas and 11 are reads: 7 on the look-aim-fire path (.look_anywhere, .mouse_vel, .mouse_accel, .stop_turn_speed, .firing_reflex, .accuracy, .cheat_aim) and 4 in goal and route choice and dodging (.lookahead_time in EvalGoal and EvalPath, .prediction_error in EvalGoal, .dodge_amount in FrameAI). Perception, the load-time graph, movement and hazard avoidance read no skill field.",
+    "kind": "measurement",
+    "basis": "classification.md, Chapters 1-8 skill-setting rows; botimp.qc SetAttribs",
+    "limit": "Chapter 1's stuck-bot and ground-flag handling are classified in Chapter 7; none reads skill.",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-3",
+    "status": "supported"
+  },
+  {
+    "id": "C116",
+    "claim": "Tuned constants appear in every chapter and are the largest class overall; Chapter 4 (goal choice) holds 24 of the 92 and is half tuned. For at most four of the 92 rows does the source explain the figure: Calc_G_time_2's 40 markers per think (comment on the instruction limit), the skill-100 cheat threshold (readme), SelectSpawnPoint's 84-unit radius (id's code) and RocketAlert's 600 trace scale (inferred: it only has to reach a wall).",
+    "kind": "measurement",
+    "basis": "classification.md tuned-constant rows and their Rationale cells",
+    "limit": "Rationale cells were written by each chapter; 'restates the figure' comments are counted as no rationale.",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-3",
+    "status": "supported"
+  },
+  {
+    "id": "C117",
+    "claim": "By home chapter (QuakeWorld frame path, lineage.py attribution), Chapters 2, 3 and 8 are 100% Field's tokens, Chapter 4 96-100%, Chapter 7 89-94%, Chapter 1 74-77%, Chapter 5 57% and Chapter 6 54-67%; id's surviving text lies in death and respawn (Ch. 1), doors, buttons and triggers (Ch. 5) and weapons and damage (Ch. 6). Only 15 of 208 frame-path functions are id's unchanged. Chapter 2's load stage, off the frame path, is 61 functions and 22,161 tokens, all Field's code except StartItem (id's as modified by Field).",
+    "kind": "measurement",
+    "basis": "workflow/tools/partition.py over lineage.json (QUAKEWORLD) with homes from chapter_map.md §4; totals reproduce lineage.json summary.frame_path",
+    "limit": "Token similarity, not authorship; id's share in replaced functions is an upper estimate; engine callbacks (path E) are outside the frame path, and adding the homed ones raises Chapter 5 to 62-65%.",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-5",
+    "status": "supported"
+  },
+  {
+    "id": "C118",
+    "claim": "Server options are 17 of 293 ledger rows (6%), most in goal choice (6) and looking and firing (4); they change the rules, not the balance of the partition, so the book reports one partition at default settings (closes chapter_map.md decision 5's open alternative).",
+    "kind": "measurement",
+    "basis": "classification.md server-option rows; workflow/tools/partition.py",
+    "limit": "Default settings and deathmatch 1 only; the partition under deathmatch 4 or teamplay is not computed.",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-4",
+    "status": "supported"
+  },
+  {
+    "id": "C119",
+    "claim": "Verdicts on the four competing answers: clean layers not supported (the dm6 door's rows span three stages, DIFFICULT changes perception, looking, dodging and air turning, and control does not flow one way); tangle supported for files, not behaviors (every one of 276 rows names one function and line); data and constants supported for what the bot wants, when it acts and where it may go (45% of rows, more than half in Chapters 2, 4 and 5), rejected for routing, perception and movement; mostly id's code rejected (Field 73-79%).",
+    "kind": "synthesis",
+    "basis": "C113-C117; C16; lineage.md §1 finding 2; botai.qc FrameAI order (Chapter 1 §1.4); client.qc PlayerPostThink_apply 1362-1365 (C87)",
+    "limit": "Synthesis over counted rows; no game was run.",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-6",
+    "status": "supported"
+  },
+  {
+    "id": "C120",
+    "claim": "To move the bot to another map or mod, five groups go with it besides the driver (StartFrame, FrameAI, lists.qc): a map file per map and its LoadMarkers entry with the loader and route-time code (srcnotes.txt: 'The map file must be in the compile list and be loaded in LoadMarkers (in marker.qc). You have to recompile.'); the desire table (UpdateWeapons, UpdateTotalDamage, the goal_* functions, goal_client); SetAttribs; the physics emulation with engine values written as literals (gravity 800, stop speed 100, jump 270, air limit 30, the player's box); and the wrapped builtins sound (botai.qc 94-99), remove, stuffcmd, sprint and bprint (defs.qc 1167-1170, 1183-1187, 1297-1328).",
+    "kind": "code reading",
+    "basis": "L02 srcnotes.txt point 8; marker.qc LoadMarkers; defs.qc 1160-1328; botai.qc 94-99; Chapters 1, 2, 4, 6 and 7",
+    "limit": "Not tried on a new map or mod. The centerprint wrapper is commented out (defs.qc 1239-1246).",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-7",
     "status": "supported"
   }
 ]

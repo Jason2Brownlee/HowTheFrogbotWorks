@@ -1,10 +1,10 @@
 # How the Frogbot Works
 
-**[Next chat — Write the chapter's code walkthrough — Chapter 9 — Logic, data and constants across the whole bot](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
+**[Next chat — Check the chapter against the code — Chapter 1 — One server frame for one bot](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
 
 How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?
 
-**18 finished** · 61 queued before further expansion · synthesis
+**19 finished** · 60 queued before further expansion · synthesis
 
 ## Route to publication
 
@@ -15,7 +15,6 @@ Frame the question → inspect evidence → build and test the argument → expl
 
 ### 03 Framework
 
-- [Write the chapter's code walkthrough — Chapter 9 — Logic, data and constants across the whole bot](prompts/03_framework/core_09.md)
 - Review · [Check the chapter against the code — Chapter 1 — One server frame for one bot](prompts/03_framework/code_check_01.md)
 - Review · [Check the chapter against the code — Chapter 2 — The waypoint graph and its route times](prompts/03_framework/code_check_02.md)
 - Review · [Check the chapter against the code — Chapter 3 — Noticing and choosing an enemy](prompts/03_framework/code_check_03.md)

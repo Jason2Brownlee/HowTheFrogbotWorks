@@ -177,7 +177,7 @@ Decisive branches reached: every skill field on the path at skill 100 (`look_any
 
 ### Beat 9: the whole bot (Chapter 9)
 
-No new trace. Chapter 9 points back to the beats above when it states the partition: beat 0 is map data plus computed route times; beats 3 and 4 are the tuned desire table; beats 1 and 8 are the skill dial; beats 6 and 7 are physics and perception rules derived from the engine.
+No new trace. Chapter 9 points back to the beats above when it states the partition: beat 0 is map data plus computed route times; beats 3 and 4 are the tuned desire table; beats 1 and 8 are the skill dial; beats 6 and 7 are physics and perception rules derived from the engine. *Corrected by the Chapter 9 core (19 December 2026): the ledger does not support "perception derived from the engine". Beat 6 is a `JUMP_LEDGE` bit (map data) and then the emulated physics (derived constants and general logic); beat 7's hearing is a tuned 1000-unit radius over general logic, and perception as a whole is mostly general logic (13 of 25 rows) with 9 tuned constants and 2 derived. Chapter 9 §9.3 points back by chapter section, not by beat.*
 
 ## 5. Each chapter's slice
 

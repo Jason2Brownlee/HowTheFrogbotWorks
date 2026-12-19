@@ -341,7 +341,7 @@ On the next frame `StartFrame` measures `real_frametime`, sets the products and 
 
 ## 1.8 What the frame itself depends on {#sec-1-8}
 
-Following the book's classification test, each decisive input this chapter has met falls into one of five classes: *map data*, *tuned constant*, *derived constant*, *skill setting* or *general logic*. A branch gated by a server setting is counted apart, as a *server option*. [Table 1.4](#table-1-4) lists the inputs of the frame and the life cycle; the ten skill settings are in [Table 1.3](#table-1-3).
+Following the book's classification test, each decisive input this chapter has met falls into one of five classes: *map data*, *tuned constant*, *derived constant*, *skill setting* or *general logic*. A branch gated by a server setting is counted apart, as a *server option*. [Table 1.4](#table-1-4) lists the inputs of the frame and the life cycle; the ten skill settings are in [Table 1.3](#table-1-3). [Chapter 9](09-logic-data-and-constants.md#table-9-1) sums these tables across the book.
 
 ###### Table 1.4 — Decisive inputs of the frame and the life cycle {#table-1-4}
 

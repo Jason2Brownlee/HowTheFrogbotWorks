@@ -378,3 +378,40 @@ Recorded by the Chapter 8 technical core (19 December 2026) from the stored 0.12
 | `AvoidEdge` | 222-223 | `lavacheat` zeroes the horizontal velocity | `gamemode` | server option | off | Field's readme |
 
 *Counts at default settings, QuakeWorld build, excluding the row counted in Chapter 7: map data 3, tuned constant 9, derived constant 5, skill setting 0, general logic 7; server option 1. `SHORT_HAZARD`, `HIGH_ENOUGH` and `NOT_JUMP_LEDGE` are not read on this path. No skill field is read.*
+
+## Sums for Chapter 9
+
+Added by the Chapter 9 technical core (19 December 2026). Chapter 9 sums the sections above and adds no row. The sums are produced by `python3 workflow/tools/partition.py` from the project root, which skips rows whose rationale is exactly *counted in Chapter N*, counts "tuned constant (id's)" as tuned and "general logic over map data" or "over the BSP" as general logic, and fails if any section's rows disagree with its own Counts line. Output of 19 December 2026 (QuakeWorld build for the lineage table; `--build QUAKE` gives 209 functions, 29,201 tokens, 74-79% Field's):
+
+    Table 9.1 rows (default settings)
+
+    | Chapter | Map data | Tuned | Derived | Skill | General logic (over map data) | Counted | Hand-chosen % | Server option |
+    |---|---:|---:|---:|---:|---:|---:|---:|---:|
+    | 1 | 1 | 8 | 4 | 10 | 4 (0) | 27 | 33 | 2 |
+    | 2 | 9 | 7 | 4 | 0 | 7 (4) | 27 | 59 | 1 |
+    | 3 | 1 | 9 | 2 | 0 | 13 (2) | 25 | 40 | 2 |
+    | 4 | 2 | 24 | 5 | 2 | 15 (1) | 48 | 54 | 6 |
+    | 5 | 8 | 15 | 4 | 2 | 15 (1) | 44 | 52 | 0 |
+    | 6 | 5 | 14 | 10 | 7 | 16 (0) | 52 | 37 | 4 |
+    | 7 | 3 | 6 | 11 | 0 | 9 (0) | 29 | 31 | 1 |
+    | 8 | 3 | 9 | 5 | 0 | 7 (0) | 24 | 50 | 1 |
+    | Total | 32 | 92 | 45 | 21 | 86 (8) | 276 | 45 | 17 |
+    | Share of counted rows, % | 11.6 | 33.3 | 16.3 | 7.6 | 31.2 | 100 | | |
+
+    Table 9.2 frame-path tokens, QUAKEWORLD build
+
+    | Home | Functions | Tokens | Field's % | id's % (lower-upper) | CTF-marked % | Field's / modified id / id / third-party functions |
+    |---|---:|---:|---:|---:|---:|---|
+    | Ch. 1 | 24 | 4,771 | 74-77 | 23-25 | 1 | 6 / 12 / 6 / 0 |
+    | Ch. 2 | 49 | 860 | 100 | 0 | 0 | 49 / 0 / 0 / 0 |
+    | Ch. 3 | 6 | 674 | 100 | 0 | 0 | 6 / 0 / 0 / 0 |
+    | Ch. 4 | 38 | 4,277 | 96-100 | 0-4 | 0 | 38 / 0 / 0 / 0 |
+    | Ch. 5 | 20 | 2,725 | 57 | 43 | 0 | 4 / 15 / 1 / 0 |
+    | Ch. 6 | 36 | 7,332 | 54-67 | 28-40 | 6 | 14 / 14 / 8 / 0 |
+    | Ch. 7 | 9 | 3,879 | 89-94 | 2-8 | 4 | 8 / 1 / 0 / 0 |
+    | Ch. 8 | 8 | 2,074 | 100 | 0 | 0 | 8 / 0 / 0 / 0 |
+    | Appendix C only | 11 | 1,606 | 53-54 | 46-47 | 0 | 10 / 1 / 0 / 0 |
+    | cut (one sentence) | 7 | 537 | 4 | 0 | 96 | 1 / 0 / 0 / 6 |
+    | Total | 208 | 28,735 | 73-78 | 18-23 | 4 | 144 / 43 / 15 / 6 |
+
+Chapter text: [Chapter 9, Tables 9.1 and 9.2](../../content/docs/09-logic-data-and-constants.md#sec-9-2). Claims C113-C120. Server options are 17 of 293 rows, so the book reports one partition (chapter_map.md decision 5). A code check that changes a row above must rerun the script and update Chapter 9.

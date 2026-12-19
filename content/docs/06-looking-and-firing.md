@@ -300,7 +300,7 @@ The error is the remaining angle to the aim point minus a tenth of a second of t
 
 ## 6.5 The emulated mouse: the turning block {#sec-6-5}
 
-The view itself changes only in `PlayerPostThink_apply`, after the engine has moved the bot. [Chapter 7](07-moving-like-a-player.md#sec-7-8); its turning block is explained here.
+The view itself changes only in `PlayerPostThink_apply`, after the engine has moved the bot. That function's home is [Chapter 7](07-moving-like-a-player.md#sec-7-8); its turning block is explained here.
 
 *From `client.qc`, `PlayerPostThink_apply()` (Field's code), the yaw half of the turning block.*
 
