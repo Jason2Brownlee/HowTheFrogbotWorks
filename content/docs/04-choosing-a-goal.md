@@ -9,7 +9,7 @@ Every two to three seconds a Frogbot prices each thing it could fetch and takes 
 
 ## 4.1 Where the choice is made {#sec-4-1}
 
-The choice runs inside a bot's think, in the block of `FrameAI` that Field labels `// SetGoalentity`, right after SetEnemy ([§3.4](03-noticing-an-enemy.md#sec-3-4)) and before SetPath, which [Chapter 5](05-following-a-route.md) explains
+The choice runs inside a bot's think, in the block of `FrameAI` that Field labels `// SetGoalentity`, right after SetEnemy ([§3.4](03-noticing-an-enemy.md#sec-3-4)) and before SetPath, which [Chapter 5](05-following-a-route.md) explains.
 
 *From `botai.qc`, `FrameAI()` (Field's code), the SetGoalentity block.*
 

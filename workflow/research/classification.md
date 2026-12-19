@@ -237,3 +237,68 @@ Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12
 | `FrameAI` | 1990-1997 | lost way: `LocateMarker`, clear the path | timer | general logic | | |
 
 *Counts at default settings: map data 8, tuned constant 15, derived constant 4, skill setting 2, general logic 15; server option 0. The NetQuake build's back-arrow rule (`botutil.qc` 47-50, 71-73) is a build variant and is not counted. id's door functions are named by contract only and add no row.*
+
+## Chapter 6
+
+Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 6, §6.11 and Tables 6.5-6.6](../../content/docs/06-looking-and-firing.md#sec-6-11). Claims C78-C89. Line numbers are `botai.qc` unless a file is named; "turning block" is `client.qc` `PlayerPostThink_apply` 1311-1390. Per-map link counts are dm4, dm6, ztndm3 from [waypoints.md](waypoints.md).
+
+| Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
+|---|---|---|---|---|---|---|
+| `BestLook` | 1142-1182 | candidates are the linked marker's `.P0`-`.P5` | links | map data | 331, 446, 467 links | the map file |
+| `EvalLook` | 34-35 | skip a `NO_LOOK` link | `NO_LOOK` | map data | 0, 47, 0 links | the bit's name |
+| `EvalLook` | 36-47 | skip `DM6_DOOR` links while the door is shut, m41 while it is open | `dm6_door`, `DM6_DOOR` | map data | dm6 only | comments "door closed", "door open"; C10 |
+| `FrameAI` (SetMouse) | 2032-2045 | on a `DM6_DOOR` step aim 38 below the shut door and `try_shoot`; drop the bit once open | `DM6_DOOR`, `.takedamage` | map data | dm6 only | C10 |
+| `SetFireButton`; `SelectWeapon` | 1220-1232; 1573-1574 | door weapon: shotgun, nailgun, super nailgun, lightning gun; `SelectWeapon` stands aside | `DM6_DOOR` | map data | dm6 only | none for the order; we infer splash avoidance |
+| `BestLook` | 1117, 1122 | traces at `+ '0 0 22'` | eye height | derived constant | 22 units | `.view_ofs_z` (`client.qc` 658) |
+| `BestLook` | 1139 | `velocity * inv_sv_maxspeed` | speed limit | derived constant | 1/320 s/unit | engine cvar |
+| SetMouse; `SetFireButton` | 2019, 2065; 1288 | launch height `'0 0 16'` | launch offset | derived constant | 16 units | `W_Attack` 1187 (the 8 units forward are ignored) |
+| SetMouse; `SetFireButton` | 2134-2142; 1280-1330 | flight time `rel_dist / 600` or `/ 1000` | projectile speed | derived constant | 600, 1000 units/s | `W_Attack` 1106-1110, 1175; `W_FireSpikes` 684, 729 |
+| `SetFireButton` | 1304 | `<= 160` around the blast point | blast radius | derived constant | 160 units | `T_RadiusDamage` `damage_radius = t_radius_damage + 40` (`combat.qc` 251), 120 for rockets |
+| `SetFireButton` | 1252, 1354, 1358 | `- 16`; `1440 = 90 * 16`; `360 = 22.5 * 16` | half width | derived constant | 16 units | inferred: `VEC_HULL_MAX` x (`defs.qc` 772); comments give the products only |
+| `RocketSafe` | 1399 | `0.25 * self.enemy_dist` | slope | derived constant | 0.25 health/unit | `T_RadiusDamage`: half the distance, halved for the attacker (`combat.qc` 264, 282) |
+| `RocketSafe` | 1405-1407 | `* quad_factor` under quad | quad | derived constant | 4 at deathmatch 1-3 | as `T_Damage` 67-68 |
+| `DesiredWeapon` | 1456 | lightning gun only within 600 | reach | derived constant | 600 units | `W_FireLightning` trace (`weapons.qc` 547) |
+| turning block | `client.qc`:1343, 1378 | round to `1.40625` | view step | derived constant | 360/256 degrees | Field's comment in `FixedAngle` (`mathutil.qc` 12); we infer one-byte network angles |
+| `BestLook`; `EvalLook` | 1139; 49-50 | motion + facing; cosine + `random()` | weights | tuned constant | 1, 1; 1, 1 | none recoverable |
+| SetMouse; `SetFireButton` | 2017-2023, 2038, 2060; 1250 | launcher ground shot | distance, depth | tuned constant | 96; 23; 38 (39) units | 24 of 39 is the hull depth (`VEC_HULL_MIN`); rest none recoverable |
+| SetMouse | 2048-2055 | stretch a marker's horizontal offset to 320 | near marker | tuned constant | 320 units | none recoverable |
+| SetMouse | 2153-2154 | `- speed * 0.1` | anticipation | tuned constant | 0.1 s | none recoverable |
+| SetMouse | 2164-2172 | `± 5400` | offset | tuned constant | 5400 degrees/s² | equals `StartFrame`'s tuned `mouse_friction` (Chapter 1) |
+| turning block | `client.qc`:1331-1334, 1366-1369 | caps | turn speed | tuned constant | 450 (pitch), 540 (yaw) degrees/s | none recoverable |
+| turning block | `client.qc`:1338-1341, 1384-1387 | pitch limits; crosshair shift | pitch | tuned constant | 78.75, -71.71875; 2.8125 degrees | multiples of 360/256; comment "crosshair"; inferred engine pitch range, unchecked |
+| `FrameAI` | 2178 | `random() < 0.4` | weapon check rate | tuned constant | 0.4 per think | none recoverable |
+| `SelectWeapon`; `armor_touch` | 1580; `items.qc`:328 | `HURT_SELF` | health; time | tuned constant | 50 health; 0.5 s | none recoverable |
+| `DesiredWeapon` | 1461-1462, 1500 | lightning gun pitch window; close-weapon band | angle; distance | tuned constant | ±15 degrees; 600 units | none; 600 reuses the lightning gun's reach |
+| `RocketSafe` | 1399 | `80 - ...` | intercept | tuned constant | 80 health | none recoverable; derived value would be 60 |
+| `SetFireButton` | 1200 | keep firing a continuous weapon | probability | tuned constant | 0.666667 per fire think | none recoverable |
+| `SetFireButton` | 1290, 1311, 1318 | blast check | trace; scaling | tuned constant | 600 units; 1/f and f | none recoverable |
+| `SetFireButton` | 1353-1354, 1358 | tolerance shape; 90 in 1440; 22.5 in the cheat tolerance | | tuned constant | u²; 90; 22.5 degrees | comments give products only |
+| `BestLook` | 1109 | `random() < self.look_anywhere` | `.look_anywhere` | skill setting | 0-1 | Table 1.3 |
+| SetMouse; turning block | 2098; `client.qc`:1328, 1361 | tracking scale | `.mouse_vel` | skill setting | 0-57.29578 | Table 1.3 |
+| SetMouse | 2161-2162 | `angle_error * mouse_accel` | `.mouse_accel` | skill setting | 2-10 s⁻² | Table 1.3 |
+| turning block | `client.qc`:1362 | fast turn releases the key | `.stop_turn_speed` | skill setting | 135-540 degrees/s | Table 1.3 |
+| `FrameAI` | 2242-2244 | fire think period | `.firing_reflex` | skill setting | 0.5-0.1 s | Table 1.3 |
+| `SetFireButton` | 1354 | tolerance ceiling | `.accuracy` | skill setting | 45-22.5 degrees | unset above skill 100 (C83) |
+| `SetFireButton` | 1356-1374 | blend and pull | `.cheat_aim` | skill setting | 0-1 above skill 100 | C82, C83 |
+| `BestLook` | 1115-1140 | toward a visible enemy, else motion and facing | enemy, velocity, view | general logic | | C79 |
+| SetMouse; `frogbot_marker_touch` | 2005; 1095-1096 | call `BestLook` only without a look target or at a plain step without a player in view | look target | general logic | | |
+| SetMouse | 2010-2063 | enemy's body or the floor; marker's point | look target | general logic | | |
+| SetMouse | 2065-2074 | `CLEAR_SHOT` from the aim trace | trace | general logic | | the enemy switch (2075-2082) is counted in Chapter 3 |
+| SetMouse; turning block | 2098-2148; 1328, 1361 | tracking and lead by flight time | target velocity | general logic | | |
+| SetMouse; turning block | 2152-2172; 1314-1379 | error, acceleration, friction, rounding | view | general logic | | C78 |
+| turning block | `client.qc`:1362-1365 | fast turn: `.arrow = 0`, `.arrow_time` one frame | turn speed | general logic | | C87 |
+| `DesiredWeapon` | 1450-1533 | weapon order with ammunition and `.enemy_dist` | inventory, distance | general logic | | C88 |
+| `RocketSafe` | 1418 | splash against `.total_damage` | health and armor | general logic | | C80 |
+| `CheckNewWeapon` | 1542-1563 | weapon to impulse 1-8 | weapon | general logic | | id's impulse numbers |
+| `SetFireButton` | 1198-1245 | refire, pending change, team, `CLEAR_SHOT` | state | general logic | | |
+| `SetFireButton` | 1245-1350 | errors; smaller of plain and led yaw | view, target | general logic | | C84, C85 |
+| `SetFireButton` | 1288-1324 | blast check: enemy widens, self narrows, teammate refuses | players near the blast | general logic | | |
+| `armor_touch`; `SelectWeapon`; SetMouse; `SetFireButton` | `items.qc`:317-330; 1576-1588; 2089-2090; 1234-1243 | `HURT_SELF` | armor, goal | general logic | | C81 |
+| `FrameAI` | 2238-2251 | fire clock; one-frame press for non-continuous weapons | time | general logic | | |
+| `SetFireButton` | 1365-1373 | pull moves `.v_angle` for this frame's shot only | | general logic | | C82 |
+| `DesiredWeapon` | 1434-1448 | `rl_pref` | `gamemode` | server option | off | |
+| `RocketSafe` | 1402-1403, 1409-1415 | team total health protection; Black and Earth Magic runes | `healthplay`, runes | server option | off | |
+| SetMouse; `SetFireButton` | 2139-2143; 1328-1329 | haste rune doubles assumed nail speed | runes | server option | off | |
+| `W_FireAxe`, `W_FireLightning`; `InitParameters` | `weapons.qc`:101-105, 493-504; `botimp.qc`:208-211 | `deathmatch 4` axe and discharge rules; `quad_factor` 8 | `deathmatch` | server option | off | id's QuakeWorld rules (lineage.md §3) |
+
+*Counts at default settings: map data 5, tuned constant 14, derived constant 10, skill setting 7, general logic 16; server option 4. `.prediction_error` is not read on this path (C84). id's weapon and damage functions are named by contract only and add no row; SetMouse's enemy switch and `T_Damage`'s turn toward an attacker are counted in Chapter 3.*

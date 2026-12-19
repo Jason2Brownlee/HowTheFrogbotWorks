@@ -44,6 +44,9 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `FrameAI` (Ch. 1) | SetMouse's aim trace making a blocking enemy client the new enemy (lines 2071–2081) | Ch. 3 (classified, one paragraph); Ch. 6 explains SetMouse |
 | `PlayerPostThink_apply` (Ch. 7) | Turning: `yawspeed`, `mouse_friction`, `stop_turn_speed` (lines 1355–1366) | Ch. 6 |
 | `PlayerPostThink_apply` (Ch. 7) | Weapon fire through `W_Attack` | Ch. 6 |
+| `armor_touch` (Ch. 4) | The `HURT_SELF` lines (`items.qc` 317–330) | Ch. 6 |
+
+*Chapter 6 core (19 December 2026):* the `armor_touch` row was added, because its `HURT_SELF` lines start the self-damage shot that `SelectWeapon`, SetMouse and `SetFireButton` complete; the brief's "rocket-jump special case" was this shot and was reworded. `SetWeapon`, listed as cut, is on the weapon-change path (`W_ChangeWeapon` calls it) but only sets `.weapon` at default settings; it keeps its cut row and Chapter 6 names it once. `.prediction_error` is not read on Chapter 6's path (C84), so the brief's list of skill settings was corrected. `BestLook`'s test survives inline in 0.13 (C89); the 0.13 row below was updated.
 
 *Chapter 5 core (19 December 2026):* `teleport_touch` was given a home in Chapter 5, because it writes a teleporter's `.arrow_time` (read by `EvalPath`) and re-locates bots heading for it; its path label E is ours (an engine touch). Of id's movers listed for Chapter 5, only the dm6 door chain (`door_killed`, `door_use`, `door_go_up`, `door_go_down`, `SUB_CalcMove`, `SUB_UseTargets`) is confirmed on a supported map (C76); `button_fire`, `button_killed`, `multi_trigger`, `multi_killed`, `multi_use`, `fd_secret_use`, `LaunchLaser` and `spikeshooter_use` keep their Chapter 5 home for lineage only and get one sentence there. The grenade and rocket launches are inside `W_Attack` (Chapter 6), not separate `W_Fire*` functions. `BestLook` and `EvalLook` stay in Chapter 6.
 
@@ -387,7 +390,7 @@ At most one sentence each, in the chapter named:
 | 3 | `BestEnemy` 40% similar in `botenemy.qc`; `NonTeleport` removed |
 | 4 | `UpdateGoal`, `EvalGoal` in `botgoals.qc`; `UpdateWeapons` in `botweap.qc` |
 | 5 | `EvalPath`, `frogbot_marker_touch` in `botpath.qc`; `LOOKAHEAD`, `HIGH_ENOUGH` dropped; dodge with `NO_DODGE` in `botthink.qc`; `route_lookup.qc` next-marker tables read only at load (C75) |
-| 6 | `BestLook` removed; `SetFireButton` 45% similar |
+| 6 | `BestLook` removed as a function, its `look_anywhere` test inline in `botpath.qc`; `SetFireButton` 45% similar in `botweap.qc`; `.mouse_vel`, `.mouse_accel` dropped; `.fast_aim` replaces `.cheat_aim` |
 | 7 | Air turning capped at 270°/s; optional double physics in QW; plus the KTX paragraph (engine physics) |
 | 8 | `AvoidHazards` doubled in `bothazd.qc`; `RunAlongEdge`, `FallSpot` removed |
 | 9 | What KTX keeps (waypoints) and drops (movement emulation) |

@@ -169,6 +169,8 @@ The fire think every `firing_reflex` = 0.1 s calls `SetFireButton` (1196): `atta
 
 Decisive branches reached: every skill field on the path at skill 100 (`look_anywhere` only in V2), the aim tolerance formula and its literals 1440 = 90 · 16 and 0.666667 (continuous weapons only), the 600-unit band in `DesiredWeapon` (not used here: the launcher wins first), `RocketSafe`'s 80 − 0.25 · distance, the lead with the projectile speed (derived from id's rocket speed).
 
+*Correction, 19 December 2026 (Chapter 6 technical core):* the tolerance's distance term uses `rel_dist` = distance − 16, so at 414.8 units the ceiling is 22.5 + 1440/398.8 = 26.11 degrees, not 25.97, and the errors are measured to the opponent's `absmin + view_ofs`, 16 to 17 units off its origin (C85). If the 600-unit trace along the view meets the floor beside the opponent (about 415 units, fraction 0.69), the blast check widens the tolerance by 1/0.69 ≈ 1.45, to a ceiling of about 37.9 degrees. The lead in SetMouse is 18.3 degrees for an opponent crossing at 320 units/s; the fire test takes the smaller of the plain and led yaw errors and never leads pitch (C84). `.prediction_error` plays no part (C84). `RocketSafe` refuses rockets only when the splash estimate reaches `.total_damage`, so it is a guard against suicide (C80). A bot that catches its own splash loses its look at the opponent for at least one think (C86).
+
 ### Beat 9: the whole bot (Chapter 9)
 
 No new trace. Chapter 9 points back to the beats above when it states the partition: beat 0 is map data plus computed route times; beats 3 and 4 are the tuned desire table; beats 1 and 8 are the skill dial; beats 6 and 7 are physics and perception rules derived from the engine.

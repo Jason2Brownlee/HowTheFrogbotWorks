@@ -818,7 +818,7 @@ Route following is the part of the Frogbot where the map file does the most visi
 
 ## 5.13 Code named once {#sec-5-13}
 
-`EvalLook` and `BestLook`, which choose where to look along the route, are Chapter 6's. The jump on `JUMP_LEDGE`, the edge checks that set `.arrow_time2` and `NewVelocityForArrow` are Chapter 8's. `VelocityForArrow`, which turns the key into acceleration, and `obstruction`, which sets `.obstruction_normal`, are Chapter 7's. The `MANUAL` editor's commands that cycle a link's description (`marker.qc` 1469–1483, 2561–2606) are outside this book ([Appendix B](appendix-b-waypoint-format.md#sec-b-4)).
+`EvalLook` and `BestLook`, which choose where to look along the route, are explained in [§6.3](06-looking-and-firing.md#sec-6-3). The jump on `JUMP_LEDGE`, the edge checks that set `.arrow_time2` and `NewVelocityForArrow` are Chapter 8's. `VelocityForArrow`, which turns the key into acceleration, and `obstruction`, which sets `.obstruction_normal`, are Chapter 7's. The `MANUAL` editor's commands that cycle a link's description (`marker.qc` 1469–1483, 2561–2606) are outside this book ([Appendix B](appendix-b-waypoint-format.md#sec-b-4)).
 
 ## 5.14 In 0.13 {#sec-5-14}
 

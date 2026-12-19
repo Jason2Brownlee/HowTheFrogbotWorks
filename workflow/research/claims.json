@@ -76,17 +76,17 @@
     "claim": "One skill number sets about ten per-bot parameters by linear formulas in SetAttribs; values above 100 enable cheat_aim.",
     "kind": "code reading",
     "basis": "L02, botimp.qc SetAttribs",
-    "limit": "Effect of each parameter on play not traced yet. Chapter 1 (C34) lists each field, its unit and consumer; above skill 100 .accuracy is not set.",
-    "home": "workflow/research/boundary.md; content/docs/01-one-server-frame.md#sec-1-5",
+    "limit": "Chapter 1 (C34) lists each field, its unit and consumer; above skill 100 .accuracy is not set. Chapter 6 traces the effect of each look, aim and fire setting (Table 6.4); .prediction_error acts only on goal timing (C84).",
+    "home": "workflow/research/boundary.md; content/docs/01-one-server-frame.md#sec-1-5; content/docs/06-looking-and-firing.md#sec-6-9",
     "status": "supported"
   },
   {
     "id": "C10",
     "claim": "General AI code special-cases one door on dm6 (dm6_door, DM6_DOOR, and a dm6_door.origin_x > -64 test in EvalPath).",
     "kind": "code reading",
-    "basis": "L02, botai.qc EvalLook, EvalGoal, EvalPath and frogbot_marker_touch; defs.qc DM6_DOOR",
+    "basis": "L02, botai.qc EvalLook, EvalGoal, EvalPath and frogbot_marker_touch; defs.qc DM6_DOOR; Chapter 6: botai.qc EvalLook 36-47, FrameAI SetMouse 2032-2045, SetFireButton 1220-1232, SelectWeapon 1573",
     "limit": "Traced by Chapter 5: the door marker is refused while the door is open and DM6_DOOR links while origin_x > -64; the 64-unit threshold is dm6's geometry; the -x opening direction is inferred.",
-    "home": "content/docs/05-following-a-route.md#sec-5-5",
+    "home": "content/docs/05-following-a-route.md#sec-5-5; content/docs/06-looking-and-firing.md#sec-6-3",
     "status": "supported"
   },
   {
@@ -301,7 +301,7 @@
     "claim": "SetAttribs sets ten per-bot fields by straight lines in skill from 0 to 100 (Table 1.3); above skill 100 it sets .cheat_aim = (skill - 100) * 0.01 and clamps skill to 100 for the other formulas, but does not set .accuracy, which keeps the pool entity's previous value (0 for an entity that never held a bot). .firing_reflex equals 1 / .mouse_accel. 0.5729578 = (180/pi)/100: SetMouse divides .mouse_vel by target distance and multiplies by target velocity, so at skill 100 it converts radians per second into degrees per second.",
     "kind": "code reading",
     "basis": "L02, botimp.qc SetAttribs 32-68; consumers botai.qc SetFireButton 1353-1377, UpdateGoal 217-226, BestLook 1109, FrameAI 1841, 1976-1978, 2098-2162, 2238-2244; client.qc PlayerPostThink_apply 1362",
-    "limit": "The effect of the unset .accuracy above skill 100 on firing is left to Chapter 6. Readme: skill 0-200, 100 'the hardest noncheating skill'.",
+    "limit": "Readme: skill 0-200, 100 'the hardest noncheating skill'. The effect of the unset .accuracy on firing is derived in Chapter 6 (C83).",
     "home": "content/docs/01-one-server-frame.md#sec-1-5",
     "status": "supported"
   },
@@ -690,6 +690,114 @@
     "basis": "L02, botai.qc EvalPath 872-883, frogbot_marker_touch 989-995, 1049-1050, FrameAI 1947-1957, 1990-1997",
     "limit": "Not run; how often a neighbor link wins depends on dm6's link times near m58.",
     "home": "content/docs/05-following-a-route.md#sec-5-11",
+    "status": "supported"
+  },
+  {
+    "id": "C78",
+    "claim": "The Frogbot adds no random error to its aim point. SetMouse sets turning accelerations once per think from the angle error minus 0.1 s of the current turn, times .mouse_accel, plus or minus 5400 against mouse friction; the turning block of PlayerPostThink_apply integrates them each frame with mouse_friction, adds a feed-forward tracking term scaled by .mouse_vel, caps the speed and rounds the view to 360/256 degrees. The only random draws on the aim path are BestLook's scores and SetFireButton's tolerance.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc FrameAI SetMouse 2003-2172, BestLook 1107-1188, SetFireButton 1353-1354; client.qc PlayerPostThink_apply 1311-1390; world.qc StartFrame 269",
+    "limit": "The time an emulated turn takes to settle was not measured; a quick model of the yaw half suggested it is not monotone in .mouse_accel and is sensitive to frame time, so no figure is given.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-5",
+    "status": "supported"
+  },
+  {
+    "id": "C79",
+    "claim": "With probability .look_anywhere (0 at skill 0, 1 at skill 100) BestLook scores each link target beyond the linked marker by the cosine between its direction from the linked marker and dir_look, plus random(); dir_look points at the enemy if the enemy is visible from the bot's eye or from the linked marker, else along the bot's velocity over sv_maxspeed plus its facing. Otherwise the bot looks at the linked marker. BestLook never chooses the enemy. EvalLook skips NO_LOOK links (47, all on dm6), DM6_DOOR links while the door is shut and the door marker m41 while it is open.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc BestLook 1107-1188, EvalLook 30-57; callers FrameAI 2005-2006 and frogbot_marker_touch 1095-1096; NO_LOOK count from workflow/tools/waypoints.py",
+    "limit": "Effect on play not measured.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-3",
+    "status": "supported"
+  },
+  {
+    "id": "C80",
+    "claim": "RocketSafe's splash estimate 80 - 0.25 x enemy_dist has a slope derived from T_RadiusDamage (120 minus half the distance, halved for the attacker, i.e. 60 - 0.25d) and a tuned intercept 80; rockets and grenades count as unsafe only when the estimate (times quad_factor under quad) reaches .total_damage, so without quad a bot with at least 80 total damage never refuses them, and beyond 320 units they are always safe.",
+    "kind": "derivation",
+    "basis": "L02, botai.qc RocketSafe 1397-1421, DesiredWeapon 1440, 1484, 1505; combat.qc T_RadiusDamage 251, 264, 282; weapons.qc T_MissileTouch 383, GrenadeExplode 588",
+    "limit": "Why 80 rather than 60 is not recorded; .enemy_dist is half the route length for an enemy chosen unseen.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-6",
+    "status": "supported"
+  },
+  {
+    "id": "C81",
+    "claim": "HURT_SELF is not a rocket jump. armor_touch sets it when the bot touches the armor that is its goal but whose total_armor does not exceed its own, while not looking at a player, with no rocket in flight and not firing; SelectWeapon then switches to the rocket launcher if the bot has rockets, at least 50 health and no quad, SetMouse aims the pitch at 180 degrees (clamped to 78.75, straight down) and SetFireButton fires when .real_pitch is 78.75 and clears the bit. Nothing presses jump.",
+    "kind": "code reading",
+    "basis": "L02, items.qc armor_touch 317-330; botai.qc SelectWeapon 1576-1588, FrameAI 2089-2090, SetFireButton 1234-1243; client.qc PlayerPostThink_apply 1338-1339; frogbot_marker_touch 941",
+    "limit": "The purpose, wearing the armor down so the item can be taken, is inferred. Corrects the brief's 'rocket-jump special case'.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-6",
+    "status": "supported"
+  },
+  {
+    "id": "C82",
+    "claim": "Above skill 100, SetFireButton pulls .v_angle a fraction .cheat_aim of the way to the desired (led) angles when it fires; W_Attack reads .v_angle in the same frame's PlayerPostThink_apply, whose turning block then rewrites .v_angle from .real_pitch and .real_yaw, which the pull does not change. So .cheat_aim bends the shot, not the bot's view.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc SetFireButton 1356-1374, FrameAI 2253; client.qc PlayerPostThink_apply 1144-1149, 1336-1390; weapons.qc W_Attack 1173-1175",
+    "limit": "QuakeWorld build; the NetQuake build adds a qwaim shift in FrameAI 1768-1774 that was not traced.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-7",
+    "status": "supported"
+  },
+  {
+    "id": "C83",
+    "claim": "Above skill 100 .accuracy is unset, so on a pool entity that never held a bot it is 0 and the fire tolerance is u^2 x 1440/(d-16) blended toward 22.5 + 360/(d-16) with weight c = .cheat_aim; at 400 units the mean tolerance is 1.25 + 22.2c degrees against 8.75 at skill 100, equal only at c = 0.34 (skill 134). Between skill 101 and 133 such a bot fires less readily than at skill 100, while each shot is pulled c of the way onto the target; on a reused entity the blend starts from the previous bot's .accuracy.",
+    "kind": "derivation",
+    "basis": "L02, botimp.qc SetAttribs 44-53; botai.qc SetFireButton 1353-1374",
+    "limit": "Not run; the comparison ignores the pull, which reduces the error of the shots that are fired. Answers C34's open effect.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-7",
+    "status": "supported"
+  },
+  {
+    "id": "C84",
+    "claim": ".prediction_error is not read on the look-aim-fire path; it only blurs predicted item respawns in UpdateGoal. The aim's lead uses the target's current velocity and the projectile speed (600 for grenades, 1000 for rockets and nails): scaled by .mouse_vel/57.29578 in SetMouse, unscaled in SetFireButton's fire test, which takes the smaller of the plain and led yaw errors and never leads pitch.",
+    "kind": "code reading",
+    "basis": "L02, grep of .qc files for prediction_error (botai.qc 217, 307; botimp.qc 65, 1049; client.qc 1640); botai.qc FrameAI 2125-2148, SetFireButton 1276-1350; weapons.qc W_Attack 1106-1110, 1175, W_FireSpikes 684, 729",
+    "limit": "The grenade lead ignores the grenade's 200 units/s of lift and its fall. Corrects the brief, which listed prediction_error among the chapter's skill settings.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-9",
+    "status": "supported"
+  },
+  {
+    "id": "C85",
+    "claim": "SetFireButton measures its aim errors to the target's absmin + view_ofs, which is the origin for a marker but 16 to 17 units off a player's origin toward -x and -y (centered hull, .view_ofs '0 0 22'), while SetMouse aims at the player's origin; the offset's angle, under about 1380/d degrees, is smaller than the tolerance's distance term 1440/(d-16) before its random factor.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc SetFireButton 1248-1252, FrameAI 2013; client.qc PutClientInServer 588, 658; defs.qc VEC_HULL_MIN/MAX 771-772; C39 for the one-unit widening",
+    "limit": "That it is unintended is inferred; the widening rests on the NetQuake engine source (C39).",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-7",
+    "status": "supported"
+  },
+  {
+    "id": "C86",
+    "claim": "T_Damage's look-target test (combat.qc 144-146) does not exclude attacker == targ, so a bot hurt by its own splash whose .firepower exceeds its look target's makes itself its look target; at its next think SetEnemy finds it visible and not the enemy and drops it once .enemy_time has passed, SetMouse calls BestLook, and only the following think looks at the enemy again; SetFireButton does not fire meanwhile because the look target is on the bot's own team.",
+    "kind": "derivation",
+    "basis": "L02, combat.qc T_Damage 144-158, T_RadiusDamage 279-298; botai.qc FrameAI 1850-1869, 2005-2006, SetFireButton 1218; botutil.qc Visible_360 102-125",
+    "limit": "Not run; how often a bot catches its own splash is unmeasured. While .enemy_time runs, SetMouse aims at the bot's own box, toward a fixed compass direction.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-8",
+    "status": "supported"
+  },
+  {
+    "id": "C87",
+    "claim": "When the turning block's total yaw speed (the emulated mouse's speed plus tracking minus the bot's own motion) exceeds .stop_turn_speed (135 to 540 degrees/s), it sets .arrow to 0, holds it with .arrow_time for one frame and caps the turn at 540 degrees/s; .arrow stays 0 until a later think's SetArrows sets a key.",
+    "kind": "code reading",
+    "basis": "L02, client.qc PlayerPostThink_apply 1361-1371; botai.qc SetArrows 1924-1941; botthink.qc AvoidHazards 65",
+    "limit": "Why Field stops the bot on a fast turn is not recorded.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-5",
+    "status": "supported"
+  },
+  {
+    "id": "C88",
+    "claim": "DesiredWeapon's order is: under rl_pref a safe rocket launcher; the lightning gun within 600 units (W_FireLightning's reach) and, when looking at the enemy, within 15 degrees of level; a safe rocket launcher; a lightning gun held back by the pitch test; within 600 units a safe grenade launcher, super nailgun, super shotgun, nailgun; else the shotgun. It never tests for water, and with no shells and nothing else qualifying it leaves the global desired_weapon unchanged.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc DesiredWeapon 1429-1534, CheckNewWeapon 1542-1563, SelectWeapon 1571-1592; weapons.qc W_FireLightning 491-547, W_ChangeWeapon 1299-1321",
+    "limit": "Whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units was not checked; the effect of a stale desired_weapon was not traced beyond W_ChangeWeapon's refusal.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-6",
+    "status": "supported"
+  },
+  {
+    "id": "C89",
+    "claim": "In 0.13 BestLook is gone as a function but its .look_anywhere test survives inline in botpath.qc, looking at a marker in sight of the enemy's waypoint; SetFireButton moves to botweap.qc (45% similar) with tolerance (1 + u^2) x risk_factor x (accuracy + 1440/d); SetAttribs runs skill 0-20 with smartness fixed at 10, so skill sets only .firing_reflex and .accuracy (0-10) and .fast_aim (10-20); .mouse_vel and .mouse_accel are gone.",
+    "kind": "code reading",
+    "basis": "L03, 0.13 botpath.qc 507-560, botweap.qc 38-251, botimp.qc SetAttribs 41-73, botthink.qc 381-436; code_inventory.json in_013",
+    "limit": "0.13 read only where it contrasts. Corrects the brief's wording 'BestLook is removed'.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-13",
     "status": "supported"
   }
 ]

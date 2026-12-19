@@ -15,7 +15,7 @@ Everything in this chapter is Field's code, and none of it branches on `QUAKE` o
 - **At a sound.** Every sound in the mod goes through Field's `sound` (`botai.qc` 94), which plays it and calls `check_sound` (65). That runs whenever the code that makes the sound runs, outside the bot's think.
 - **At a hit.** `T_Damage` (`combat.qc`), whose home is Chapter 6, contains a block (144–158) that turns the victim toward its attacker and, for an attacker on another team, makes it the victim's enemy.
 
-Two more places write `.enemy`. SetMouse, the aiming block of `FrameAI` that Chapter 6 explains, switches to any enemy player that blocks its aim trace (`botai.qc` 2071–2081). `ResetItems` ([Chapter 1](01-one-server-frame.md#table-1-1)) clears every other player's `.enemy`, and a look target that is a player, when they point at a player who dies, disconnects or becomes an observer (`client.qc` 115–128). Only `BestEnemy` compares candidates.
+Two more places write `.enemy`. SetMouse, the aiming block of `FrameAI` explained in [§6.4](06-looking-and-firing.md#sec-6-4), switches to any enemy player that blocks its aim trace (`botai.qc` 2071–2081). `ResetItems` ([Chapter 1](01-one-server-frame.md#table-1-1)) clears every other player's `.enemy`, and a look target that is a player, when they point at a player who dies, disconnects or becomes an observer (`client.qc` 115–128). Only `BestEnemy` compares candidates.
 
 ```text
 sound()->check_sound() already the enemy, < 1000 units, Visible_360()          --> .look_object
