@@ -1,13 +1,5 @@
 [
   {
-    "id": "appendix_waypoints",
-    "phase": "03_framework",
-    "title": "Write the waypoint file format appendix",
-    "task": "Write content/docs/appendix-b-waypoint-format.md, titled 'Appendix B — Waypoint file format', weight 920, from the stored 0.12c source. Give the grammar of map_dm4.qc, map_dm6.qc and map_ztndm3.qc as LoadMarkers reads it: N and the marker queue (LSQ, AddToQue), including the finding that a map's own entities are numbered first in spawn order and the placed markers after them (workflow/research/example.md §3, C26), links .P0–.P5, link descriptions .D0–.D5 with every bit value from defs.qc and what reads it, the unnamed bits 1, 2 and 8 that dm6 carries and nothing reads, and SHORT_HAZARD's missing reader (C27), zones Z1–Z16, goal indices G1–G24, .T marker types, .view_ofs_z and the dm6_door record. Count markers, links, described links by bit, zones and goals per map with a small reproducible script under workflow/tools that reproduces the counts in workflow/research/example.md §1 and record the counts in workflow/research/waypoints.md. Say in one sentence that the MANUAL build's SaveMarkers writes this format and is otherwise out of scope. Excerpt no more than a few lines of one map file. Do not explain routing; Chapter 2 does that and will link here. Classify nothing new; the counts feed the map-data rows of workflow/research/classification.md.",
-    "done": "a QuakeC programmer could read or write a waypoint file for a new map from the appendix alone, and the per-map counts are reproducible",
-    "attach": []
-  },
-  {
     "id": "core_01",
     "phase": "03_framework",
     "title": "Write the chapter's code walkthrough — Chapter 1 — One server frame for one bot",

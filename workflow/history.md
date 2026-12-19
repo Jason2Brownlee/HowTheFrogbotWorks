@@ -390,3 +390,54 @@ Fixed the running example as the dm6 duel and the book's diagram vocabulary. [re
 - The legend figure is not yet in the manuscript; core_01 places it.
 - The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
 
+## 10. [Write the waypoint file format appendix](prompts/03_framework/appendix_waypoints.md)
+
+Wrote Appendix B, Waypoint file format ([content/docs/appendix-b-waypoint-format.md](../content/docs/appendix-b-waypoint-format.md), weight 920), from the stored 0.12c source: the nine statement forms of map_dm4.qc, map_dm6.qc and map_ztndm3.qc as LoadMarkers runs them (Table B.1, with a three-line excerpt of map_dm6.qc); the marker queue (AddToQue, AddToQue_apply, LSQ) and the finding that a map's own entities take m1 upward in spawn order and the N() waypoints follow, now shown for all three maps (dm4 54 + 60, dm6 51 + 73, ztndm3 51 + 81; C26); which queued entities are markers; links .P0-.P5 and their load-time constraints (a zone is required for link times, teleporters take 0.5 s); every description bit from defs.qc with each reader by function and line and per-map counts (Table B.2); zones Z1-Z16 (32-marker limit, zone 1 as task zone), goals G1-G24, .T, .view_ofs_z and the dm6_door record; per-map counts (Table B.3); and a seven-step recipe for a new map. New tool workflow/tools/waypoints.py (standard library) parses the files against the grammar, counts per map and with --check reproduces every count in example.md section 1; results in [research/waypoints.md](research/waypoints.md). Findings: the unnamed bits 1, 2, 8 and SHORT_HAZARD are never tested by value but are not inert, because any non-zero chosen description makes .path_state non-zero and frogbot_marker_touch then skips BestLook (C29; C27 qualified); goals 19-24 are preassigned by six item spawn functions, so file goal counts understate run-time goals (C30); one queued entity per map has no zone or links; 0.13's SAVED_DESCRIPTION is a save mask. Corrected example.md (section 1 row label 'reads' to 'names'; dm4 has 24 descriptions with a bit tested by name; correction note on findings 3 and 4). Classification ledger points to the counts; nothing was classified.
+
+**Decisions**
+
+- The appendix states that bits 1, 2, 8 and SHORT_HAZARD have no reader by value but still suppress BestLook (C29), rather than calling them inert as the task text and C27 did.
+- The three-line excerpt is two whole lines of map_dm6.qc plus the m121 record cut from line 24, marked with an omission comment.
+- Appendix B does not link to Chapter 2, which does not exist yet; Chapter 2 links here.
+- The script is cited in Table B.3's note by repository path; its output and the corrections live in research/waypoints.md.
+- Delivered the new appendix as a whole file inside update.zip (Jason's standing preference: no manual edits).
+
+**Checks**
+
+- python3 workflow/tools/waypoints.py --check: every count in example.md section 1 matches for dm4, dm6 and ztndm3; no grammar or consistency problem in any file.
+- Every reader in Table B.2 and section B.6 located by searching all 0.12c .qc files outside #ifdef MANUAL and reading the lines (botai.qc, botphys.qc, botthink.qc, botutil.qc, combat.qc, items.qc, client.qc).
+- All 19 AddToQue call sites confirmed to be spawn functions; FL_MARKER set sites read.
+- 0.13 SAVED_DESCRIPTION use checked in 0.13 manual.qc.
+- make finish (book check) run; Hugo not rendered.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: thud_touch and the FL_THUD/FL_ONGROUND handshake with MOVETYPE_STEP remain untraced; Chapter 7 owns them.
+- Map: F labels over-include; Chapters 5 and 6 confirm which id movers and traps a bot reaches on the three maps before naming them.
+- Map: the server-option rule is new; if option-gated branches are numerous Chapter 9 reports a second partition.
+- Map: whether item spawn functions serve as goal markers is to be confirmed by the Chapter 2 core.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the claim that a marker's point equals its origin (absmin + view_ofs) rests on the engine's one-unit box widening read from memory; Chapter 2 confirms it.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The legend figure is not yet in the manuscript; core_01 places it.
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- C29: Chapters 5 and 6 should state once that any non-zero chosen description skips BestLook, and say whether it matters on dm6 (88 links with only unnamed bits).
+- C30: goals 19-24 come from item spawn code in items.qc; the chapter that owns item spawn functions (Chapter 4) classifies them.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+
