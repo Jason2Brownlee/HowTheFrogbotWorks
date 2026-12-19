@@ -1,0 +1,383 @@
+# Chapter map
+
+[Research guide](README.md) · [Boundary](boundary.md) · [Code inventory](code_inventory.md) · [Lineage](lineage.md) · [Brief](brief.json)
+
+Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md](boundary.md), [code_inventory.md](code_inventory.md) and [code_inventory.json](code_inventory.json), [lineage.md](lineage.md), the stored 0.12c source (spot reads of `world.qc` `StartFrame`, `botai.qc` `FrameAI`, `UpdateGoal`, `ExplodeAlert`, `botimp.qc` `SetAttribs`, `marker.qc` `TravelTime`, `client.qc` `PlayerPostThink_apply` lines 1355–1366, `defs.qc` path-state constants, `botphys.qc` `thud_touch`). Nothing was compiled or run. The prompts for each chapter pass are generated from `brief.json` `chapters` and the report of this task.
+
+## 1. Decisions
+
+1. **Nine chapters, ordered by dependency within the frame.** Chapter 1 gives the whole frame and the bot's life cycle; Chapter 2 the load-time waypoint graph that every later decision reads; Chapters 3 to 6 the think stage in the order `FrameAI` runs it (enemy, goal, path and arrow, look, weapon and fire); Chapter 7 the emulated movement; Chapter 8 the hazard checks; Chapter 9 the whole-bot partition. Inside `FrameAI` the pre-physics pass (friction, `VelocityForArrow`, `AvoidHazards`) runs *before* the think, on the arrow the previous think chose. The book still explains choice before motion, because movement and hazards consume `.arrow`, `.button2` and `.v_angle`, and the reader needs to know what those mean. Chapter 1 shows the true order; Chapter 8 ends with the inputs the engine receives.
+2. **Movement before hazards.** `AvoidHazards` predicts the bot's next position from the velocity `VelocityForArrow` has just set and calls `NewVelocityForArrow`, so the hazard chapter depends on the movement chapter.
+3. **One canonical home per function** ([§4](#4-function-homes)). The two drivers that contain several behaviors, `FrameAI` and `PlayerPostThink_apply`, have one home each (Chapters 1 and 7) for lineage and file location, and each inline block is classified in the chapter of its behavior ([§3](#3-blocks-explained-outside-their-functions-home)).
+4. **The partition is its own short chapter** (Chapter 9), because it answers the second and third parts of the book's question and must sum the chapters' classification sections. It owns no function.
+5. **Server options sit outside the five classes.** Branches gated by a server setting (`game_look_cheat`, `game_lava_cheat`, the deathmatch mode, teamplay, rune and powerup options) are recorded as *server option* and counted separately. The partition is reported for default settings. Reversible: if the counts show options matter, Chapter 9 can report a second partition.
+6. **Runes are cut.** `goal_rune` is Field's code, but the rune mode is an optional game mode built on Zoid's CTF runes; it gets one sentence in Chapter 4. Reversible by a recorded scope change.
+7. **id's game machinery is labeled, not walked.** Weapons, damage, death, doors, buttons and triggers on the frame path get their lineage label and a contract sentence in the chapter where the bot reaches them; the chapter depth rule stops there.
+8. **Appendices.** A, Release history (exists, weight 910). B, Waypoint file format (`appendix-b-waypoint-format.md`, weight 920). C, File and function index (`appendix-c-function-index.md`, weight 930), which carries the full lineage table proposed in [lineage.md §10](lineage.md#10-where-the-lineage-table-should-live-in-the-book). Each chapter labels the functions on its own path. The glossary (`97-glossary.md`) stays where the style guide puts it.
+9. **Scheduling.** Appendix B is written after the running-example task and before the chapter cores, so Chapter 2 can link to it. Appendix C is generated after the whole walkthrough is reconciled, when homes are final.
+
+## 2. Shared rules for every chapter task
+
+- **Files.** Each chapter is `content/docs/NN-slug.md` with weight NN×10 and title `Chapter N: …` as in [§5](#5-chapter-sequence). Do not create another chapter's file or link to a page that does not exist yet.
+- **Homes.** A function is explained in full only in its home chapter ([§4](#4-function-homes)). Elsewhere it gets a link and a contract sentence. If a core reading shows a better home, move it in this file and say so in the report.
+- **Classification ledger.** Each technical core adds a section `## Chapter N` to [classification.md](classification.md): one row per decisive branch with function, file and line, the input read, its class (*map data*, *tuned constant*, *derived constant*, *skill setting*, *general logic*, or *server option* outside the count), the value and unit, and the recoverable rationale or "none recoverable". Chapter 9 sums these rows; it does not reclassify.
+- **Lineage labels.** Take `lineage_QUAKEWORLD` (else `lineage_QUAKE`) from [code_inventory.json](code_inventory.json) and map it as [lineage.md §10](lineage.md#10-where-the-lineage-table-should-live-in-the-book): unchanged → *id's code*; modified → *id's code as modified by Field*; replaced and new → *Field's code*; third-party → *third-party code*. For a replaced function, confirm by reading whether any id text survives; the token figure is an upper estimate.
+- **Builds.** Follow QUAKEWORLD; give the NetQuake branch one labeled sentence unless it changes the behavior.
+- **0.13.** Today's bots descend from 0.13 through Frogbot Clan Arena and KTX and move by the engine's physics ([Appendix A §A.4](../../content/docs/appendix-a-release-history.md#sec-a-4)). Where a chapter's subject changed in 0.13, write one paragraph headed or opening *In 0.13*, using `workflow/code/0.13/` and [code_inventory.md §7](code_inventory.md#7-012c-against-013). Never a second walkthrough.
+- **Cuts.** Anything in [§6](#6-cut-by-the-stopping-rule) gets at most the one sentence named there.
+
+## 3. Blocks explained outside their function's home
+
+| Function (home) | Block | Explained in |
+|---|---|---|
+| `FrameAI` (Ch. 1) | Pre-physics friction and `VelocityForArrow` call | Ch. 7 |
+| `FrameAI` (Ch. 1) | Remove_Obstacles / Restore_Obstacles around `AvoidHazards` (lines 1673, 1780) | Ch. 8 |
+| `FrameAI` (Ch. 1) | SetEnemy | Ch. 3 |
+| `FrameAI` (Ch. 1) | SetGoalentity | Ch. 4 |
+| `FrameAI` (Ch. 1) | SetPath, SetArrows and dodging (lines 1970–1982) | Ch. 5 |
+| `FrameAI` (Ch. 1) | SetMouse, SelectWeapon, fire think every `firing_reflex` | Ch. 6 |
+| `FrameAI` (Ch. 1) | Pre-think emulation and gravity correction | Ch. 7 |
+| `PlayerPostThink_apply` (Ch. 7) | Turning: `yawspeed`, `mouse_friction`, `stop_turn_speed` (lines 1355–1366) | Ch. 6 |
+| `PlayerPostThink_apply` (Ch. 7) | Weapon fire through `W_Attack` | Ch. 6 |
+
+## 4. Function homes
+
+Every function on a bot's frame path in either build (211 names; label F in [code_inventory.md §6](code_inventory.md#6-path-build-and-third-party-flags)) plus the load, connect and engine-callback functions the chapters need: 284 rows. "Appendix C only" means messages and scoring that do not change behavior; "cut" means third-party or rune code named once. Generated from code_inventory.json by the map task; Appendix C regenerates it from the final homes.
+
+| Home | File | Function | Path Q/QW | Lineage (QW build, else QUAKE) |
+|---|---|---|---|---|
+| Ch. 1 | `botai.qc` | `FrameAI` | F/F | Field's code |
+| Ch. 1 | `botimp.qc` | `SetAttribs` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `AddBot` | C/C | Field's code |
+| Ch. 1 | `client.qc` | `ResetItems` | F/F | Field's code |
+| Ch. 1 | `client.qc` | `NewItems` | F/F | Field's code |
+| Ch. 1 | `client.qc` | `respawn` | F/F | id's code as modified by Field |
+| Ch. 1 | `client.qc` | `ClientKill` | F/F | id's code as modified by Field |
+| Ch. 1 | `client.qc` | `SelectSpawnPoint` | F/F | id's code as modified by Field |
+| Ch. 1 | `client.qc` | `PutClientInServer` | F/F | Field's code |
+| Ch. 1 | `client.qc` | `PlayerDeathThink` | F/F | id's code as modified by Field |
+| Ch. 1 | `client.qc` | `ClientConnect_apply` | C/C | Field's code |
+| Ch. 1 | `lists.qc` | `AddToList` | F/F | Field's code |
+| Ch. 1 | `lists.qc` | `Add_client` | C/C | Field's code |
+| Ch. 1 | `lists.qc` | `EntityAt` | C/C | Field's code |
+| Ch. 1 | `lists.qc` | `InitFrogbots` | L/L | Field's code |
+| Ch. 1 | `player.qc` | `DeathBubbles` | F/F | id's code as modified by Field |
+| Ch. 1 | `player.qc` | `DeathSound` | F/F | id's code as modified by Field |
+| Ch. 1 | `player.qc` | `VelocityForDamage` | F/F | id's code as modified by Field |
+| Ch. 1 | `player.qc` | `ThrowGib` | F/F | id's code as modified by Field |
+| Ch. 1 | `player.qc` | `GibPlayer` | F/F | id's code as modified by Field |
+| Ch. 1 | `player.qc` | `PlayerDie` | F/F | id's code as modified by Field |
+| Ch. 1 | `player.qc` | `set_suicide_frame` | F/F | id's code as modified by Field |
+| Ch. 1 | `player.qc` | `player_diea1` | F/F | id's code |
+| Ch. 1 | `player.qc` | `player_dieb1` | F/F | id's code |
+| Ch. 1 | `player.qc` | `player_diec1` | F/F | id's code |
+| Ch. 1 | `player.qc` | `player_died1` | F/F | id's code |
+| Ch. 1 | `player.qc` | `player_diee1` | F/F | id's code |
+| Ch. 1 | `player.qc` | `player_die_ax1` | F/F | id's code |
+| Ch. 1 | `world.qc` | `StartFrame` | F/F | Field's code |
+| Ch. 1 | `world.qc` | `CopyToBodyQue` | F/- | Field's code |
+| Ch. 2 | `client.qc` | `info_player_deathmatch` | L/L | Field's code |
+| Ch. 2 | `map_dm4.qc` | `map_dm4` | L/L | Field's code |
+| Ch. 2 | `map_dm6.qc` | `map_dm6` | L/L | Field's code |
+| Ch. 2 | `map_ztndm3.qc` | `map_ztndm3` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `spawn_marker` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `N` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `LSQ` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `AddToQue_apply` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `AddToQue` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `ExistsPath` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `AssignVirtualGoal` | E/E | Field's code |
+| Ch. 2 | `marker.qc` | `set_view_ofs_z` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `InvalidMap` | C/C | Field's code |
+| Ch. 2 | `marker.qc` | `LoadMarkers` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `spawn_load` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `TravelTime` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Calc_G_time_1` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Calc_G_time_2_apply` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Calc_G_time_2` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G1` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G2` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G3` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G4` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G5` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G6` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G7` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G8` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G9` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G10` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G11` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G12` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G13` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G14` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G15` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G16` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G17` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G18` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G19` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G20` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G21` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G22` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G23` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `G24` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `S1_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S2_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S3_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S4_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S5_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S6_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S7_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S8_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S9_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S10_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S11_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S12_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S13_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S14_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S15_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S16_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S17_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S18_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S19_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S20_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S21_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S22_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S23_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S24_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S25_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S26_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S27_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S28_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S29_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S30_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S31_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `S32_time_` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Set_sub_arrival_time` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z1_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z1` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z2_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z2` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z3_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z3` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z4_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z4` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z5_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z5` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z6_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z6` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z7_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z7` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z8_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z8` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z9_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z9` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z10_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z10` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z11_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z11` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z12_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z12` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z13_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z13` | L/L | Field's code |
+| Ch. 2 | `marker.qc` | `Z14_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z14` | X/X | Field's code |
+| Ch. 2 | `marker.qc` | `Z15_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z15` | X/X | Field's code |
+| Ch. 2 | `marker.qc` | `Z16_marker` | F/F | Field's code |
+| Ch. 2 | `marker.qc` | `Z16` | X/X | Field's code |
+| Ch. 3 | `botai.qc` | `check_sound` | F/F | Field's code |
+| Ch. 3 | `botai.qc` | `sound` | F/F | Field's code |
+| Ch. 3 | `botai.qc` | `BestEnemy` | F/F | Field's code |
+| Ch. 3 | `botutil.qc` | `NonTeleport` | F/F | Field's code |
+| Ch. 3 | `botutil.qc` | `Visible_360` | F/F | Field's code |
+| Ch. 3 | `botutil.qc` | `Visible_infront` | F/F | Field's code |
+| Ch. 4 | `botai.qc` | `EvalGoal` | F/F | Field's code |
+| Ch. 4 | `botai.qc` | `EvalGoal2` | F/F | Field's code |
+| Ch. 4 | `botai.qc` | `UpdateGoal` | F/F | Field's code |
+| Ch. 4 | `botai.qc` | `UpdateGoalEntity` | E/E | Field's code |
+| Ch. 4 | `botai.qc` | `UpdateTotalDamage` | F/F | Field's code |
+| Ch. 4 | `botai.qc` | `UpdateWeapons` | F/F | Field's code |
+| Ch. 4 | `client.qc` | `goal_client` | F/F | Field's code |
+| Ch. 4 | `client.qc` | `goal_client6` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_NULL` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_health0` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_health2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_armor1` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_armor2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_armorInv` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_supershotgun1` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_supershotgun2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_nailgun1` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_nailgun2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_supernailgun1` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_supernailgun2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_grenadelauncher1` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_grenadelauncher2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_rocketlauncher1` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_rocketlauncher2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_lightning1` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_lightning2` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_shells` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_spikes` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_rockets` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_cells` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `lose_artifact_invulnerability` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `lose_artifact_envirosuit` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_artifact_invisibility` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `lose_artifact_invisibility` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_artifact_super_damage` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `lose_artifact_super_damage` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `InitDynamicItem` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `goal_health_backpack` | F/F | Field's code |
+| Ch. 4 | `items.qc` | `DropBackpack` | F/F | Field's code |
+| Ch. 5 | `botai.qc` | `EvalPath` | F/F | Field's code |
+| Ch. 5 | `botai.qc` | `frogbot_marker_touch` | F/F | Field's code |
+| Ch. 5 | `botai.qc` | `ExplodeAlert` | E/E | Field's code |
+| Ch. 5 | `botai.qc` | `GrenadeAlert2` | E/E | Field's code |
+| Ch. 5 | `botai.qc` | `GrenadeAlert1` | E/E | Field's code |
+| Ch. 5 | `botai.qc` | `RocketAlert` | E/E | Field's code |
+| Ch. 5 | `botutil.qc` | `BestArrowForDirection` | F/F | Field's code |
+| Ch. 5 | `buttons.qc` | `button_fire` | F/F | id's code as modified by Field |
+| Ch. 5 | `buttons.qc` | `button_killed` | F/F | id's code as modified by Field |
+| Ch. 5 | `doors.qc` | `door_go_down` | F/F | id's code as modified by Field |
+| Ch. 5 | `doors.qc` | `door_go_up` | F/F | id's code as modified by Field |
+| Ch. 5 | `doors.qc` | `door_use` | F/F | id's code as modified by Field |
+| Ch. 5 | `doors.qc` | `door_killed` | F/F | id's code as modified by Field |
+| Ch. 5 | `doors.qc` | `fd_secret_use` | F/F | id's code as modified by Field |
+| Ch. 5 | `marker.qc` | `check_marker` | E/E | Field's code |
+| Ch. 5 | `marker.qc` | `marker_touch` | E/E | Field's code |
+| Ch. 5 | `marker.qc` | `LocateMarker` | F/F | Field's code |
+| Ch. 5 | `misc.qc` | `LaunchLaser` | F/F | id's code as modified by Field |
+| Ch. 5 | `misc.qc` | `spikeshooter_use` | F/F | id's code as modified by Field |
+| Ch. 5 | `subs.qc` | `SUB_CalcMove` | F/F | id's code as modified by Field |
+| Ch. 5 | `subs.qc` | `SUB_UseTargets` | F/F | id's code as modified by Field |
+| Ch. 5 | `triggers.qc` | `multi_trigger` | F/F | id's code as modified by Field |
+| Ch. 5 | `triggers.qc` | `multi_killed` | F/F | id's code as modified by Field |
+| Ch. 5 | `triggers.qc` | `multi_use` | F/F | id's code |
+| Ch. 5 | `triggers.qc` | `spawn_tfog` | F/F | id's code as modified by Field |
+| Ch. 5 | `triggers.qc` | `spawn_tdeath` | F/F | id's code as modified by Field |
+| Ch. 6 | `botai.qc` | `EvalLook` | F/F | Field's code |
+| Ch. 6 | `botai.qc` | `BestLook` | F/F | Field's code |
+| Ch. 6 | `botai.qc` | `SetFireButton` | F/F | Field's code |
+| Ch. 6 | `botai.qc` | `RocketSafe` | F/F | Field's code |
+| Ch. 6 | `botai.qc` | `DesiredWeapon` | F/F | Field's code |
+| Ch. 6 | `botai.qc` | `CheckNewWeapon` | F/F | Field's code |
+| Ch. 6 | `botai.qc` | `SelectWeapon` | F/F | Field's code |
+| Ch. 6 | `combat.qc` | `CanDamage` | F/F | id's code as modified by Field |
+| Ch. 6 | `combat.qc` | `TeamArmorDam` | F/F | Field's code |
+| Ch. 6 | `combat.qc` | `T_Damage` | F/F | Field's code |
+| Ch. 6 | `combat.qc` | `T_RadiusDamage` | F/F | Field's code |
+| Ch. 6 | `mathutil.qc` | `FixedAngle` | F/- | Field's code |
+| Ch. 6 | `player.qc` | `muzzleflash` | -/F | id's code |
+| Ch. 6 | `player.qc` | `player_shot1` | F/F | id's code |
+| Ch. 6 | `player.qc` | `player_axe1` | F/F | id's code |
+| Ch. 6 | `player.qc` | `player_axeb1` | F/F | id's code |
+| Ch. 6 | `player.qc` | `player_axec1` | F/F | id's code |
+| Ch. 6 | `player.qc` | `player_axed1` | F/F | id's code |
+| Ch. 6 | `player.qc` | `player_nail1` | F/F | id's code as modified by Field |
+| Ch. 6 | `player.qc` | `player_light1` | F/F | id's code as modified by Field |
+| Ch. 6 | `player.qc` | `player_rocket1` | F/F | id's code |
+| Ch. 6 | `player.qc` | `PlayerPain` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `crandom` | F/F | id's code |
+| Ch. 6 | `weapons.qc` | `SpawnBlood` | F/- | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `FireBullets` | F/F | Field's code |
+| Ch. 6 | `weapons.qc` | `W_FireShotgun` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `LightningHit` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `LightningDamage` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `W_FireLightning` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `launch_spike` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `W_FireSpikes` | F/F | Field's code |
+| Ch. 6 | `weapons.qc` | `W_SetCurrentAmmo` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `W_BestWeapon` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `W_Attack` | F/F | Field's code |
+| Ch. 6 | `weapons.qc` | `W_ChangeWeapon` | F/F | Field's code |
+| Ch. 6 | `weapons.qc` | `CycleWeaponCommand` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `CycleWeaponReverseCommand` | F/F | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `SuperDamageSound` | F/F | id's code as modified by Field |
+| Ch. 7 | `botphys.qc` | `obstruction` | F/F | Field's code |
+| Ch. 7 | `botphys.qc` | `VelocityForArrow` | F/F | Field's code |
+| Ch. 7 | `botphys.qc` | `DoubleFriction` | F/- | Field's code |
+| Ch. 7 | `botphys.qc` | `DoFriction` | F/F | Field's code |
+| Ch. 7 | `botphys.qc` | `thud_touch` | E/E | Field's code |
+| Ch. 7 | `botphys.qc` | `FrogbotPostPhysics` | F/F | Field's code |
+| Ch. 7 | `client.qc` | `PlayerPreThink_apply` | F/F | Field's code |
+| Ch. 7 | `client.qc` | `PlayerPostThink_apply` | F/F | Field's code |
+| Ch. 7 | `lists.qc` | `SetPlayerInfo` | -/F | Field's code |
+| Ch. 7 | `player.qc` | `player_run_` | F/F | id's code as modified by Field |
+| Ch. 7 | `player.qc` | `player_run` | F/F | Field's code |
+| Ch. 8 | `botthink.qc` | `NewVelocityForArrow` | F/F | Field's code |
+| Ch. 8 | `botthink.qc` | `AvoidHazards` | F/F | Field's code |
+| Ch. 8 | `botthink.qc` | `AvoidEdge` | F/F | Field's code |
+| Ch. 8 | `botthink.qc` | `RunAlongEdge` | F/F | Field's code |
+| Ch. 8 | `botutil.qc` | `FallSpot` | F/F | Field's code |
+| Ch. 8 | `botutil.qc` | `TestTopBlock` | F/F | Field's code |
+| Ch. 8 | `botutil.qc` | `TestBottomBlock` | F/F | Field's code |
+| Ch. 8 | `botutil.qc` | `CanJumpOver` | F/F | Field's code |
+| Appendix C only | `client.qc` | `NextLevel` | F/F | Field's code |
+| Appendix C only | `client.qc` | `ClientObituary` | F/F | id's code as modified by Field |
+| Appendix C only | `defs.qc` | `stuffcmd` | F/F | Field's code |
+| Appendix C only | `defs.qc` | `sprint` | F/F | Field's code |
+| Appendix C only | `defs.qc` | `bprint` | F/F | Field's code |
+| Appendix C only | `lists.qc` | `UpdateFrags` | F/F | Field's code |
+| Appendix C only | `names.qc` | `print_block` | F/F | Field's code |
+| Appendix C only | `names.qc` | `WriteName_apply` | F/F | Field's code |
+| Appendix C only | `names.qc` | `WriteName` | F/F | Field's code |
+| Appendix C only | `names.qc` | `sprint_netname` | F/F | Field's code |
+| Appendix C only | `names.qc` | `bprint_netname` | F/F | Field's code |
+| cut (one sentence) | `items.qc` | `goal_rune` | F/F | Field's code |
+| cut (one sentence) | `items.qc` | `Do_DropRune` | F/F | third-party code |
+| cut (one sentence) | `items.qc` | `DropRune` | F/F | third-party code |
+| cut (one sentence) | `player.qc` | `player_chain1` | F/F | third-party code |
+| cut (one sentence) | `weapons.qc` | `SetWeapon` | F/F | third-party code |
+| cut (one sentence) | `weapons.qc` | `RegenerationSound` | F/F | third-party code |
+| cut (one sentence) | `weapons.qc` | `HasteSound` | F/F | third-party code |
+
+## 5. Chapter sequence
+
+| # | File | Weight | Title | Question |
+|---|---|---:|---|---|
+| 1 | `01-one-server-frame.md` | 10 | One server frame for one bot | *What does the server run for a Frogbot on one frame, and in what order?* |
+| 2 | `02-the-waypoint-graph.md` | 20 | The waypoint graph and its route times | *What does the bot know about a map before its first move, and which of that knowledge is typed in by hand?* |
+| 3 | `03-noticing-an-enemy.md` | 30 | Noticing and choosing an enemy | *How does a Frogbot notice another player, and how does it pick whom to fight?* |
+| 4 | `04-choosing-a-goal.md` | 40 | Choosing what to go for | *How does the bot decide which item or player to go for next?* |
+| 5 | `05-following-a-route.md` | 50 | Following a route through the waypoints | *Once it has a goal, how does the bot choose its next waypoint and the direction key to press?* |
+| 6 | `06-looking-and-firing.md` | 60 | Looking, aiming and firing | *Where does the bot look, which weapon does it hold, and when does it press fire?* |
+| 7 | `07-moving-like-a-player.md` | 70 | Moving like a player | *How does Field's QuakeC turn a chosen direction key and jump button into the motion the engine would give a player?* |
+| 8 | `08-avoiding-hazards.md` | 80 | Avoiding ledges, gaps and lava | *How does the bot avoid falling, and when does it decide to jump?* |
+| 9 | `09-logic-data-and-constants.md` | 90 | Logic, data and constants across the whole bot | *How much of the Frogbot's skill is general logic rather than map data, tuned numbers and the skill setting, and how much of its code is Field's own?* |
+
+The detailed focus of each chapter (owned functions, decisive branches, excerpts, diagrams, 0.13 contrast, evidence, example and the payoff for both reading paths) is in `brief.json` `chapters` and in each generated prompt.
+
+## 6. Cut by the stopping rule
+
+At most one sentence each, in the chapter named:
+
+- KasCam (`kascam.qc`), the grappling hook (`hook.qc`, `player_chain1`), observer modes (`observ.qc`) and the CTF code (`teamplay.qc`, the rune functions `Do_DropRune`, `DropRune`, `SetWeapon`, `RegenerationSound`, `HasteSound`): Ch. 1, identifying sentence.
+- Rune mode, including Field's `goal_rune`: Ch. 4.
+- The `MANUAL` waypoint editor (`FrogbotManual`, `SaveMarkers` and the rest of `marker.qc` lines 1426–2786 under `MANUAL`): Appendix B, one sentence on what writes the format.
+- Match mode (`match.qc`), impulse commands and console aliases (`ImpulseCommands`, `SetImpulses1/2`), parameter housekeeping (`CheckParameters`, `InitParameters`, `SetGame`), saved bots and `.bot` profiles (`LoadFrogbot`, `SaveFrogbot`, `SpawnBot`, `localsave`), bot removal: Ch. 1.
+- Scoreboard and messages (`names.qc`, `SetColorName`, `UpdateFrags`, `ClientObituary`, `NextLevel`, builtin wrappers `sprint`, `bprint`, `stuffcmd`): Appendix C rows only, plus one sentence in Ch. 1.
+- The `frogbot` command that hands a human to `FrameAI` (`BecomeBot`, `ToggleFrogbot`, NetQuake only): Ch. 1.
+- QuakeWorld proxy messages (`SetPlayerInfo`) and NetQuake display shadows (`.aiment`) and cameras: Ch. 7.
+- `plats.qc` (no frame-path function), body-queue assignment, intermission and level change: not mentioned unless a chapter's reading needs them.
+- The frogfix1 bug fix (L12) and other third-party packages (L14): out of scope; Appendix A already names what it needs.
+
+## 7. 0.13 contrasts planned
+
+| Chapter | What changed in 0.13 (code_inventory.md §7–8) |
+|---|---|
+| 1 | `StartFrame` staged init; `FrameAI` split into `FrogbotPrePhysics1/2`, `ThinkTime`; `SetAttribs` skill 0–20 with `smartness = 10` |
+| 2 | `LoadMap` replaces `LoadMarkers`; teleport 0 s; water speed; `Calc_G_time_3_path`–`Calc_G_time_14`; `route_lookup.qc` |
+| 3 | `BestEnemy` 40% similar in `botenemy.qc`; `NonTeleport` removed |
+| 4 | `UpdateGoal`, `EvalGoal` in `botgoals.qc`; `UpdateWeapons` in `botweap.qc` |
+| 5 | `EvalPath`, `frogbot_marker_touch` in `botpath.qc` |
+| 6 | `BestLook` removed; `SetFireButton` 45% similar |
+| 7 | Air turning capped at 270°/s; optional double physics in QW; plus the KTX paragraph (engine physics) |
+| 8 | `AvoidHazards` doubled in `bothazd.qc`; `RunAlongEdge`, `FallSpot` removed |
+| 9 | What KTX keeps (waypoints) and drops (movement emulation) |
+
+## 8. Open
+
+- `thud_touch` and the `FL_THUD`/`FL_ONGROUND` handshake with the engine's `MOVETYPE_STEP` move are untraced; Chapter 7 owns them.
+- The F labels over-include (for example door and trap functions reached through damage). Chapters 5 and 6 confirm which id movers and traps a bot reaches on dm4, dm6 and ztndm3 before naming them.
+- Whether item spawn functions are the markers for goals (Chapter 2) is to be confirmed by the core reading.
+- The server-option rule (decision 5) is new; if the ledger shows option-gated branches are numerous, Chapter 9 reports both partitions.

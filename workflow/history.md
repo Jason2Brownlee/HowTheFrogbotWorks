@@ -290,3 +290,103 @@ Checked where the Frogbot is used today ([research/search.md](research/search.md
 - Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
 - The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
 
+## 8. [Map the code onto chapters](prompts/03_framework/map.md)
+
+Mapped the code onto nine chapters ([research/chapter_map.md](research/chapter_map.md)), ordered by dependency within one server frame: 1 one frame and the bot's life cycle (StartFrame, FrameAI as driver, AddBot, SetAttribs, PutClientInServer), 2 the waypoint graph and route times (LoadMarkers, map files, TravelTime, Calc_G_time_*), 3 noticing an enemy (BestEnemy, visibility, the sound wrapper), 4 choosing a goal (UpdateGoal, EvalGoal, the goal_* desire functions in id's items.qc), 5 following a route (frogbot_marker_touch, EvalPath, BestArrowForDirection, link-description bits, explosion alerts), 6 looking and firing (BestLook, SetFireButton, DesiredWeapon, the emulated mouse), 7 moving like a player (VelocityForArrow, friction, FrogbotPostPhysics, the untraced FL_THUD handshake), 8 avoiding hazards (AvoidHazards, CanJumpOver), and 9 a short partition chapter that sums a new classification ledger ([research/classification.md](research/classification.md)) and the lineage headline. Every frame-path function (211 names) plus 73 load, connect and callback functions has exactly one home (284 rows, generated from code_inventory.json); FrameAI and PlayerPostThink_apply keep one home while their behavior blocks are classified in the matching chapter. Each chapter's focus names its question, owned functions, decisive branches to classify, excerpts, diagrams, 0.13 contrast paragraph, evidence IDs, example slice and payoff for both reading paths; the brief mirrors it and the queue expands into one prompt per chapter for each pass. Appendices fixed: A release history (exists), B waypoint file format (new task before the chapter cores), C file and function index carrying the lineage table (new task after integration). Server-option branches (look and lava cheats, deathmatch mode, teamplay) sit outside the five classes; runes are cut. Also folded in Jason's 18 December rename to HowTheFrogbotWorks, which an earlier update recorded but never reached the project ZIP: project.md identity table, brief A8 and project, setup.md and book.json repository. Recorded Jason's 18 December licence stance as A11 in project.md and the brief. No manuscript file changed.
+
+**Decisions**
+
+- Nine chapters: 01-one-server-frame, 02-the-waypoint-graph, 03-noticing-an-enemy, 04-choosing-a-goal, 05-following-a-route, 06-looking-and-firing, 07-moving-like-a-player, 08-avoiding-hazards, 09-logic-data-and-constants (weights 10-90).
+- Choice before motion: chapters explain the think stage before the movement pass, although FrameAI runs friction, VelocityForArrow and AvoidHazards first on the previous think's arrow; Chapter 1 shows the true order.
+- Movement (Chapter 7) precedes hazards (Chapter 8) because AvoidHazards predicts from the velocity VelocityForArrow sets and calls NewVelocityForArrow.
+- The whole-bot partition and the lineage headline get their own short Chapter 9, which owns no function and sums the chapters' ledger rows.
+- One home per function (research/chapter_map.md §4); FrameAI (Ch. 1) and PlayerPostThink_apply (Ch. 7) have behavior blocks classified elsewhere (§3).
+- Server options (look cheat, lava cheat, deathmatch mode, teamplay, optional item modes) are recorded as 'server option' and counted outside the five classes; partition at default settings. Reversible.
+- Rune mode, including Field's goal_rune, is cut to one sentence as an optional mode built on CTF runes. Reversible by scope change.
+- id's weapons, damage, death and movers are labeled with lineage and a contract sentence in the chapter where the bot reaches them, not walked.
+- Appendix B Waypoint file format (920) is scheduled after the running example and before the chapter cores; Appendix C File and function index (930) after integration; the full lineage table lives in C.
+- Refined future prompts: example now asks for a scenario reaching every chapter (dm6 the strongest candidate), integrate checks homes against chapter_map.md and ends at the emulated movement, transfer goes into Chapter 9's practical section or a proposed Chapter 10.
+- Folded the HowTheFrogbotWorks rename into project.md, brief.json (project, A8), setup.md and book.json repository; the rename chat's repository check (18 Dec) is recorded, not repeated.
+- Recorded A11, the licence stance Jason decided on 18 Dec 2026 (his message, relayed by the coordinator): cover all code assuming a public licence and state it up front; scope kept as the inventory task set it (third-party code outside the grant and the walkthrough).
+
+**Checks**
+
+- Extracted the ZIP to a fresh directory; workflow/next.md names map; ran make begin (clock-skew warning from make only).
+- Read project.md, instructions.md, operator.md, style.md, brief.json, status.md, boundary.md, lineage.md in full and code_inventory.md §1, §5-§8.
+- Generated the function-home table from code_inventory.json with an assertion that every function labeled F in either build has exactly one home and every named function exists (284 rows, none missing).
+- Spot-read the stored 0.12c source for facts placed in prompts: StartFrame, FrameAI think interval (line 1808), dodging (1970-1982), obstacle blocks (1673, 1780), UpdateGoal refresh (305), ExplodeAlert and its reader in EvalPath (848), SetAttribs formulas, TravelTime, PlayerPostThink_apply turning lines 1355-1366, defs.qc path-state bits, thud_touch FL_THUD lines.
+- Compared the unapplied rename update (frogbot/rename/update.zip, extra_0005) with this ZIP: hugo.toml, README and home already used HowTheFrogbotWorks; workflow identity fields did not. Applied only the identity fields, not its stale history, log, status or brief.
+- Did not check whether github.com/Jason2Brownlee/HowTheFrogbotWorks is live (outside this session's repository scope) or render the Hugo site.
+- No manuscript file changed, so no reader edits.
+- Replayed the handoff from a clean extraction with the staged source changes so the receipt is single and update.zip includes A11.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: thud_touch and the FL_THUD/FL_ONGROUND handshake with MOVETYPE_STEP remain untraced; Chapter 7 owns them.
+- Map: F labels over-include; Chapters 5 and 6 confirm which id movers and traps a bot reaches on the three maps before naming them.
+- Map: the server-option rule is new; if option-gated branches are numerous Chapter 9 reports a second partition.
+- Map: whether item spawn functions serve as goal markers is to be confirmed by the Chapter 2 core.
+
+## 9. [Fix a running example and the diagram vocabulary](prompts/03_framework/example.md)
+
+Fixed the running example as the dm6 duel and the book's diagram vocabulary. [research/example.md](research/example.md) traces one skill-100 Frogbot against one human on dm6 (QuakeWorld build, deathmatch 1, default settings) through the stored 0.12c code by function and line: load (map_dm6, TravelTime, Calc_G_time_2_apply), AddBot to the first aware think, BestEnemy, the launcher goal and the change to goal_client, the route m121 -> m57 -> m122 -> m120 -> m58 (JUMP_LEDGE with DIFFICULT, WAIT_GROUND and LOOKAHEAD, then HIGH_ENOUGH, rejecting the shut door's DM6_DOOR link), the jump in AvoidHazards and PlayerPreThink_apply with the FL_THUD landing, hearing the opponent's shot through the sound wrapper, and the rocket from SetMouse, DesiredWeapon, RocketSafe and SetFireButton. It records nine assumptions, nine variants (NetQuake, the dm6 door task, seeing, explosion alerts, deathmatch 4, cheats, other skills, death, a real edge), each chapter's slice and the names to reuse. Findings: on dm6 m1-m51 are the map's own entities in spawn order and m52-m124 the placed markers (C26); 88 of dm6's 168 descriptions carry only bits 1, 2 or 8, which 0.12c never names or reads, and SHORT_HAZARD has no reader (C27); the JUMP_LEDGE jump fires only within 45.5625 units of rise from rest (C28). The style guide's visual roles were refined once into three figure kinds (code figures, map views, state diagrams) with exact strokes and fills; no third-party role, because no planned figure needs one. The legend static/figures/legend_diagram_vocabulary.svg (generator workflow/tools/legend_svg.py) was rendered and inspected in color, grayscale and at print width. The introduction gains one paragraph presenting the example.
+
+**Decisions**
+
+- Running example: dm6 over dm4 and ztndm3, because only dm6 reaches the door special case and the NO_LOOK, HIGH_ENOUGH and DM6_DOOR bits on one short route; recorded in example.md section 1.
+- Scenario at skill 100 (the readme's default), deathmatch 1, QuakeWorld build, one human opponent; launcher pickup kept offstage because m1-m51 cannot be identified without the BSP.
+- Diagram vocabulary fixed: lineage colors only in code figures; map views and state diagrams use ink, orange and gray; no third-party role until a figure needs one, added to the style guide and legend first.
+- The legend figure is placed by the Chapter 1 core task as its first figure (core_01 task text extended).
+- appendix_waypoints task text now carries the marker-numbering and inert-bit findings (C26, C27) and must reproduce example.md section 1 counts.
+
+**Checks**
+
+- Read the stored 0.12c source for every function in the trace (botai.qc, botthink.qc, botutil.qc, botphys.qc, marker.qc, map_dm6.qc, client.qc, items.qc, weapons.qc, botimp.qc, world.qc, lists.qc) and corrected line references against it.
+- Recounted markers, links, descriptions by bit, zones and goals for dm4, dm6 and ztndm3 with a script; D totals match boundary.md (168, 26, 10).
+- Searched every .qc file for readers of each description constant; compared 0.13 defs.qc description names.
+- Computed travel times for the route and the JUMP_LEDGE, RocketSafe and aim-tolerance values from the code's constants.
+- Rendered the legend SVG with cairosvg (Liberation Sans) at 1440 px, in grayscale and at 446 px (about 118 mm) and inspected label fit, clipping, arrows and contrast.
+- Not run: Quake, the bots or a demo; no dm6.bsp was available.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: thud_touch and the FL_THUD/FL_ONGROUND handshake with MOVETYPE_STEP remain untraced; Chapter 7 owns them.
+- Map: F labels over-include; Chapters 5 and 6 confirm which id movers and traps a bot reaches on the three maps before naming them.
+- Map: the server-option rule is new; if option-gated branches are numerous Chapter 9 reports a second partition.
+- Map: whether item spawn functions serve as goal markers is to be confirmed by the Chapter 2 core.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the claim that a marker's point equals its origin (absmin + view_ofs) rests on the engine's one-unit box widening read from memory; Chapter 2 confirms it.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The legend figure is not yet in the manuscript; core_01 places it.
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+

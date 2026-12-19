@@ -11,7 +11,7 @@
 Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/project.md, workflow/instructions.md, workflow/operator.md, workflow/style.md, workflow/research/brief.json and workflow/status.md. Confirm that workflow/next.md names integrate. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
 
 Work just this task — Reconcile the whole walkthrough.
-Read all current pages and research records. Check that the chapters together follow one complete path from the engine entry points to issued commands without gaps or duplicate treatments. Reconcile names, fields, constants, lineage labels, cross-references and diagrams. Give each function one canonical home and record any moved, narrowed or dropped material in workflow/research/argument.md.
+Read all current pages and research records. Check that the chapters together follow one complete path from the engine entry points to the emulated movement without gaps or duplicate treatments. Reconcile names, fields, constants, lineage labels, cross-references and diagrams. Check every function against its home in workflow/research/chapter_map.md §4, give each function one canonical home and record any moved, narrowed or dropped material in workflow/research/argument.md.
 
 Finish when the chapter sequence explains the bot end to end without depending on the research notes.
 

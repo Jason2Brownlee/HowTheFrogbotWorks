@@ -223,5 +223,32 @@
   "limit": "Repositories as of Dec 2026; says nothing about how many players use or prefer the bots.",
   "home": "content/docs/appendix-a-release-history.md#table-a-2",
   "status": "supported"
+ },
+ {
+  "id": "C26",
+  "claim": "On dm6 the markers m1-m51 are the map's own entities (items, spawn points, doors, triggers) queued by AddToQue in spawn order, and m52-m124 are the 73 placed N() markers in file order.",
+  "kind": "code reading",
+  "basis": "L02, marker.qc AddToQue, AddToQue_apply, LSQ, N, LoadMarkers; items.qc StartItem; client.qc info_player_deathmatch; world.qc worldspawn schedules InitFrogbots; map_dm6.qc: all goal indices and view_ofs_z overrides fall on m1-m51 and the 73 N() calls fill m52-m124.",
+  "limit": "Not checked against dm6.bsp; which entity each of m1-m51 is remains unknown.",
+  "home": "workflow/research/example.md#3-findings-made-while-tracing",
+  "status": "supported"
+ },
+ {
+  "id": "C27",
+  "claim": "88 of dm6's 168 link descriptions carry only bits 1, 2 or 8, which 0.12c neither names, nor lets its editor set, nor reads; SHORT_HAZARD (512) is defined and settable but has no runtime reader.",
+  "kind": "code reading",
+  "basis": "L02, defs.qc description constants; marker.qc editor cycle (1470-1484, 2561-2606); grep of all .qc files for each constant; counts over map_dm4.qc, map_dm6.qc, map_ztndm3.qc in example.md section 1.",
+  "limit": "Origin of the unnamed bits not established; 0.13 keeps only DM6_DOOR and JUMP_LEDGE from the files (SAVED_DESCRIPTION 1280).",
+  "home": "workflow/research/example.md#3-findings-made-while-tracing",
+  "status": "supported"
+ },
+ {
+  "id": "C28",
+  "claim": "A JUMP_LEDGE link makes AvoidHazards press jump only when the bot is on the ground and its linked marker is more than 18 units above it and within (velocity_z + 270)^2 x 0.000625 units, 45.5625 units from rest, the apex of a standing jump at sv_gravity 800.",
+  "kind": "derivation",
+  "basis": "L02, botthink.qc AvoidHazards lines 40-56; defs.qc JUMPSPEED 270; 0.000625 = 0.5 / 800 per Field's comment.",
+  "limit": "Assumes sv_gravity 800, which the constant hard-codes.",
+  "home": "workflow/research/example.md#beat-6-the-jump-chapters-7-and-8",
+  "status": "supported"
  }
 ]

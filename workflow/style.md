@@ -193,16 +193,30 @@ Use a single restrained draft notice on the home and README while developing. Us
 
 **Where a behavior comes from.** Use one fixed vocabulary for the classification test in [research/boundary.md](research/boundary.md): *map data* (waypoint fields or a named map), *tuned constant* (a literal with no recoverable derivation), *derived constant* (a literal tied to engine rules), *skill setting* (a field set from the bot's skill in `SetAttribs`) and *general logic* (computed from game state). For lineage write *Field's code*, *id's code*, *id's code as modified by Field* and *third-party code*. Call the bot's per-frame inputs its *inputs* or *controls*, not network commands: a Frogbot sets fields, and its own QuakeC emulates the movement.
 
-**Running example.** To be fixed by the running-example task and recorded in `workflow/research/example.md`. It should be one map and one short scenario traced through the code.
+**Running example.** *The dm6 duel*, fixed on 19 December 2026 and traced in [research/example.md](research/example.md): on dm6, in the QuakeWorld build at default settings and `deathmatch 1`, one Frogbot at skill 100 (*the bot*) plays one human (*the opponent*). The bot spawns, picks the opponent as its enemy, goes for the rocket launcher, then changes its goal to the opponent, takes the route m121 → m57 → m122 → m120 → m58 (a `JUMP_LEDGE` link, then a `HIGH_ENOUGH` link, rejecting the closed door's `DM6_DOOR` link at m121), hears the opponent's shot, and fires one rocket. Each chapter uses its slice in example.md §5 and the names in §7. A chapter that needs another case uses a numbered variant from §6 and says it is a variant. Never present the example as a recorded game: it is a hand trace under stated assumptions, and the marker identities m1–m51 are unknown until a dm6 entity list is read.
 
-**Visual roles.** These extend the general color table above and must stay fixed across every figure.
+**Visual roles.** Fixed on 19 December 2026 by the running-example task and drawn in the legend figure `static/figures/legend_diagram_vocabulary.svg` (generator `workflow/tools/legend_svg.py`). They override the general color table above wherever the two differ, and no figure adds a role, color or line style without first changing this table and the legend together.
 
-| Role | Color | Shape or line |
-|---|---|---|
-| Field's new code | `#087F83` | Rounded rectangle for a function or process |
-| id Software code reused or modified | `#52677A` | Rounded rectangle, dashed outline when modified |
-| Engine boundary (builtins, engine callbacks) | `#182532` | Plain rectangle with a heavy top rule |
-| Data or state (fields, waypoint records, globals) | `#B75A1B` | Square-cornered rectangle |
-| Not used, removed or 0.13 only | `#9CA8B3` | Gray with explicit label |
+There are three kinds of figure. Lineage colors appear only in code figures.
 
-Use a diamond for a decision and solid arrows for calls or control flow. Use dashed arrows for data reads and writes. Draw call graphs left to right and state diagrams with states as rounded rectangles and labeled transitions. Abstract rather than wrap. A flow diagram should usually show no more than about eight nodes. Split a larger one into an overview and a detail figure. The running-example task may refine these roles once, with a legend figure.
+*Code figures* (call graphs, flows, timelines):
+
+| Role | Shape | Stroke | Fill |
+|---|---|---|---|
+| Field's code (new or replacing id's) | Rounded rectangle, corner radius 10 | `#087F83`, 2.5 | `#E0F0F0` |
+| id's code, unchanged | Rounded rectangle, corner radius 10 | `#52677A`, 2.5 | white |
+| id's code as modified by Field | Rounded rectangle, corner radius 10 | `#52677A`, 2.5, dashed 7 5 | white |
+| Engine boundary (a builtin such as `traceline`, or an engine step such as the `MOVETYPE_STEP` move or a think dispatch) | Square rectangle with a 6-unit top rule | `#182532`, 1 | `#E4E9ED` |
+| Data or state (field, global, waypoint record) | Square rectangle | `#B75A1B`, 2.5 | `#F8EAE0` |
+| Decision | Diamond, test in words inside, exits labeled *yes* and *no* | `#182532`, 2 | white |
+| Not used, removed, or 0.13 only | Rounded rectangle with a text label such as "0.13 only" | `#9CA8B3`, 2, dotted 3 4 | white, text `#5F6B76` |
+| Call or control flow | Arrow, caller to callee | `#182532`, 2, solid | filled triangular head |
+| Data read or write | Arrow, toward the reader of the value | `#B75A1B`, 2, dashed 8 5 | filled triangular head in `#B75A1B` |
+
+A box takes the lineage label of its function from research/lineage.json (mapping in research/lineage.md §10). A function that only contains lines Field marks as CTF or KasCam code keeps its own label; say so in the caption if it matters. No planned figure draws a wholly third-party function, so there is no third-party role; a task that needs one adds it here and to the legend first. Name functions with parentheses (`FrameAI()`), fields with a leading dot (`.arrow`) and markers by number (`m121`). Draw call graphs and timelines left to right.
+
+*Map views* (waypoint graphs): a marker is a filled `#B75A1B` dot of radius 7 labeled with its m number; an ordinary link is a 1.5-unit `#182532` arrow; the link the bot chose is a 4-unit `#182532` arrow; a link refused this time is a 2-unit `#9CA8B3` dashed line with a cross; a description bit is its `defs.qc` name in bold `#B75A1B` capitals beside its link; a zone is a `#E4E9ED` ground with its label. Positions follow the waypoint coordinates (x to the right, y up the page) unless the caption says the layout is schematic; distance on the page has no other meaning.
+
+*State diagrams*: a state is a white rounded rectangle with a 2-unit `#182532` outline; a transition is a solid `#182532` arrow labeled with its event or function.
+
+Use 16-unit Arial, Helvetica, sans-serif labels (15 for secondary text, never below 14). A flow diagram should usually show no more than about eight nodes. Abstract rather than wrap; split a larger one into an overview and a detail figure. Check every figure in color, in grayscale and at 118 mm wide: lineage must stay legible from fill and dash alone.

@@ -1,4 +1,4 @@
-# Set up HowFrogbotWorks
+# Set up HowTheFrogbotWorks
 
 Use the **first project.zip returned by the scoping chat**. The book already includes hugo.toml, content, layouts, figures and the workflow. The following commands assume macOS, Git, Make, Python 3.11+ and Hugo 0.158+.
 
@@ -7,8 +7,8 @@ Use the **first project.zip returned by the scoping chat**. The book already inc
 Start in the directory where you keep your projects. If you have already extracted the ZIP, change into the directory containing the Makefile and skip this block.
 
 ```sh
-mkdir HowFrogbotWorks &&
-  cd HowFrogbotWorks &&
+mkdir HowTheFrogbotWorks &&
+  cd HowTheFrogbotWorks &&
   unzip -q "$HOME/Downloads/project.zip"
 ```
 
@@ -26,7 +26,7 @@ git diff --cached --stat
 Check the staged list. The generated build directory stays out of Git. The site test checks math, headings and contents using a temporary example. The site build renders your actual book.
 
 ```sh
-git commit -m "Start HowFrogbotWorks"
+git commit -m "Start HowTheFrogbotWorks"
 make serve
 ```
 
@@ -37,7 +37,7 @@ Open <http://localhost:8888/>. Check the contents and follow a chapter link. Pre
 Create an empty repository first. Confirm the owner and repository name below before publishing. Skip this block if you want to keep the book local.
 
 ```sh
-git remote add origin https://github.com/Jason2Brownlee/HowFrogbotWorks.git
+git remote add origin https://github.com/Jason2Brownlee/HowTheFrogbotWorks.git
 git remote -v
 git push -u origin main
 ```
