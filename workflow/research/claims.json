@@ -1,344 +1,434 @@
 [
- {
-  "id": "C01",
-  "claim": "Field's Frogbot Physics 0.00 (readme dated 7 Jan 1998) rebuilt player walking movement in QuakeC so that a bot is driven by arrow keys and jump and fire buttons like a player.",
-  "kind": "cited result",
-  "basis": "L04, frogphys00.txt: Title block (Version Beta 0.0, Date 7 Jan 1998), Description of the Modification ('a subset of the Frogbot mod I am currently developing'; 'controlled by arrow keys and jump and fire buttons just like a player uses'), Author Information ('This is my first publicly distributed quakeC patch.'). Re-read from QuakeBotArchive commit 8113130 by the history task.",
-  "limit": "The readme calls it his first publicly distributed QuakeC patch; it shipped QuakeC source and no AI.",
-  "home": "content/docs/appendix-a-release-history.md (Table A.1, §A.2, §A.3); content/docs/00-introduction.md",
-  "status": "supported"
- },
- {
-  "id": "C02",
-  "claim": "Version 0.12 (October 1998) was the first Frogbot release to include QuakeC source; 0.12c (23 Oct 1998) is the last 0.12 release known, and Field's 0.13 readme treats v0.12c as the current version.",
-  "kind": "cited result",
-  "basis": "L07 and L02 readme.txt 'What's new in version 0.12' ('Source included.'), dated 19 and 23 Oct 1998; L11: archives 0.00-0.11b contain only compiled code; L10: no later 0.12 archive listed; L03 readme ('This file is for extra stuff not in readme012c.txt of the v0.12c Frogbot', 'equivalent to skill 0 to 200 in v0.12c'); L12 fix for 'Frogbot v0.12c and mods based on it'.",
-  "limit": "'First' is among Frogbot bot releases: the Physics patch (L04) already shipped its own QuakeC. The unsuffixed 0.12 is not located, so its date is unknown; 'last' rests on the archive listing and later references, not on a statement by Field.",
-  "home": "content/docs/00-introduction.md; content/docs/appendix-a-release-history.md",
-  "status": "supported"
- },
- {
-  "id": "C03",
-  "claim": "Field presented 0.13 (April 1999) as a test or technology demonstration and advised against replacing 0.12c with it.",
-  "kind": "cited result",
-  "basis": "L03, readme.txt Title ('Frogbot test version (does not replace older frogbot versions)'), Date 26 April 1999, 'Why release this \"version\"?' ('technology demo'; 'I would not suggest replacing current frogbot versions'). Re-read from QuakeBotArchive commit 8113130 by the history task.",
-  "limit": "none",
-  "home": "content/docs/00-introduction.md; content/docs/appendix-a-release-history.md",
-  "status": "supported"
- },
- {
-  "id": "C04",
-  "claim": "In 2007 Field gave permission for all versions of the Frogbot to be released under the GPL.",
-  "kind": "cited result",
-  "basis": "L06 fetched 18 Dec 2026: Field's quoted grant for all versions; L02, L03 readmes carry only the 1998 notice",
-  "limit": "No GPL version named; covers Field's code, not third-party code (KasCam, Zoid's CTF and hook, Creepcam) or id's QuakeC; no GPL text in any archive",
-  "home": "content/docs/00-introduction.md",
-  "status": "supported"
- },
- {
-  "id": "C05",
-  "claim": "Frogbot remained the preferred training opponent of QuakeWorld players and was included by default in modern QuakeWorld ports.",
-  "kind": "cited result",
-  "basis": "Lead only: L01. Usage task checked L15-L18.",
-  "limit": "Withdrawn by the usage task (19 Dec 2026). No primary source tests preference; shipping is not preference. Inclusion is restated precisely in C23-C25: modern QuakeWorld packages ship a C translation of FBCA, not the Frogbot.",
-  "home": "workflow/research/sources.md",
-  "status": "withdrawn"
- },
- {
-  "id": "C06",
-  "claim": "From 0.03 (22 Mar 1998) Field's readmes present static waypoints as a deliberate sacrifice that let the Frogbot navigate fluently and be programmed in QuakeC at the CPU speeds of the time; the Physics readme (7 Jan 1998) shows other parts of the Frogbot were already in development before its first release.",
-  "kind": "cited result",
-  "basis": "L11, frogbot003.txt and later readmes 'About the mod' ('With the sacrifice of using static waypoints the Frogbot can achieve fluent navigation around a level, and moreover can actually be programmed in QuakeC (this is assuming todays relatively slow cpu speeds).'); L04 frogphys00.txt 'Build time'.",
-  "limit": "Narrowed by the history task. The November 1997 start and the abandoned dynamic waypoints rest on a February 1998 interview that was not reachable (only the Blue's News headline 'Frog Interview', 28 Feb 1998, L13); they are not used in the book.",
-  "home": "content/docs/appendix-a-release-history.md (§A.2, §A.3)",
-  "status": "qualified"
- },
- {
-  "id": "C07",
-  "claim": "0.12c ships waypoint data for exactly three maps, dm4, dm6 and ztndm3; on any other map LoadMarkers sets invalid_map and no Frogbots load.",
-  "kind": "code reading",
-  "basis": "L02, marker.qc LoadMarkers and InvalidMap; preprogs.src lists map_dm6.qc, map_dm4.qc, map_ztndm3.qc",
-  "limit": "Other maps' entries are commented out in LoadMarkers. 0.13 not checked.",
-  "home": "content/docs/00-introduction.md",
-  "status": "supported"
- },
- {
-  "id": "C08",
-  "claim": "A Frogbot is an ordinary entity from a pool that InitFrogbots spawns at map load, put on Field's own client list (Add_client); it takes a scoreboard position but is not an engine client, so the engine runs neither player physics nor PlayerPreThink/PlayerPostThink for it. It has MOVETYPE_STEP, its inputs are fields (.arrow, .button2, .button0_, .v_angle), and FrameAI, botphys.qc and the _apply halves of the player think functions emulate a player.",
-  "kind": "code reading",
-  "basis": "L02, lists.qc InitFrogbots; botimp.qc AddBot; lists.qc Add_client; client.qc PutClientInServer; world.qc StartFrame; botai.qc FrameAI; botphys.qc FrogbotPostPhysics, VelocityForArrow, DoFriction",
-  "limit": "Reworded by the inventory task: the boundary wording 'occupies a client entity' was imprecise. In NetQuake the bot borrows a client-slot entity as a display shadow (.aiment). How FL_ONGROUND handling lets the engine move a MOVETYPE_STEP bot on the ground is not yet traced.",
-  "home": "content/docs/00-introduction.md; content/docs/01-one-server-frame.md#sec-1-2",
-  "status": "supported"
- },
- {
-  "id": "C09",
-  "claim": "One skill number sets about ten per-bot parameters by linear formulas in SetAttribs; values above 100 enable cheat_aim.",
-  "kind": "code reading",
-  "basis": "L02, botimp.qc SetAttribs",
-  "limit": "Effect of each parameter on play not traced yet. Chapter 1 (C34) lists each field, its unit and consumer; above skill 100 .accuracy is not set.",
-  "home": "workflow/research/boundary.md; content/docs/01-one-server-frame.md#sec-1-5",
-  "status": "supported"
- },
- {
-  "id": "C10",
-  "claim": "General AI code special-cases one door on dm6 (dm6_door, DM6_DOOR, and a dm6_door.origin_x > -64 test in EvalPath).",
-  "kind": "code reading",
-  "basis": "L02, botai.qc EvalLook, EvalGoal, EvalPath and frogbot_marker_touch; defs.qc DM6_DOOR",
-  "limit": "Purpose inferred from names; behavior not traced.",
-  "home": "workflow/research/boundary.md",
-  "status": "supported"
- },
- {
-  "id": "C11",
-  "claim": "The 0.12c tree includes third-party code that bots do not use: KasCam (NetQuake build only), Zoid's CTF code and grappling hook, and observer modes.",
-  "kind": "code reading",
-  "basis": "L02, kascam.qc header; teamplay.qc header; readme.txt code credits; Field's // CTF -> and // KasCam -> markers counted in code_inventory.md §6",
-  "limit": "Extent measured by markers: 21 KasCam, 17 hook, 5 observer, 15 CTF functions, 13 more containing marked lines. Rune functions are CTF-derived but bots use them when runes are enabled; goal_rune is Field's.",
-  "home": "workflow/research/boundary.md",
-  "status": "supported"
- },
- {
-  "id": "C12",
-  "claim": "The waypoint files store positions, links, link descriptions, zones and goal indices but no travel times; travel times are computed at load by TravelTime, Calc_G_time_1 and Calc_G_time_2.",
-  "kind": "code reading",
-  "basis": "L02, map_dm4.qc content; marker.qc function list",
-  "limit": "The travel-time computation itself not traced.",
-  "home": "workflow/research/boundary.md",
-  "status": "qualified"
- },
- {
-  "id": "C13",
-  "claim": "Field replaces several builtins with QuakeC wrappers (sound, remove, sprint, bprint, stuffcmd calling renamed *_apply builtins); the sound wrapper is how bots hear players within 1,000 units.",
-  "kind": "code reading",
-  "basis": "L02, defs.qc remove, stuffcmd, sprint, bprint; botai.qc sound, check_sound",
-  "limit": "Builtin renaming in defs.qc not listed in full; lineage task to confirm against id's defs.qc. Lineage task: classed new (Field's code); id declares the same names as builtins.",
-  "home": "workflow/research/code_inventory.md",
-  "status": "supported"
- },
- {
-  "id": "C14",
-  "claim": "The frame-path functions named in A1 differ materially between 0.12c and 0.13: FrameAI, BestLook and LoadMarkers are gone and the other eight changed (33-90% of normalized lines match), including a 0-20 skill scale and a fixed smartness in SetAttribs.",
-  "kind": "code reading",
-  "basis": "L02, L03; diff in code_inventory.md §7",
-  "limit": "Name-based function matching; 0.13 is an unpolished test build.",
-  "home": "workflow/research/code_inventory.md",
-  "status": "supported"
- },
- {
-  "id": "C15",
-  "claim": "The five archives used by the book are byte-identical to the same-named files in Jason's public Quake Bot Archive.",
-  "kind": "measurement",
-  "basis": "SHA-256 of attached files and of raw.githubusercontent.com copies of QuakeBotArchive bin/, 18 Dec 2026",
-  "limit": "Says nothing about where the archive copies came from.",
-  "home": "workflow/research/code_inventory.md",
-  "status": "supported"
- },
- {
-  "id": "C16",
-  "claim": "About three quarters of the code on a bot's frame path is Field's: 74% of tokens in the QUAKE build and 73% in the QUAKEWORLD build, with id's surviving text at 22-23% and CTF-marked lines at 4%; counting id text only in unchanged or modified functions gives Field 78-79%.",
-  "kind": "measurement",
-  "basis": "workflow/tools/lineage.py over workflow/code/0.12c/src against L05 and L09; output workflow/research/lineage.json summary.frame_path",
-  "limit": "Token similarity, not authorship; frame-path labels over-include; CTF split rests on Field's markers.",
-  "home": "workflow/research/lineage.md#6-how-much-of-the-frame-path-is-fields; headline in content/docs/00-introduction.md (How we will read the code)",
-  "status": "supported"
- },
- {
-  "id": "C17",
-  "claim": "Field's NetQuake work started from id's QuakeC 1.06: Frogbot Physics 0.00 ships id's 1.06 player.qc and misc.qc byte for byte, and 0.12c has 1.06's changes over 1.01 (BackpackTouch acount, SelectSpawnPoint pcount, CycleWeaponReverseCommand, func_door_secret th_die, ammo_touch limit).",
-  "kind": "measurement",
-  "basis": "SHA-256 of frogphys00.zip entries (code_inventory.json) against L05; items.qc 1590, client.qc 509-520, weapons.qc 1417, doors.qc 715 against L05 and L08",
-  "limit": "QuakeWorld progs also carry the 1.06 changes.",
-  "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
-  "status": "supported"
- },
- {
-  "id": "C18",
-  "claim": "The id-derived code shared by both builds blends 1.06 and QuakeWorld progs: the QUAKE build compiles QuakeWorld-only code (deathmatch 4 rules in W_FireAxe and W_FireLightning, LightningHit, respawn, QuakeWorld's server.qc), and the QUAKEWORLD build has functions closer to 1.06 (VelocityForDamage, PlayerDie).",
-  "kind": "measurement",
-  "basis": "lineage.json sim_own_base and sim_other_base; weapons.qc 101, 493-497; client.qc 376, 1710; server.qc",
-  "limit": "The QuakeWorld progs version Field used is unidentified; compared with id's 1999 GPL release only.",
-  "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
-  "status": "supported"
- },
- {
-  "id": "C19",
-  "claim": "Every A1 frame-path decision function (FrameAI, UpdateGoal, EvalPath, BestLook, SetFireButton, VelocityForArrow, AvoidHazards, FrogbotPostPhysics) and SetAttribs, LoadMarkers and TravelTime have no id counterpart; StartFrame, PlayerPreThink_apply and PlayerPostThink_apply replace id's functions and keep little of their text.",
-  "kind": "measurement",
-  "basis": "lineage.json rows for botai.qc, botphys.qc, botthink.qc, botimp.qc, marker.qc, world.qc, client.qc",
-  "limit": "none",
-  "home": "workflow/research/lineage.md#8-frame-path-functions",
-  "status": "supported"
- },
- {
-  "id": "C20",
-  "claim": "FBEdit (Frog Bot Editor, Tony Browneller) makes .bot name files for the Frogbot; it is not a waypoint editor.",
-  "kind": "cited result",
-  "basis": "L10, bin/frogbot/fbedit12.txt 'About Frog Bot Editor'; L02 readme 'Frogbot name Editor'",
-  "limit": "Only version 1.2's help file read.",
-  "home": "workflow/research/sources.md",
-  "status": "supported"
- },
- {
-  "id": "C21",
-  "claim": "The surviving primary records give dates, not a development duration: Frogbot Physics 7 Jan 1998, first bot 9 Mar 1998, 0.12c 23 Oct 1998 (about 7.5 months of numbered releases, 9.5 months with the physics patch), 0.13 test 26 Apr 1999 (about 15.5 months).",
-  "kind": "cited result",
-  "basis": "Readme Date lines in L04, L11, L07, L02, L03",
-  "limit": "Start of work is undated; the physics readme implies work before January 1998. Resolves the seed conflict ('about 6 months' versus the essay's 'about one year'): neither is stated in the book.",
-  "home": "content/docs/appendix-a-release-history.md#sec-a-3",
-  "status": "supported"
- },
- {
-  "id": "C22",
-  "claim": "Field's readmes date releases 0.00 to 0.13 and list their changes as in Table A.1; 0.11 is known only from a Blue's News announcement of 14 July 1998, and the frogbot_demo.zip demos are dated 9 Jan 1999 by the 0.13 readme ('1/9/99', which must be month first because the readme is dated April 1999).",
-  "kind": "cited result",
-  "basis": "L04, L11, L07, L02, L03 readmes; L13",
-  "limit": "0.11, 0.12 (unsuffixed) and frogbot_demo.zip not located. Version numbers skipped by the listing (0.01, 0.02, 0.04 ...) may never have been released; unknown.",
-  "home": "content/docs/appendix-a-release-history.md#sec-a-1",
-  "status": "supported"
- },
- {
-  "id": "C23",
-  "claim": "Every documented current use descends from Field's 0.13 test through Frogbot Clan Arena: FBCA 0.83 (June 1999) switched its base from 0.12c to 0.13, ParboiL's FBCA 1.01kt (2007) states it is based on 0.13test, and KTX's bots are a 2016 C conversion of FBCA 1.01kt (meag, commit ca4c716).",
-  "kind": "cited result",
-  "basis": "L19 whatsnew.txt 'Using Frogbot 0.13 Test as base instead of 0.12c'; L20 fbca101kt_eng.txt; L15 headers 'Converted from .qc on 05/02/2016', 21 of 22 copyright blocks identical to L20; 46 KTX names only in 0.13, none only in 0.12c.",
-  "limit": "Lineage by readmes, headers, file identity and names; KTX logic not diffed line by line against FBCA.",
-  "home": "content/docs/appendix-a-release-history.md#sec-a-4",
-  "status": "supported"
- },
- {
-  "id": "C24",
-  "claim": "Today's maintained Frogbot (KTX) does not run Field's QuakeC: it is C, its bots are engine clients moved by the server's player physics through trap_SetBotCMD, and Field's emulated movement has no counterpart; it still needs a hand-made waypoint file per map.",
-  "kind": "cited result",
-  "basis": "L15 src/bot_blocked.c opening comment, src/bot_movement.c, src/bot_botphys.c; bots/maps/*.bot in L16.",
-  "limit": "Read, not run.",
-  "home": "content/docs/appendix-a-release-history.md#sec-a-4",
-  "status": "supported"
- },
- {
-  "id": "C25",
-  "claim": "nQuake ships ezQuake with a compiled KTX and waypoints for 56 maps and tells players how to play against bots; ezQuake hosts KTX bots in its built-in server and FTEQW implements KTX's bot calls; neither engine contains Frogbot logic.",
-  "kind": "cited result",
-  "basis": "L16 ktx.pk3 listing and autoexec.cfg; L17 sv_user.c; L18 pr_q1qvm.c.",
-  "limit": "Repositories as of Dec 2026; says nothing about how many players use or prefer the bots.",
-  "home": "content/docs/appendix-a-release-history.md#table-a-2",
-  "status": "supported"
- },
- {
-  "id": "C26",
-  "claim": "On dm6 the markers m1-m51 are the map's own entities (items, spawn points, doors, triggers) queued by AddToQue in spawn order, and m52-m124 are the 73 placed N() markers in file order.",
-  "kind": "code reading",
-  "basis": "L02, marker.qc AddToQue, AddToQue_apply, LSQ, N, LoadMarkers; items.qc StartItem; client.qc info_player_deathmatch; world.qc worldspawn schedules InitFrogbots; map_dm6.qc: all goal indices and view_ofs_z overrides fall on m1-m51 and the 73 N() calls fill m52-m124.",
-  "limit": "Not checked against dm6.bsp; which entity each of m1-m51 is remains unknown. The same reading gives dm4 m1-m54 entities and m55-m114 waypoints, ztndm3 m1-m51 and m52-m132; on all three maps every goal and .view_ofs_z override falls on the entity range (waypoints.md).",
-  "home": "content/docs/appendix-b-waypoint-format.md#sec-b-2",
-  "status": "supported"
- },
- {
-  "id": "C27",
-  "claim": "88 of dm6's 168 link descriptions carry only bits 1, 2 or 8, which 0.12c neither names, nor lets its editor set, nor tests by value; SHORT_HAZARD (512) is defined and settable but no runtime code tests it. (Not inert: see C29.)",
-  "kind": "code reading",
-  "basis": "L02, defs.qc description constants; marker.qc editor cycle (1470-1484, 2561-2606); grep of all .qc files for each constant; counts over map_dm4.qc, map_dm6.qc, map_ztndm3.qc in example.md section 1. Recounted by workflow/tools/waypoints.py (waypoints.md).",
-  "limit": "Origin of the unnamed bits not established. Any non-zero description still suppresses BestLook (C29). 0.13's editor saves only DM6_DOOR and JUMP_LEDGE (SAVED_DESCRIPTION 1280, used in 0.13 manual.qc when saving).",
-  "home": "content/docs/appendix-b-waypoint-format.md#sec-b-4",
-  "status": "qualified"
- },
- {
-  "id": "C28",
-  "claim": "A JUMP_LEDGE link makes AvoidHazards press jump only when the bot is on the ground and its linked marker is more than 18 units above it and within (velocity_z + 270)^2 x 0.000625 units, 45.5625 units from rest, the apex of a standing jump at sv_gravity 800.",
-  "kind": "derivation",
-  "basis": "L02, botthink.qc AvoidHazards lines 40-56; defs.qc JUMPSPEED 270; 0.000625 = 0.5 / 800 per Field's comment.",
-  "limit": "Assumes sv_gravity 800, which the constant hard-codes.",
-  "home": "workflow/research/example.md#beat-6-the-jump-chapters-7-and-8",
-  "status": "supported"
- },
- {
-  "id": "C29",
-  "claim": "frogbot_marker_touch copies the chosen link's whole description into .path_state and calls BestLook only when .path_state is 0, so any non-zero description, including one with only bits 1, 2, 8 or SHORT_HAZARD, makes the bot keep its current look target at that marker; DIFFICULT and DM6_DOOR substitute their own look target.",
-  "kind": "code reading",
-  "basis": "L02, botai.qc EvalPath line 891 (new_path_state = description), frogbot_marker_touch lines 1047 and 1080-1096; FrameAI SetMouse 2005-2006 calls BestLook when look_object_ is world.",
-  "limit": "Effect on play not measured; whether Field intended it is not recorded. Applies to 88 dm6 links and 2 dm4 links.",
-  "home": "content/docs/appendix-b-waypoint-format.md#sec-b-4",
-  "status": "supported"
- },
- {
-  "id": "C30",
-  "claim": "Goal numbers 19-24 are assigned by item spawn functions (item_cells 19, weapon_supernailgun 20, weapon_supershotgun 21, weapon_nailgun 22, item_spikes 23, item_shells 24, and item_weapon's shells and nails), and SaveMarkers omits a goal equal to the item's default, so the goals written in a map file (dm4 18, dm6 16, ztndm3 20) are not all the goals present at run time.",
-  "kind": "code reading",
-  "basis": "L02, items.qc lines 624, 662, 700, 942, 982, 1062, 1108, 1130; marker.qc SavePaths goal block; counts by workflow/tools/waypoints.py.",
-  "limit": "Which items each map has is unknown without the BSP files.",
-  "home": "content/docs/appendix-b-waypoint-format.md#sec-b-5",
-  "status": "supported"
- },
- {
-  "id": "C31",
-  "claim": "Each server frame the engine calls StartFrame, which (inside if (postphysics)) sets postphysics.nextthink = 0.001 and calls FrameAI; FrameAI makes three passes over Field's client list: (1) for bots, release jump, friction, VelocityForArrow and AvoidHazards on the arrow chosen at the previous think, with all listed players made non-solid; (2) for every listed player whose .frogbot_nextthink has come, a think rescheduled 0.19 + 0.02*random() s after the old schedule (time + 0.2 if behind), with the bot decision blocks only under FL_FROGBOT and AWARE_SURROUNDINGS, followed on every frame by the bot's fire think every .firing_reflex s; (3) for non-FL_PLAYER entries, water level, PlayerPreThink_apply, ground flags, the water gravity correction, stuck-bot recovery, or PlayerDeathThink when dead. The engine then moves entities and runs FrogbotPostPhysics, which calls PlayerPostThink_apply for MOVETYPE_STEP entries.",
-  "kind": "code reading",
-  "basis": "L02, world.qc StartFrame 234-290; botai.qc FrameAI 1662-2347 (1673-1787, 1793-2256, 2258-2346); botphys.qc FrogbotPostPhysics 347-426; lists.qc InitFrogbots 159-160",
-  "limit": "That FrogbotPostPhysics runs after the bots move is inferred from entity order (postphysics spawned after the pool), not checked against the engine source. Engine handling of MOVETYPE_STEP not traced (Chapter 7).",
-  "home": "content/docs/01-one-server-frame.md#sec-1-4",
-  "status": "supported"
- },
- {
-  "id": "C32",
-  "claim": "AddBot takes the pool entity EntityAt(first_frogbot, maxplayers - numberofbots), so bots take scoreboard positions from the top while humans fill them from the bottom; it refuses until markers_loaded and while scoreboardsize >= maxplayers, sets .flags = FL_FROGBOT, and calls ClientConnect_apply (Add_client, .desire, .T), SetAttribs and PutClientInServer in that order. Add_client links the entity at the head of Field's doubly linked list (AddToList).",
-  "kind": "code reading",
-  "basis": "L02, botimp.qc AddBot 776-870; lists.qc InitFrogbots 146-173, Add_client 64-83, AddToList 15-26, EntityAt 129-138; client.qc ClientConnect_apply 1535-1562, ClientConnect 1564-1570",
-  "limit": "none",
-  "home": "content/docs/01-one-server-frame.md#sec-1-2",
-  "status": "supported"
- },
- {
-  "id": "C33",
-  "claim": "StartFrame's if (postphysics) gate is general logic (load order): it is false until InitFrogbots runs 0.2 s after worldspawn and true afterwards on any map, supported or not. Map support is decided by invalid_map in LoadMarkers, which leaves markers_loaded false so that AddBot refuses every bot.",
-  "kind": "code reading",
-  "basis": "L02, world.qc worldspawn 38-39, StartFrame 279; lists.qc InitFrogbots 159; marker.qc LoadMarkers 336-352, 730; botimp.qc AddBot 778-789",
-  "limit": "Corrects the map task's brief, which classed the gate as map data, and example.md beat 1 ('true because dm6 is supported'). Whether the freed postphysics entity still passes the test after intermission (execute_changelevel removes it) is not traced.",
-  "home": "content/docs/01-one-server-frame.md#sec-1-3",
-  "status": "supported"
- },
- {
-  "id": "C34",
-  "claim": "SetAttribs sets ten per-bot fields by straight lines in skill from 0 to 100 (Table 1.3); above skill 100 it sets .cheat_aim = (skill - 100) * 0.01 and clamps skill to 100 for the other formulas, but does not set .accuracy, which keeps the pool entity's previous value (0 for an entity that never held a bot). .firing_reflex equals 1 / .mouse_accel. 0.5729578 = (180/pi)/100: SetMouse divides .mouse_vel by target distance and multiplies by target velocity, so at skill 100 it converts radians per second into degrees per second.",
-  "kind": "code reading",
-  "basis": "L02, botimp.qc SetAttribs 32-68; consumers botai.qc SetFireButton 1353-1377, UpdateGoal 217-226, BestLook 1109, FrameAI 1841, 1976-1978, 2098-2162, 2238-2244; client.qc PlayerPostThink_apply 1362",
-  "limit": "The effect of the unset .accuracy above skill 100 on firing is left to Chapter 6. Readme: skill 0-200, 100 'the hardest noncheating skill'.",
-  "home": "content/docs/01-one-server-frame.md#sec-1-5",
-  "status": "supported"
- },
- {
-  "id": "C35",
-  "claim": "A dead bot respawns through id's button rule: FrameAI's think sets .button2 with probability 0.5 per think while .takedamage is 0, pass 1 clears it every frame, and PlayerDeathThink (pass 3) waits for all buttons up after DEAD_DEAD and then calls respawn (CopyToBodyQue, PutClientInServer) when a button is down. A stuck bot kills itself through impulse 11 (FrameAI pass 3 -> PlayerPostThink_apply -> ClientKill).",
-  "kind": "code reading",
-  "basis": "L02, botai.qc FrameAI 1687, 2213-2226, 2263-2281, 2334-2339; client.qc PlayerDeathThink 777-806, respawn 376-382, ClientKill 392-405, PlayerPostThink_apply 1120-1135; player.qc PlayerDie 592-643",
-  "limit": "Death animation timing (id's player_die* frames) followed by contract only.",
-  "home": "content/docs/01-one-server-frame.md#sec-1-6",
-  "status": "supported"
- },
- {
-  "id": "C36",
-  "claim": "A bot's first think after PutClientInServer does not call LocateMarker: its .touch_marker is the spawn spot and .touch_marker_time is time + 5. Because .state = 0 clears AWARE_SURROUNDINGS, the first think only resets .look_object, .linked_marker, .old_linked_marker, .goalentity, .goal_refresh_time, .linked_marker_time and .path_state and sets the flag; a fresh pool entity has .frogbot_nextthink 0, so this think runs on the first FrameAI after AddBot and the next is set time + 0.2.",
-  "kind": "code reading",
-  "basis": "L02, client.qc PutClientInServer 638, 654-656; botai.qc FrameAI 1796-1827, 2193-2201",
-  "limit": "Corrects example.md beat 1 step 5, which said .touch_marker_time had passed and LocateMarker ran.",
-  "home": "content/docs/01-one-server-frame.md#sec-1-7",
-  "status": "supported"
- },
- {
-  "id": "C37",
-  "claim": "FrameAI's think pass also runs for human clients on Field's list: a living human relocates its waypoint after 5 s without a touch, gets AWARE_SURROUNDINGS once markers are loaded, and gets a BestEnemy when its .enemy_time runs out.",
-  "kind": "code reading",
-  "basis": "L02, botai.qc FrameAI 1793-1827, 2181-2191, 2202-2210",
-  "limit": "What other code reads a human's .enemy is for Chapter 3 to establish.",
-  "home": "content/docs/01-one-server-frame.md#sec-1-4",
-  "status": "supported"
- },
- {
-  "id": "C38",
-  "claim": "In 0.13 StartFrame clamps real_frametime to 0.1 s (QuakeWorld), initializes bots in stages on frames 2 and 3 (InitFrogbots1/2), adds a 0.025 s hazard timer and optional double bot physics, and schedules a prephysics entity; FrameAI is replaced by FrogbotPrePhysics1/2 (botphys.qc) and ThinkTime (botthink.qc), which PlayerPostThink_apply calls; SetAttribs takes skill 0-20, sets .firing_reflex and .accuracy from skill up to 10 and .fast_aim above it, fixes the rest by smartness = 10 at 0.12c's skill-100 values, and no longer sets .mouse_accel or .mouse_vel.",
-  "kind": "code reading",
-  "basis": "L03, 0.13 world.qc StartFrame 282-371; botphys.qc 393, 505; botthink.qc ThinkTime 9; client.qc PlayerPostThink_apply 1189-1355; botimp.qc SetAttribs 41-73; lists.qc 276-277",
-  "limit": "0.13 is an unpolished test build; read, not compiled.",
-  "home": "content/docs/01-one-server-frame.md#sec-1-10",
-  "status": "supported"
- }
+  {
+    "id": "C01",
+    "claim": "Field's Frogbot Physics 0.00 (readme dated 7 Jan 1998) rebuilt player walking movement in QuakeC so that a bot is driven by arrow keys and jump and fire buttons like a player.",
+    "kind": "cited result",
+    "basis": "L04, frogphys00.txt: Title block (Version Beta 0.0, Date 7 Jan 1998), Description of the Modification ('a subset of the Frogbot mod I am currently developing'; 'controlled by arrow keys and jump and fire buttons just like a player uses'), Author Information ('This is my first publicly distributed quakeC patch.'). Re-read from QuakeBotArchive commit 8113130 by the history task.",
+    "limit": "The readme calls it his first publicly distributed QuakeC patch; it shipped QuakeC source and no AI.",
+    "home": "content/docs/appendix-a-release-history.md (Table A.1, §A.2, §A.3); content/docs/00-introduction.md",
+    "status": "supported"
+  },
+  {
+    "id": "C02",
+    "claim": "Version 0.12 (October 1998) was the first Frogbot release to include QuakeC source; 0.12c (23 Oct 1998) is the last 0.12 release known, and Field's 0.13 readme treats v0.12c as the current version.",
+    "kind": "cited result",
+    "basis": "L07 and L02 readme.txt 'What's new in version 0.12' ('Source included.'), dated 19 and 23 Oct 1998; L11: archives 0.00-0.11b contain only compiled code; L10: no later 0.12 archive listed; L03 readme ('This file is for extra stuff not in readme012c.txt of the v0.12c Frogbot', 'equivalent to skill 0 to 200 in v0.12c'); L12 fix for 'Frogbot v0.12c and mods based on it'.",
+    "limit": "'First' is among Frogbot bot releases: the Physics patch (L04) already shipped its own QuakeC. The unsuffixed 0.12 is not located, so its date is unknown; 'last' rests on the archive listing and later references, not on a statement by Field.",
+    "home": "content/docs/00-introduction.md; content/docs/appendix-a-release-history.md",
+    "status": "supported"
+  },
+  {
+    "id": "C03",
+    "claim": "Field presented 0.13 (April 1999) as a test or technology demonstration and advised against replacing 0.12c with it.",
+    "kind": "cited result",
+    "basis": "L03, readme.txt Title ('Frogbot test version (does not replace older frogbot versions)'), Date 26 April 1999, 'Why release this \"version\"?' ('technology demo'; 'I would not suggest replacing current frogbot versions'). Re-read from QuakeBotArchive commit 8113130 by the history task.",
+    "limit": "none",
+    "home": "content/docs/00-introduction.md; content/docs/appendix-a-release-history.md",
+    "status": "supported"
+  },
+  {
+    "id": "C04",
+    "claim": "In 2007 Field gave permission for all versions of the Frogbot to be released under the GPL.",
+    "kind": "cited result",
+    "basis": "L06 fetched 18 Dec 2026: Field's quoted grant for all versions; L02, L03 readmes carry only the 1998 notice",
+    "limit": "No GPL version named; covers Field's code, not third-party code (KasCam, Zoid's CTF and hook, Creepcam) or id's QuakeC; no GPL text in any archive",
+    "home": "content/docs/00-introduction.md",
+    "status": "supported"
+  },
+  {
+    "id": "C05",
+    "claim": "Frogbot remained the preferred training opponent of QuakeWorld players and was included by default in modern QuakeWorld ports.",
+    "kind": "cited result",
+    "basis": "Lead only: L01. Usage task checked L15-L18.",
+    "limit": "Withdrawn by the usage task (19 Dec 2026). No primary source tests preference; shipping is not preference. Inclusion is restated precisely in C23-C25: modern QuakeWorld packages ship a C translation of FBCA, not the Frogbot.",
+    "home": "workflow/research/sources.md",
+    "status": "withdrawn"
+  },
+  {
+    "id": "C06",
+    "claim": "From 0.03 (22 Mar 1998) Field's readmes present static waypoints as a deliberate sacrifice that let the Frogbot navigate fluently and be programmed in QuakeC at the CPU speeds of the time; the Physics readme (7 Jan 1998) shows other parts of the Frogbot were already in development before its first release.",
+    "kind": "cited result",
+    "basis": "L11, frogbot003.txt and later readmes 'About the mod' ('With the sacrifice of using static waypoints the Frogbot can achieve fluent navigation around a level, and moreover can actually be programmed in QuakeC (this is assuming todays relatively slow cpu speeds).'); L04 frogphys00.txt 'Build time'.",
+    "limit": "Narrowed by the history task. The November 1997 start and the abandoned dynamic waypoints rest on a February 1998 interview that was not reachable (only the Blue's News headline 'Frog Interview', 28 Feb 1998, L13); they are not used in the book.",
+    "home": "content/docs/appendix-a-release-history.md (§A.2, §A.3)",
+    "status": "qualified"
+  },
+  {
+    "id": "C07",
+    "claim": "0.12c ships waypoint data for exactly three maps, dm4, dm6 and ztndm3; on any other map LoadMarkers sets invalid_map and no Frogbots load.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc LoadMarkers and InvalidMap; preprogs.src lists map_dm6.qc, map_dm4.qc, map_ztndm3.qc",
+    "limit": "Other maps' entries are commented out in LoadMarkers. 0.13 not checked.",
+    "home": "content/docs/00-introduction.md",
+    "status": "supported"
+  },
+  {
+    "id": "C08",
+    "claim": "A Frogbot is an ordinary entity from a pool that InitFrogbots spawns at map load, put on Field's own client list (Add_client); it takes a scoreboard position but is not an engine client, so the engine runs neither player physics nor PlayerPreThink/PlayerPostThink for it. It has MOVETYPE_STEP, its inputs are fields (.arrow, .button2, .button0_, .v_angle), and FrameAI, botphys.qc and the _apply halves of the player think functions emulate a player.",
+    "kind": "code reading",
+    "basis": "L02, lists.qc InitFrogbots; botimp.qc AddBot; lists.qc Add_client; client.qc PutClientInServer; world.qc StartFrame; botai.qc FrameAI; botphys.qc FrogbotPostPhysics, VelocityForArrow, DoFriction",
+    "limit": "Reworded by the inventory task: the boundary wording 'occupies a client entity' was imprecise. In NetQuake the bot borrows a client-slot entity as a display shadow (.aiment). How FL_ONGROUND handling lets the engine move a MOVETYPE_STEP bot on the ground is not yet traced.",
+    "home": "content/docs/00-introduction.md; content/docs/01-one-server-frame.md#sec-1-2",
+    "status": "supported"
+  },
+  {
+    "id": "C09",
+    "claim": "One skill number sets about ten per-bot parameters by linear formulas in SetAttribs; values above 100 enable cheat_aim.",
+    "kind": "code reading",
+    "basis": "L02, botimp.qc SetAttribs",
+    "limit": "Effect of each parameter on play not traced yet. Chapter 1 (C34) lists each field, its unit and consumer; above skill 100 .accuracy is not set.",
+    "home": "workflow/research/boundary.md; content/docs/01-one-server-frame.md#sec-1-5",
+    "status": "supported"
+  },
+  {
+    "id": "C10",
+    "claim": "General AI code special-cases one door on dm6 (dm6_door, DM6_DOOR, and a dm6_door.origin_x > -64 test in EvalPath).",
+    "kind": "code reading",
+    "basis": "L02, botai.qc EvalLook, EvalGoal, EvalPath and frogbot_marker_touch; defs.qc DM6_DOOR",
+    "limit": "Purpose inferred from names; behavior not traced.",
+    "home": "workflow/research/boundary.md",
+    "status": "supported"
+  },
+  {
+    "id": "C11",
+    "claim": "The 0.12c tree includes third-party code that bots do not use: KasCam (NetQuake build only), Zoid's CTF code and grappling hook, and observer modes.",
+    "kind": "code reading",
+    "basis": "L02, kascam.qc header; teamplay.qc header; readme.txt code credits; Field's // CTF -> and // KasCam -> markers counted in code_inventory.md §6",
+    "limit": "Extent measured by markers: 21 KasCam, 17 hook, 5 observer, 15 CTF functions, 13 more containing marked lines. Rune functions are CTF-derived but bots use them when runes are enabled; goal_rune is Field's.",
+    "home": "workflow/research/boundary.md",
+    "status": "supported"
+  },
+  {
+    "id": "C12",
+    "claim": "The waypoint files store positions, links, link descriptions, zones and goal indices but no travel times; travel times are computed at load by TravelTime, Calc_G_time_1 and Calc_G_time_2.",
+    "kind": "code reading",
+    "basis": "L02, map_dm4.qc content; marker.qc function list",
+    "limit": "Traced by Chapter 2.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-5",
+    "status": "supported"
+  },
+  {
+    "id": "C13",
+    "claim": "Field replaces several builtins with QuakeC wrappers (sound, remove, sprint, bprint, stuffcmd calling renamed *_apply builtins); the sound wrapper is how bots hear players within 1,000 units.",
+    "kind": "code reading",
+    "basis": "L02, defs.qc remove, stuffcmd, sprint, bprint; botai.qc sound, check_sound",
+    "limit": "Builtin renaming in defs.qc not listed in full; lineage task to confirm against id's defs.qc. Lineage task: classed new (Field's code); id declares the same names as builtins.",
+    "home": "workflow/research/code_inventory.md",
+    "status": "supported"
+  },
+  {
+    "id": "C14",
+    "claim": "The frame-path functions named in A1 differ materially between 0.12c and 0.13: FrameAI, BestLook and LoadMarkers are gone and the other eight changed (33-90% of normalized lines match), including a 0-20 skill scale and a fixed smartness in SetAttribs.",
+    "kind": "code reading",
+    "basis": "L02, L03; diff in code_inventory.md §7",
+    "limit": "Name-based function matching; 0.13 is an unpolished test build.",
+    "home": "workflow/research/code_inventory.md",
+    "status": "supported"
+  },
+  {
+    "id": "C15",
+    "claim": "The five archives used by the book are byte-identical to the same-named files in Jason's public Quake Bot Archive.",
+    "kind": "measurement",
+    "basis": "SHA-256 of attached files and of raw.githubusercontent.com copies of QuakeBotArchive bin/, 18 Dec 2026",
+    "limit": "Says nothing about where the archive copies came from.",
+    "home": "workflow/research/code_inventory.md",
+    "status": "supported"
+  },
+  {
+    "id": "C16",
+    "claim": "About three quarters of the code on a bot's frame path is Field's: 74% of tokens in the QUAKE build and 73% in the QUAKEWORLD build, with id's surviving text at 22-23% and CTF-marked lines at 4%; counting id text only in unchanged or modified functions gives Field 78-79%.",
+    "kind": "measurement",
+    "basis": "workflow/tools/lineage.py over workflow/code/0.12c/src against L05 and L09; output workflow/research/lineage.json summary.frame_path",
+    "limit": "Token similarity, not authorship; frame-path labels over-include; CTF split rests on Field's markers.",
+    "home": "workflow/research/lineage.md#6-how-much-of-the-frame-path-is-fields; headline in content/docs/00-introduction.md (How we will read the code)",
+    "status": "supported"
+  },
+  {
+    "id": "C17",
+    "claim": "Field's NetQuake work started from id's QuakeC 1.06: Frogbot Physics 0.00 ships id's 1.06 player.qc and misc.qc byte for byte, and 0.12c has 1.06's changes over 1.01 (BackpackTouch acount, SelectSpawnPoint pcount, CycleWeaponReverseCommand, func_door_secret th_die, ammo_touch limit).",
+    "kind": "measurement",
+    "basis": "SHA-256 of frogphys00.zip entries (code_inventory.json) against L05; items.qc 1590, client.qc 509-520, weapons.qc 1417, doors.qc 715 against L05 and L08",
+    "limit": "QuakeWorld progs also carry the 1.06 changes.",
+    "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
+    "status": "supported"
+  },
+  {
+    "id": "C18",
+    "claim": "The id-derived code shared by both builds blends 1.06 and QuakeWorld progs: the QUAKE build compiles QuakeWorld-only code (deathmatch 4 rules in W_FireAxe and W_FireLightning, LightningHit, respawn, QuakeWorld's server.qc), and the QUAKEWORLD build has functions closer to 1.06 (VelocityForDamage, PlayerDie).",
+    "kind": "measurement",
+    "basis": "lineage.json sim_own_base and sim_other_base; weapons.qc 101, 493-497; client.qc 376, 1710; server.qc",
+    "limit": "The QuakeWorld progs version Field used is unidentified; compared with id's 1999 GPL release only.",
+    "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
+    "status": "supported"
+  },
+  {
+    "id": "C19",
+    "claim": "Every A1 frame-path decision function (FrameAI, UpdateGoal, EvalPath, BestLook, SetFireButton, VelocityForArrow, AvoidHazards, FrogbotPostPhysics) and SetAttribs, LoadMarkers and TravelTime have no id counterpart; StartFrame, PlayerPreThink_apply and PlayerPostThink_apply replace id's functions and keep little of their text.",
+    "kind": "measurement",
+    "basis": "lineage.json rows for botai.qc, botphys.qc, botthink.qc, botimp.qc, marker.qc, world.qc, client.qc",
+    "limit": "none",
+    "home": "workflow/research/lineage.md#8-frame-path-functions",
+    "status": "supported"
+  },
+  {
+    "id": "C20",
+    "claim": "FBEdit (Frog Bot Editor, Tony Browneller) makes .bot name files for the Frogbot; it is not a waypoint editor.",
+    "kind": "cited result",
+    "basis": "L10, bin/frogbot/fbedit12.txt 'About Frog Bot Editor'; L02 readme 'Frogbot name Editor'",
+    "limit": "Only version 1.2's help file read.",
+    "home": "workflow/research/sources.md",
+    "status": "supported"
+  },
+  {
+    "id": "C21",
+    "claim": "The surviving primary records give dates, not a development duration: Frogbot Physics 7 Jan 1998, first bot 9 Mar 1998, 0.12c 23 Oct 1998 (about 7.5 months of numbered releases, 9.5 months with the physics patch), 0.13 test 26 Apr 1999 (about 15.5 months).",
+    "kind": "cited result",
+    "basis": "Readme Date lines in L04, L11, L07, L02, L03",
+    "limit": "Start of work is undated; the physics readme implies work before January 1998. Resolves the seed conflict ('about 6 months' versus the essay's 'about one year'): neither is stated in the book.",
+    "home": "content/docs/appendix-a-release-history.md#sec-a-3",
+    "status": "supported"
+  },
+  {
+    "id": "C22",
+    "claim": "Field's readmes date releases 0.00 to 0.13 and list their changes as in Table A.1; 0.11 is known only from a Blue's News announcement of 14 July 1998, and the frogbot_demo.zip demos are dated 9 Jan 1999 by the 0.13 readme ('1/9/99', which must be month first because the readme is dated April 1999).",
+    "kind": "cited result",
+    "basis": "L04, L11, L07, L02, L03 readmes; L13",
+    "limit": "0.11, 0.12 (unsuffixed) and frogbot_demo.zip not located. Version numbers skipped by the listing (0.01, 0.02, 0.04 ...) may never have been released; unknown.",
+    "home": "content/docs/appendix-a-release-history.md#sec-a-1",
+    "status": "supported"
+  },
+  {
+    "id": "C23",
+    "claim": "Every documented current use descends from Field's 0.13 test through Frogbot Clan Arena: FBCA 0.83 (June 1999) switched its base from 0.12c to 0.13, ParboiL's FBCA 1.01kt (2007) states it is based on 0.13test, and KTX's bots are a 2016 C conversion of FBCA 1.01kt (meag, commit ca4c716).",
+    "kind": "cited result",
+    "basis": "L19 whatsnew.txt 'Using Frogbot 0.13 Test as base instead of 0.12c'; L20 fbca101kt_eng.txt; L15 headers 'Converted from .qc on 05/02/2016', 21 of 22 copyright blocks identical to L20; 46 KTX names only in 0.13, none only in 0.12c.",
+    "limit": "Lineage by readmes, headers, file identity and names; KTX logic not diffed line by line against FBCA.",
+    "home": "content/docs/appendix-a-release-history.md#sec-a-4",
+    "status": "supported"
+  },
+  {
+    "id": "C24",
+    "claim": "Today's maintained Frogbot (KTX) does not run Field's QuakeC: it is C, its bots are engine clients moved by the server's player physics through trap_SetBotCMD, and Field's emulated movement has no counterpart; it still needs a hand-made waypoint file per map.",
+    "kind": "cited result",
+    "basis": "L15 src/bot_blocked.c opening comment, src/bot_movement.c, src/bot_botphys.c; bots/maps/*.bot in L16.",
+    "limit": "Read, not run.",
+    "home": "content/docs/appendix-a-release-history.md#sec-a-4",
+    "status": "supported"
+  },
+  {
+    "id": "C25",
+    "claim": "nQuake ships ezQuake with a compiled KTX and waypoints for 56 maps and tells players how to play against bots; ezQuake hosts KTX bots in its built-in server and FTEQW implements KTX's bot calls; neither engine contains Frogbot logic.",
+    "kind": "cited result",
+    "basis": "L16 ktx.pk3 listing and autoexec.cfg; L17 sv_user.c; L18 pr_q1qvm.c.",
+    "limit": "Repositories as of Dec 2026; says nothing about how many players use or prefer the bots.",
+    "home": "content/docs/appendix-a-release-history.md#table-a-2",
+    "status": "supported"
+  },
+  {
+    "id": "C26",
+    "claim": "On dm6 the markers m1-m51 are the map's own entities (items, spawn points, doors, triggers) queued by AddToQue in spawn order, and m52-m124 are the 73 placed N() markers in file order.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc AddToQue, AddToQue_apply, LSQ, N, LoadMarkers; items.qc StartItem; client.qc info_player_deathmatch; world.qc worldspawn schedules InitFrogbots; map_dm6.qc: all goal indices and view_ofs_z overrides fall on m1-m51 and the 73 N() calls fill m52-m124.",
+    "limit": "Not checked against dm6.bsp; which entity each of m1-m51 is remains unknown. The same reading gives dm4 m1-m54 entities and m55-m114 waypoints, ztndm3 m1-m51 and m52-m132; on all three maps every goal and .view_ofs_z override falls on the entity range (waypoints.md).",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-2",
+    "status": "supported"
+  },
+  {
+    "id": "C27",
+    "claim": "88 of dm6's 168 link descriptions carry only bits 1, 2 or 8, which 0.12c neither names, nor lets its editor set, nor tests by value; SHORT_HAZARD (512) is defined and settable but no runtime code tests it. (Not inert: see C29.)",
+    "kind": "code reading",
+    "basis": "L02, defs.qc description constants; marker.qc editor cycle (1470-1484, 2561-2606); grep of all .qc files for each constant; counts over map_dm4.qc, map_dm6.qc, map_ztndm3.qc in example.md section 1. Recounted by workflow/tools/waypoints.py (waypoints.md).",
+    "limit": "Origin of the unnamed bits not established. Any non-zero description still suppresses BestLook (C29). 0.13's editor saves only DM6_DOOR and JUMP_LEDGE (SAVED_DESCRIPTION 1280, used in 0.13 manual.qc when saving).",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-4",
+    "status": "qualified"
+  },
+  {
+    "id": "C28",
+    "claim": "A JUMP_LEDGE link makes AvoidHazards press jump only when the bot is on the ground and its linked marker is more than 18 units above it and within (velocity_z + 270)^2 x 0.000625 units, 45.5625 units from rest, the apex of a standing jump at sv_gravity 800.",
+    "kind": "derivation",
+    "basis": "L02, botthink.qc AvoidHazards lines 40-56; defs.qc JUMPSPEED 270; 0.000625 = 0.5 / 800 per Field's comment.",
+    "limit": "Assumes sv_gravity 800, which the constant hard-codes.",
+    "home": "workflow/research/example.md#beat-6-the-jump-chapters-7-and-8",
+    "status": "supported"
+  },
+  {
+    "id": "C29",
+    "claim": "frogbot_marker_touch copies the chosen link's whole description into .path_state and calls BestLook only when .path_state is 0, so any non-zero description, including one with only bits 1, 2, 8 or SHORT_HAZARD, makes the bot keep its current look target at that marker; DIFFICULT and DM6_DOOR substitute their own look target.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc EvalPath line 891 (new_path_state = description), frogbot_marker_touch lines 1047 and 1080-1096; FrameAI SetMouse 2005-2006 calls BestLook when look_object_ is world.",
+    "limit": "Effect on play not measured; whether Field intended it is not recorded. Applies to 88 dm6 links and 2 dm4 links.",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-4",
+    "status": "supported"
+  },
+  {
+    "id": "C30",
+    "claim": "Goal numbers 19-24 are assigned by item spawn functions (item_cells 19, weapon_supernailgun 20, weapon_supershotgun 21, weapon_nailgun 22, item_spikes 23, item_shells 24, and item_weapon's shells and nails), and SaveMarkers omits a goal equal to the item's default, so the goals written in a map file (dm4 18, dm6 16, ztndm3 20) are not all the goals present at run time.",
+    "kind": "code reading",
+    "basis": "L02, items.qc lines 624, 662, 700, 942, 982, 1062, 1108, 1130; marker.qc SavePaths goal block; counts by workflow/tools/waypoints.py.",
+    "limit": "Which items each map has is unknown without the BSP files.",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-5",
+    "status": "supported"
+  },
+  {
+    "id": "C31",
+    "claim": "Each server frame the engine calls StartFrame, which (inside if (postphysics)) sets postphysics.nextthink = 0.001 and calls FrameAI; FrameAI makes three passes over Field's client list: (1) for bots, release jump, friction, VelocityForArrow and AvoidHazards on the arrow chosen at the previous think, with all listed players made non-solid; (2) for every listed player whose .frogbot_nextthink has come, a think rescheduled 0.19 + 0.02*random() s after the old schedule (time + 0.2 if behind), with the bot decision blocks only under FL_FROGBOT and AWARE_SURROUNDINGS, followed on every frame by the bot's fire think every .firing_reflex s; (3) for non-FL_PLAYER entries, water level, PlayerPreThink_apply, ground flags, the water gravity correction, stuck-bot recovery, or PlayerDeathThink when dead. The engine then moves entities and runs FrogbotPostPhysics, which calls PlayerPostThink_apply for MOVETYPE_STEP entries.",
+    "kind": "code reading",
+    "basis": "L02, world.qc StartFrame 234-290; botai.qc FrameAI 1662-2347 (1673-1787, 1793-2256, 2258-2346); botphys.qc FrogbotPostPhysics 347-426; lists.qc InitFrogbots 159-160",
+    "limit": "That FrogbotPostPhysics runs after the bots move is inferred from entity order (postphysics spawned after the pool), not checked against the engine source. Engine handling of MOVETYPE_STEP not traced (Chapter 7).",
+    "home": "content/docs/01-one-server-frame.md#sec-1-4",
+    "status": "supported"
+  },
+  {
+    "id": "C32",
+    "claim": "AddBot takes the pool entity EntityAt(first_frogbot, maxplayers - numberofbots), so bots take scoreboard positions from the top while humans fill them from the bottom; it refuses until markers_loaded and while scoreboardsize >= maxplayers, sets .flags = FL_FROGBOT, and calls ClientConnect_apply (Add_client, .desire, .T), SetAttribs and PutClientInServer in that order. Add_client links the entity at the head of Field's doubly linked list (AddToList).",
+    "kind": "code reading",
+    "basis": "L02, botimp.qc AddBot 776-870; lists.qc InitFrogbots 146-173, Add_client 64-83, AddToList 15-26, EntityAt 129-138; client.qc ClientConnect_apply 1535-1562, ClientConnect 1564-1570",
+    "limit": "none",
+    "home": "content/docs/01-one-server-frame.md#sec-1-2",
+    "status": "supported"
+  },
+  {
+    "id": "C33",
+    "claim": "StartFrame's if (postphysics) gate is general logic (load order): it is false until InitFrogbots runs 0.2 s after worldspawn and true afterwards on any map, supported or not. Map support is decided by invalid_map in LoadMarkers, which leaves markers_loaded false so that AddBot refuses every bot.",
+    "kind": "code reading",
+    "basis": "L02, world.qc worldspawn 38-39, StartFrame 279; lists.qc InitFrogbots 159; marker.qc LoadMarkers 336-352, 730; botimp.qc AddBot 778-789",
+    "limit": "Corrects the map task's brief, which classed the gate as map data, and example.md beat 1 ('true because dm6 is supported'). Whether the freed postphysics entity still passes the test after intermission (execute_changelevel removes it) is not traced.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-3",
+    "status": "supported"
+  },
+  {
+    "id": "C34",
+    "claim": "SetAttribs sets ten per-bot fields by straight lines in skill from 0 to 100 (Table 1.3); above skill 100 it sets .cheat_aim = (skill - 100) * 0.01 and clamps skill to 100 for the other formulas, but does not set .accuracy, which keeps the pool entity's previous value (0 for an entity that never held a bot). .firing_reflex equals 1 / .mouse_accel. 0.5729578 = (180/pi)/100: SetMouse divides .mouse_vel by target distance and multiplies by target velocity, so at skill 100 it converts radians per second into degrees per second.",
+    "kind": "code reading",
+    "basis": "L02, botimp.qc SetAttribs 32-68; consumers botai.qc SetFireButton 1353-1377, UpdateGoal 217-226, BestLook 1109, FrameAI 1841, 1976-1978, 2098-2162, 2238-2244; client.qc PlayerPostThink_apply 1362",
+    "limit": "The effect of the unset .accuracy above skill 100 on firing is left to Chapter 6. Readme: skill 0-200, 100 'the hardest noncheating skill'.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-5",
+    "status": "supported"
+  },
+  {
+    "id": "C35",
+    "claim": "A dead bot respawns through id's button rule: FrameAI's think sets .button2 with probability 0.5 per think while .takedamage is 0, pass 1 clears it every frame, and PlayerDeathThink (pass 3) waits for all buttons up after DEAD_DEAD and then calls respawn (CopyToBodyQue, PutClientInServer) when a button is down. A stuck bot kills itself through impulse 11 (FrameAI pass 3 -> PlayerPostThink_apply -> ClientKill).",
+    "kind": "code reading",
+    "basis": "L02, botai.qc FrameAI 1687, 2213-2226, 2263-2281, 2334-2339; client.qc PlayerDeathThink 777-806, respawn 376-382, ClientKill 392-405, PlayerPostThink_apply 1120-1135; player.qc PlayerDie 592-643",
+    "limit": "Death animation timing (id's player_die* frames) followed by contract only.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-6",
+    "status": "supported"
+  },
+  {
+    "id": "C36",
+    "claim": "A bot's first think after PutClientInServer does not call LocateMarker: its .touch_marker is the spawn spot and .touch_marker_time is time + 5. Because .state = 0 clears AWARE_SURROUNDINGS, the first think only resets .look_object, .linked_marker, .old_linked_marker, .goalentity, .goal_refresh_time, .linked_marker_time and .path_state and sets the flag; a fresh pool entity has .frogbot_nextthink 0, so this think runs on the first FrameAI after AddBot and the next is set time + 0.2.",
+    "kind": "code reading",
+    "basis": "L02, client.qc PutClientInServer 638, 654-656; botai.qc FrameAI 1796-1827, 2193-2201",
+    "limit": "Corrects example.md beat 1 step 5, which said .touch_marker_time had passed and LocateMarker ran.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-7",
+    "status": "supported"
+  },
+  {
+    "id": "C37",
+    "claim": "FrameAI's think pass also runs for human clients on Field's list: a living human relocates its waypoint after 5 s without a touch, gets AWARE_SURROUNDINGS once markers are loaded, and gets a BestEnemy when its .enemy_time runs out.",
+    "kind": "code reading",
+    "basis": "L02, botai.qc FrameAI 1793-1827, 2181-2191, 2202-2210",
+    "limit": "What other code reads a human's .enemy is for Chapter 3 to establish.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-4",
+    "status": "supported"
+  },
+  {
+    "id": "C38",
+    "claim": "In 0.13 StartFrame clamps real_frametime to 0.1 s (QuakeWorld), initializes bots in stages on frames 2 and 3 (InitFrogbots1/2), adds a 0.025 s hazard timer and optional double bot physics, and schedules a prephysics entity; FrameAI is replaced by FrogbotPrePhysics1/2 (botphys.qc) and ThinkTime (botthink.qc), which PlayerPostThink_apply calls; SetAttribs takes skill 0-20, sets .firing_reflex and .accuracy from skill up to 10 and .fast_aim above it, fixes the rest by smartness = 10 at 0.12c's skill-100 values, and no longer sets .mouse_accel or .mouse_vel.",
+    "kind": "code reading",
+    "basis": "L03, 0.13 world.qc StartFrame 282-371; botphys.qc 393, 505; botthink.qc ThinkTime 9; client.qc PlayerPostThink_apply 1189-1355; botimp.qc SetAttribs 41-73; lists.qc 276-277",
+    "limit": "0.13 is an unpolished test build; read, not compiled.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-10",
+    "status": "supported"
+  },
+  {
+    "id": "C39",
+    "claim": "A placed marker's point (absmin + view_ofs) equals its origin: spawn_marker and info_player_deathmatch use a box of (-80,-80,-24)-(80,80,32) with view_ofs (81,81,25), and SV_LinkEdict widens a non-item absolute box by one unit. Items use view_ofs (31,31,25) after droptofloor, matching the 15-unit item widening.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc 12-36, client.qc 707-744, items.qc 62-99; L22 SV_LinkEdict",
+    "limit": "Engine source read is the NetQuake copy, summarised by a fetch tool; the QuakeWorld server copy was not read.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "status": "supported"
+  },
+  {
+    "id": "C40",
+    "claim": "TravelTime returns 0.5 s when the link source is a teleporter trigger, else the straight-line distance between the two marker points divided by sv_maxspeed, which CheckParameters clamps to 320-400; link times ignore geometry, water and jumps.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc 403-409; botimp.qc 532-551",
+    "limit": "Rationale for 0.5 s not recoverable beyond the comment \"destination is only path\".",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-5",
+    "status": "supported"
+  },
+  {
+    "id": "C41",
+    "claim": "Calc_G_time_1 and Calc_G_time_2(_apply) compute static route times by repeated relaxation (Bellman-Ford style) over 72 destinations per marker (24 goals, 32 sub-zones within a zone, 16 zones); times are computed once at load and never updated.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc 417-746",
+    "limit": "Traced by reading; checked on random graphs by workflow/tools/route_model.py, not on dm6 data.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-6",
+    "status": "supported"
+  },
+  {
+    "id": "C42",
+    "claim": "The load is staged: 20 loader entities each visit up to 40 markers per think over a shared cursor and the load stops when a full pass changes nothing; the 40 is explained by the comment about the 100,000-command limit.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc 148, 333-379, 421, 674-746",
+    "limit": "Entity order relative to other loaders is inferred. The ~90,000-instruction estimate is ours.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-6",
+    "status": "inferred"
+  },
+  {
+    "id": "C43",
+    "claim": "The two-level lookup (zone time from the zone gateway plus in-zone time to the marker) never gives a time below the shortest route and equals it when the zone's gateway lies on a shortest route.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc 755-1000; botai.qc 187-191; model check",
+    "limit": "Shown by reasoning and by the random-graph model; not measured on dm6.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7",
+    "status": "inferred"
+  },
+  {
+    "id": "C44",
+    "claim": "Gk_time is not read outside marker.qc; the rest of the bot reads only Gk_.virtual_goal (UpdateGoal), the zone and sub-zone times through Zk_marker and Sk_time_, and ExistsPath.",
+    "kind": "code reading",
+    "basis": "L02, grep of botai.qc 356-402, 478-524, 187-191, 933, 937",
+    "limit": "Reading by search over the stored source.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7",
+    "status": "supported"
+  },
+  {
+    "id": "C45",
+    "claim": "On dm6 all five links into zone 1 (from m29, m41, m98, m109, m121 to m112) carry DM6_DOOR, and Calc_G_time_2_apply gives zone 1 a Z1_task mask from the link descriptions on the shortest route.",
+    "kind": "code reading",
+    "basis": "L02, map_dm6.qc; marker.qc 584-666; workflow/tools/waypoints.py",
+    "limit": "Which entities m1-m51 are is unknown without the BSP.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7",
+    "status": "supported"
+  },
+  {
+    "id": "C46",
+    "claim": "AssignVirtualGoal gives a respawning item the nearest-in-time marker with a goal slot as stand-in, searching slots in order; it is called from item pickup and respawn code and dropper.virtual_goal starts as dropper.",
+    "kind": "code reading",
+    "basis": "L02, marker.qc 245-289; botimp.qc 128; items.qc call sites",
+    "limit": "Call sites listed by search.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-8",
+    "status": "supported"
+  },
+  {
+    "id": "C47",
+    "claim": "Item spawn functions are goal markers: StartItem queues the entity and PlaceItem sets FL_MARKER, even for FL_REMOVE items, so goals 19-24 and the map-file goals live on the same marker entities.",
+    "kind": "code reading",
+    "basis": "L02, items.qc 62-115",
+    "limit": "Which items each map has is unknown without the BSP.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "status": "supported"
+  },
+  {
+    "id": "C48",
+    "claim": "In the QuakeWorld build InitParameters (which creates dropper) runs from the first StartFrame and from worldspawn only under #ifdef QUAKE, so worldspawn's think for InitFrogbots sits on the world entity; Chapter 1 line 60's 'helper entity' holds for NetQuake.",
+    "kind": "code reading",
+    "basis": "L02, world.qc 34-39, 255-261; botimp.qc 124",
+    "limit": "Inference that worldspawn precedes the first StartFrame; not run.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-1",
+    "status": "inferred"
+  }
 ]

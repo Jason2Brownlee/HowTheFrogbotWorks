@@ -81,6 +81,8 @@ Every function on a bot's frame path in either build (211 names; label F in [cod
 | Ch. 1 | `world.qc` | `StartFrame` | F/F | Field's code |
 | Ch. 1 | `world.qc` | `CopyToBodyQue` | F/F | id's code as modified by Field (QW version, `world.qc` 425); the NetQuake version (348) is Field's code |
 | Ch. 2 | `client.qc` | `info_player_deathmatch` | L/L | Field's code |
+| Ch. 2 | `items.qc` | `StartItem` | L/L | id's code as modified by Field |
+| Ch. 2 | `items.qc` | `PlaceItem` | L/L | Field's code |
 | Ch. 2 | `map_dm4.qc` | `map_dm4` | L/L | Field's code |
 | Ch. 2 | `map_dm6.qc` | `map_dm6` | L/L | Field's code |
 | Ch. 2 | `map_ztndm3.qc` | `map_ztndm3` | L/L | Field's code |
@@ -383,5 +385,5 @@ At most one sentence each, in the chapter named:
 
 - `thud_touch` and the `FL_THUD`/`FL_ONGROUND` handshake with the engine's `MOVETYPE_STEP` move are untraced; Chapter 7 owns them.
 - The F labels over-include (for example door and trap functions reached through damage). Chapters 5 and 6 confirm which id movers and traps a bot reaches on dm4, dm6 and ztndm3 before naming them.
-- Whether item spawn functions are the markers for goals (Chapter 2) is to be confirmed by the core reading.
+- Resolved by the Chapter 2 core: item spawn functions are goal markers (`StartItem` queues, `PlaceItem` sets `FL_MARKER`; C47).
 - The server-option rule (decision 5) is new; if the ledger shows option-gated branches are numerous, Chapter 9 reports both partitions.
