@@ -1,31 +1,35 @@
 {
   "project": "HowFrogbotWorks",
   "mode": "synthesis",
-  "question": "How does Frogbot 0.12c turn each server frame into the movement, aim and fire commands a player would give, and which parts of that machinery are Field's own rather than id Software's original QuakeC?",
+  "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
   "reader": "A programmer with an interest in Quake who reads C-like code, and an experienced QuakeC programmer who wants to change or adapt the bot",
   "decision": "Where in the 0.12c code a given behavior lives, and what changing it or porting it to another mod would involve",
-  "success": "A reader can follow the bot from the engine's per-frame entry points to the commands it issues, each step tied to a named 0.12c function, and can tell Field's code from id's. A precise statement that a part resists explanation, depends on hand-tuned data or has no recoverable rationale also counts as success.",
+  "success": "A reader can follow one bot through one server frame from StartFrame to its emulated movement, each step tied to a named 0.12c function, can tell Field's code from id's and from third-party code, and can say for each behavior whether it rests on general logic, per-map waypoint data, a tuned constant or the skill setting. A precise statement that a part resists explanation, depends on hand-tuned data or has no recoverable rationale also counts as success.",
   "in_scope": [
-    "QuakeC source of Frogbot 0.12c as the canonical text",
-    "Diff against id Software's QuakeC (NetQuake 1.06 and/or QuakeWorld) to separate reused, modified and new code",
+    "QuakeC source of Frogbot 0.12c as the canonical text, reading the code shared by both builds and following the QUAKEWORLD branch where builds differ, with the NetQuake branch as a labeled variant",
+    "Code on the per-frame path of a bot playing deathmatch on the three supported maps (dm4, dm6, ztndm3) in a shipped build",
+    "The waypoint data for those maps and the map-file format that LoadMarkers reads, as evidence for the data-versus-logic question",
+    "Diff of each build against the matching id Software QuakeC (1.06 progs for the QUAKE build, QuakeWorld progs for the QUAKEWORLD build) to separate reused, modified, new and third-party code",
     "0.13 test source and earlier readmes only where they explain a 0.12c design choice",
     "Frogbot Physics 0.00 and 0.01 as the origin of the movement code",
-    "A compact release history appendix derived from Brownlee's essay",
-    "A short, bounded, evidence-limited account of current use"
+    "A compact release history appendix built from the release archives and readmes listed in Jason's Quake Bot Archive bin/ and bin/frogbot/, with Brownlee's essay used only as notes",
+    "A short, bounded, evidence-limited account of documented current use and which codebase it derives from"
   ],
   "out_of_scope": [
     "Line-by-line diffs of every release as book content",
     "Decompiling binary-only releases 0.00 to 0.11b",
     "Later Frogbot modifications, other Quake bots and modern ports' own changes, beyond the usage note",
-    "FBEdit internals, except its output format where 0.12c depends on it",
+    "Third-party code in the 0.12c tree that bots do not use: KasCam camera, CTF and grappling hook, observer modes (one identifying sentence only)",
+    "The in-game waypoint editor of the MANUAL build and any external editor, except the saved map-file format",
+    "Explaining why players prefer the bot beyond documented uses; any link from code features to perceived human-likeness is labeled inference",
     "Quake engine C code, except where QuakeC hands control to it",
     "New features, benchmarks or AI experiments"
   ],
   "competing_answers": [
-    "A clean layered design: physics emulation, navigation over static waypoints, goal choice and combat, each a separable subsystem that maps onto chapters",
-    "A tangle: behavior emerges from interleaved code paths, so the useful unit is a behavior traced across files rather than a file or subsystem",
-    "A disappointing answer: much of what makes the bot good lives in hand-placed per-map waypoint data and tuned constants rather than in general logic",
-    "Most of the bot is id's QuakeC with modest additions, so the interesting part is small"
+    "Clean layers: each behavior's decisive branch lives in one cluster of functions and data flows one way (perceive, choose goal, route, look and aim, move). Fingerprint: one canonical function cluster per behavior. Early counter-evidence: goal desire is split between botai.qc and goal_* functions in id's items.qc.",
+    "A tangle: a behavior's decisive branch spans several files. Fingerprint: Frogbot logic inside id-named files and map-specific code in general AI. Partly supported: client.qc and items.qc carry bot logic; EvalPath and others special-case one dm6 door.",
+    "The disappointing answer: decisive branches mostly read hand-placed map data or tuned literals. Fingerprint: branches on marker fields P0-P5, D0-D5, zones, goal indices, marker type or a map name, or on undocumented literals. Supported for where the bot can go (waypoints exist for only dm4, dm6 and ztndm3) and how it crosses hard links (JUMP_LEDGE and similar link flags); not supported for route costs, which are computed at load.",
+    "Mostly id's code with modest additions. Fingerprint: lineage diff shows few new or modified functions on the frame path. Rejected by the lineage diff: about three quarters of frame-path tokens are Field's and every decision function is new (research/lineage.md)."
   ],
   "preface_notes": [
     "Jason is a programmer with a basic understanding of algorithms who wants to know how the Frogbot works.",
@@ -33,14 +37,20 @@
     "He wants an explanation grounded in the GPL source code, because the code is the most reliable account of what the bot does."
   ],
   "assumptions": [
-    "A1. 0.12c is the canonical text; 0.13 appears only as contrast. Asked Jason to confirm; the inventory diff can reopen it.",
+    "A1. Decided by Jason (18 Dec 2026): 0.12c is the canonical text; 0.13 appears only as labeled contrast. Reopen only if the inventory diff shows the frame-path functions differ materially in 0.13 and the usage task shows today's maintained Frogbot derives from 0.13. Inventory (18 Dec 2026): the frame-path functions do differ materially (C14); Usage (19 Dec 2026): every documented current use descends from 0.13 via FBCA, and KTX is a C translation moved by engine physics (C23, C24). Both conditions hold; the anchor was reopened and Jason decided on 19 Dec 2026 to keep 0.12c, with 0.13 as labeled contrast.",
     "A2. Primary mode is synthesis.",
-    "A3. The base QuakeC is undetermined between id's 1.06 and the QuakeWorld QuakeC; the lineage task decides by diff.",
-    "A4. Current community use is a bounded section; a partial or negative answer is acceptable.",
-    "A5. Chapters follow subsystems found in the code inventory; the map task fixes them.",
+    "A3. Base QuakeC is per build: test the QUAKE build against id's 1.06 progs and the QUAKEWORLD build against id's QuakeWorld progs, after resolving the preprocessor. Add a third-party class. Lineage result (19 Dec 2026): both builds start from id's 1.06 with QuakeWorld code merged into the shared text; about three quarters of the frame path is Field's; the QuakeWorld progs version is unidentified (research/lineage.md).",
+    "A4. Current community use is a bounded section of documented uses and their lineage; why players prefer the bot is not answered from code. Done 19 Dec 2026 in Appendix A section A.4: KTX, nQuake, ezQuake and FTEQW, all descending from 0.13 via FBCA; preference not claimed.",
+    "A5. Chapters follow stages of the server frame, with the behavior as unit; the map task fixes them.",
     "A6. One diagram vocabulary for the whole book, fixed in the running-example task.",
     "A7. Lean plan at Jason's request: no literature search or computation branch; one explicit code check per chapter.",
-    "A8. Identity HowFrogbotWorks, repository github.com/Jason2Brownlee/HowFrogbotWorks and site jasonbrownlee.me/HowFrogbotWorks/ are proposals, not verified."
+    "A8. Identity settled 18 Dec 2026: title How the Frogbot Works, subtitle Reading the Source Code of a 1998 Quake Bot, project HowFrogbotWorks. Repository github.com/Jason2Brownlee/HowFrogbotWorks and site jasonbrownlee.me/HowFrogbotWorks/ remain proposals, not live; book.json leaves both blank until they exist.",
+    "A9. Where the QUAKE and QUAKEWORLD builds differ, the text follows the QUAKEWORLD branch and gives the NetQuake branch as a labeled variant. The AI code barely differs between builds; physics and spawning do.",
+    "A10. Decided by Jason (18 Dec 2026): the version studied is Frogbot 0.12c, defined once in the introduction; elsewhere the book says the Frogbot. Brownlee's essay (L01) is notes on what is known and where to look, never a cited source."
   ],
-  "chapters": []
+  "chapters": [],
+  "discriminating_test": "For each behavior, follow its decisive branch and classify every input as map data, tuned constant, derived constant, skill parameter or general logic (definitions and examples in workflow/research/boundary.md section 2). Report the partition with counts per chapter.",
+  "unit_of_analysis": "A behavior traced through one server frame, grouped into chapters by stage of the frame; each function has one canonical home in the stage where its decisive effect occurs; a file and function index appendix serves readers who start from a filename.",
+  "chapter_stop": "A chapter stops when every function on the behavior's decisive path is named with file, caller and frame stage; every decisive input is classified; every tuned constant is listed with value, implied unit and recoverable rationale or none; and every function has a lineage label. It does not follow unchanged id code or builtins beyond their contract, and gives the other build's branch one sentence unless the behavior changes.",
+  "stopping_rule": "A topic enters the book only if it lies on the per-frame path of a bot playing deathmatch on dm4, dm6 or ztndm3 in a shipped 0.12c build (MANUAL excluded), or is needed to classify that path as Field's, id's or third-party code. Everything else gets at most one sentence. Any exception needs a recorded scope change in project.md and brief.json first."
 }

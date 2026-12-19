@@ -1,10 +1,10 @@
 # How the Frogbot Works
 
-**[Next chat — Draw the boundary of the code walkthrough](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
+**[Next chat — Map the code onto chapters](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
 
-How does Frogbot 0.12c turn each server frame into the movement, aim and fire commands a player would give, and which parts of that machinery are Field's own rather than id Software's original QuakeC?
+How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?
 
-**1 finished** · 36 queued before further expansion · synthesis
+**7 finished** · 30 queued before further expansion · synthesis
 
 ## Route to publication
 
@@ -12,18 +12,6 @@ Frame the question → inspect evidence → build and test the argument → expl
 
 [Past tasks](history.md) · [Machine queue](plan.json) · [Open issues](status.md)
 
-
-### 01 Scope
-
-- [Draw the boundary of the code walkthrough](prompts/01_scope/boundary.md)
-- [Settle the title and repository identity](prompts/01_scope/identity.md)
-
-### 02 Evidence
-
-- [Inventory the releases and source code](prompts/02_evidence/search.md)
-- [Separate Field's code from id's QuakeC](prompts/02_evidence/lineage.md)
-- [Write the release history appendix](prompts/02_evidence/history.md)
-- [Check where the Frogbot is used today](prompts/02_evidence/usage.md)
 
 ### 03 Framework
 

@@ -5,23 +5,25 @@ weight: 9
 
 A bot for a first-person shooter has an awkward job. It has to read a map it cannot see, decide what is worth fetching or fighting, aim, and then do all of it through the same controls a person would use. A human player does most of this without thinking. A program has to spell out every step.
 
-In late 1997 Robert Field started on a Quake bot that would take the hard route. His first public release, a stand-alone physics patch in January 1998, rebuilt the player's walking movement in QuakeC so that a bot could be driven by the equivalent of arrow keys and jump and fire buttons. Field described this as emulating a player's movement exactly, where other bots of the time used a rough approximation (Brownlee, n.d.). The bot built on that foundation, the Frogbot, went through a rapid run of releases during 1998.
+In January 1998 Robert Field released Frogbot Physics, a stand-alone QuakeC patch that took the hard route. It gave a bot the player's own movement, so that the bot could be driven, in Field's words, "by arrow keys and jump and fire buttons just like a player uses." His readme called it "a subset of the Frogbot mod I am currently developing." The bot itself, the Frogbot, followed in a run of numbered releases.
 
-Version 0.12, released in October 1998, was the first to include its QuakeC source code. A short series of bug-fix releases followed, ending with 0.12c. A final "test" version, 0.13, appeared in April 1999. Field presented it as a technology demonstration and advised players not to replace 0.12c with it. In 2007 he gave permission for all versions of the Frogbot to be released under the GNU General Public License (Brownlee, n.d.).
-
-Brownlee (n.d.) reports that the bot remained the preferred training opponent of dedicated QuakeWorld players and was later included by default in modern QuakeWorld ports. That long life is part of why the code is worth reading. A design that held a demanding audience for so long is worth understanding from the inside.
+The first playable Frogbot appeared in March 1998. Version 0.12, in October 1998, was the first Frogbot release to include its QuakeC source ("Source included," says its readme). This book reads **Frogbot 0.12c**, the archive `frogbot012c.zip` whose readme is dated 23 October 1998. It is the last 0.12 release known, and the version that Field's later readme treats as the current one. From here on, *the Frogbot* means that release. Any other version is named. A final "test version," 0.13, appeared in April 1999, and Field's readme for it says it "does not replace older frogbot versions." In 2007, in a statement reported on quakeworld.nu, Field gave permission to release all versions of the Frogbot under the GNU General Public License. [Appendix A](appendix-a-release-history.md) lists every release with its date and what its readme says changed.
 
 ## The question
 
 This book asks one question of the source code.
 
-*How does Frogbot 0.12c turn each server frame into the movement, aim and fire commands a player would give, and which parts of that machinery are Field's own rather than id Software's original QuakeC?*
+*How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?*
 
-Field's readme files and interviews tell us what he wanted the bot to do. The code tells us what it actually does. Where the two disagree, we follow the code.
+The first part is literal. A Frogbot occupies one of the server's player slots, but the engine does not move it. Each frame the bot sets a handful of fields that stand for a direction key, the jump button, the fire button and the crosshair, and Field's own QuakeC then works out how a player with those inputs would accelerate, slide and fall.
+
+The second part allows a disappointing answer. The bot only plays on maps that someone has annotated by hand. It carries waypoint data for exactly three maps, dm4, dm6 and ztndm3, and refuses to load bots anywhere else. Much of what looks like skill could live in those annotations and in numbers chosen by trial, rather than in general logic. We will not assume either way. For each behavior we follow the condition that changes what the bot does and ask what it reads: the map's waypoints, a hand-tuned number, the bot's skill setting or something the code computes from the game.
+
+Field's readme files tell us what he wanted the bot to do. The code tells us what it actually does. Where the two disagree, we follow the code.
 
 ## How we will read the code
 
-We read the 0.12c source as a working program. Each chapter takes one part of the bot's behavior, finds the functions responsible and walks through them with short excerpts, call graphs and state diagrams. Where Field's code builds on id Software's QuakeC, we compare the two so you can see what he reused, what he changed and what he added. The later 0.13 release and the readme files of earlier releases appear only where they help explain why the 0.12c code looks the way it does. Release names and dates follow Brownlee's reconstructed release history (Brownlee, n.d.).
+We read the source as a working program, following one bot through one server frame. Each chapter takes one stage of that frame, such as choosing where to go, finding the way, looking and firing, or moving, and traces the behavior through every function and file it touches, with short excerpts, call graphs and state diagrams. A chapter ends when each decision on that path is tied to a named function and to what it depends on. Where Field's code builds on id Software's QuakeC, we compare the two so you can see what he reused, what he changed and what he added. Measured that way, about three quarters of the code a bot runs each frame is Field's own, and all of its decision-making is. The same source builds a NetQuake and a QuakeWorld version of the bot. They share almost all of the decision-making code, and where they differ we follow the QuakeWorld version and note the other.
 
 Code excerpts are kept short. A single function, or the few lines that make a decision, teaches more than a listing that runs for pages. When we leave lines out of an excerpt, the excerpt says so. Larger ideas are drawn as diagrams that use the same shapes and colors throughout the book.
 
@@ -37,3 +39,5 @@ There are two ways to use the book.
 ## What this book leaves out
 
 This is a walkthrough of one codebase. It does not compare every release line by line, and it does not reverse-engineer the early releases that shipped without source code. It does not survey the many modifications others built on the Frogbot, compare it with other Quake bots or explain the Quake engine beyond the points where QuakeC hands control to it.
+
+The source also carries code the bots never use, including a spectator camera and capture-the-flag code that Field credits to other authors, and a waypoint editor that is compiled out of the released game. We name these once and leave them aside. Finally, the code can show how the bot plays but not how players received it, and the book does not try to say. The bots that QuakeWorld players use today are a later C translation of a mod built on 0.13, not this code, and they move through the engine's own player physics. [§A.4](appendix-a-release-history.md#sec-a-4) traces that line and what it keeps from the code read here.

@@ -1,73 +1,9 @@
 [
   {
-    "id": "boundary",
-    "phase": "01_scope",
-    "title": "Draw the boundary of the code walkthrough",
-    "task": "Challenge the seed scope before any chapter is written. Test the question in workflow/research/brief.json against its competing answers, including the disappointing one that most of the bot's skill lives in hand-placed waypoint data and tuned constants rather than general logic. Say how a reader could tell these apart in the code, what the unit of analysis should be (subsystem, behavior or file) and how deep a chapter should go before it stops. Check each exclusion and assumption in workflow/project.md, especially the anchor release, the base QuakeC and the community-use question, and cut any adjacent project. Use brief.json as the contract and bring the introduction and synopsis into line with the resulting promise.",
-    "done": "a finite answer would be useful, the anchor release is settled or has a named test, and a stopping rule prevents scope drift",
-    "attach": [
-      "Only if needed, corrections to the seed or a nonnegotiable example.",
-      "Optional: frogbot012c.zip, if you want the boundary to use the real file list rather than the essay's."
-    ]
-  },
-  {
-    "id": "identity",
-    "phase": "01_scope",
-    "title": "Settle the title and repository identity",
-    "task": "Judge the working title How the Frogbot Works and subtitle against the actual question and likely outcome. Choose one concise title and descriptive subtitle, explaining only a meaningful trade-off. Keep the CamelCase project name HowFrogbotWorks unless there is a strong reason. Confirm or revise the proposed GitHub URL and site base, distinguishing a proposed location from a live link. Synchronize book.json, hugo.toml, project.md, the README and both landing pages. Capture any title decision that genuinely requires my input.",
-    "done": "the title makes an honest promise and the identity is consistent across the working copy",
-    "attach": [
-      "If already decided, include your preferred title, GitHub owner, repository or site URL. Otherwise use the proposed defaults."
-    ]
-  },
-  {
-    "id": "search",
-    "phase": "02_evidence",
-    "title": "Inventory the releases and source code",
-    "task": "Inspect the supplied Frogbot archives. For each, record the file list, sizes, SHA-256 digests, readme and srcnotes.txt contents relevant to building and licensing, and any GPL or permission text, in sources.json and a new workflow/research/code_inventory.md. If redistribution is permitted, copy the plain-text QuakeC source and build files of 0.12c (and 0.13 if supplied) into workflow/code/<release>/ unchanged, excluding binaries. For 0.12c, count lines per .qc file and list every function with a one-line provisional role read from its body. Identify the entry points the engine calls each frame and on connect or spawn, and how control reaches the bot's thinking and movement. Diff 0.12c against 0.13 at file and function level and either confirm the anchor release or queue the decision. Record which releases have no source. Write no chapters.",
-    "done": "every 0.12c source file and function has an inventory row, the source is stored in the ZIP or the reason it cannot be is recorded, and the anchor release is confirmed or a decision is queued",
-    "attach": [
-      "frogbot012c.zip (0.12c, Oct 1998) exactly as you hold it, with a one-line note on where the copy came from.",
-      "frogbot013.zip (0.13 test, Apr 1999) and, if you have them, frogbot012b.zip, frogphys00.zip and frogphys001.zip, each with its origin."
-    ]
-  },
-  {
-    "id": "lineage",
-    "phase": "02_evidence",
-    "title": "Separate Field's code from id's QuakeC",
-    "task": "Diff the stored 0.12c source against id Software's QuakeC to determine which base Field started from (the NetQuake 1.06 progs source, the QuakeWorld progs source or both for the two builds). Classify each file and each function as unchanged, modified, replaced or new, and summarize the classification in workflow/research/lineage.md with the method used. Store the base source under workflow/code/ only if its license permits. Record claims with exact file and function locators. Do not write chapters; note where in the book the lineage table should eventually live.",
-    "done": "every 0.12c function has a lineage class backed by a diff, and the base version is identified or the ambiguity is stated precisely",
-    "attach": [
-      "The id Software QuakeC 1.06 source you hold, with its file name and where it came from.",
-      "The QuakeWorld QuakeC (qwprogs) source if you hold it, with its origin. If you do not, say so and the chat will use the copy in id Software's GPL QuakeWorld release if it can retrieve it."
-    ]
-  },
-  {
-    "id": "history",
-    "phase": "02_evidence",
-    "title": "Write the release history appendix",
-    "task": "Using Brownlee's essay (L01) and the readmes stored or recorded by the inventory task, write a finished appendix with a compact table of releases (version, file, date, source included, headline changes) and short notes on design changes that the readmes describe. Resolve the conflict between 'about 6 months' in the seed notes and 'about one year in 1998' in the essay by stating dated facts. Do not diff releases. Verify any quoted readme text against the archive where available, otherwise attribute it to the essay. Add the bibliography entries the appendix needs.",
-    "done": "the appendix gives a reader a correct, sourced timeline and the duration conflict is resolved in the records",
-    "attach": [
-      "No extra files if the inventory task stored the readmes. Otherwise attach the readme files of the releases you hold."
-    ]
-  },
-  {
-    "id": "usage",
-    "phase": "02_evidence",
-    "title": "Check where the Frogbot is used today",
-    "task": "Test the claims that the Frogbot is still the preferred bot of QuakeWorld players and is built into current engines, distributions or mods. Search primary sources such as project repositories, readmes, changelogs and release notes, and identify which codebase each use derives from (0.12c, 0.13 or a later fork) where the evidence allows. Record queries, dates and exclusions in workflow/research/search.md and sources in sources.json. A partial or negative answer is acceptable. Write at most one short reader-ready section or appendix note and correct the introduction's attribution if the evidence changes it. Do not survey the community or the many Frogbot mods.",
-    "done": "each current-use statement in the book is supported, narrowed or removed, with the search recorded",
-    "attach": [
-      "Any links you already know to engines, distributions, mods or forum threads that ship or discuss the Frogbot.",
-      "Optional: replies if you asked the question on a Quake forum."
-    ]
-  },
-  {
     "id": "map",
     "phase": "03_framework",
     "title": "Map the code onto chapters",
-    "task": "Using the code inventory and lineage, design the shortest dependency-ordered sequence of chapters that follows the bot from the engine's entry points to the commands it issues. Give each chapter one answerable question about the code, the files and functions it owns, the excerpts and diagrams it will need, its reader payoff for both reading paths and a stable numbered Markdown filename. Each function should have one canonical home. Decide what belongs in appendices, such as the release history, lineage tables and a function index. Record this in brief.chapters and report.chapters with enough detail in each focus to drive a fresh chat. Do not add empty chapters or links to absent pages.",
+    "task": "Using the code inventory, lineage and workflow/research/boundary.md, design the shortest dependency-ordered sequence of chapters that follows one bot through one server frame, from StartFrame to its emulated movement. Use the behavior as the unit and group chapters by stage of the frame. Give each chapter one answerable question about the code, the files and functions it owns, the decisive branches it will classify (map data, tuned constant, derived constant, skill setting, general logic), the excerpts and diagrams it will need, its reader payoff for both reading paths and a stable numbered Markdown filename. Each function has one canonical home. Plan a short chapter or section that reports the whole-bot partition between logic, data and constants. Decide what belongs in appendices, such as the release history, the lineage table (workflow/research/lineage.md §10 proposes the file and function index appendix plus a per-chapter label), the waypoint file format and a file and function index. Apply the stopping rule in project.md and list anything cut. Record this in brief.chapters and report.chapters with enough detail in each focus to drive a fresh chat. Do not add empty chapters or links to absent pages. Appendix A §A.4 records that today's bots descend from 0.13 through FBCA and KTX and move by the engine's physics; where a chapter's subject changed in 0.13, plan a labeled one-paragraph contrast rather than a second walkthrough.",
     "done": "the map covers the full question and expands into one prompt per chapter for each pass",
     "attach": []
   },
@@ -75,7 +11,7 @@
     "id": "example",
     "phase": "03_framework",
     "title": "Fix a running example and the diagram vocabulary",
-    "task": "Choose one supported map and one short scenario, for example a bot spawning, choosing a goal, routing, jumping and engaging, that exercises the main subsystems. Trace it through the stored 0.12c code by function and record the trace, the assumptions and any variants in workflow/research/example.md. Refine the visual roles in the style guide once and draw a legend SVG under static/figures/ showing function, id code, engine boundary, data, decision, call and data-flow arrows. Render and inspect it. Later chapters must reuse these shapes and colors without drift.",
+    "task": "Choose one of the three supported maps (dm4, dm6 or ztndm3) and one short scenario, for example a bot spawning, choosing a goal, routing, jumping and engaging, that exercises the main subsystems. Trace it through the stored 0.12c code by function and record the trace, the assumptions and any variants in workflow/research/example.md. Refine the visual roles in the style guide once and draw a legend SVG under static/figures/ showing function, id code, engine boundary, data, decision, call and data-flow arrows. Render and inspect it. Later chapters must reuse these shapes and colors without drift. Add a visual role for third-party code if any figure will need it.",
     "done": "later chapters can reuse the same scenario, names and diagram vocabulary without silent drift",
     "attach": []
   },
@@ -83,7 +19,7 @@
     "id": "core",
     "phase": "03_framework",
     "title": "Write the chapter's code walkthrough",
-    "task": "Build the technical core of this chapter directly in Hugo from the stored 0.12c source. State the chapter's question, the entry point and callers, the data and fields involved, and the decisive functions with short exact excerpts and marked omissions. Explain what each excerpt does and why, including constants and their units where the code allows, and say plainly when the rationale cannot be recovered. Mark which code is Field's and which is id's using the lineage record. Use 0.13 only as labeled contrast. Add claims with file and function locators. Sketch any needed call graph or state diagram in text if a finished SVG would be premature. Avoid polishing prose that may change.",
+    "task": "Build the technical core of this chapter directly in Hugo from the stored 0.12c source. State the chapter's question, the entry point and callers, the data and fields involved, and the decisive functions with short exact excerpts and marked omissions. Explain what each excerpt does and why, including constants and their units where the code allows, and say plainly when the rationale cannot be recovered. Mark which code is Field's, id's, id's as modified by Field, or third-party, using the per-function classes in workflow/research/lineage.json (mapping in lineage.md §10). Use 0.13 only as labeled contrast. Add claims with file and function locators. Sketch any needed call graph or state diagram in text if a finished SVG would be premature. Avoid polishing prose that may change. Apply the chapter depth rule and the classification test in project.md: name every decisive function with file, caller and frame stage, classify every decisive input, list each tuned constant with value and recoverable rationale or none, and stop there.",
     "done": "a programmer can trace every statement in the chapter to a named function in the stored source",
     "repeat": "chapters",
     "attach": []
@@ -94,7 +30,7 @@
     "gate": true,
     "repeat": "chapters",
     "title": "Check the chapter against the code",
-    "task": "Act as a skeptical QuakeC programmer with the stored source open. Verify that every excerpt matches the source exactly apart from marked omissions, that every call-graph edge and caller exists, that each behavioral claim follows from the code path rather than a comment or readme, that nothing from 0.13 or id's base is presented as 0.12c or as Field's, and that no relevant caller, branch or special case is missing. File the review under workflow/research/reviews/.",
+    "task": "Act as a skeptical QuakeC programmer with the stored source open. Verify that every excerpt matches the source exactly apart from marked omissions, that every call-graph edge and caller exists, that each behavioral claim follows from the code path rather than a comment or readme, that nothing from 0.13 or id's base is presented as 0.12c or as Field's, and that no relevant caller, branch or special case is missing. File the review under workflow/research/reviews/. Also check that each decisive input carries the right classification (map data, tuned constant, derived constant, skill setting, general logic) and that nothing outside the stopping rule in project.md was added.",
     "done": "every excerpt and claim in the chapter is confirmed against the code or a repair is queued",
     "attach": []
   },

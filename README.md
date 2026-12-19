@@ -4,13 +4,14 @@
 
 *Working draft. The book is in active development.*
 
-*A Code Walkthrough of the Classic Quake Bot.* The Frogbot is Robert Field's QuakeC bot for Quake and QuakeWorld, built in 1998 to move and fight like a human player. Its source code is available under the GPL. This book reads the last stable release, version 0.12c, and explains how it works, using short code excerpts, call graphs, state diagrams and plain prose.
+*Reading the Source Code of a 1998 Quake Bot.* The Frogbot is Robert Field's QuakeC bot for Quake and QuakeWorld, written to move and fight like a human player. Its source code is available under the GPL. This book reads the last stable release, version 0.12c, and explains how it works, using short code excerpts, call graphs, state diagrams and plain prose.
 
 It is written for programmers with an interest in Quake who want to understand the bot, and for QuakeC programmers who want to change it or adapt it to a mod.
 
 ## Read and explore
 
 - [Book home](content/_index.md) and [synopsis](content/docs/_index.md)
+- [Companion repository on GitHub](https://github.com/Jason2Brownlee/HowTheFrogbotWorks)
 - [Manuscript](content/docs/) and [figures](static/figures/)
 - [Research and evidence](workflow/research/README.md), including [sources](workflow/research/sources.md) and [claims](workflow/research/claims.md)
 - [Computational methods and results](workflow/models/README.md)

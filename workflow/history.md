@@ -35,3 +35,258 @@ Initialized the project as How the Frogbot Works (HowFrogbotWorks), a synthesis-
 - Proposed repository and site URLs are not created or verified.
 - The Hugo site has not been rendered in this chat; run make test-site and make site locally.
 
+## 2. [Draw the boundary of the code walkthrough](prompts/01_scope/boundary.md)
+
+Drew the boundary of the walkthrough from the 0.12c archive ([research/boundary.md](research/boundary.md)). Reworded the question: a Frogbot sets input fields that a player's keys and mouse would set, and Field's QuakeC emulates the movement; the book also asks how much of the bot's skill is general logic versus hand-placed map data and tuned constants. 0.12c has waypoints for only dm4, dm6 and ztndm3. Set the unit of analysis (a behavior through one server frame, chapters by frame stage), a five-way classification test for each decision, a chapter depth rule and a book stopping rule. Recorded Jason's anchor decision (0.12c, 0.13 as contrast) with a reopening test, made the base QuakeC per build, followed the QuakeWorld branch where builds differ, cut third-party code (KasCam, CTF, hook, observer) and the MANUAL editor, and narrowed the community-use promise. Aligned brief, project, style, plan, sources (L02), claims C07-C12, the introduction and the synopsis.
+
+**Decisions**
+
+- Question reworded to inputs plus emulated physics, and a data-versus-logic part added, because the code shows bots are client entities moved by QuakeC rather than network clients (C08) and that bots run on only three hand-annotated maps (C07).
+- Unit of analysis: a behavior traced through one server frame, chapters grouped by frame stage, one canonical home per function, plus a file and function index appendix. Files rejected because Frogbot logic sits inside id-named files.
+- Classification test for every decisive input: map data, tuned constant, derived constant, skill setting, general logic. Vocabulary fixed in style.md.
+- Chapter depth rule and book stopping rule recorded in project.md and brief.json.
+- A1 settled: Jason chose 0.12c with 0.13 as contrast. The frame-path diff plus usage lineage is kept only as the condition for reopening it.
+- A3: base QuakeC decided per build (QUAKE vs 1.06, QUAKEWORLD vs QuakeWorld progs) with a third-party class.
+- A9 (new): where builds differ, follow the QUAKEWORLD branch and label the NetQuake variant.
+- A4: community use narrowed to documented uses and their lineage; why players prefer the bot is not answered from code.
+- Cut adjacent code: KasCam, Zoid's CTF and hook, observer modes, the MANUAL waypoint editor. The seed's 'FBEdit waypoint editor' label is unverified; the 0.12c readme credits Browneller only with a name editor.
+- Refined future prompts for search, lineage, usage, map, example, core and code_check, and ran make refresh after editing plan.json.
+
+**Checks**
+
+- make begin run once before edits.
+- Confirmed workflow/next.md names the boundary task.
+- Read readme.txt, srcnotes.txt, preprogs.src and the named functions in frogbot012c.zip (sha256 f2cc4c5a...a8325); counted lines per file, waypoint fields per map, and QUAKE/QUAKEWORLD/MANUAL lines per file with a throwaway script.
+- Nothing compiled or run; no 0.13 or id base source inspected.
+- make refresh after plan edits, then make check passed.
+- Introduction and synopsis edits staged and checked; delivered as manual edits.
+- Replayed from a clean extraction to record Jason's anchor decision with a single receipt.
+
+**Open**
+
+- Conflict: the seed notes say development took about 6 months; Brownlee's essay says about one year in 1998 and dates work from Nov 1997 to Apr 1999. The history task resolves it with dated facts.
+- Current use in engines, distributions and mods (C05) is unverified and attributed to Brownlee in the introduction; the usage task checks it and reports which codebase each use descends from.
+- Pre-0.12 releases ship without source, so lessons from earlier versions are limited to readmes and announcements.
+- The 0.12c readme grants only intact redistribution; GPL permission (C04) is outside the archive. The inventory task must verify it before storing source in the repository.
+- Provenance of Jason's frogbot012c.zip copy is unrecorded.
+- Whether a tool called FBEdit exists, and what it edited, is unverified; only matters if the map-file format appendix cites it.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Proposed repository and site URLs are not created or verified.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+
+**Manual**
+
+- content/docs/00-introduction.md
+- content/docs/_index.md
+
+## 3. [Settle the title and repository identity](prompts/01_scope/identity.md)
+
+Settled the identity. Kept the title How the Frogbot Works and the project name HowFrogbotWorks, and replaced the subtitle A Code Walkthrough of the Classic Quake Bot with Reading the Source Code of a 1998 Quake Bot, which states the subject and method without the unverified word Classic. The repository and site base stay proposals, not live links: the GitHub owner exists but no public HowFrogbotWorks repository was found, and the site host was unreachable from this chat. Synchronized book.json, project.md, brief A8, the README and both landing pages; hugo.toml needed no change. Found that the boundary task's four reader edits were not in the supplied ZIP and staged them again unchanged.
+
+**Decisions**
+
+- Title kept: How the Frogbot Works promises an explanation of a mechanism, which holds even if the measured answer is that much of the skill lives in waypoint data and tuned constants.
+- Subtitle set to Reading the Source Code of a 1998 Quake Bot. Dropped Classic (an unverified status claim pending the usage task) and Code Walkthrough (method without subject). Field and 0.12c stay out of the subtitle because both lead every entry point and Field's name above Jason's byline invites an authorship misreading.
+- Project name HowFrogbotWorks kept; it matches the title.
+- Repository https://github.com/Jason2Brownlee/HowFrogbotWorks and site base https://jasonbrownlee.me/HowFrogbotWorks/ confirmed as the intended locations but recorded as proposed, not live. book.json repository and website stay blank and no public page links to them until they exist.
+- Reconciliation: the ZIP lacked the boundary task's reader edits (introduction question, method paragraph, exclusions paragraph, synopsis paragraph). Staged them again verbatim so the book reads as intended; the introduction matches the hash recorded by the boundary receipt.
+
+**Checks**
+
+- make begin run once before edits; it reported that content/docs/00-introduction.md and content/docs/_index.md differ from the last proposed manual edits.
+- Confirmed workflow/next.md names the identity task.
+- GitHub: raw.githubusercontent.com served Jason2Brownlee/QuakeBotArchive README (200) and returned 404 for Jason2Brownlee/HowFrogbotWorks main README on 18 Dec 2026. The GitHub API was not available to this chat.
+- jasonbrownlee.me is not reachable from this environment; the site base is unverified.
+- Searched the working copy for the old subtitle and identity strings; no stale copies remain outside archived prompts and history.
+- Restaged synopsis matches the boundary receipt's manual hash. The restaged introduction follows the boundary chat's posted edits verbatim but does not match the receipt's hash, so that chat staged a slightly different text; the posted text, which is what Jason applies, is used.
+- make check and make finish run on the staged copy.
+
+**Open**
+
+- Conflict: the seed notes say development took about 6 months; Brownlee's essay says about one year in 1998 and dates work from Nov 1997 to Apr 1999. The history task resolves it with dated facts.
+- Current use in engines, distributions and mods (C05) is unverified and attributed to Brownlee in the introduction; the usage task checks it and reports which codebase each use descends from.
+- Pre-0.12 releases ship without source, so lessons from earlier versions are limited to readmes and announcements.
+- The 0.12c readme grants only intact redistribution; GPL permission (C04) is outside the archive. The inventory task must verify it before storing source in the repository.
+- Provenance of Jason's frogbot012c.zip copy is unrecorded.
+- Whether a tool called FBEdit exists, and what it edited, is unverified; only matters if the map-file format appendix cites it.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Repository https://github.com/Jason2Brownlee/HowFrogbotWorks and site https://jasonbrownlee.me/HowFrogbotWorks/ are proposed, not live. When created, fill book.json repository and website and add the companion links to the website home and README.
+- Check that the boundary task's three introduction edits and one synopsis paragraph are applied locally; the identity-task ZIP lacked them.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+
+**Manual**
+
+- README.md
+- content/_index.md
+- content/docs/_index.md
+- content/docs/00-introduction.md
+
+## 4. [Inventory the releases and source code](prompts/02_evidence/search.md)
+
+Inventoried the five Frogbot archives Jason supplied ([research/code_inventory.md](research/code_inventory.md)): file lists, sizes, SHA-256 digests, build notes and permission texts. All five are byte-identical to the copies in his public Quake Bot Archive. Verified Field's 2007 GPL grant at quakeworld.nu (no version named; it covers Field's code, not KasCam, Zoid's CTF and hook, or Creepcam) and stored the 0.12c source unchanged under workflow/code/0.12c/ and 0.13 without its Creepcam files under workflow/code/0.13/. Listed all 749 functions of 0.12c with a provisional role, path label (212 on a bot's frame path), build flag and third-party flag, traced the entry points from StartFrame and InitFrogbots to the bot's thinking and movement, and corrected the boundary record: a bot is a pooled ordinary entity on Field's own client list, not an engine client. Ran the A1 test: the frame-path functions differ materially in 0.13 (FrameAI, BestLook and LoadMarkers are gone; skill and routing changed), so only the usage result can reopen the anchor; 0.12c stands.
+
+**Decisions**
+
+- Stored 0.12c unchanged, including the credited third-party files, because Field's GPL grant covers all versions, the third-party lines are woven into id-named files, and the same files are already public in the Quake Bot Archive.
+- Left the three 0.13 Creepcam files out of workflow/code/0.13/ because the 0.13 readme requires the Creepcam authors' permission; they are off the bot's path.
+- Kept 0.12c as the anchor: A1's first condition now holds (C14) but the usage condition is untested.
+- Reworded C08, project.md and a dated correction in boundary.md: a Frogbot is a pooled ordinary entity that Field's code treats as a client. The introduction's 'occupies one of the server's player slots' stays, because the bot does take a scoreboard slot.
+- Defined six path labels (F, E, C, L, H, X) for the inventory and computed them from call edges per build; chapters must confirm a function's stage before relying on its label.
+- Pointed the lineage task at code_inventory.json and the builtin wrappers, and narrowed the history task's attachments now that the readmes are stored.
+
+**Checks**
+
+- Hashed all five attached archives and the same-named files fetched from raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/; all five SHA-256 digests match.
+- Read readme.txt and srcnotes.txt of 0.12c and 0.12b, readme.txt of 0.13, frogphys00.txt, preprogs.src, settings.h, progs.src and maps.h in full; confirmed readme012c.txt in 0.13 is byte-identical to the 0.12c readme.
+- Fetched quakeworld.nu news item 177 and confirmed Field's grant wording; no GPL text exists in any archive.
+- Parsed every 0.12c .qc file (749 function definitions); checked that no brace block outside a parsed function remained, so no definition was missed by the parser.
+- Copied the stored 0.12c files and compared each byte for byte with the archive (cmp): no mismatch.
+- Diffed 0.12c and 0.13 by file and by function name with comments and whitespace removed; read the SetAttribs, TravelTime, VelocityForArrow and StartFrame diffs by hand.
+- Confirmed that the identity task's four reader edits (README, home, synopsis, introduction) are present in the supplied ZIP.
+- Checked that https://github.com/Jason2Brownlee/HowTheFrogbotWorks exists and is public (one commit, 'instructions', an older seed-stage copy of the project); github.com/Jason2Brownlee/HowFrogbotWorks is not the live name.
+- Not done: no compile or run of any build; map BSPs not supplied, so entity classes per map are unchecked; the Hugo site was not rendered.
+
+**Open**
+
+- Conflict: the seed notes say development took about 6 months; Brownlee's essay says about one year in 1998 and dates work from Nov 1997 to Apr 1999. The history task resolves it with dated facts.
+- Current use in engines, distributions and mods (C05) is unverified and attributed to Brownlee in the introduction; the usage task checks it, reports which codebase each use descends from, and now alone decides whether the A1 anchor reopens (C14 already holds).
+- Releases 0.00 to 0.11b ship without source; lessons from them are limited to readmes and announcements. Archives for 0.00, 0.03, 0.05, 0.07, 0.09, 0.11b and frogfix1.zip exist in the Quake Bot Archive but were not inspected.
+- Identity conflict: Jason's live repository is github.com/Jason2Brownlee/HowTheFrogbotWorks, but project.md, brief A8, hugo.toml baseURL and the README use HowFrogbotWorks. Smallest fix: adopt HowTheFrogbotWorks in project.md, brief A8 and hugo.toml, fill book.json repository, and add the companion link to the website home and README in one ad hoc change; or rename the GitHub repository. Site base https://jasonbrownlee.me/HowFrogbotWorks/ remains unverified.
+- Licensing for a later task: Field's grant names no GPL version and does not cover KasCam, Zoid's CTF and hook code, or id's QuakeC (lineage task). The repository's stored source must stay under the GPL, but book prose need not be GPL; choose a licence for the repository and the book and write the copyright page.
+- Whether a tool called FBEdit exists, and what it edited, is unverified; only matters if the map-file format appendix cites it.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- How a MOVETYPE_STEP bot is moved on the ground by the engine (FL_ONGROUND, FL_THUD, thud_touch) is not yet traced; the physics chapter owns it.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+
+## 5. [Separate Field's code from id's QuakeC](prompts/02_evidence/lineage.md)
+
+Separated Field's code from id's QuakeC with a new standard-library tool, workflow/tools/lineage.py, recorded in [research/lineage.md](research/lineage.md) and lineage.json. It resolves the preqcc branches for the QUAKE and QUAKEWORLD builds, parses every function, and diffs comment-free token sequences against id's QuakeC 1.06 (Jason's progs106.zip) and id's GPL QuakeWorld QuakeC (id-Software/Quake qw-qc, token-identical to Jason's qw-qc.tar.gz, now stored in workflow/code/id_qw/). All 211 frame-path functions in both builds have a class backed by the diff. About three quarters of the frame-path code is Field's (74% of tokens in QUAKE, 73% in QUAKEWORLD; 78-79% if id text counts only in unchanged or modified functions), id's surviving text is about a fifth, and CTF-marked lines about 4%. Every decision function (FrameAI, UpdateGoal, EvalPath, BestLook, SetFireButton, VelocityForArrow, AvoidHazards) is new; id's share is game machinery Field mostly modified. Half the frame path sits in id-named files, so filenames would have misled. Both builds start from id's 1.06 (Physics 0.00 ships id's 1.06 player.qc and misc.qc byte for byte; 0.12c has 1.06's changes over the GPL 1.01), but the shared text merges QuakeWorld progs code, and the QuakeWorld progs version Field used is unidentified. Applied Jason's two rules: the version is defined once (Frogbot 0.12c) and called the Frogbot elsewhere, and Brownlee's essay is notes, never a source. The introduction now cites Field's readmes instead of the essay, drops the unverified popularity paragraph and states the lineage headline. Recorded the Quake Bot Archive listing as the definitive file list (L10); its fbedit12.txt shows FBEdit edits bot name files.
+
+**Decisions**
+
+- Classes use whichever same-named id function (1.06 or QuakeWorld) is closer, because the shared text blends both; the class against the build's own base alone is kept in lineage.json.
+- Thresholds: modified at token similarity >= 0.5; renamed or moved id bodies at >= 0.7 with >= 40 tokens. Per-function similarity is recorded so another threshold can be applied.
+- Third-party attribution follows Field's // CTF -> and // KasCam -> markers and file headers; goal_rune is Field's code inside a CTF block (it sets goal_desire, read only by botai.qc). Readme credits for ideas (Kivlin, Mr Elusive, Byrnand, Girlich) are not code and count as Field's.
+- Stored id's QuakeWorld QuakeC (GPL v2 or later) under workflow/code/id_qw/. Did not store progs106.zip: it has no licence and id's GPL release is 1.01.
+- Lineage table home: the planned file and function index appendix, plus per-chapter labels; headline numbers in the section the map task assigns to the book's third question.
+- Jason's direction (18 Dec 2026): the version studied is defined once as Frogbot 0.12c and is the Frogbot elsewhere; recorded as A10 in project.md and brief.json and in the style guide's names and excerpt rules.
+- Jason's direction (18 Dec 2026): Brownlee's essay is notes, never a source. L01 is now a lead; C01 and C03 re-based on Field's readmes, C02 qualified, C05 and C06 open; the introduction no longer cites the essay; the history task now builds on the Quake Bot Archive files.
+- The introduction's interdependent edits are installed by update.zip rather than as manual edits.
+- Edited future plan rows history, map and core and ran make refresh to regenerate their prompts.
+
+**Checks**
+
+- make begin; make refresh after editing plan.json; make check and make test passed silently.
+- Ran workflow/tools/lineage.py on the stored 0.12c source against progs106.zip, id-Software/Quake-Tools qcc/v101qc and workflow/code/id_qw; all 749 inventory rows matched a parsed function in their builds.
+- Compared three QuakeWorld copies token by token (id qw-qc, id QW/progs, Jason's qw-qc.tar.gz): identical.
+- SHA-256 of frogphys00.zip player.qc and misc.qc equal those in progs106.zip; frogphys00.zip re-fetched from the Quake Bot Archive matches L04.
+- Grepped 1.06-only and QuakeWorld-only features in the stored source and checked that the QuakeWorld lines compile in the QUAKE build after preprocessing.
+- Read by hand: door_use against door_fire, PlayerPreThink_apply, server.qc, StartFrame, goal_rune, W_FireLightning.
+- Verified quotations in the introduction against frogphys00.txt, the 0.12c readme and the 0.13 readme.
+- Not run: Hugo rendering (hugo is not installed here).
+
+**Open**
+
+- Conflict: the seed notes say development took about 6 months; Brownlee's essay (notes, not a source) says about one year. The history task settles it with dated primary facts from the Quake Bot Archive files.
+- Current use in engines, distributions and mods (C05) rests only on the essay and was removed from the introduction; the usage task checks it, reports which codebase each use descends from, and alone decides whether the A1 anchor reopens (C14 already holds).
+- Claims C02 (0.12c last of its series) and C06 (November 1997 start, static waypoints) still lack primary sources; the history task re-bases or narrows them.
+- Releases 0.00 to 0.11b ship without source; lessons from them are limited to readmes and announcements. Their archives are listed in the Quake Bot Archive (L10) but were not opened.
+- Identity conflict: Jason's live repository is github.com/Jason2Brownlee/HowTheFrogbotWorks, but project.md, brief A8 and hugo.toml baseURL use HowFrogbotWorks (README and home page already link HowTheFrogbotWorks). Smallest fix: one identity chat adopting HowTheFrogbotWorks in project.md, brief A8, hugo.toml and book.json. Site base https://jasonbrownlee.me/HowFrogbotWorks/ remains unverified.
+- Licensing for a later task: Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code. id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines. Choose a licence for the repository and the book and write the copyright page.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- How a MOVETYPE_STEP bot is moved on the ground by the engine (FL_ONGROUND, FL_THUD, thud_touch) is not yet traced; the physics chapter owns it.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+
+## 6. [Write the release history appendix](prompts/02_evidence/history.md)
+
+Wrote Appendix A, Release history ([content/docs/appendix-a-release-history.md](../content/docs/appendix-a-release-history.md)), from the release archives and readmes in Jason's Quake Bot Archive at commit 8113130: a table of twelve releases from Frogbot Physics 0.00 (7 Jan 1998) to the 0.13 test (26 Apr 1999) with archive, readme date, whether source is included and the readme's headline changes, plus short notes on design changes Field's readmes explain (movement first, static waypoints as a deliberate trade, skill and cheating, the move to QuakeWorld, source and third-party code, 0.13 as a demo). Started the bibliography (98-references.md). Every date rests on a readme or on Blue's News (0.11, 14 Jul 1998); the essay is cited nowhere. Resolved the duration conflict by stating dates, not a duration (C21). Re-based C01, C02 and C03 on readmes and narrowed C06: the static-waypoint rationale is Field's own from 0.03, but the November 1997 start and the abandoned dynamic waypoints rest on an interview that could not be reached. Found that 0.12 was the first bot release with source but the Physics patch already shipped QuakeC, that frogfix1 is unsigned, and that 0.07's archive is a later repack.
+
+**Decisions**
+
+- The release history is Appendix A (weight 910). A later file and function index appendix follows as Appendix B unless a reader-order reason forces relettering.
+- Dates are the readme Date lines; Physics 0.01 is dated by its newest files and 0.11 by a Blue's News announcement. No duration is stated in the book; the seed's 'about 6 months' and the essay's 'about one year' are both dropped (C21).
+- The unsuffixed 0.12 and 0.11 are mentioned but undated beyond the primary record; version numbers missing from the listing are not speculated about.
+- frogfix1.zip is cited as an unsigned 1999 text, not as Field's.
+- Third-party packages in bin/ (Holy Wars Frogbot Edition, qwsvfrog, FBCA, the optimized Amiga build) stay out of the release table and are recorded as usage-task leads (L14).
+- Bibliography entries use Field (1998a-i) in release order and Field (1999); the archive copies at commit 8113130 are the inspected editions.
+- Introduction: 'the last of that series' replaced by a sourced statement (last 0.12 release known; Field's 0.13 readme treats 0.12c as current), 'first' limited to Frogbot releases, a link to Appendix A added, and the unsourced 'and interviews' removed. Given to Jason as manual edits.
+
+**Checks**
+
+- Retrieved every bin/ file whose name contains frog at QuakeBotArchive commit 8113130 (HEAD on 19 Dec 2026). SHA-256 of frogphys00, frogphys001, frogbot012b, frogbot012c and frogbot013 equal L02-L04 and L07.
+- Read in full the readmes of Physics 0.00 and releases 0.00, 0.03, 0.05, 0.07, 0.09, 0.11b, 0.12b, 0.12c and 0.13, and the 0.12b/0.12c srcnotes; diffed the 0.12b and 0.12c readmes (noflash, Qizmo URL); compared the standalone bin/*.txt readmes with the archive copies.
+- Listed every archive with entry timestamps; confirmed releases 0.00-0.11b contain no .qc files and 0.07 entries are dated 2025.
+- Fetched Blue's News July 1998 (0.11 item, 14 Jul 1998) and February 1998 (headline only). web.archive.org copies of the interview and Metropolis pages were blocked; bluesnews.com/s/231003 failed.
+- Read headers of third-party packages (ofrogbot012c, frogbot.txt, qwsvfrog, frogsvsp, hw_frogbot13, hw_frogbot14i, frogbots-099).
+- python3 workflow/publication/book.py check passes on the staged book (after renaming a '### 0.13 ...' heading the checker read as a section number).
+
+**Open**
+
+- Current use in engines, distributions and mods (C05) rests only on the essay and was removed from the introduction; the usage task checks it, reports which codebase each use descends from, and alone decides whether the A1 anchor reopens (C14 already holds).
+- Identity conflict: Jason's live repository is github.com/Jason2Brownlee/HowTheFrogbotWorks, but project.md, brief A8 and hugo.toml baseURL use HowFrogbotWorks (README and home page already link HowTheFrogbotWorks). Smallest fix: one identity chat adopting HowTheFrogbotWorks in project.md, brief A8, hugo.toml and book.json. Site base https://jasonbrownlee.me/HowFrogbotWorks/ remains unverified.
+- Licensing for a later task: Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code. id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines. Choose a licence for the repository and the book and write the copyright page.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- How a MOVETYPE_STEP bot is moved on the ground by the engine (FL_ONGROUND, FL_THUD, thud_touch) is not yet traced; the physics chapter owns it.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+
+**Manual**
+
+- content/docs/00-introduction.md
+
+## 7. [Check where the Frogbot is used today](prompts/02_evidence/usage.md)
+
+Checked where the Frogbot is used today ([research/search.md](research/search.md)). Every documented current use descends from Field's 0.13 test, not 0.12c, and none runs Field's QuakeC. Matt McChesney's Frogbot Clan Arena switched its base from 0.12c to 0.13 in version 0.83 (June 1999); ParboiL's FBCA 1.01kt (2007) still says it is based on 0.13test; and in November 2016 meag converted FBCA 1.01kt's QuakeC to C inside KTX, the QuakeWorld server mod, keeping its copyright blocks (21 of 22 identical) and 0.13's layout (46 KTX functions named only in 0.13, none only in 0.12c). KTX bots are engine clients moved by the server's player physics, so Field's emulated movement is gone, while per-map waypoint files remain. nQuake ships ezQuake with a compiled KTX and waypoints for 56 maps; ezQuake and FTEQW host KTX bots and contain no Frogbot logic. The preference claim has no primary support and stays out (C05 withdrawn; C23-C25 added). Wrote Appendix A §A.4 with Table A.2, revised the introduction's closing paragraph to point to it, and added six bibliography entries. Both A1 reopening conditions now hold; 0.12c is kept provisionally pending Jason's decision.
+
+**Decisions**
+
+- A1 reopened: both conditions hold (C14 and C23). Recommended and applied provisionally: keep 0.12c as the text studied, state that today's bots descend from 0.13, and give 0.13 as labeled contrast where a chapter's subject changed. Jason to confirm or switch to 0.13.
+- C05 withdrawn: shipping is not preference, and no primary source tests preference. The book says so in the Table A.2 note.
+- Usage note placed in Appendix A as §A.4 (with Table A.2) rather than a new chapter or appendix, because it continues the release line and fits the stopping rule's one bounded note.
+- Reader files shipped complete in update.zip (Jason's standing preference relayed in the project chat), so the manual list is empty.
+- Excluded per task: community surveys, other Frogbot mods (Holy Wars, qwsvfrog, Amiga build) and why players prefer the bot. Third-party FBCA bundles (0.99Y, the FTE server bundle) recorded as L21 but not cited in the book.
+
+**Checks**
+
+- Cloned QW-Group/ktx (aca79c3, with history), ezQuake/ezquake-source (3edd9e9), fte-team/fteqw (f09ac7c), nQuake/distfiles (aa26996) and nQuake/nQuake (d0e7eb7); grep for frogbot and bot APIs; read cited passages.
+- Read FBCA 0.83, 0.92kt source, 1.01kt se and 1.01kt final, 0.99Y and the FTE bundle from the Quake Bot Archive at 8113130; compared FBCA 0.83 readme.txt digest with stored 0.13 readme (identical) and FBCA files with stored 0.13 sources (cmp and line diffs).
+- Compared 21 of 22 KTX bot-file copyright blocks with FBCA 1.01kt final (identical; client.qc differs).
+- Function-name comparison of KTX against stored 0.12c and 0.13 by regex: 69 shared with both, 46 only 0.13, 0 only 0.12c.
+- GitHub code search API unavailable (no linked account); replaced by local clones. Web search engines and forums not used.
+- make finish book checks (below).
+
+**Open**
+
+- A1 decision for Jason: keep 0.12c (recommended, applied provisionally) or switch the anchor to 0.13 now that today's bots are shown to descend from 0.13 (C23). Switching would redo the inventory path labels and lineage diff on 0.13.
+- Identity conflict: Jason's live repository is github.com/Jason2Brownlee/HowTheFrogbotWorks, but project.md, brief A8 and hugo.toml baseURL use HowFrogbotWorks (README and home page already link HowTheFrogbotWorks). Smallest fix: one identity chat adopting HowTheFrogbotWorks in project.md, brief A8, hugo.toml and book.json. Site base https://jasonbrownlee.me/HowFrogbotWorks/ remains unverified.
+- Licensing for a later task: Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code. id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines. Choose a licence for the repository and the book and write the copyright page.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- How a MOVETYPE_STEP bot is moved on the ground by the engine (FL_ONGROUND, FL_THUD, thud_touch) is not yet traced; the physics chapter owns it.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+

@@ -1,4 +1,4 @@
-baseURL = 'https://jasonbrownlee.me/HowFrogbotWorks/'
+baseURL = 'https://jasonbrownlee.me/HowTheFrogbotWorks/'
 title = 'How the Frogbot Works'
 locale = 'en-US'
 disableKinds = ['taxonomy', 'term', 'RSS']

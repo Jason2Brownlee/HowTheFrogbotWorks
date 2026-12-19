@@ -1,56 +1,227 @@
 [
-  {
-    "id": "C01",
-    "claim": "Field's first public release was a physics-only patch in January 1998 that rebuilt player walking movement in QuakeC so a bot could be driven like a player.",
-    "kind": "cited result",
-    "basis": "L01, Frogbot Physics v0.00, quoting frogphys00.txt",
-    "limit": "Quotation inherited from L01; readme not inspected here.",
-    "home": "content/docs/00-introduction.md",
-    "status": "qualified"
-  },
-  {
-    "id": "C02",
-    "claim": "Version 0.12 (October 1998) was the first release to include QuakeC source; 0.12c was the last of its bug-fix series.",
-    "kind": "cited result",
-    "basis": "L01, Frogbot v0.12a and v0.12c, Release Timeline",
-    "limit": "0.12a copy not located per L01.",
-    "home": "content/docs/00-introduction.md",
-    "status": "qualified"
-  },
-  {
-    "id": "C03",
-    "claim": "Field presented 0.13 (April 1999) as a test or technology demonstration and advised against replacing 0.12c with it.",
-    "kind": "cited result",
-    "basis": "L01, Frogbot v0.13 Test, quoting readme and Metropolis download page",
-    "limit": "Inherited quotation.",
-    "home": "content/docs/00-introduction.md",
-    "status": "qualified"
-  },
-  {
-    "id": "C04",
-    "claim": "In 2007 Field gave permission for all versions of the Frogbot to be released under the GPL.",
-    "kind": "cited result",
-    "basis": "L01, Frogbot Source Code GPL, quoting L06",
-    "limit": "Original announcement and archive license text not inspected here.",
-    "home": "content/docs/00-introduction.md",
-    "status": "qualified"
-  },
-  {
-    "id": "C05",
-    "claim": "Frogbot remained the preferred training opponent of QuakeWorld players and was included by default in modern QuakeWorld ports.",
-    "kind": "cited result",
-    "basis": "L01, Frogbot Source Code GPL",
-    "limit": "The essay's own statement; no primary source checked. Attributed to Brownlee in the book. Usage task.",
-    "home": "content/docs/00-introduction.md",
-    "status": "open"
-  },
-  {
-    "id": "C06",
-    "claim": "Field started the physics work in November 1997, and used static waypoints only after abandoning dynamic waypoints for performance.",
-    "kind": "cited result",
-    "basis": "L01, Pre-Release, quoting the February 1998 Metropolis interview",
-    "limit": "Inherited quotation; only the start date is used in the book so far.",
-    "home": "content/docs/00-introduction.md",
-    "status": "qualified"
-  }
+ {
+  "id": "C01",
+  "claim": "Field's Frogbot Physics 0.00 (readme dated 7 Jan 1998) rebuilt player walking movement in QuakeC so that a bot is driven by arrow keys and jump and fire buttons like a player.",
+  "kind": "cited result",
+  "basis": "L04, frogphys00.txt: Title block (Version Beta 0.0, Date 7 Jan 1998), Description of the Modification ('a subset of the Frogbot mod I am currently developing'; 'controlled by arrow keys and jump and fire buttons just like a player uses'), Author Information ('This is my first publicly distributed quakeC patch.'). Re-read from QuakeBotArchive commit 8113130 by the history task.",
+  "limit": "The readme calls it his first publicly distributed QuakeC patch; it shipped QuakeC source and no AI.",
+  "home": "content/docs/appendix-a-release-history.md (Table A.1, §A.2, §A.3); content/docs/00-introduction.md",
+  "status": "supported"
+ },
+ {
+  "id": "C02",
+  "claim": "Version 0.12 (October 1998) was the first Frogbot release to include QuakeC source; 0.12c (23 Oct 1998) is the last 0.12 release known, and Field's 0.13 readme treats v0.12c as the current version.",
+  "kind": "cited result",
+  "basis": "L07 and L02 readme.txt 'What's new in version 0.12' ('Source included.'), dated 19 and 23 Oct 1998; L11: archives 0.00-0.11b contain only compiled code; L10: no later 0.12 archive listed; L03 readme ('This file is for extra stuff not in readme012c.txt of the v0.12c Frogbot', 'equivalent to skill 0 to 200 in v0.12c'); L12 fix for 'Frogbot v0.12c and mods based on it'.",
+  "limit": "'First' is among Frogbot bot releases: the Physics patch (L04) already shipped its own QuakeC. The unsuffixed 0.12 is not located, so its date is unknown; 'last' rests on the archive listing and later references, not on a statement by Field.",
+  "home": "content/docs/00-introduction.md; content/docs/appendix-a-release-history.md",
+  "status": "supported"
+ },
+ {
+  "id": "C03",
+  "claim": "Field presented 0.13 (April 1999) as a test or technology demonstration and advised against replacing 0.12c with it.",
+  "kind": "cited result",
+  "basis": "L03, readme.txt Title ('Frogbot test version (does not replace older frogbot versions)'), Date 26 April 1999, 'Why release this \"version\"?' ('technology demo'; 'I would not suggest replacing current frogbot versions'). Re-read from QuakeBotArchive commit 8113130 by the history task.",
+  "limit": "none",
+  "home": "content/docs/00-introduction.md; content/docs/appendix-a-release-history.md",
+  "status": "supported"
+ },
+ {
+  "id": "C04",
+  "claim": "In 2007 Field gave permission for all versions of the Frogbot to be released under the GPL.",
+  "kind": "cited result",
+  "basis": "L06 fetched 18 Dec 2026: Field's quoted grant for all versions; L02, L03 readmes carry only the 1998 notice",
+  "limit": "No GPL version named; covers Field's code, not third-party code (KasCam, Zoid's CTF and hook, Creepcam) or id's QuakeC; no GPL text in any archive",
+  "home": "content/docs/00-introduction.md",
+  "status": "supported"
+ },
+ {
+  "id": "C05",
+  "claim": "Frogbot remained the preferred training opponent of QuakeWorld players and was included by default in modern QuakeWorld ports.",
+  "kind": "cited result",
+  "basis": "Lead only: L01. Usage task checked L15-L18.",
+  "limit": "Withdrawn by the usage task (19 Dec 2026). No primary source tests preference; shipping is not preference. Inclusion is restated precisely in C23-C25: modern QuakeWorld packages ship a C translation of FBCA, not the Frogbot.",
+  "home": "workflow/research/sources.md",
+  "status": "withdrawn"
+ },
+ {
+  "id": "C06",
+  "claim": "From 0.03 (22 Mar 1998) Field's readmes present static waypoints as a deliberate sacrifice that let the Frogbot navigate fluently and be programmed in QuakeC at the CPU speeds of the time; the Physics readme (7 Jan 1998) shows other parts of the Frogbot were already in development before its first release.",
+  "kind": "cited result",
+  "basis": "L11, frogbot003.txt and later readmes 'About the mod' ('With the sacrifice of using static waypoints the Frogbot can achieve fluent navigation around a level, and moreover can actually be programmed in QuakeC (this is assuming todays relatively slow cpu speeds).'); L04 frogphys00.txt 'Build time'.",
+  "limit": "Narrowed by the history task. The November 1997 start and the abandoned dynamic waypoints rest on a February 1998 interview that was not reachable (only the Blue's News headline 'Frog Interview', 28 Feb 1998, L13); they are not used in the book.",
+  "home": "content/docs/appendix-a-release-history.md (§A.2, §A.3)",
+  "status": "qualified"
+ },
+ {
+  "id": "C07",
+  "claim": "0.12c ships waypoint data for exactly three maps, dm4, dm6 and ztndm3; on any other map LoadMarkers sets invalid_map and no Frogbots load.",
+  "kind": "code reading",
+  "basis": "L02, marker.qc LoadMarkers and InvalidMap; preprogs.src lists map_dm6.qc, map_dm4.qc, map_ztndm3.qc",
+  "limit": "Other maps' entries are commented out in LoadMarkers. 0.13 not checked.",
+  "home": "content/docs/00-introduction.md",
+  "status": "supported"
+ },
+ {
+  "id": "C08",
+  "claim": "A Frogbot is an ordinary entity from a pool that InitFrogbots spawns at map load, put on Field's own client list (Add_client); it takes a scoreboard position but is not an engine client, so the engine runs neither player physics nor PlayerPreThink/PlayerPostThink for it. It has MOVETYPE_STEP, its inputs are fields (.arrow, .button2, .button0_, .v_angle), and FrameAI, botphys.qc and the _apply halves of the player think functions emulate a player.",
+  "kind": "code reading",
+  "basis": "L02, lists.qc InitFrogbots; botimp.qc AddBot; lists.qc Add_client; client.qc PutClientInServer; world.qc StartFrame; botai.qc FrameAI; botphys.qc FrogbotPostPhysics, VelocityForArrow, DoFriction",
+  "limit": "Reworded by the inventory task: the boundary wording 'occupies a client entity' was imprecise. In NetQuake the bot borrows a client-slot entity as a display shadow (.aiment). How FL_ONGROUND handling lets the engine move a MOVETYPE_STEP bot on the ground is not yet traced.",
+  "home": "content/docs/00-introduction.md",
+  "status": "supported"
+ },
+ {
+  "id": "C09",
+  "claim": "One skill number sets about ten per-bot parameters by linear formulas in SetAttribs; values above 100 enable cheat_aim.",
+  "kind": "code reading",
+  "basis": "L02, botimp.qc SetAttribs",
+  "limit": "Effect of each parameter on play not traced yet.",
+  "home": "workflow/research/boundary.md",
+  "status": "supported"
+ },
+ {
+  "id": "C10",
+  "claim": "General AI code special-cases one door on dm6 (dm6_door, DM6_DOOR, and a dm6_door.origin_x > -64 test in EvalPath).",
+  "kind": "code reading",
+  "basis": "L02, botai.qc EvalLook, EvalGoal, EvalPath and frogbot_marker_touch; defs.qc DM6_DOOR",
+  "limit": "Purpose inferred from names; behavior not traced.",
+  "home": "workflow/research/boundary.md",
+  "status": "supported"
+ },
+ {
+  "id": "C11",
+  "claim": "The 0.12c tree includes third-party code that bots do not use: KasCam (NetQuake build only), Zoid's CTF code and grappling hook, and observer modes.",
+  "kind": "code reading",
+  "basis": "L02, kascam.qc header; teamplay.qc header; readme.txt code credits; Field's // CTF -> and // KasCam -> markers counted in code_inventory.md §6",
+  "limit": "Extent measured by markers: 21 KasCam, 17 hook, 5 observer, 15 CTF functions, 13 more containing marked lines. Rune functions are CTF-derived but bots use them when runes are enabled; goal_rune is Field's.",
+  "home": "workflow/research/boundary.md",
+  "status": "supported"
+ },
+ {
+  "id": "C12",
+  "claim": "The waypoint files store positions, links, link descriptions, zones and goal indices but no travel times; travel times are computed at load by TravelTime, Calc_G_time_1 and Calc_G_time_2.",
+  "kind": "code reading",
+  "basis": "L02, map_dm4.qc content; marker.qc function list",
+  "limit": "The travel-time computation itself not traced.",
+  "home": "workflow/research/boundary.md",
+  "status": "qualified"
+ },
+ {
+  "id": "C13",
+  "claim": "Field replaces several builtins with QuakeC wrappers (sound, remove, sprint, bprint, stuffcmd calling renamed *_apply builtins); the sound wrapper is how bots hear players within 1,000 units.",
+  "kind": "code reading",
+  "basis": "L02, defs.qc remove, stuffcmd, sprint, bprint; botai.qc sound, check_sound",
+  "limit": "Builtin renaming in defs.qc not listed in full; lineage task to confirm against id's defs.qc. Lineage task: classed new (Field's code); id declares the same names as builtins.",
+  "home": "workflow/research/code_inventory.md",
+  "status": "supported"
+ },
+ {
+  "id": "C14",
+  "claim": "The frame-path functions named in A1 differ materially between 0.12c and 0.13: FrameAI, BestLook and LoadMarkers are gone and the other eight changed (33-90% of normalized lines match), including a 0-20 skill scale and a fixed smartness in SetAttribs.",
+  "kind": "code reading",
+  "basis": "L02, L03; diff in code_inventory.md §7",
+  "limit": "Name-based function matching; 0.13 is an unpolished test build.",
+  "home": "workflow/research/code_inventory.md",
+  "status": "supported"
+ },
+ {
+  "id": "C15",
+  "claim": "The five archives used by the book are byte-identical to the same-named files in Jason's public Quake Bot Archive.",
+  "kind": "measurement",
+  "basis": "SHA-256 of attached files and of raw.githubusercontent.com copies of QuakeBotArchive bin/, 18 Dec 2026",
+  "limit": "Says nothing about where the archive copies came from.",
+  "home": "workflow/research/code_inventory.md",
+  "status": "supported"
+ },
+ {
+  "id": "C16",
+  "claim": "About three quarters of the code on a bot's frame path is Field's: 74% of tokens in the QUAKE build and 73% in the QUAKEWORLD build, with id's surviving text at 22-23% and CTF-marked lines at 4%; counting id text only in unchanged or modified functions gives Field 78-79%.",
+  "kind": "measurement",
+  "basis": "workflow/tools/lineage.py over workflow/code/0.12c/src against L05 and L09; output workflow/research/lineage.json summary.frame_path",
+  "limit": "Token similarity, not authorship; frame-path labels over-include; CTF split rests on Field's markers.",
+  "home": "workflow/research/lineage.md#6-how-much-of-the-frame-path-is-fields; headline in content/docs/00-introduction.md (How we will read the code)",
+  "status": "supported"
+ },
+ {
+  "id": "C17",
+  "claim": "Field's NetQuake work started from id's QuakeC 1.06: Frogbot Physics 0.00 ships id's 1.06 player.qc and misc.qc byte for byte, and 0.12c has 1.06's changes over 1.01 (BackpackTouch acount, SelectSpawnPoint pcount, CycleWeaponReverseCommand, func_door_secret th_die, ammo_touch limit).",
+  "kind": "measurement",
+  "basis": "SHA-256 of frogphys00.zip entries (code_inventory.json) against L05; items.qc 1590, client.qc 509-520, weapons.qc 1417, doors.qc 715 against L05 and L08",
+  "limit": "QuakeWorld progs also carry the 1.06 changes.",
+  "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
+  "status": "supported"
+ },
+ {
+  "id": "C18",
+  "claim": "The id-derived code shared by both builds blends 1.06 and QuakeWorld progs: the QUAKE build compiles QuakeWorld-only code (deathmatch 4 rules in W_FireAxe and W_FireLightning, LightningHit, respawn, QuakeWorld's server.qc), and the QUAKEWORLD build has functions closer to 1.06 (VelocityForDamage, PlayerDie).",
+  "kind": "measurement",
+  "basis": "lineage.json sim_own_base and sim_other_base; weapons.qc 101, 493-497; client.qc 376, 1710; server.qc",
+  "limit": "The QuakeWorld progs version Field used is unidentified; compared with id's 1999 GPL release only.",
+  "home": "workflow/research/lineage.md#3-which-id-code-each-build-starts-from",
+  "status": "supported"
+ },
+ {
+  "id": "C19",
+  "claim": "Every A1 frame-path decision function (FrameAI, UpdateGoal, EvalPath, BestLook, SetFireButton, VelocityForArrow, AvoidHazards, FrogbotPostPhysics) and SetAttribs, LoadMarkers and TravelTime have no id counterpart; StartFrame, PlayerPreThink_apply and PlayerPostThink_apply replace id's functions and keep little of their text.",
+  "kind": "measurement",
+  "basis": "lineage.json rows for botai.qc, botphys.qc, botthink.qc, botimp.qc, marker.qc, world.qc, client.qc",
+  "limit": "none",
+  "home": "workflow/research/lineage.md#8-frame-path-functions",
+  "status": "supported"
+ },
+ {
+  "id": "C20",
+  "claim": "FBEdit (Frog Bot Editor, Tony Browneller) makes .bot name files for the Frogbot; it is not a waypoint editor.",
+  "kind": "cited result",
+  "basis": "L10, bin/frogbot/fbedit12.txt 'About Frog Bot Editor'; L02 readme 'Frogbot name Editor'",
+  "limit": "Only version 1.2's help file read.",
+  "home": "workflow/research/sources.md",
+  "status": "supported"
+ },
+ {
+  "id": "C21",
+  "claim": "The surviving primary records give dates, not a development duration: Frogbot Physics 7 Jan 1998, first bot 9 Mar 1998, 0.12c 23 Oct 1998 (about 7.5 months of numbered releases, 9.5 months with the physics patch), 0.13 test 26 Apr 1999 (about 15.5 months).",
+  "kind": "cited result",
+  "basis": "Readme Date lines in L04, L11, L07, L02, L03",
+  "limit": "Start of work is undated; the physics readme implies work before January 1998. Resolves the seed conflict ('about 6 months' versus the essay's 'about one year'): neither is stated in the book.",
+  "home": "content/docs/appendix-a-release-history.md#sec-a-3",
+  "status": "supported"
+ },
+ {
+  "id": "C22",
+  "claim": "Field's readmes date releases 0.00 to 0.13 and list their changes as in Table A.1; 0.11 is known only from a Blue's News announcement of 14 July 1998, and the frogbot_demo.zip demos are dated 9 Jan 1999 by the 0.13 readme ('1/9/99', which must be month first because the readme is dated April 1999).",
+  "kind": "cited result",
+  "basis": "L04, L11, L07, L02, L03 readmes; L13",
+  "limit": "0.11, 0.12 (unsuffixed) and frogbot_demo.zip not located. Version numbers skipped by the listing (0.01, 0.02, 0.04 ...) may never have been released; unknown.",
+  "home": "content/docs/appendix-a-release-history.md#sec-a-1",
+  "status": "supported"
+ },
+ {
+  "id": "C23",
+  "claim": "Every documented current use descends from Field's 0.13 test through Frogbot Clan Arena: FBCA 0.83 (June 1999) switched its base from 0.12c to 0.13, ParboiL's FBCA 1.01kt (2007) states it is based on 0.13test, and KTX's bots are a 2016 C conversion of FBCA 1.01kt (meag, commit ca4c716).",
+  "kind": "cited result",
+  "basis": "L19 whatsnew.txt 'Using Frogbot 0.13 Test as base instead of 0.12c'; L20 fbca101kt_eng.txt; L15 headers 'Converted from .qc on 05/02/2016', 21 of 22 copyright blocks identical to L20; 46 KTX names only in 0.13, none only in 0.12c.",
+  "limit": "Lineage by readmes, headers, file identity and names; KTX logic not diffed line by line against FBCA.",
+  "home": "content/docs/appendix-a-release-history.md#sec-a-4",
+  "status": "supported"
+ },
+ {
+  "id": "C24",
+  "claim": "Today's maintained Frogbot (KTX) does not run Field's QuakeC: it is C, its bots are engine clients moved by the server's player physics through trap_SetBotCMD, and Field's emulated movement has no counterpart; it still needs a hand-made waypoint file per map.",
+  "kind": "cited result",
+  "basis": "L15 src/bot_blocked.c opening comment, src/bot_movement.c, src/bot_botphys.c; bots/maps/*.bot in L16.",
+  "limit": "Read, not run.",
+  "home": "content/docs/appendix-a-release-history.md#sec-a-4",
+  "status": "supported"
+ },
+ {
+  "id": "C25",
+  "claim": "nQuake ships ezQuake with a compiled KTX and waypoints for 56 maps and tells players how to play against bots; ezQuake hosts KTX bots in its built-in server and FTEQW implements KTX's bot calls; neither engine contains Frogbot logic.",
+  "kind": "cited result",
+  "basis": "L16 ktx.pk3 listing and autoexec.cfg; L17 sv_user.c; L18 pr_q1qvm.c.",
+  "limit": "Repositories as of Dec 2026; says nothing about how many players use or prefer the bots.",
+  "home": "content/docs/appendix-a-release-history.md#table-a-2",
+  "status": "supported"
+ }
 ]

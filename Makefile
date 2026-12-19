@@ -83,7 +83,7 @@ site: check-layouts
 	@"$(HUGO)" --quiet --destination $(BUILD)/site
 
 serve: check-layouts
-	@"$(HUGO)" server --quiet --disableFastRender \
+	@"$(HUGO)" server --disableFastRender \
 		--baseURL "http://localhost:$(PORT)/" \
 		--port $(PORT)
 
