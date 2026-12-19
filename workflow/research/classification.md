@@ -343,3 +343,38 @@ Recorded by the Chapter 7 technical core (19 December 2026) from the stored 0.12
 | `FrameAI` | `botai.qc`:1692-1695, 1716-1766 | `game_qwphysics` (NetQuake only) | `gamemode` | server option | off | |
 
 *Counts at default settings, QuakeWorld build, excluding rows counted elsewhere: map data 3, tuned constant 6, derived constant 11, skill setting 0, general logic 9; server option 1. The NetQuake-only `DoubleFriction` (edge friction as the literal 2 along `.postvelocity`, C98), the teleporter back-key rule and the display shadows add no counted row. No skill field is read on this path.*
+
+## Chapter 8
+
+Recorded by the Chapter 8 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build (the NetQuake build compiles the same text for every function here), with the engine contract of `droptofloor` and `findradius` read in id's GPL engine source (L23). Chapter text: [Chapter 8, §8.10 and Tables 8.5-8.6](../../content/docs/08-avoiding-hazards.md#sec-8-10). Claims C101-C112. Line numbers are `botthink.qc` for `AvoidHazards`, `AvoidEdge` and `RunAlongEdge`, and `botutil.qc` for `FallSpot`, `TestTopBlock`, `TestBottomBlock` and `CanJumpOver`.
+
+| Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
+|---|---|---|---|---|---|---|
+| `AvoidHazards` | 40 | ledge jump only on a `JUMP_LEDGE` link | `.path_state` | map data | 4, 6, 3 links (dm4, dm6, ztndm3) | the link's description (C102) |
+| `AvoidHazards` | 45, 112 | rise to the linked marker; fall depth lowered to the marker's level | marker position, `.view_ofs_z` | map data | coordinates | the map file |
+| `CanJumpOver` | 415-418 | refuse a landing near an `UNREACHABLE` entity | `.T` of markers | map data | 20, 3, 0 markers; every client also | the map file; `client.qc` 1553 (C106) |
+| `AvoidHazards` | 55 | apex test (v_z + 270)^2 x 0.000625 >= rise | gravity | derived constant | 0.000625 = 0.5 / 800 per unit | comment; `sv_gravity` forced to 800 (C93) |
+| `AvoidHazards` | 47, 122, 175 | rise needing a jump; the probe's 18-unit lift | step height | derived constant | 18 units | inferred: the engine's `STEPSIZE` (as Chapter 5's `HIGH_ENOUGH`) |
+| `CanJumpOver` | 352, 391, 397 | mid-step gravity | gravity | derived constant | 12800 = 800 x 16, 9600 = 800 x 12, 800 | comments (C105) |
+| `FallSpot`; `TestTopBlock`; `TestBottomBlock`; `RunAlongEdge` | `botimp.qc` 125, 134; 225-264; 286-325; 250 | the player's box and its faces | hull | derived constant | corners +-16, top 32, feet 24, 24.1, slab 1 | `VEC_HULL_MIN`, `VEC_HULL_MAX` (`defs.qc` 771-772) |
+| `FallSpot` | 189 | second drop from 256 lower | drop reach | derived constant | 256 units | the reach of the engine's `droptofloor` (L23) |
+| `AvoidHazards` | 123, 133, 138, 170, 185, 194 | probe distances | look-ahead | tuned constant | 16, 32 units | none recoverable |
+| `AvoidHazards` | 108, 112 | fall depth | depth | tuned constant | 36 units | none recoverable; equals 2 x `STEPSIZE`, the monster step's drop |
+| `NewVelocityForArrow`; `AvoidEdge`; `RunAlongEdge` | 23; 228; 275 | hold of a hazard's key, copied into `.arrow_time2` | hold | tuned constant | 0.15 s | none recoverable |
+| `AvoidHazards` | 70 | wall has stopped the bot | speed | tuned constant | 32 units/s | none recoverable |
+| `AvoidHazards` | 79 | reverse in a corner | chance | tuned constant | 0.5 | none recoverable |
+| `CanJumpOver` | 348, 390 | simulation step, refined step | step | tuned constant | 32, 8 units | none recoverable |
+| `CanJumpOver` | 354 | most steps | count | tuned constant | 20 | none recoverable |
+| `CanJumpOver` | 415 | landing clearance, the bot included | radius | tuned constant | 84 units | none recoverable; comment "don't jump onto/at other clients" (C106) |
+| `RunAlongEdge` | 274 | heading that also holds the edge | n.d | tuned constant | 0.5 (60 degrees) | none recoverable |
+| `AvoidHazards`; `CanJumpOver`; `RunAlongEdge` | 53, 157; 245 | jump speed | `JUMPSPEED` | derived constant | 270 units/s | *counted in Chapter 7* |
+| `FallSpot` | 176-215 | floor, wall, lava or no floor below a point | geometry | general logic | | through `droptofloor` and `pointcontents` (C104) |
+| `AvoidHazards` | 144-180, 187-205 | act only if the spot ahead is worse than here | `fall` | general logic | | |
+| `AvoidHazards` | 63-96 | slide along a wall or back away | `.obstruction_normal`, `oldvelocity_` | general logic | | C103 |
+| `CanJumpOver` | 354-449 | simulated flight, bent by `turning_speed` | velocity | general logic | | C105 |
+| `AvoidEdge`; `RunAlongEdge` | 215-230; 250-275 | reverse the key, or mirror it in the edge | velocity, edge normal | general logic | | C108, C109 |
+| `FrameAI` | `botai.qc`:1673-1680, 1780-1787 | players removed from the probes | `.solid` | general logic | | C101 |
+| `AvoidHazards` | 67, 98, 104 | no prediction in water, in a water jump or at rest | `.waterlevel`, flags, speed | general logic | | |
+| `AvoidEdge` | 222-223 | `lavacheat` zeroes the horizontal velocity | `gamemode` | server option | off | Field's readme |
+
+*Counts at default settings, QuakeWorld build, excluding the row counted in Chapter 7: map data 3, tuned constant 9, derived constant 5, skill setting 0, general logic 7; server option 1. `SHORT_HAZARD`, `HIGH_ENOUGH` and `NOT_JUMP_LEDGE` are not read on this path. No skill field is read.*

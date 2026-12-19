@@ -248,7 +248,7 @@
     "kind": "derivation",
     "basis": "L02, botthink.qc AvoidHazards lines 40-56; defs.qc JUMPSPEED 270; 0.000625 = 0.5 / 800 per Field's comment.",
     "limit": "Assumes sv_gravity 800, which the constant hard-codes.",
-    "home": "workflow/research/example.md#beat-6-the-jump-chapters-7-and-8",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-3",
     "status": "supported"
   },
   {
@@ -661,7 +661,7 @@
     "claim": "While a hazard holds the key (.arrow_time and .arrow_time2 in the future, set by AvoidEdge or RunAlongEdge), SetArrows first adds DIFFICULT to .path_state and then, at each later such think with probability 0.5, abandons the link, targets the current marker with path state 0 and replans 0.3 s later.",
     "kind": "code reading",
     "basis": "L02, botai.qc FrameAI 1924-1940; botthink.qc 23, 228, 275",
-    "limit": "Chapter 8 traces when the edge checks set the timers.",
+    "limit": "Chapter 8 traces when the edge checks set the timers. Chapter 8 traced them: AvoidEdge always, RunAlongEdge when n.d > 0.5 (C108, C109).",
     "home": "content/docs/05-following-a-route.md#sec-5-8",
     "status": "supported"
   },
@@ -897,6 +897,114 @@
     "basis": "L03 0.13 botphys.qc VelocityForArrow; defs.qc 2388; lists.qc InitFrogbots1 276-318; world.qc 331-335, 357-364; code_inventory.json in_013.",
     "limit": "What each half-step computes was not traced. That both changes answer the frame-time dependence of air turning is inference. Corrects the brief's 'keeps 127 of 135 lines' and 'optional double bot physics'.",
     "home": "content/docs/07-moving-like-a-player.md#sec-7-13",
+    "status": "supported"
+  },
+  {
+    "id": "C101",
+    "claim": "Field's FrameAI makes every client SOLID_NOT for the whole pre-physics pass (Remove_Obstacles 1673-1680, Restore_Obstacles 1780-1787), so the droptofloor and trace probes of AvoidHazards and CanJumpOver ignore players; because the engine's findradius skips SOLID_NOT entities, CanJumpOver restores the clients' solidity for its one findradius call and removes it again.",
+    "kind": "code reading",
+    "basis": "L02 botai.qc FrameAI 1673-1687, 1734-1739, 1780-1787; botutil.qc CanJumpOver 406-432. L23 QW pr_cmds.c PF_findradius 763-793 (781-782).",
+    "limit": "Read, not run.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-1",
+    "status": "supported"
+  },
+  {
+    "id": "C102",
+    "claim": "AvoidHazards' JUMP_LEDGE branch is the only code that jumps up: it presses .button2 on the first frame, on the ground and after .arrow_time2, on which the linked marker's point is more than 18 units above the origin and (v_z + 270)^2 x 0.000625 reaches it, with no test of horizontal distance; lines 49-51 compute a normal nothing reads; the else-if skips the wall branch on such links even when no jump is pressed; the fall prediction and CanJumpOver look only for falls.",
+    "kind": "code reading",
+    "basis": "L02 botthink.qc AvoidHazards 36-96, 144-206; botutil.qc CanJumpOver 345-452; defs.qc 1457, 1583.",
+    "limit": "18 as STEPSIZE is inference (Chapter 5 records the same for HIGH_ENOUGH).",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-3",
+    "status": "supported"
+  },
+  {
+    "id": "C103",
+    "claim": "Against a wall (no JUMP_LEDGE, .obstruction_normal set), after .arrow_time and outside a water jump, a bot whose speed before this frame's key is at most 32 units/s takes a new key: the slide along the wall, straight away if none, reversed with probability 0.5 if it was not moving, else the slide plus the current direction; the prediction's velocity is always clipped to the wall. NewVelocityForArrow applies a changed key in the same frame by restoring oldvelocity_ and rerunning VelocityForArrow, and sets the 0.15 s hold only when the key changes.",
+    "kind": "code reading",
+    "basis": "L02 botthink.qc AvoidHazards 63-96, NewVelocityForArrow 19-28; botai.qc 1736; SetArrows 1924.",
+    "limit": "Read, not run.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-4",
+    "status": "supported"
+  },
+  {
+    "id": "C104",
+    "claim": "FallSpot drops a player-sized helper (dropper) with droptofloor (256 units), uses a one-unit slab 'platform' to tell a stuck box (FALL_BLOCKED) from a deep drop, retries from 256 lower and returns FALL_DEATH for lava at the box's bottom or no floor within 512 units, FALL_LAND below fallheight (36 below the origin, or below the linked marker's point if lower) and FALL_FALSE otherwise. Only lava is tested by contents; gaps narrower than the 32-unit box are invisible; on the ground the probes start 18 up and 16 and 32 units ahead, so a straight, axis-aligned approach notices an edge only when the origin reaches it (16-unit probe) or 16 units before (32-unit probe).",
+    "kind": "code reading",
+    "basis": "L02 botutil.qc FallSpot 176-215, TestTopBlock 223-276; botthink.qc AvoidHazards 98-206; botimp.qc InitParameters 124-134; defs.qc 771-772, 1505-1508. L23 QW pr_cmds.c PF_droptofloor 1013-1036.",
+    "limit": "The notice distance is a derivation for a head-on approach along a map axis; not run.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-5",
+    "status": "supported"
+  },
+  {
+    "id": "C105",
+    "claim": "CanJumpOver samples the flight exactly on the gravity-800 parabola: steps of 32 horizontal units (refined once to 8 after a block) with the mid-step vertical velocity (12800 = 800 x 16, 9600 = 800 x 12, 800 per unit step time), at most 20 steps while the last point is above fallheight; it accepts the first point over ground no worse than the present spot, slides blocked points along walls found by TestTopBlock and TestBottomBlock, and bends the arc by VelocityForArrow's turning_speed.",
+    "kind": "derivation",
+    "basis": "L02 botutil.qc CanJumpOver 345-452; botphys.qc VelocityForArrow 78, 103-105.",
+    "limit": "Midpoint exactness assumes constant gravity 800 and no air control between points; not run.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-6",
+    "status": "supported"
+  },
+  {
+    "id": "C106",
+    "claim": "On the ground CanJumpOver refuses a landing within 84 units of any UNREACHABLE entity, and the bot itself is one (Field's comment: 'includes clients and self'); the first two points from the bot's origin lie within 84 units (about 37 and 73 for a jump at 320 units/s, 33 and 67 running off), so the bot turns back from a gap wider than its 32-unit box whose far side lies within about 80 units of its origin, which a running player would cross.",
+    "kind": "derivation",
+    "basis": "L02 botutil.qc CanJumpOver 404-435; client.qc ClientConnect_apply 1553; botthink.qc AvoidHazards 151-165. L23 PF_findradius (centre = origin + (mins+maxs)/2). Point distances computed in the Chapter 8 chat with a throwaway script.",
+    "limit": "Not run; whether such gaps lie on the routes of dm4, dm6 or ztndm3 is unchecked; why self is included cannot be recovered.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-6",
+    "status": "supported"
+  },
+  {
+    "id": "C107",
+    "claim": "Worked example: on flat ground at 320 units/s, a simulated run-off falls 36 units in 0.3 s (96 units ahead) and tests points to 128 units; a simulated jump rises 45.56 units and returns to 36 below after 0.79 s (about 252 units) and tests points to 256 units; the 20-step limit (640 units) does not bind.",
+    "kind": "exact example",
+    "basis": "Arithmetic of CanJumpOver 347-403 with JUMPSPEED 270 and gravity 800; recomputed with a throwaway script in the Chapter 8 chat.",
+    "limit": "Flat ground, no turning, constant horizontal speed.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-6",
+    "status": "supported"
+  },
+  {
+    "id": "C108",
+    "claim": "RunAlongEdge tries CanJumpOver from the first probe's point without and with a jump and returns on success without pressing .button2 (AvoidHazards presses it at 160); otherwise it traces 24.1 units below the origin from 32 ahead to 16 behind and mirrors the heading in the edge's horizontal normal, d' = d - 2(n.d)n, falling back to AvoidEdge if nothing is hit or n.d <= 0, and copies the hold into .arrow_time2 when n.d > 0.5.",
+    "kind": "code reading",
+    "basis": "L02 botthink.qc RunAlongEdge 238-276; AvoidHazards 158-161, 170-180.",
+    "limit": "Whether the missing jump press is deliberate cannot be recovered.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-7",
+    "status": "supported"
+  },
+  {
+    "id": "C109",
+    "claim": "AvoidEdge picks the key nearest the reverse of oldvelocity_'s horizontal part and copies the 0.15 s hold into .arrow_time2 (suspending JUMP_LEDGE jumps, jump simulations and DIFFICULT air turning); with lavacheat it first zeroes that horizontal velocity, so a changed key restarts from rest. Worked example: at default sv_accelerate 10 and sv_friction 4, a bot at 320 units/s that reverses its key stops within about 8 units at 0.03 s frames (5 to 11 units for 0.05 to 0.0125 s).",
+    "kind": "exact example",
+    "basis": "L02 botthink.qc AvoidEdge 215-230, NewVelocityForArrow 19-28; botphys.qc DoFriction, VelocityForArrow ground branch (C92, C99); readme.txt 'lavacheat'. Recomputed with a throwaway script in the Chapter 8 chat.",
+    "limit": "Flat ground, head-on, constant frame time; not run in the engine.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-7",
+    "status": "supported"
+  },
+  {
+    "id": "C110",
+    "claim": "Engine calls per bot per frame in the hazard check: none in water, at rest or on a JUMP_LEDGE jump frame; one droptofloor and one pointcontents in the air with no edge; two of each on open floor; about 14-40 droptofloor calls at an edge on flat ground at 320 units/s; at most about 210 droptofloor, 325 traceline, 43 pointcontents and 1 findradius.",
+    "kind": "derivation",
+    "basis": "L02 botthink.qc AvoidHazards 98-206, RunAlongEdge 250; botutil.qc FallSpot 176-215, TestTopBlock, TestBottomBlock, CanJumpOver 345-452.",
+    "limit": "Counts from the code, not measured; cost per call not measured.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-8",
+    "status": "supported"
+  },
+  {
+    "id": "C111",
+    "claim": "On the dm6 duel's link m121 -> m57 (rise 96) the JUMP_LEDGE test cannot fire at m121, so at least 50.4 units are climbed without a jump; the jump is pressed when the remaining rise first falls to 45.5625 units (more with upward v_z). The test guarantees only that the apex reaches m57's height; the airborne step retry of C95 lifts a bot whose feet are within 18 units of the lip, widening the window to about 63.5 units at contact. Whether this jump uses the retry depends on unknown geometry (E7).",
+    "kind": "inference",
+    "basis": "C28, C95; L02 botthink.qc AvoidHazards 40-62; botphys.qc FrogbotPostPhysics 365-383; example.md beat 6.",
+    "limit": "Geometry between m121 and m57 unknown (E7); not run.",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-9",
+    "status": "supported"
+  },
+  {
+    "id": "C112",
+    "claim": "In 0.13 AvoidHazards (bothazd.qc 137-504) grows from 172 to 368 lines; the ledge jump adds an 80-unit horizontal gate below 100 units/s, a back-off when blocked and WAIT_GROUND; FallSpot is replaced by PredictSpot, FallSpotGround and FallSpotAir (botutil.qc 141, 181, 224); RunAlongEdge survives only inline under a comment (bothazd.qc 415-441); JUMP_LEDGE implies NO_DODGE (route_calc.qc 186-187, bothazd.qc 427, 436, botthink.qc 169); TestTopBlock and TestBottomBlock are unchanged.",
+    "kind": "code reading",
+    "basis": "L03 0.13 bothazd.qc 118-525; botutil.qc 141-337; route_calc.qc 180-190; botthink.qc 165-172; code_inventory.json in_013.",
+    "limit": "0.13's hazard prediction itself was located, not traced. Corrects the brief's 'RunAlongEdge and FallSpot are removed' (removed as functions only).",
+    "home": "content/docs/08-avoiding-hazards.md#sec-8-12",
     "status": "supported"
   }
 ]

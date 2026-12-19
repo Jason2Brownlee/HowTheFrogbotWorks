@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 17,
-  "last": "core_07",
-  "next": "core_08",
-  "remaining": 62,
+  "completed": 18,
+  "last": "core_08",
+  "next": "core_09",
+  "remaining": 61,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -62,6 +62,12 @@
     "Chapter 7: whether dm4, dm6 or ztndm3 has a func_train (FL_ONTRAIN), water a bot enters, or lips an airborne bot steps onto (C95) needs the BSP entity lists or a run.",
     "Chapter 7: the engine source read is id's 1999 GPL release; whether the 1998 NetQuake and QuakeWorld servers Field used match it (edge friction, water rules) is not established (C94).",
     "Chapter 7: 0.13 double_botphysics was located, not traced (C100); Frogbot Physics 0.00's botphys.qc was not compared with 0.12c's (frogphys00.zip not stored).",
-    "Chapter 7: the frame-time dependence of DIFFICULT air turning (C96) and the step-retry difference (C95) are derivations from the code, not measured; a small recorded model could size them."
+    "Chapter 7: the frame-time dependence of DIFFICULT air turning (C96) and the step-retry difference (C95) are derivations from the code, not measured; a small recorded model could size them.",
+    "Chapter 8 rendering is unchecked in Hugo (Tables 8.1-8.6, the KaTeX display in §8.3, the text sketch in §8.1); run make test-site and make site locally.",
+    "Chapter 8: the AvoidHazards decision diagram is a text sketch; the visual pass draws it (at most eight nodes).",
+    "Chapter 8: C106 (the bot refuses landings within 84 units of itself, so it turns back from gaps of roughly 32-80 units) is a derivation; whether such gaps lie on routes of dm4, dm6 or ztndm3 needs the BSPs or a run.",
+    "Chapter 8: the trace counts (C110) and the reverse-key stopping distance (C109) are derived from the code, not measured.",
+    "Chapter 8: whether the dm6 jump m121 -> m57 meets the ledge face and uses the airborne step retry depends on E7 (C111).",
+    "Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were located, not traced (C112)."
   ]
 }

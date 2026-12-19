@@ -46,6 +46,8 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `PlayerPostThink_apply` (Ch. 7) | Weapon fire through `W_Attack` | Ch. 6 |
 | `armor_touch` (Ch. 4) | The `HURT_SELF` lines (`items.qc` 317–330) | Ch. 6 |
 
+*Chapter 8 core (19 December 2026):* homes unchanged. The `FrameAI` obstacle blocks are explained in Chapter 8 as planned (C101). `InitParameters` (`botimp.qc` 124-134), which spawns `dropper` and `platform`, keeps its home; Chapter 8 names it once. The brief's 0.13 wording "RunAlongEdge and FallSpot are removed" was corrected: both are gone as functions, but `FallSpot` is replaced by `PredictSpot`, `FallSpotGround` and `FallSpotAir`, and the edge run survives inline (C112). `SHORT_HAZARD` and `HIGH_ENOUGH` are not read on Chapter 8's path.
+
 *Chapter 7 core (19 December 2026):* homes unchanged. `CheckParameters` keeps its cut row (Chapter 1), but its movement lines (`botimp.qc` 436-444, 513-557: the floor of 10 on the bot's `sv_accelerate`, the `sv_friction` cap, `sv_maxspeed` 320-400, `sv_maxstrafespeed`, `sv_gravity` forced to 800) are classified in Chapter 7. `train_touch` (`plats.qc`) is named once in Chapter 7 for `FL_ONTRAIN`; it keeps no home. The engine's `MOVETYPE_STEP` move, `SV_FlyMove`, `SV_Impact`, `SV_CheckWaterTransition` and the `walkmove` builtin are named by contract from id's engine source (L23).
 
 *Chapter 6 core (19 December 2026):* the `armor_touch` row was added, because its `HURT_SELF` lines start the self-damage shot that `SelectWeapon`, SetMouse and `SetFireButton` complete; the brief's "rocket-jump special case" was this shot and was reworded. `SetWeapon`, listed as cut, is on the weapon-change path (`W_ChangeWeapon` calls it) but only sets `.weapon` at default settings; it keeps its cut row and Chapter 6 names it once. `.prediction_error` is not read on Chapter 6's path (C84), so the brief's list of skill settings was corrected. `BestLook`'s test survives inline in 0.13 (C89); the 0.13 row below was updated.
@@ -394,7 +396,7 @@ At most one sentence each, in the chapter named:
 | 5 | `EvalPath`, `frogbot_marker_touch` in `botpath.qc`; `LOOKAHEAD`, `HIGH_ENOUGH` dropped; dodge with `NO_DODGE` in `botthink.qc`; `route_lookup.qc` next-marker tables read only at load (C75) |
 | 6 | `BestLook` removed as a function, its `look_anywhere` test inline in `botpath.qc`; `SetFireButton` 45% similar in `botweap.qc`; `.mouse_vel`, `.mouse_accel` dropped; `.fast_aim` replaces `.cheat_aim` |
 | 7 | Air turning gated by speed > 100 or `AIR_ACCELERATION` instead of `DIFFICULT`, capped at 270°/s under `AIR_ACCELERATION`, `frametime`; QW `double_botphysics` (1 in the stored source) halves the movement step; plus the KTX paragraph (engine physics) (C100) |
-| 8 | `AvoidHazards` doubled in `bothazd.qc`; `RunAlongEdge`, `FallSpot` removed |
+| 8 | `AvoidHazards` doubled in `bothazd.qc`; `FallSpot` replaced by `PredictSpot`, `FallSpotGround`, `FallSpotAir`; `RunAlongEdge` inline; `JUMP_LEDGE` implies `NO_DODGE` (C112) |
 | 9 | What KTX keeps (waypoints) and drops (movement emulation) |
 
 ## 8. Open
