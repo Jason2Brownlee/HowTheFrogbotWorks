@@ -144,6 +144,17 @@ FTEQW source code, repository `fte-team/fteqw`, commit f09ac7c of 2 November 202
 
 *Inspected edition:* A clone of the commit named, read on 19 December 2026.
 
+
+---
+
+**id Software (1999).**
+
+Quake and QuakeWorld engine source code, GPL release of 21 December 1999, as committed to the repository `id-Software/Quake`, commit bf4ac42 of 31 January 2012. Cited: the `WinQuake` server files `sv_phys.c`, `sv_user.c`, `sv_move.c` and `pr_cmds.c`, and the `QW` files `server/sv_phys.c`, `server/sv_move.c`, `server/pr_cmds.c`, `server/pr_edict.c`, `client/pmove.c` and `client/pmovetst.c`.
+
+<https://github.com/id-Software/Quake/tree/bf4ac424ce754894ac8f1dae6a3981954bc9852d>
+
+*Inspected edition:* The files named, at the commit named, read on 19 December 2026.
+
 ---
 
 **JohnNy_cz (2007).**

@@ -302,3 +302,44 @@ Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12
 | `W_FireAxe`, `W_FireLightning`; `InitParameters` | `weapons.qc`:101-105, 493-504; `botimp.qc`:208-211 | `deathmatch 4` axe and discharge rules; `quad_factor` 8 | `deathmatch` | server option | off | id's QuakeWorld rules (lineage.md §3) |
 
 *Counts at default settings: map data 5, tuned constant 14, derived constant 10, skill setting 7, general logic 16; server option 4. `.prediction_error` is not read on this path (C84). id's weapon and damage functions are named by contract only and add no row; SetMouse's enemy switch and `T_Damage`'s turn toward an attacker are counted in Chapter 3.*
+
+## Chapter 7
+
+Recorded by the Chapter 7 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build, with the engine contract read in id's GPL engine source (L23). Chapter text: [Chapter 7, §7.11 and Tables 7.4-7.5](../../content/docs/07-moving-like-a-player.md#sec-7-11). Claims C90-C100. Line numbers are `botphys.qc` unless a file is named; "pre-think pass" is `botai.qc` `FrameAI` 2258-2346 and "pre-physics pass" `botai.qc` 1682-1740. Rows marked *counted in Chapter N* repeat an input already in that chapter's section and are not counted again.
+
+| Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
+|---|---|---|---|---|---|---|
+| `VelocityForArrow` | 86 | air turning only on a `DIFFICULT` link | `.path_state` | map data | 15, 10, 4 links (dm4, dm6, ztndm3); also set at run time by SetArrows 1938 | the link's description (C74, C96) |
+| `VelocityForArrow` | 96 | the circle passes through the linked marker's point | marker position | map data | coordinates | the map file |
+| pre-think pass | `botai.qc`:2315-2316 | `FL_ONTRAIN` keeps `FL_ONGROUND`, so the engine does not move the bot | `train_touch` (`plats.qc` 234-235) | map data | maps with a `func_train`; unknown for the three maps | C90 |
+| `VelocityForArrow` | 116, 184, 195 | key limit `sv_maxspeed` | cvar | derived constant | 320-400 units/s | *counted in Chapter 2* |
+| `VelocityForArrow` | 123-128, 230-233 | air: component along the wish direction at most 30; step from the full wish speed | air rule | derived constant | 30 units/s | `SV_AirAccelerate`, `PM_AirAccelerate` (L23) |
+| `VelocityForArrow` | 167, 222 | water: limit × 0.7; no key: down at 42 | water rule | derived constant | 0.7; 42 = 0.7 × 60 units/s | `SV_WaterMove`, `PM_WaterMove` (L23) |
+| `VelocityForArrow` | 105 | `57.29578 = 180 / PI` | unit | derived constant | degrees per radian | comment |
+| `FrameAI` | `botai.qc`:1700-1701 | deep water: velocity × (1 − `sv_friction` dt) | water friction | derived constant | `sv_friction` per s | NetQuake `SV_WaterMove` (L23); QuakeWorld players get `sv_waterfriction` × waterlevel (C94) |
+| `PlayerPreThink_apply` | `client.qc`:937-941 | drag 0.8 × waterlevel × dt | drag | derived constant | 0.8 per s per level | id's NetQuake `WaterMove` (C94) |
+| `PlayerPreThink_apply` | `client.qc`:960-1013 | jump +270 (`JUMPSPEED`); swim stroke 100, 80, 50 | jump | derived constant | units/s | id's `PlayerJump`; QuakeWorld engine 270 |
+| `PlayerPreThink_apply` | `client.qc`:839-866 | water jump: traces 8 and 32 up, 24 ahead; 225 up; 50 toward the wall; 2 s | water jump | derived constant | units, units/s, s | id's NetQuake `CheckWaterJump` |
+| `PlayerPreThink_apply` | `client.qc`:821-920 | air 12 s; drowning 2-15; lava 10 × level per 0.2 s (1 s with suit); slime 4 × level per s | damage | derived constant | health, s | id's `WaterMove` |
+| pre-think pass; `PlayerPostThink_apply` | `botai.qc`:2322-2323; `client.qc`:1152-1176 | record falls below −300; 5 damage below −650 | landing | derived constant | units/s; health | id's `PlayerPreThink`, `PlayerPostThink`; the bot's copy never resets `.jump_flag` in the air |
+| pre-think pass | `botai.qc`:2265, 2284, 2292 | water probes −24, +4, +22 | hull | derived constant | units | hull bottom, middle and eye height; the engine's lowest probe is −23 (C91) |
+| `obstruction` | 29 | gravity in the air test | gravity | derived constant | 800 units/s² | comment `800 = sv_gravity`; the water correction (2329) is *counted in Chapter 1* |
+| `StartFrame`; `DoFriction` | `world.qc`:268-272; 283 | acceleration and friction products; stop speed 100 | cvars | derived constant | | *counted in Chapter 1* |
+| `VelocityForArrow` | 180-193 | diagonal 0.7525767 forward, 0.6585046 side | diagonal | tuned constant | ratio 0.875, 41.2 degrees | none recoverable; inferred: a player with forward speed 400 and side speed 350 |
+| `CheckParameters` | `botimp.qc`:534-541 | side limit 346.666666 above that speed | `sv_maxstrafespeed` | tuned constant | units/s | none recoverable; a player's side speed would be 350 |
+| `CheckParameters` | `botimp.qc`:440-441 | the bot's `sv_accelerate` never below 10 | floor | tuned constant | 10 per s | none recoverable; with the cvar below 10 bots out-accelerate players (C93) |
+| `obstruction` | 11, 13, 21, 29 | change of 0.1 counts | tolerance | tuned constant | 0.1 units/s | none recoverable |
+| `FrogbotPostPhysics` | 367 | step retry if on the ground before the move or waterlevel ≤ 1 | condition | tuned constant | waterlevel 1 | none recoverable; differs from both engines (C95) |
+| pre-think pass | `botai.qc`:2273-2280 | stuck allowance | `numberofclients` | tuned constant | s, summed over stuck bots per frame | none recoverable |
+| `DoFriction` | 277-321 | friction only on the ground; proportional above 100, fixed below | speed | general logic | | the engine's rule (C92) |
+| `VelocityForArrow` | 147-224 | key bits to a wish direction relative to the view | `.arrow`, `.v_angle` | general logic | | |
+| `VelocityForArrow` | 226-242 | step capped along the wish direction | velocity | general logic | | the engine's rule (C92) |
+| `VelocityForArrow` | 89-131 | rotate the velocity along the circle through the marker | velocity, marker | general logic | | C96 |
+| pre-think pass; `thud_touch`; `FrogbotPostPhysics` | `botai.qc`:2310-2319; 333-339; 354-355 | the ground-flag handshake with `MOVETYPE_STEP` | `.flags` | general logic | | C90 |
+| pre-think pass; `FrogbotPostPhysics` | `botai.qc`:2332; 357-358 | water state hidden from the engine and restored | `.waterlevel` | general logic | | C91 |
+| `PlayerPreThink_apply` | `client.qc`:955-1017 | jump on `.button2` with id's debounce | `.button2`, flags | general logic | | id's rule |
+| `obstruction`; `FrogbotPostPhysics` | 9-66; 365-383 | wall contact and the `walkmove` step retry | velocities | general logic | | C95 |
+| pre-think pass | `botai.qc`:2271-2281 | in a solid at the feet: vertical speed 270, then impulse 11 | contents | general logic | | `ClientKill` in Chapter 1 |
+| `FrameAI` | `botai.qc`:1692-1695, 1716-1766 | `game_qwphysics` (NetQuake only) | `gamemode` | server option | off | |
+
+*Counts at default settings, QuakeWorld build, excluding rows counted elsewhere: map data 3, tuned constant 6, derived constant 11, skill setting 0, general logic 9; server option 1. The NetQuake-only `DoubleFriction` (edge friction as the literal 2 along `.postvelocity`, C98), the teleporter back-key rule and the display shadows add no counted row. No skill field is read on this path.*

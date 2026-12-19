@@ -46,6 +46,8 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `PlayerPostThink_apply` (Ch. 7) | Weapon fire through `W_Attack` | Ch. 6 |
 | `armor_touch` (Ch. 4) | The `HURT_SELF` lines (`items.qc` 317–330) | Ch. 6 |
 
+*Chapter 7 core (19 December 2026):* homes unchanged. `CheckParameters` keeps its cut row (Chapter 1), but its movement lines (`botimp.qc` 436-444, 513-557: the floor of 10 on the bot's `sv_accelerate`, the `sv_friction` cap, `sv_maxspeed` 320-400, `sv_maxstrafespeed`, `sv_gravity` forced to 800) are classified in Chapter 7. `train_touch` (`plats.qc`) is named once in Chapter 7 for `FL_ONTRAIN`; it keeps no home. The engine's `MOVETYPE_STEP` move, `SV_FlyMove`, `SV_Impact`, `SV_CheckWaterTransition` and the `walkmove` builtin are named by contract from id's engine source (L23).
+
 *Chapter 6 core (19 December 2026):* the `armor_touch` row was added, because its `HURT_SELF` lines start the self-damage shot that `SelectWeapon`, SetMouse and `SetFireButton` complete; the brief's "rocket-jump special case" was this shot and was reworded. `SetWeapon`, listed as cut, is on the weapon-change path (`W_ChangeWeapon` calls it) but only sets `.weapon` at default settings; it keeps its cut row and Chapter 6 names it once. `.prediction_error` is not read on Chapter 6's path (C84), so the brief's list of skill settings was corrected. `BestLook`'s test survives inline in 0.13 (C89); the 0.13 row below was updated.
 
 *Chapter 5 core (19 December 2026):* `teleport_touch` was given a home in Chapter 5, because it writes a teleporter's `.arrow_time` (read by `EvalPath`) and re-locates bots heading for it; its path label E is ours (an engine touch). Of id's movers listed for Chapter 5, only the dm6 door chain (`door_killed`, `door_use`, `door_go_up`, `door_go_down`, `SUB_CalcMove`, `SUB_UseTargets`) is confirmed on a supported map (C76); `button_fire`, `button_killed`, `multi_trigger`, `multi_killed`, `multi_use`, `fd_secret_use`, `LaunchLaser` and `spikeshooter_use` keep their Chapter 5 home for lineage only and get one sentence there. The grenade and rocket launches are inside `W_Attack` (Chapter 6), not separate `W_Fire*` functions. `BestLook` and `EvalLook` stay in Chapter 6.
@@ -391,13 +393,13 @@ At most one sentence each, in the chapter named:
 | 4 | `UpdateGoal`, `EvalGoal` in `botgoals.qc`; `UpdateWeapons` in `botweap.qc` |
 | 5 | `EvalPath`, `frogbot_marker_touch` in `botpath.qc`; `LOOKAHEAD`, `HIGH_ENOUGH` dropped; dodge with `NO_DODGE` in `botthink.qc`; `route_lookup.qc` next-marker tables read only at load (C75) |
 | 6 | `BestLook` removed as a function, its `look_anywhere` test inline in `botpath.qc`; `SetFireButton` 45% similar in `botweap.qc`; `.mouse_vel`, `.mouse_accel` dropped; `.fast_aim` replaces `.cheat_aim` |
-| 7 | Air turning capped at 270°/s; optional double physics in QW; plus the KTX paragraph (engine physics) |
+| 7 | Air turning gated by speed > 100 or `AIR_ACCELERATION` instead of `DIFFICULT`, capped at 270°/s under `AIR_ACCELERATION`, `frametime`; QW `double_botphysics` (1 in the stored source) halves the movement step; plus the KTX paragraph (engine physics) (C100) |
 | 8 | `AvoidHazards` doubled in `bothazd.qc`; `RunAlongEdge`, `FallSpot` removed |
 | 9 | What KTX keeps (waypoints) and drops (movement emulation) |
 
 ## 8. Open
 
-- `thud_touch` and the `FL_THUD`/`FL_ONGROUND` handshake with the engine's `MOVETYPE_STEP` move are untraced; Chapter 7 owns them.
+- Resolved by the Chapter 7 core: `thud_touch` and the `FL_THUD`/`FL_ONGROUND` handshake were traced against id's engine source (C90, C91).
 - The F labels over-include (for example door and trap functions reached through damage). Chapters 5 and 6 confirm which id movers and traps a bot reaches on dm4, dm6 and ztndm3 before naming them. Chapter 5 confirmed only the dm6 door chain (C76); the rest need the maps' entity lists.
 - Resolved by the Chapter 2 core: item spawn functions are goal markers (`StartItem` queues, `PlaceItem` sets `FL_MARKER`; C47).
 - The server-option rule (decision 5) is new; if the ledger shows option-gated branches are numerous, Chapter 9 reports both partitions.

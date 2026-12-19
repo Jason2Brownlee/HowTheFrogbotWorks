@@ -67,8 +67,8 @@
     "claim": "A Frogbot is an ordinary entity from a pool that InitFrogbots spawns at map load, put on Field's own client list (Add_client); it takes a scoreboard position but is not an engine client, so the engine runs neither player physics nor PlayerPreThink/PlayerPostThink for it. It has MOVETYPE_STEP, its inputs are fields (.arrow, .button2, .button0_, .v_angle), and FrameAI, botphys.qc and the _apply halves of the player think functions emulate a player.",
     "kind": "code reading",
     "basis": "L02, lists.qc InitFrogbots; botimp.qc AddBot; lists.qc Add_client; client.qc PutClientInServer; world.qc StartFrame; botai.qc FrameAI; botphys.qc FrogbotPostPhysics, VelocityForArrow, DoFriction",
-    "limit": "Reworded by the inventory task: the boundary wording 'occupies a client entity' was imprecise. In NetQuake the bot borrows a client-slot entity as a display shadow (.aiment). How FL_ONGROUND handling lets the engine move a MOVETYPE_STEP bot on the ground is not yet traced.",
-    "home": "content/docs/00-introduction.md; content/docs/01-one-server-frame.md#sec-1-2",
+    "limit": "Reworded by the inventory task: the boundary wording 'occupies a client entity' was imprecise. In NetQuake the bot borrows a client-slot entity as a display shadow (.aiment). How the ground-flag handling lets the engine move a MOVETYPE_STEP bot on the ground is traced in Chapter 7 (C90).",
+    "home": "content/docs/00-introduction.md; content/docs/01-one-server-frame.md#sec-1-2; content/docs/07-moving-like-a-player.md#sec-7-3",
     "status": "supported"
   },
   {
@@ -212,7 +212,7 @@
     "kind": "cited result",
     "basis": "L15 src/bot_blocked.c opening comment, src/bot_movement.c, src/bot_botphys.c; bots/maps/*.bot in L16.",
     "limit": "Read, not run.",
-    "home": "content/docs/appendix-a-release-history.md#sec-a-4",
+    "home": "content/docs/appendix-a-release-history.md#sec-a-4; content/docs/07-moving-like-a-player.md#sec-7-13",
     "status": "supported"
   },
   {
@@ -273,8 +273,8 @@
     "id": "C31",
     "claim": "Each server frame the engine calls StartFrame, which (inside if (postphysics)) sets postphysics.nextthink = 0.001 and calls FrameAI; FrameAI makes three passes over Field's client list: (1) for bots, release jump, friction, VelocityForArrow and AvoidHazards on the arrow chosen at the previous think, with all listed players made non-solid; (2) for every listed player whose .frogbot_nextthink has come, a think rescheduled 0.19 + 0.02*random() s after the old schedule (time + 0.2 if behind), with the bot decision blocks only under FL_FROGBOT and AWARE_SURROUNDINGS, followed on every frame by the bot's fire think every .firing_reflex s; (3) for non-FL_PLAYER entries, water level, PlayerPreThink_apply, ground flags, the water gravity correction, stuck-bot recovery, or PlayerDeathThink when dead. The engine then moves entities and runs FrogbotPostPhysics, which calls PlayerPostThink_apply for MOVETYPE_STEP entries.",
     "kind": "code reading",
-    "basis": "L02, world.qc StartFrame 234-290; botai.qc FrameAI 1662-2347 (1673-1787, 1793-2256, 2258-2346); botphys.qc FrogbotPostPhysics 347-426; lists.qc InitFrogbots 159-160",
-    "limit": "That FrogbotPostPhysics runs after the bots move is inferred from entity order (postphysics spawned after the pool), not checked against the engine source. Engine handling of MOVETYPE_STEP not traced (Chapter 7).",
+    "basis": "L02, world.qc StartFrame 234-290; botai.qc FrameAI 1662-2347 (1673-1787, 1793-2256, 2258-2346); botphys.qc FrogbotPostPhysics 347-426; lists.qc InitFrogbots 159-160; L23 QW sv_phys.c SV_Physics 893-933, pr_edict.c ED_Alloc 78-108",
+    "limit": "Engine order confirmed by the Chapter 7 chat from id's source (L23): QW SV_Physics runs non-client entities in edict order (893-933) and ED_Alloc gives each spawn the first free slot (pr_edict.c 78-108), so postphysics, spawned after the pool in InitFrogbots, runs after every pool bot; read, not run. The MOVETYPE_STEP move is traced in C90.",
     "home": "content/docs/01-one-server-frame.md#sec-1-4",
     "status": "supported"
   },
@@ -643,7 +643,7 @@
     "claim": "BestArrowForDirection picks, among eight arrows relative to the bot's view, the one with the largest positive dot product with dir_move (none if all are non-positive, so a zero direction presses no key); its diagonals normalize(v_forward +/- 0.875 v_right) lie 41.2 degrees off forward, matching VelocityForArrow's diagonal (0.6585046/0.7525767 = 0.875), so the key's direction is at most 24.4 degrees from the desired one. In the NetQuake build back arrows wait for .teleport_time.",
     "kind": "code reading",
     "basis": "L02, botutil.qc BestArrowForDirection 8-74; botphys.qc VelocityForArrow 175-205",
-    "limit": "The NetQuake rule's engine counterpart is inferred, not checked against engine source.",
+    "limit": "The NetQuake rule's engine counterpart was checked by the Chapter 7 chat: SV_AirMove zeroes a negative forward move before teleport_time ('hack to not let you back into teleporter', WinQuake sv_user.c 337-339, L23); VelocityForArrow's NetQuake branch drops the BACK bit the same way (botphys.qc 137-145).",
     "home": "content/docs/05-following-a-route.md#sec-5-8",
     "status": "supported"
   },
@@ -798,6 +798,105 @@
     "basis": "L03, 0.13 botpath.qc 507-560, botweap.qc 38-251, botimp.qc SetAttribs 41-73, botthink.qc 381-436; code_inventory.json in_013",
     "limit": "0.13 read only where it contrasts. Corrects the brief's wording 'BestLook is removed'.",
     "home": "content/docs/06-looking-and-firing.md#sec-6-13",
+    "status": "supported"
+  },
+  {
+    "id": "C90",
+    "claim": "The engine moves a MOVETYPE_STEP entity only when none of FL_ONGROUND, FL_FLY and FL_SWIM is set: it adds gravity, slides it with SV_FlyMove and plays demon/dland2.wav if it lands while it had been falling faster than 0.1 sv_gravity. Field's pre-think pass removes FL_ONGROUND from every living bot before the move (recording FL_WASONGROUND; a bot marked FL_ONTRAIN keeps FL_ONGROUND and is not moved), so the engine treats a walking bot as falling every frame and re-detects the floor in SV_FlyMove. thud_touch, the bot's touch function, which SV_FlyMove calls through SV_Impact after setting FL_ONGROUND, swaps a fresh landing's FL_ONGROUND for FL_THUD when the bot was not on the ground before the move, so the engine's landing test fails; FrogbotPostPhysics swaps it back.",
+    "kind": "code reading",
+    "basis": "L02 botai.qc FrameAI 2306-2333; botphys.qc thud_touch 333-339, FrogbotPostPhysics 352-355; client.qc PutClientInServer 625-626; plats.qc train_touch 227-237. L23 QW sv_phys.c SV_Physics_Step 790-818, SV_FlyMove 287-306, SV_Impact 162-186; WinQuake sv_phys.c 1468-1496.",
+    "limit": "Read, not run. That Field removes the flag in order to make the engine move the bot is our reading of the effect. Whether dm4, dm6 or ztndm3 has a func_train is unknown.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-3",
+    "status": "supported"
+  },
+  {
+    "id": "C91",
+    "claim": "Field zeroes .waterlevel and .watertype before the engine move, so SV_CheckWaterTransition takes its 'just spawned' branch and plays no h2ohit1 splash; FrogbotPostPhysics restores Field's own measurement, taken before the move by pointcontents at 24 below, 4 above and 22 above the origin (the engine's player test uses 23 below, the box middle, 4, and view height 22). The water level a bot's code reads therefore describes its position before the last move, as NetQuake's PlayerPreThink reads for a player.",
+    "kind": "code reading",
+    "basis": "L02 botai.qc FrameAI 2265-2304, 2332; botphys.qc FrogbotPostPhysics 357-358. L23 QW sv_phys.c SV_CheckWaterTransition 673-703; WinQuake sv_phys.c SV_CheckWater 808-859, SV_Physics_Client 1069-1095.",
+    "limit": "Purpose (suppressing the splash) inferred from the effect; not run.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-3",
+    "status": "supported"
+  },
+  {
+    "id": "C92",
+    "claim": "For a bot, Field's frame order (friction and acceleration in the pre-physics pass, then PlayerPreThink_apply with the jump, then the engine's gravity and slide, then PlayerPostThink_apply) is NetQuake's order for a player (SV_RunClients/SV_ClientThink before SV_Physics: PlayerPreThink, gravity, SV_WalkMove, PlayerPostThink). DoFriction and the ground and air branches of VelocityForArrow reproduce the engine's formulas: proportional friction above stopspeed 100 and a fixed drop below; acceleration of sv_accelerate x dt x wish speed capped so the component along the wish direction does not exceed the wish speed; in the air the component cap is 30 while the step uses the full wish speed.",
+    "kind": "code reading",
+    "basis": "L02 botai.qc FrameAI 1682-1740, 2258-2346; botphys.qc DoFriction 275-324, VelocityForArrow 173-242. L23 WinQuake host.c Host_ServerFrame; sv_user.c SV_UserFriction 122-160, SV_Accelerate 190-205, SV_AirAccelerate 207-226, SV_AirMove 326-360; QW pmove.c PM_Friction 324-382, PM_Accelerate 390-410, PM_AirAccelerate 412-434.",
+    "limit": "QuakeWorld's player order differs (pmove does jump, friction, acceleration, gravity and move in one call); not run.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-5",
+    "status": "supported"
+  },
+  {
+    "id": "C93",
+    "claim": "Engine values copied as literals: stopspeed 100 is not tied to sv_stopspeed (a changed setting changes players only); gravity 800 is guarded because CheckParameters resets sv_gravity to 800 every second; NetQuake edge friction is a literal 2 (the engine reads edgefriction). The bot's copy of sv_accelerate is never below 10 although the cvar may be, so below 10 bots accelerate faster than players; sv_maxspeed is forced into 320-400 for everyone; sv_maxstrafespeed is 346.666666 above that speed (tuned, a player's side speed would be 350). The gravity correction equals the engine's gravity only when real_frametime equals the engine's frame time, which fails in QuakeWorld when a frame is clamped to sv_maxtic or after a newly spawned missile sets host_frametime to 0.05.",
+    "kind": "code reading",
+    "basis": "L02 world.qc StartFrame 268-276; botimp.qc CheckParameters 436-444, 513-557; botphys.qc 29, 283; botai.qc 2329. L23 WinQuake sv_user.c 27, 144-147; QW sv_phys.c 44-52, 874-885, 900-905.",
+    "limit": "Not run; the size of any deviation in play is unmeasured.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-9",
+    "status": "supported"
+  },
+  {
+    "id": "C94",
+    "claim": "In both builds a Frogbot in water follows NetQuake's rules, not QuakeWorld's: water friction sv_friction plus id's QuakeC drag 0.8 x waterlevel (a QuakeWorld player gets sv_waterfriction x waterlevel, 8 per second waist-deep against the bot's 5.6), a water jump of 225 units/s with no gravity until out of water (QuakeWorld: 310 with gravity), and the swim stroke 100/80/50 set in QuakeC. Neither build gives a bot edge friction in QuakeWorld: the QuakeWorld build has none, and QuakeWorld's own edge test traces the player hull from 24 units below the origin, which starts inside a floor, so its doubling does not fire on a floor; Field's NetQuake option qwphysics ('Quakeworld wall and edge slide') removes it too.",
+    "kind": "code reading",
+    "basis": "L02 client.qc PlayerPreThink_apply 836-866, 937-941, 960-976; botai.qc 1698-1713, 2328-2329; botphys.qc DoFriction 312-322; defs.qc 1112. L09 id_qw client.qc PlayerJump 758-791, WaterMove 802-878. L23 QW pmove.c PM_Friction 348-372, PM_WaterMove 444-502, CheckWaterJump 691-723, PlayerMove 862-904; pmovetst.c PM_PlayerMove 393-398; WinQuake sv_user.c SV_WaterMove 247-305, sv_phys.c SV_Physics_Client 1089-1090.",
+    "limit": "Read, not run. Whether the QuakeWorld servers of 1998 matched the 1999 source is not established. Whether bots meet water on dm4, dm6 or ztndm3 is not checked.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-7",
+    "status": "supported"
+  },
+  {
+    "id": "C95",
+    "claim": "The step retry: obstruction finds a horizontal velocity change of at least 0.1 not explained by gravity, records the lost horizontal velocity and its direction into the wall; FrogbotPostPhysics then, if the bot was on the ground before the move or its waterlevel is at most 1, sets FL_ONGROUND and FL_PARTIALGROUND and calls walkmove into the wall for the distance lost, which uses the engine's monster step (18 units up, down to 36) and accepts unsupported spots; on success the lost velocity is restored with velocity_z 0. The condition differs from both engines: an airborne bot out of water may step up (NetQuake forbids it, 'don't stair up while jumping', QuakeWorld steps only on the ground or in water), and an airborne bot in deep water may not.",
+    "kind": "code reading",
+    "basis": "L02 botphys.qc obstruction 9-66, FrogbotPostPhysics 365-383; client.qc PlayerPreThink_apply 1058. L23 QW pr_cmds.c PF_walkmove 970-1004, sv_move.c SV_movestep 110-218; WinQuake sv_phys.c SV_WalkMove 958-1049 (981-982); QW pmove.c PM_GroundMove, PM_WaterMove.",
+    "limit": "How often an airborne bot steps onto a lip on the three maps is unmeasured.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-8",
+    "status": "supported"
+  },
+  {
+    "id": "C96",
+    "claim": "On a link whose .path_state has DIFFICULT, out of water, in the air and after .arrow_time2, VelocityForArrow ignores the key and rotates the horizontal velocity at the rate of the circle tangent to it through the linked marker, omega = 2 v (r.n)/(r.r), within the engine's air rule (step at most sv_accelerate x dt x sv_maxspeed, component at most 30). Its wish direction is any horizontal direction, not one of the eight keys relative to the view, and the turn per frame is at most about 30/v radians, so the turn per second grows as frames shorten.",
+    "kind": "derivation",
+    "basis": "L02 botphys.qc VelocityForArrow 85-134; botai.qc SetArrows 1926-1938 (DIFFICULT also set at run time while an edge holds the key, C74); botthink.qc AvoidEdge 228, RunAlongEdge 275 (.arrow_time2).",
+    "limit": "The per-frame bound is an approximation from the 30-unit cap for a request nearly perpendicular to the velocity; not run.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-6",
+    "status": "supported"
+  },
+  {
+    "id": "C97",
+    "claim": ".swim_arrow is read in VelocityForArrow but never written anywhere in the 0.12c source, so the vertical swimming branches are dead: with no key in deep water a bot sinks toward 42 units/s (the engine's drift 60 x 0.7); with a key it swims along its view, pitch included, at 0.7 times the key's limit.",
+    "kind": "code reading",
+    "basis": "L02 grep of all .qc files for swim_arrow (defs.qc 1415; botphys.qc 155-168, 214-220 only); L23 SV_WaterMove, PM_WaterMove.",
+    "limit": "none",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-5",
+    "status": "supported"
+  },
+  {
+    "id": "C98",
+    "claim": "In the NetQuake build DoubleFriction tests for an edge along .postvelocity, which for a bot is written only in T_Damage's QUAKE block, so the direction is the bot's velocity when it was last hurt (zero before its first hurt, testing straight below); for humans PlayerPostThink writes it every frame.",
+    "kind": "code reading",
+    "basis": "L02 botphys.qc DoubleFriction 252-266; combat.qc 161-163; client.qc PlayerPostThink 1417-1419; grep of .postvelocity.",
+    "limit": "NetQuake only; the effect in play is unmeasured.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-4",
+    "status": "supported"
+  },
+  {
+    "id": "C99",
+    "claim": "Worked example: with sv_accelerate 10, sv_friction 4, a 320 limit and a 0.03 s frame, a forward key on flat ground gives speeds 96, 180, 254.4, 319.9, then 320 units/s; full speed after five frames (0.15 s), 12.9 units (0.040 s) behind a run at full speed from the start; for frame times 0.0125-0.05 s the shortfall is 10-17 units (0.03-0.05 s). At full speed each 0.03 s frame friction removes 38.4 units/s and the key restores it, so TravelTime's full-speed assumption holds once the bot runs.",
+    "kind": "exact example",
+    "basis": "Arithmetic of DoFriction (QuakeWorld branch) and VelocityForArrow's ground branch, botphys.qc 312-322, 226-242; StartFrame 268-272. Recomputed by hand and with a throwaway script in the Chapter 7 chat.",
+    "limit": "Flat ground, one forward key, constant frame time; slopes, stairs and the 57-unit rise of m57 -> m122 are not modelled.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-10",
+    "status": "supported"
+  },
+  {
+    "id": "C100",
+    "claim": "In 0.13 VelocityForArrow is 90% similar: air turning runs out of water whenever horizontal speed exceeds 100 or the link has AIR_ACCELERATION (no longer DIFFICULT), with 114.59156 = 360/pi, a turn above 270 degrees/s capped at 270 under AIR_ACCELERATION and dropped otherwise, and frametime for the rotation. In the QuakeWorld build the global double_botphysics, 1 in the stored source, gives each bot a second entity and a second post-physics think and halves the movement frame time.",
+    "kind": "code reading",
+    "basis": "L03 0.13 botphys.qc VelocityForArrow; defs.qc 2388; lists.qc InitFrogbots1 276-318; world.qc 331-335, 357-364; code_inventory.json in_013.",
+    "limit": "What each half-step computes was not traced. That both changes answer the frame-time dependence of air turning is inference. Corrects the brief's 'keeps 127 of 135 lines' and 'optional double bot physics'.",
+    "home": "content/docs/07-moving-like-a-player.md#sec-7-13",
     "status": "supported"
   }
 ]
