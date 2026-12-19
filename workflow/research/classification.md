@@ -184,3 +184,56 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 | item touch functions | `items.qc`:237-240, 338-341, 910-918 | no respawn in `deathmatch 2`; ammunition 15 s in 3 and 5 | `deathmatch` | server option | | |
 
 *Counts at default settings: map data 2, tuned constant 24, derived constant 5, skill setting 2, general logic 15; server option 6.*
+
+## Chapter 5
+
+Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 5, §5.12 and Tables 5.4-5.5](../../content/docs/05-following-a-route.md#sec-5-12). Claims C66-C77. Line numbers are `botai.qc` unless a file is named. Per-map link counts are from [waypoints.md §2](waypoints.md) (dm4, dm6, ztndm3).
+
+| Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
+|---|---|---|---|---|---|---|
+| `frogbot_marker_touch`, `EvalPath` | 998-1044 | candidates are `.P0`-`.P5` of the touched marker | links | map data | 331, 446, 467 links | the map file |
+| `frogbot_marker_touch` | 903-906 | ignore a touch while airborne and not swimming | `WAIT_GROUND` | map data | 7, 1, 1 links | comment "when to register touch" |
+| `EvalPath` | 832-836 | refuse while `origin_z + 18 <` the touched marker's point | `HIGH_ENOUGH`, `.view_ofs_z` | map data | 0, 1, 0 links | none in a comment |
+| `EvalPath` | 838-842 | score from the target's `.P0` unless it is the goal's marker | `LOOKAHEAD` | map data | 9, 15, 4 links | comment "look ahead to .P0"; omits the second link's time (C67) |
+| `frogbot_marker_touch`; `FrameAI` | 1082-1087; 1961 | look at the linked marker, `NOTARGET_ENEMY`, no dodge | `DIFFICULT` from the file | map data | 15, 10, 4 links | |
+| `EvalPath` | 814-830 | door marker refused while open; `DM6_DOOR` links refused while `origin_x > -64` | `dm6_door`, `DM6_DOOR` | map data | m41; 0, 5, 0 links; 64 units | C10: dm6's geometry in general code |
+| `frogbot_marker_touch` | 1059-1075 | door task when the goal is in zone 1 and `.Z1_task & DM6_DOOR` | task zone 1 | map data | dm6 only | `.Z1_task` built at load from the descriptions |
+| `frogbot_marker_touch` | 1047, 1080-1096 | any non-zero description keeps the look target | description present | map data | 26, 168, 10 links | C29 |
+| `EvalPath` | 834 | `+ 18` | step height | derived constant | 18 units | inferred: the engine's step height; not checked against engine source |
+| `BestArrowForDirection` | `botutil.qc`:19, 26 | `normalize(v_forward ± v_right * 0.875)` | diagonal | derived constant | 0.875 (41.2°) | equals `VelocityForArrow`'s diagonal (`botphys.qc` 180-193); its own origin is Chapter 7's |
+| `GrenadeAlert2` | 1633; `weapons.qc`:1122 | alert until `frogbot_nextthink` | grenade explosion | derived constant | 2.5 s | id's fuse |
+| `RocketAlert` | 1648; `weapons.qc`:1182 | remove at `frogbot_nextthink` | rocket lifetime | derived constant | 5 s | id's rocket lifetime |
+| `check_marker`; `PutClientInServer` | `marker.qc`:58; `client.qc`:656 | `touch_marker_time = time + 5` | time without a touch | tuned constant | 5 s | none recoverable |
+| `LocateMarker` | `marker.qc`:87, 98 | `findradius(org, 1000)`; `+ 1000` if blocked | search radius; penalty | tuned constant | 1000 units; 1000 units | none recoverable |
+| `frogbot_marker_touch`; `FrameAI` | 923, 1050-1052; 1934, 1995 | `linked_marker_time` | reach the link; pause after staying | tuned constant | 5 s; 0.3 s | none recoverable |
+| `frogbot_marker_touch` | 983-986 | `goal_respawn_time - random() * 5` (goal within 2.5 s) or `* 10` | lateness margin | tuned constant | up to 5 or 10 s; threshold 2.5 s | none recoverable |
+| `frogbot_marker_touch` | 982 | `current_goal_time + 1.25` | "way off track" | tuned constant | 1.25 s | none recoverable |
+| `frogbot_marker_touch` | 955-967 | ready within 0.2 s; `random() < 0.5`; `'0 0 16'`; `v_forward * 500` | rocket prediction | tuned constant | 0.2 s; 0.5 per step; 16 units; 500 units | none recoverable |
+| `EvalPath` | 845-846 | `same_dir + random()` | weights | tuned constant | 1 and 1 points | none recoverable |
+| `EvalPath`; `ExplodeAlert` | 857; 1602 | `< 200`; `findradius(org, 200)` | danger radius | tuned constant | 200 units | none recoverable; `T_RadiusDamage` searches 160 (`combat.qc` 251) |
+| `EvalPath` | 868 | `- 2.5` and no route terms | danger penalty | tuned constant | 2.5 points | none recoverable |
+| `GrenadeAlert1` | 1640; `weapons.qc`:1120 | first alert at 1 s, next 0.75 s later | grenade alert timing | tuned constant | 1 s; 0.75 s | none recoverable |
+| `RocketAlert` | 1647, 1652 | every 0.5 s; trace `velocity * 600` | rocket alert | tuned constant | 0.5 s; 600 (s of flight) | the scale only needs to reach a wall |
+| `teleport_touch` | `triggers.qc`:349-350 | teleporter `.arrow_time = time + 0.5` | telefrag avoidance | tuned constant | 0.5 s | comment "avoid telefrag"; figure none |
+| `frogbot_marker_touch` | 1065-1068 | `'0 0 40'`, `'0 0 16'`, `* 2048` | door trace | tuned constant | 40, 16, 2048 units | none recoverable |
+| `FrameAI` | 1930 | `random() < 0.5` | abandon a link held at an edge | tuned constant | 0.5 per think | none recoverable |
+| `FrameAI` | 1971, 1976-1978 | `fabs(yawerror) < 90`; `* 0.01` | dodge cone; scale on firepower | tuned constant | 90°; 0.01 per rating point | none recoverable |
+| `EvalPath` | 880 | `lookahead_time_ - total_goal_time` | `.lookahead_time` | skill setting | 5-30 s | Table 1.3 |
+| `FrameAI` | 1976-1978 | `self.dodge_amount * look_object_.firepower * 0.01` | `.dodge_amount` | skill setting | 0-1 | Table 1.3 |
+| `check_marker`; `FrameAI` | `marker.qc`:52-59; 1823-1827 | nearest touched marker; locate after 5 s | touches | general logic | | |
+| `LocateMarker` | `marker.qc`:82-110 | nearest marker in sight; teleporters excluded | positions | general logic | | |
+| `frogbot_marker_touch` | 910-942 | goal item here, backpack here, intermediate marker | touch, goal | general logic | | |
+| `EvalPath` | 845 | `self_dir * normalize(marker_pos - origin_)` | velocity | general logic | cosine | |
+| `EvalPath`; `frogbot_marker_touch` | 872-883; 976-986 | early / improves / way off / neither | route times | general logic over map data | s | Chapter 2's tables (C66) |
+| `EvalPath`; alerts | 848-869; 1600-1654 | marker `.arrow_time` and the predicted rocket | danger window | general logic | | C70 |
+| `frogbot_marker_touch` | 952-973 | predict a rocket only when the enemy cannot see the bot | enemy weapon, sight | general logic | | C69 |
+| `teleport_touch` | `triggers.qc`:347-363, 385-387 | teleporter marked; bots heading for it relocate; destination becomes the touch marker | teleport | general logic | | |
+| `EvalPath`; `frogbot_marker_touch` | 887-892; 1046-1047 | best score; description becomes `.path_state` | scores | general logic | | |
+| `FrameAI` | 1924-1940 | hazard holds the key; `DIFFICULT` then give up | `.arrow_time`, `.arrow_time2` | general logic | | with Chapter 8's timers (C74) |
+| `FrameAI` | 1945-1957 | unit vector to the linked marker; zero while staying | positions | general logic | | |
+| `FrameAI` | 1959-1972 | dodge on the ground, looking at a player facing the bot | look target, yaw | general logic | | C71 |
+| `FrameAI` | 1973-1981 | side-step from a wall, inside the dodge test | `.obstruction_normal` | general logic | | Chapter 7 sets it |
+| `BestArrowForDirection` | `botutil.qc`:8-74 | largest dot product of eight arrows | direction | general logic | | C72 |
+| `FrameAI` | 1990-1997 | lost way: `LocateMarker`, clear the path | timer | general logic | | |
+
+*Counts at default settings: map data 8, tuned constant 15, derived constant 4, skill setting 2, general logic 15; server option 0. The NetQuake build's back-arrow rule (`botutil.qc` 47-50, 71-73) is a build variant and is not counted. id's door functions are named by contract only and add no row.*

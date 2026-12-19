@@ -135,6 +135,8 @@ Each score is direction agreement + `random()`, minus 2.5 if an explosion alert 
 
 Decisive branches reached: the description bits `DIFFICULT`, `LOOKAHEAD`, `DM6_DOOR`, `WAIT_GROUND` (next beat) and the door tests (map data); the route-time comparison (general logic); the explosion window (not triggered: V4).
 
+*Correction, 19 December 2026 (Chapter 5 technical core):* the score above is incomplete. A dangerous marker loses 2.5 points and gets no route-time term at all; a link whose total exceeds the current route time by more than 1.25 s, without improving, loses its total; nothing is added when the bot would be early (C66, C70, C73). With `LOOKAHEAD` the P0 link's total is the m121 → m57 time plus the route time from m122, 1.1676 s against 1.6866 s through m57, because the m57 → m122 leg is left out (C67). The term is 30 − 1.1676 = 28.83 at skill 100. P1 and P2 cannot be scored without m41's and m23's positions, so E7 stays an assumption. V4's penalty likewise replaces the route-time term rather than adding to it.
+
 ### Beat 6: the jump (Chapters 7 and 8)
 
 Stage: pre-physics pass of the frames between m121 and m57, then the engine move and post-physics.

@@ -81,7 +81,7 @@ The slot number matters mainly for one description. A `LOOKAHEAD` description ma
 |---:|---|---|---:|---:|---:|
 | 1 | none | None by name | 0 | 125 | 0 |
 | 2 | none | None by name | 0 | 19 | 0 |
-| 4 | `DIFFICULT` | `frogbot_marker_touch` (`botai.qc` 1082): look at the next marker and ignore enemies. `FrameAI` (1928, 1960): handling of a stuck bot, and no sidestep while facing a player. `VelocityForArrow` (`botphys.qc` 86): turning in the air. | 15 | 10 | 4 |
+| 4 | `DIFFICULT` | `frogbot_marker_touch` (`botai.qc` 1082): look at the next marker and ignore enemies. `FrameAI` (1928, 1961): giving up a link while an edge check holds the key, and no sidestep while facing a player ([§5.8](05-following-a-route.md#sec-5-8)). `VelocityForArrow` (`botphys.qc` 86): turning in the air. | 15 | 10 | 4 |
 | 8 | none | None by name | 0 | 1 | 0 |
 | 32 | `NO_LOOK` | `EvalLook` (`botai.qc` 34): the link's target is never chosen as a place to look. | 0 | 47 | 0 |
 | 128 | `WAIT_GROUND` | `frogbot_marker_touch` (903): while the bot follows such a link, touching a marker counts only once it is on the ground or swimming. Comment: "when to register touch". | 7 | 1 | 1 |

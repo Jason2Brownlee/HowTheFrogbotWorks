@@ -702,3 +702,87 @@ Wrote Chapter 4, Choosing what to go for ([content/docs/04-choosing-a-goal.md](.
 - content/docs/02-the-waypoint-graph.md
 - content/docs/03-noticing-an-enemy.md
 
+## 15. [Write the chapter's code walkthrough — Chapter 5 — Following a route through the waypoints](prompts/03_framework/core_05.md)
+
+Wrote Chapter 5, Following a route through the waypoints ([content/docs/05-following-a-route.md](../content/docs/05-following-a-route.md), weight 50), from the stored 0.12c source: the question and answer; the SetPath block and a text sketch of the path-step state diagram; Table 5.1 naming every function with file, caller, stage and lineage; Table 5.2 of fields and globals; how a bot knows where it is (marker_touch, check_marker, the 5 s fallback to LocateMarker); the four cases in which a touch starts no new step; EvalPath's tests and score in four excerpts with a table of the route-time cases; the explosion and teleporter alerts and the predicted rocket; committing to a link, the dm6 door task and the look target; SetArrows (hazard hold, following, dodging, the lost way) and BestArrowForDirection's selection; Table 5.3 of description bits with effects and per-map counts; id's movers by contract; the dm6 duel from m121 to m58; Table 5.4 of 15 tuned constants and Table 5.5 of decisive inputs; one In 0.13 paragraph. Findings: the bot chooses the quickest improving link only to within the up-to-3-point spread of direction and random(), and skill's lookahead_time matters only against non-improving links (C66); a LOOKAHEAD link's total leaves out its second link's time, 0.519 s on m121 -> m57 (C67); a dangerous link loses its route-time term as well as 2.5 points, so it is taken only when no safe link improves (C70); grenades alert only in their last 1.5 s; the rocket prediction fires only when the enemy cannot see the bot (C69); a bot that would be early dawdles (C73); an edge holding the key makes the link DIFFICULT, then abandons it with probability 0.5 per think (C74); dodging needs a player look target facing within 90 degrees and is zero at skill 0, and the wall side-step lives inside the dodge test (C71); the eight-arrow choice uses VelocityForArrow's own diagonal, error at most 24.4 degrees (C72); only the dm6 door chain is a confirmed id mover on a supported map (C76); at a player goal's waypoint the bot may stand still for 0.3 s steps (C77). C29 answered: 62% of dm6 links, 92% of dm4's and 98% of ztndm3's let the bot choose a new look target. The brief's 0.13 wording 'route_lookup.qc replaces much of the runtime arithmetic' was not supported and was corrected in brief.json and the future plan rows (C75). Ledger: classification.md gains a Chapter 5 section (map data 8, tuned 15, derived 4, skill 2, general logic 15; server options 0). Claims C66-C77 added; C10 and C29 updated. Chapter map: teleport_touch home added, 0.13 row and open item updated. example.md beat 5 corrected. Four manual edits link Chapters 2, 3 and 4 and fix Appendix B's DIFFICULT row.
+
+**Decisions**
+
+- teleport_touch (triggers.qc, Field's replacement of id's function) gets its home in Chapter 5, because it writes a teleporter's .arrow_time, read by EvalPath, and re-locates bots heading for it.
+- Of id's movers in the brief, only the dm6 door chain (door_killed, door_use, door_go_up, door_go_down, SUB_CalcMove, SUB_UseTargets) is named by contract; buttons, triggers, secret doors, lasers and spikeshooters get one sentence, because the stored files cannot confirm that dm4, dm6 or ztndm3 contain them.
+- The brief and four future prompts said route_lookup.qc replaces much of the runtime arithmetic in 0.13; the 0.13 source shows EvalPath's comparison unchanged and the new next-marker tables read only at load, so the wording was corrected (C75).
+- The 18-unit HIGH_ENOUGH margin and BestArrowForDirection's 0.875 are classified as derived constants (engine step height, inferred; VelocityForArrow's diagonal); grenade 2.5 s and rocket 5 s alert ends as derived from id's fuse and lifetime.
+- Appendix B Table B.2 called SetArrows line 1928 'handling of a stuck bot'; it is the abandonment of a link while an edge check holds the key, and the dodge test is line 1961. Corrected by a manual edit.
+
+**Checks**
+
+- workflow/tools/check_excerpts.py on content/docs/05-following-a-route.md: 18 segments match, 0 do not.
+- workflow/publication/book.py check: passed.
+- Every [text](file#anchor) link in the new chapter resolves to an explicit anchor in an existing file (script check).
+- pandoc --fail-if-warnings markdown to HTML on the new chapter: no warnings; 6 tables. Hugo is not installed here, so the site was not rendered.
+- workflow/tools/waypoints.py --check: passed; Table 5.3 counts and the link totals (331, 446, 467) taken from its output.
+- Route-time arithmetic of §5.11 recomputed from Table 2.4 (0.8033, 1.1676, 1.6866, 28.83).
+- Lineage labels from lineage.json QUAKEWORLD rows for every function in Table 5.1.
+- 0.13 contrast read from botpath.qc EvalPath and frogbot_marker_touch, botthink.qc dodge, botimp.qc SetAttribs, route_lookup.qc; callers of the next-marker tables found by grep only.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- The data-versus-logic partition is a working answer from a partial reading; chapters must measure it with the classification test.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: thud_touch and the FL_THUD/FL_ONGROUND handshake with MOVETYPE_STEP remain untraced; Chapter 7 owns them.
+- Map: F labels over-include; Chapter 5 confirmed only the dm6 door chain on a supported map (C76); Chapter 6 confirms which traps a bot reaches; buttons, triggers, secret doors, lasers, spikeshooters and teleporters on dm4, dm6 and ztndm3 need the BSP entity lists.
+- Map: the server-option rule is new; if option-gated branches are numerous Chapter 9 reports a second partition.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+- Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.
+- Chapter 1: the bot life cycle is a text sketch; the teaching pass draws it (or folds it into the chapter's main diagram).
+- C31: FrogbotPostPhysics running after the bots move is inferred from entity order, not checked against engine source; MOVETYPE_STEP's engine move and thud_touch are Chapter 7's.
+- C34: above skill 100 .accuracy is not set by SetAttribs; Chapter 6 should state what SetFireButton then does at skill 101-200 (fresh entity: 0; reused entity: stale value).
+- Chapter 7 classifies the stuck-bot recovery in FrameAI's third pass (unstick_time against numberofclients, JUMPSPEED, impulse 11).
+- C48: the QuakeWorld dropper/world-think timing is inferred (worldspawn assumed before the first StartFrame); Chapter 1 line 60 holds for NetQuake only. Needs a run to confirm.
+- Chapter 2 rendering is unchecked in Hugo (Tables 2.1-2.5, text sketches); run make test-site and make site locally.
+- Chapter 2: positions and identities of m1-m51 need the BSP entity lists; entity order affects Calc_G_time_1 relative to other loaders (inferred).
+- Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.
+- Chapter 2: 0.13 Calc_G_time_3_path to _14 and route_lookup.qc beyond the S lookups are unread.
+- Chapter 3 rendering is unchecked in Hugo (Tables 3.1-3.3, the text sketch); run make test-site and make site locally.
+- Chapter 3: the sound wrapper overwrites the global enemy_; no caller was checked for a sound played while another think still uses enemy_.
+- Chapter 3/6: in T_Damage a bot hurt by its own weapon passes the firepower test with attacker == targ and may set .look_object to itself; untraced, for Chapter 6.
+- Chapter 3: 0.13's sight_from_marker and SightMarker (used by BestEnemy_apply) are unread.
+- Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server.
+- Chapter 4 rendering is unchecked in Hugo (Tables 4.1-4.5, the KaTeX display in §4.5, the text sketch); run make test-site and make site locally.
+- Chapter 4: dm6 item identities and positions are unknown, so whether the launcher is the first goal (E5) and whether the opponent outscores every armor and powerup (E6) are assumptions; a dm6 entity list would settle both.
+- Chapter 4/6: armor_touch sets HURT_SELF when the bot touches armor that is its goal but cannot be taken (reached through goal_armor2/goal_armorInv's denial branch); Chapter 6 should trace what SetFireButton and SelectWeapon then do.
+- Chapter 4: C61 (the enemy self-pair blocks chaining) is a derivation from the zone lookup's self time of 0; not run.
+- Chapter 4: the teaching pass should draw the scoring flow and may want a small worked table of (L - t)/(t + 5).
+- C29: Chapter 5 §5.7 states the effect and the per-map shares; Chapter 6 should link there rather than restate it.
+- Chapter 5 rendering is unchecked in Hugo (Tables 5.1-5.5, the route-time case table in §5.5, the text sketch in §5.1); run make test-site and make site locally.
+- Chapter 5: the path-step state diagram is a text sketch; the visual pass draws it.
+- Chapter 5: E7 (m57 wins at m121) stays an assumption; scoring P1 (m41) and P2 (m23) needs their positions from dm6's entity list.
+- Chapter 5: 18 units as the engine's step height (HIGH_ENOUGH) and the NetQuake back-arrow rule after a teleport are inferred, not checked against engine source.
+- Chapter 5: the size of the direction-and-noise spread (C66) and of the LOOKAHEAD discount (C67) in play is unmeasured; a small model of EvalPath on dm6's placed-waypoint subgraph could size them.
+- Chapter 5/0.13: callers of route_lookup.qc's next-marker tables were found by grep only (C75); the REVERSIBLE/path_normal gate appears always open.
+- Chapter 5/6: SetArrows' dodge reads the look target's .firepower and needs the look target to face the bot; Chapter 6 should say that a look target chosen by hearing or T_Damage therefore also sets dodging.
+
+**Manual**
+
+- content/docs/02-the-waypoint-graph.md
+- content/docs/03-noticing-an-enemy.md
+- content/docs/04-choosing-a-goal.md
+- content/docs/appendix-b-waypoint-format.md
+

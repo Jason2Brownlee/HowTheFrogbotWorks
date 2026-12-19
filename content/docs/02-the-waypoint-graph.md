@@ -629,7 +629,7 @@ The picture is clear. Everything the bot knows about where it can go is typed in
 
 ## 2.11 Code named once {#sec-2-11}
 
-The `MANUAL` build's editor (`FrogbotManual`, `SaveMarkers` and the rest of `marker.qc` from line 1411) writes the format and is outside this book. `check_marker`, `marker_touch` and `LocateMarker` in `marker.qc` decide which marker a bot is near, and Chapter 5 explains them. The `.T` marker type, which the loader leaves alone, is read by `CanJumpOver` (Chapter 8) and by the dynamic-item code (Chapter 4). The editor's constants `NUMBER_GOALS`, `NUMBER_ZONES` and `NUMBER_SUBZONES` (`defs.qc` 1664, 1684 and 1711) record 24, 16 and 32 but only the editor reads them; the shipped loader's limits are the unrolled lists above. `info_player_deathmatch` carries Zoid's capture-the-flag precaching inside lines Field marks `// CTF`.
+The `MANUAL` build's editor (`FrogbotManual`, `SaveMarkers` and the rest of `marker.qc` from line 1411) writes the format and is outside this book. `check_marker`, `marker_touch` and `LocateMarker` in `marker.qc` decide which marker a bot is near, and [§5.3](05-following-a-route.md#sec-5-3) explains them. The `.T` marker type, which the loader leaves alone, is read by `CanJumpOver` (Chapter 8) and by the dynamic-item code (Chapter 4). The editor's constants `NUMBER_GOALS`, `NUMBER_ZONES` and `NUMBER_SUBZONES` (`defs.qc` 1664, 1684 and 1711) record 24, 16 and 32 but only the editor reads them; the shipped loader's limits are the unrolled lists above. `info_player_deathmatch` carries Zoid's capture-the-flag precaching inside lines Field marks `// CTF`.
 
 ## 2.12 In 0.13 {#sec-2-12}
 
