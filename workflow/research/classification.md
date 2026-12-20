@@ -63,10 +63,12 @@ Recorded by the Chapter 2 technical core (20 December 2026) from the stored 0.12
 | map files | map files; marker.qc 297-301 | | `.view_ofs_z` overrides | map data | 10, 5, 9 | same |
 | `map_dm6` | map_dm6.qc | | `dm6_door` | map data | m41, dm6 only | same |
 | the map's BSP | engine spawn order | | which entities queue, and in what order | map data | 54, 51, 51 | the engine's spawn order, outside the files |
-| `spawn_marker`, `info_player_deathmatch` | marker.qc 12-36; client.qc 707-744 | | box | tuned constant | (−80, −80, −24) to (80, 80, 32) units | none recoverable; we infer a forgiving touch |
-| `spawn_marker`, `info_player_deathmatch` |  | | `.view_ofs` (81, 81, 25) | derived constant | units | the engine's one-unit box widening |
+| `spawn_marker`, `info_player_deathmatch`, `GetSource` | marker.qc 12-36; client.qc 707-744; triggers.qc 396-415 | | box | tuned constant | (−80, −80, −24) to (80, 80, 32) units | none recoverable; we infer a forgiving touch |
+| `spawn_marker`, `info_player_deathmatch`, `GetSource` | marker.qc 34; client.qc 716; triggers.qc 410 | | `.view_ofs` (81, 81, 25) | derived constant | units | the engine's one-unit box widening |
 | `PlaceItem` | items.qc 62-99 | | `.view_ofs` x, y 31 | derived constant | 15 + 16 units | the engine's 15-unit item widening plus half a 32-unit box |
-| `PlaceItem` | items.qc 62-99 | | `.view_ofs` z 25 | tuned constant | units above the floor | none recoverable |
+| `PlaceItem` | items.qc 62-99 (z 25 at 72); items.qc 112 | | `.view_ofs` z 25 | derived constant | units above the floor | 24 + 1 by the convention of the other markers (inferred); `FL_ITEM` does not widen z, so the point is 25 above the floor. Reclassed from tuned by follow_0029_02 (review 004 F6) |
+| `trigger_teleport` | triggers.qc 436-466 (459-461) | teleporter without a `targetname` | `.view_ofs`: half the widened extent, z 25 | derived constant | units | the engine's one-unit widening; the point is the box's middle in x and y, 24 above its bottom. Added by follow_0029_02 (review 004 F2) |
+| `GetSource` | triggers.qc 396-415 (404); id_qw/triggers.qc 470 | destination that some entity targets | destination origin raised `+ 27` | tuned constant (id's) | 27 units | id's `info_teleport_destination` raises it by the same amount; none recoverable. Added by follow_0029_02 (review 004 F2) |
 | `set_view_ofs_z` | map files; marker.qc 297-301 | | `+ 23` and half extents | derived constant | units | we infer 24 − 1, a player's origin height less the widening; not stated |
 | `TravelTime` | marker.qc 403-409 | | straight-line distance of the two points | general logic | units |  |
 | `TravelTime` | marker.qc 403-409; botimp.qc 532-551 | | `sv_maxspeed` | derived constant | 320 to 400 units/s, set in `CheckParameters` | the engine's run speed |
@@ -79,11 +81,11 @@ Recorded by the Chapter 2 technical core (20 December 2026) from the stored 0.12
 | `Zn`, `Set_sub_arrival_time` | marker.qc 815-829, 963-972 | | sub-zone index is the order of calls | general logic over map data |  |  |
 | `Zn_marker`, `Sn_time_` | marker.qc 755-1000 | | zone time plus in-zone time | general logic over map data |  |  |
 | `AssignVirtualGoal`, `ExistsPath` | marker.qc 222-289 | | stand-in search in slot order; link adjacency | general logic over map data |  |  |
-| spawn functions | items.qc 62-115 | | which entity kinds queue and set `FL_MARKER` | general logic over the BSP |  |  |
+| spawn functions | items.qc 108-115 (`StartItem`), 62-99 (`PlaceItem`); client.qc 707-718; triggers.qc 396-466 (teleporters), 134-575 (other triggers queue only); doors.qc 441-449, 724; buttons.qc 158; plats.qc 177, 278; marker.qc 297-301 | | which entity kinds queue and set `FL_MARKER` | general logic over the BSP |  |  |
 | table sizes | map files | | 6 links, 24 goals, 16 zones, 32 sub-zones, 300 markers, queue blocks of 50 | tuned constant | counts | none recoverable; QuakeC has no arrays |
-| `PlaceItem`, `info_player_deathmatch` | items.qc 76, 150, 370; client.qc 720 | | `FL_REMOVE` by `deathmatch` mode; rune precaching | server option |  | outside the count |
+| `PlaceItem`, `info_player_deathmatch` | items.qc 76-80, 150, 370, 409, 447, 626, 943, 1318, 1395, 1456; botimp.qc 72; client.qc 720 | | `FL_REMOVE` by `deathmatch` mode or the `powerup` option (bit 1 of `samelevel`, off by default); rune precaching | server option |  | outside the count |
 
-**Counts (excluding server options):** map data 9, tuned constant 7, derived constant 4, skill setting 0, general logic 7. Server options 1 row (`FL_REMOVE` by `deathmatch` mode; rune precaching). Table sizes are one tuned-constant row. Row classes were counted by script from the chapter's Table 2.5.
+**Counts (excluding server options):** map data 9, tuned constant 7 (one id's), derived constant 6, skill setting 0, general logic 7. Server options 1 row (`FL_REMOVE` by `deathmatch` mode or the `powerup` option; rune precaching). Table sizes are one tuned-constant row. Row classes were counted by script from the chapter's Table 2.5. Corrected by follow_0029_02 (20 December 2026, review 004 F2 and F6): the item z 25 moved from tuned to derived, and the teleporter point (derived) and the destination's + 27 (tuned, id's) were added; before, tuned 7 and derived 4 over 27 rows, now 29 rows. Chapter 9's Table 9.1 has not been rerun.
 
 **Map data counts.** The per-map counts of markers, links, descriptions by bit, zones, goals, `.T` and `.view_ofs_z` that map-data rows cite are in [waypoints.md §2](waypoints.md#2-counts-script-output), reproducible with `workflow/tools/waypoints.py`; the format is in [Appendix B](../../content/docs/appendix-b-waypoint-format.md). They are counts, not new rows: each chapter still records its own decisive inputs here.
 

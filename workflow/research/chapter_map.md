@@ -62,7 +62,7 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 
 ## 4. Function homes
 
-Every function on a bot's frame path in either build (211 names; label F in [code_inventory.md §6](code_inventory.md#6-path-build-and-third-party-flags)) plus the load, connect and engine-callback functions the chapters need: 284 rows. "Appendix C only" means messages and scoring that do not change behavior; "cut" means third-party or rune code named once. Generated from code_inventory.json by the map task; Appendix C regenerates it from the final homes.
+Every function on a bot's frame path in either build (211 names; label F in [code_inventory.md §6](code_inventory.md#6-path-build-and-third-party-flags)) plus the load, connect and engine-callback functions the chapters need: 287 rows (284 from the map task; follow_0029_02 added `trigger_teleport`, `info_teleport_destination` and `GetSource`, review 004 F2). "Appendix C only" means messages and scoring that do not change behavior; "cut" means third-party or rune code named once. Generated from code_inventory.json by the map task; Appendix C regenerates it from the final homes.
 
 | Home | File | Function | Path Q/QW | Lineage (QW build, else QUAKE) |
 |---|---|---|---|---|
@@ -99,6 +99,9 @@ Every function on a bot's frame path in either build (211 names; label F in [cod
 | Ch. 2 | `client.qc` | `info_player_deathmatch` | L/L | Field's code |
 | Ch. 2 | `items.qc` | `StartItem` | L/L | id's code as modified by Field |
 | Ch. 2 | `items.qc` | `PlaceItem` | L/L | Field's code |
+| Ch. 2 | `triggers.qc` | `trigger_teleport` | L/L | id's code as modified by Field |
+| Ch. 2 | `triggers.qc` | `info_teleport_destination` | L/L | Field's code |
+| Ch. 2 | `triggers.qc` | `GetSource` | E/E | Field's code |
 | Ch. 2 | `map_dm4.qc` | `map_dm4` | L/L | Field's code |
 | Ch. 2 | `map_dm6.qc` | `map_dm6` | L/L | Field's code |
 | Ch. 2 | `map_ztndm3.qc` | `map_ztndm3` | L/L | Field's code |

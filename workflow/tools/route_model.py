@@ -79,7 +79,7 @@ def dijk(links,src_set,n,restrict=None):
             if x+t<d[v]: d[v]=x+t; heapq.heappush(pq,(d[v],v))
     return d
 if __name__=='__main__':
-    bad=0;eq=0;tot=0;fr=[]
+    bad=0;eq=0;tot=0;sent=0;fr=[]
     for seed in range(30):
         G=build(seed=seed); n,links,zone,sidx,goals,nz=G
         gt,zt,st,frames,visits=emulate(G); fr.append(frames)
@@ -118,5 +118,6 @@ if __name__=='__main__':
                     assert est>=true-1e-9 or est>=1000,('under',seed,a,b,est,true)
                     if abs(est-true)<1e-9: eq+=1
                     elif est<1000: bad+=1
+                    else: sent+=1
     print('frames per load (20x40 per frame):',min(fr),max(fr),sum(fr)/len(fr))
-    print('pairs',tot,'exact',eq,'over',bad)
+    print('pairs',tot,'exact',eq,'over',bad,'sentinel (1000 or more, route exists)',sent)

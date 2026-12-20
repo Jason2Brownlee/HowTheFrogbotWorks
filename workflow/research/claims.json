@@ -379,12 +379,12 @@
   },
   {
     "id": "C43",
-    "claim": "The two-level lookup (zone time from the zone gateway plus in-zone time to the marker) never gives a time below the shortest route and equals it when the zone's gateway lies on a shortest route.",
+    "claim": "The two-level lookup (zone time to the nearest zone member plus that member's in-zone time to the marker) never gives a finite time below the shortest route, and equals it when some shortest route passes the nearest member and then stays in the zone. Qualified by C122: when the zone's own links do not reach the target, the lookup reads 1000 or more although a route exists.",
     "kind": "code reading",
-    "basis": "L02, marker.qc 755-1000; botai.qc 187-191; model check",
-    "limit": "Shown by reasoning and by the random-graph model; not measured on dm6.",
+    "basis": "L02, marker.qc 613-647, 755-1000; botai.qc 187-191; workflow/tools/route_model.py; review 004 F1",
+    "limit": "Shown by reasoning and by the random-graph model, whose zones are random and seldom connected (30 graphs: 54,132 pairs exact, 3,846 finite overshoots, 361,672 read 1000 or more of 419,650 pairs with a route; model figures, not book figures). Not measured on game data; see C122.",
     "home": "content/docs/02-the-waypoint-graph.md#sec-2-7",
-    "status": "inferred"
+    "status": "qualified"
   },
   {
     "id": "C44",
@@ -1086,6 +1086,42 @@
     "basis": "L02, client.qc SelectSpawnPoint 497-552 (normal path 507-510, fallback 541-552), PutClientInServer 565-568, 654-656; defs.qc 1968-1969; contrast id_qw/client.qc SelectSpawnPoint 343-391; review 003 F1 and §7",
     "limit": "Not run in an engine; derived from the code. How often a server reaches the fallback on dm4, dm6 or ztndm3 is unmeasured; what the bot does with .touch_marker = world is untraced (Chapter 5 code check).",
     "home": "content/docs/01-one-server-frame.md#sec-1-5",
+    "status": "supported"
+  },
+  {
+    "id": "C122",
+    "claim": "A sub-zone time (.S1_time to .S32_time) is the shortest time over links whose two ends share the marker's zone, because Calc_G_time_2_apply relaxes them only when m.Z_ == m_P.Z_ and Calc_G_time_1 starts every other sub-zone at 1000. A lookup from A to B in A's own zone takes the zone member A itself (time 0) and returns A's in-zone time to B, so it reads 1000 whenever the zone's own links do not lead from A to B, even if the full link graph does. Counting only the map files' links and zones, this happens for 77 of 1,436 ordered same-zone pairs on dm4 (14 target markers: m1, m3, m5-m9, m25, m31, m38, m52, m68, m98, m100), 71 of 1,432 on dm6 (5: m2, m4, m22, m42, m53) and 29 of 2,076 on ztndm3 (2: m4, m5). 13 of the 21 targets are entered only from another zone; 10 have a single outgoing link, the pattern of a teleporter trigger, which is never a lookup's destination. The running example is unaffected (zone 12's own links lead from m57 to m58).",
+    "kind": "derivation",
+    "basis": "L02, marker.qc 520-551 (Calc_G_time_1 sub-zone seeding) and 613-647 (in-zone relaxation); map_dm4.qc, map_dm6.qc, map_ztndm3.qc links and zones; python3 -I workflow/tools/zone_reach.py, run 20 Dec 2026; review 004 F1 and §7",
+    "limit": "Derived from code and map data, not run. Counts only lookups from inside the target's zone; lookups from outside can also read 1000 when the nearest member cannot reach the target in-zone, which needs positions and is not counted. Which targets are teleporters, spawn spots or items, and so how often play reaches such a lookup, needs the BSP entity lists; dm6 m53 and dm4 m68, m98, m100 are placed waypoints and so are not teleporter cases.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7",
+    "status": "supported"
+  },
+  {
+    "id": "C123",
+    "claim": "Teleporters become markers by their own route in triggers.qc. trigger_teleport queues itself; one with a targetname then removes itself (keeping its queue number), and any other sets FL_MARKER with .view_ofs half its widened extent in x and y and 25 in z, so its point is the middle of its box in x and y and 24 above its bottom. info_teleport_destination queues itself and 0.1 s later GetSource, if some entity's target names it, raises its origin 27 units (id's amount) and gives it the spawn spot's SOLID_TRIGGER, marker_touch, box and .view_ofs (81, 81, 25), so its point is the raised origin; otherwise GetSource removes it. trigger_multiple, trigger_once, trigger_secret, trigger_counter, trigger_setskill, trigger_onlyregistered, trigger_hurt, trigger_push and trigger_changelevel queue without becoming markers, so queue numbers do not depend on marker status.",
+    "kind": "code reading",
+    "basis": "L02, triggers.qc 396-466 (GetSource 396-415, info_teleport_destination 417-424, trigger_teleport 436-466), AddToQue calls at triggers.qc 134-575 and client.qc 357; id_qw/triggers.qc 464-473 for id's + 27; marker.qc 403-409 (TravelTime's classname test); review 004 F2",
+    "limit": "The point positions use the engine's one-unit widening (C39, NetQuake source). Whether dm4, dm6 or ztndm3 has a teleporter with a targetname, or a destination nothing targets, needs the BSP entity lists; a removed entity's slot is reused by the next entity spawned (review 004 §8).",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "status": "supported"
+  },
+  {
+    "id": "C124",
+    "claim": "PlaceItem's .view_ofs z of 25 follows the convention of the other markers (a point 24 units above the box's bottom, written as 24 plus the engine's one-unit widening), kept for an item although FL_ITEM widens x and y by 15 and z not at all, so an item's point is 25 above the floor, one unit higher than any other marker's; StartItem's provisional (17, 17, 25) fits the same convention for a box widened by one unit. Classed as a derived constant.",
+    "kind": "inference",
+    "basis": "L02, items.qc 72 and 112; marker.qc 34, 297-301; client.qc 716; triggers.qc 410, 460; engine widening from C39; review 004 F6",
+    "limit": "No comment, readme or neighbouring code states the convention; the reading is ours.",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "status": "supported"
+  },
+  {
+    "id": "C125",
+    "claim": "An item's spawn function sets FL_REMOVE for health and armor above deathmatch 5, weapons above deathmatch 3, ammunition in deathmatch 4 or 6, and the invulnerability, invisibility and quad powerups when game_disable_powerups is set, which SetGame derives from bit 1 (GAME_ENABLE_POWERUPS) of the samelevel setting, so powerups are removed unless the server turns the powerup option on. PlaceItem then clears the model and sets nextthink to -1, leaving .think (PlaceItem) unchanged, but still sets FL_MARKER and keeps the queue number; AssignVirtualGoal therefore treats the item as waiting and, since it is not on SUB_regen with a positive nextthink, points it at a linked same-goal item or dropper.",
+    "kind": "code reading",
+    "basis": "L02, items.qc 76-80, 108-115, 150, 370, 409, 447, 626 (and the other weapons' else branches), 943 (and the other ammunition), 1317-1318, 1394-1395, 1455-1456; botimp.qc 72, 141; defs.qc 1098; marker.qc 245-285; readme.txt command list ('powerup - toggles powerups on and off'); review 004 F4",
+    "limit": "'Off by default' assumes the engine's default samelevel of 0; neither frogbot.cfg nor quake.rc in the archive sets it. What goal scoring does with a removed powerup at default settings is not traced here (Chapter 4).",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
     "status": "supported"
   }
 ]

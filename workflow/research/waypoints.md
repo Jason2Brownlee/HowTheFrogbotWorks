@@ -14,6 +14,8 @@ python3 workflow/tools/waypoints.py --check
 
 The script splits each map function on semicolons and requires every statement to match one of the nine forms in Appendix B, Table B.1, so it doubles as a grammar check for a new file. `--check` compares nine counts per map with the table in [example.md §1](example.md#1-the-choice-of-map) and exits non-zero on any difference; `--json` prints every count. Run on 19 December 2026: all counts match, no grammar or consistency problem on any map.
 
+`python3 -I workflow/tools/zone_reach.py` lists the same-zone pairs that an in-zone lookup reads as "no route" although the link graph has a route (finding 8).
+
 The entity/waypoint split assumes the placed waypoints fill the top of the numbering (C26): entity markers = highest marker number referenced − number of `N` calls. The script reports how many goals and `.view_ofs_z` overrides fall below that boundary (all of them on all three maps), which is the consistency check behind C26.
 
 ## 2. Counts (script output)
@@ -68,6 +70,39 @@ The entity/waypoint split assumes the placed waypoints fill the top of the numbe
 5. **Sub-zone limit.** `Set_sub_arrival_time` handles S1–S32; a 33rd marker in a zone would fall into the S32 branch. The largest zones are 25 (dm4), 19 (dm6) and 24 (ztndm3).
 6. **0.13's mask is a save mask.** `SAVED_DESCRIPTION` (1280) is used in 0.13 `manual.qc` when the editor writes a description, not when a map loads. example.md finding 3 says "keeps only DM6_DOOR and JUMP_LEDGE from the file"; the appendix words it as the editor writing back only those bits.
 7. **Row label in example.md §1.** "carrying a bit that 0.12c reads" is 26 on dm4 only if `SHORT_HAZARD` counts as read; by C27 it is 24. The row now reads "carrying a bit that 0.12c names". The other counts are unchanged.
+
+8. **In-zone lookups can read "no route" (C122, review 004 F1; task `follow_0029_01`, 20 December 2026).** `Calc_G_time_1` starts every sub-zone time but the marker's own at 1000 (`marker.qc` 520-551), and `Calc_G_time_2_apply` relaxes `.S1_time` to `.S32_time` only across a link whose two ends share a zone (613-647). A sub-zone time is therefore the shortest time over the zone's own links. A lookup from A to B in A's zone uses A itself as the nearest member (time 0), so it returns A's in-zone time to B, which stays 1000 when the zone's links do not lead from A to B even if the full graph does. `workflow/tools/zone_reach.py` (reads only links and zones) counts these ordered pairs. Output, run 20 December 2026 with `python3 -I workflow/tools/zone_reach.py`:
+
+```text
+dm4: 77 of 1436 ordered same-zone pairs read 1000 although the link graph has a route; 14 target markers
+  m1 (zone 4): from 6 members of its zone
+  m3 (zone 3): from 4 members of its zone
+  m5 (zone 10): from 7 members of its zone
+  m6 (zone 8): from 6 members of its zone
+  m7 (zone 2): from 17 members of its zone
+  m8 (zone 2): from 13 members of its zone
+  m9 (zone 2): from 17 members of its zone
+  m25 (zone 10): from 1 members of its zone
+  m31 (zone 10): from 1 members of its zone
+  m38 (zone 10): from 1 members of its zone
+  m52 (zone 10): from 1 members of its zone
+  m68 (zone 10): from 1 members of its zone
+  m98 (zone 10): from 1 members of its zone
+  m100 (zone 10): from 1 members of its zone
+dm6: 71 of 1432 ordered same-zone pairs read 1000 although the link graph has a route; 5 target markers
+  m2 (zone 7): from 18 members of its zone
+  m4 (zone 12): from 15 members of its zone
+  m22 (zone 7): from 18 members of its zone
+  m42 (zone 9): from 18 members of its zone
+  m53 (zone 13): from 2 members of its zone
+ztndm3: 29 of 2076 ordered same-zone pairs read 1000 although the link graph has a route; 2 target markers
+  m4 (zone 7): from 22 members of its zone
+  m5 (zone 4): from 7 members of its zone
+```
+
+A separate listing of in-links (not kept as a script) found that 13 of the 21 targets are entered only from another zone (dm4 m1, m3, m5, m6, m7, m9; dm6 all five; ztndm3 both), and 10 have exactly one outgoing link (dm4 m1, m3, m7, m9; dm6 m2, m4, m22, m42; ztndm3 m4, m5), the pattern of a teleporter trigger zoned with its destination; that identity is inference until the BSP entity lists are read. A teleporter is never a lookup's destination (`marker_touch` is not its touch function and `LocateMarker` skips it, `marker.qc` 92). dm6 m53 and dm4 m68, m98, m100 are placed waypoints, so their cases are not teleporters; dm4's zone 10 falls into two in-zone pieces. The running example is unaffected: zone 12's own links lead from m57 to m58. Only lookups from inside the target's zone are counted; a lookup from outside can also read 1000 when its nearest member cannot reach the target in-zone, which needs positions. Derived from code and map data, not run.
+
+The random-graph model `workflow/tools/route_model.py` now also prints this sentinel case. Run 20 December 2026: of 419,650 pairs with a route over 30 graphs, 54,132 exact, 3,846 finite overshoots, 361,672 read 1000 or more. The model draws zones at random, so its zones are seldom connected and these are not book figures; Chapter 2 says only that most model pairs with a route read 1000 and that the model cannot size the effect on a real map.
 
 ## 4. Feed to the classification ledger
 
