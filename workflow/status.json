@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 24,
-  "last": "recheck_0020",
-  "next": "follow_0024_01",
-  "remaining": 62,
+  "completed": 28,
+  "last": "follow_0027_01",
+  "next": "code_check_02",
+  "remaining": 59,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -72,12 +72,15 @@
     "Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only).",
     "Chapter 1/C32: EntityAt(first_frogbot, k) assumes the pool is contiguous. Narrowed by review 002 §7: slots freed during map loading (Field's light removes every light; info_player_start removes itself) are reused by the next map entity (ED_Alloc reuses slots freed before sv.time 2), so only an entity freed after loading and before InitFrogbots, below the last used slot, could leave a hole. Needs the dm4, dm6 and ztndm3 entity lists or a run.",
     "Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. If the stuck time passes numberofclients while the bot is dead, impulse 11 waits (a dead bot never reaches PlayerPostThink_apply, and PutClientInServer does not clear .impulse) and kills the bot right after it respawns. Derivation, not run (reviews 001 §7, 002 §7).",
-    "C48 is wrong and queued for repair (review 002 R1): id's QW SV_SpawnServer runs StartFrame before ED_LoadFromFile (sv_init.c 384-387), so InitParameters creates dropper before worldspawn and InitFrogbots is dropper's think in both builds. Chapter 1 §1.2, Table 1.1, §1.9, Chapter 2 §2.1, C48, C32, classification.md's InitParameters row and example.md beat 1 still say otherwise until the repair. Engine source read, not run; the 1998 servers may differ (L23).",
     "Chapter 1 now counts tuned 9 (QuakeWorld player cap of 24); Chapter 9's Table 9.1 row 1, its totals and the prose (276 rows, 92 tuned, 293 ledger rows, 'at most four of the 92') are stale until code_check_09 reruns partition.py (277 counted, 93 tuned).",
     "Chapter 1: the QuakeWorld pool of 24 is derived from Field's code and id's engine source (the pre-load StartFrame counts exactly the 32 client slots, review 002 R1), not run.",
     "Chapter 1: the life-cycle figure the teaching pass draws must include the RemoveBot edge back to the pool.",
     "Appendix B: check_excerpts.py fails its one block because it quotes part of map_dm6.qc line 24 (the text is there, by grep -F); either teach the tool a marked partial-line form or relabel the listing as text with the locator. For the Appendix B or final consistency pass.",
     "Chapter 6 code check: §6.9's table note says .prediction_error blurs respawn times in UpdateGoal; UpdateGoal copies it (botai.qc 307) and EvalGoal reads it (217), as Chapter 1 Table 1.3 says (review 002 §8).",
-    "Chapter 6 code check: SetMouse divides the yaw tangent by the 3D distance (botai.qc 2091, 2098, 2120), so yaw tracking matches the target's angular velocity only for a target level with the bot; Chapters 1 (§1.5) and 6 say it matches without that limit (review 002 §8)."
+    "Chapter 6 code check: SetMouse divides the yaw tangent by the 3D distance (botai.qc 2091, 2098, 2120), so yaw tracking matches the target's angular velocity only for a target level with the bot; Chapter 6 says it matches without that limit (review 002 §8). Chapter 1 §1.5 now states the limit (review 003 F5).",
+    "Chapter 7 §7.1 says 'The engine then moves every entity'; QuakeWorld skips the human players in that pass (review 002 R4, C31). One-word fix ('every non-player entity') for code_check_07 or the Chapter 7 teaching pass.",
+    "Figure 1.2's engine box and alt text still say the engine moves every entity; the caption corrects it and teach_01 relabels the box.",
+    "Chapter 1/SelectSpawnPoint (C121, review 003 F1): §1.5 now says the fallback can return the world entity; derived from the code, not run in an engine. Chapter 5 code check: with .touch_marker = world for up to five seconds after such a spawn (FrameAI's comment asserts it is never world, botai.qc 1829), what SetPath and BestEnemy do is untraced.",
+    "Chapter 7 code check: the NetQuake display shadow is cross-wired: a bot's .aiment is the client-slot entity at its colormap (botimp.qc 817), a human's is the pool entity at its scoreboard position (client.qc 1582); §7 names only the bot side (review 003 §8)."
   ]
 }

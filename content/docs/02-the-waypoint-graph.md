@@ -62,7 +62,7 @@ afterwards
 
 *Lineage is the QuakeWorld build's label from [lineage.json](../../workflow/research/lineage.json): functions the comparison finds new or replaced are Field's code, modified ones are id's code as modified by Field. Both builds give the same label for every function here.*
 
-One detail of the entry point differs between the builds. In the NetQuake build `worldspawn` calls `InitParameters`, which creates the `dropper` entity (`botimp.qc`), before it sets `dropper.nextthink`. In the QuakeWorld build `InitParameters` runs from the first `StartFrame` instead (`world.qc`), and nothing else assigns `dropper`. Assuming the engine spawns the map before its first frame, `worldspawn` there sets the think of the world entity, and `InitFrogbots` runs as that think. The waypoint code is the same either way.
+One detail of the entry point differs between the builds, without changing the result. In the NetQuake build `worldspawn` calls `InitParameters`, which creates the `dropper` entity (`botimp.qc`), before it sets `dropper.nextthink`. In the QuakeWorld build `InitParameters` runs from `StartFrame` instead (`world.qc`), and id's QuakeWorld engine calls `StartFrame` once before it loads the map, so `dropper` already exists when `worldspawn` runs. In both builds `InitFrogbots` runs as `dropper`'s think, and the waypoint code is the same.
 
 ## 2.2 The data on a marker {#sec-2-2}
 
