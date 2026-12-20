@@ -3,68 +3,116 @@
 
 Usage: check_excerpts.py content/docs/02-the-waypoint-graph.md [more chapters]
 
-A block is preceded (within three lines) by a line that starts with `From` or `*From` and
-names a file in backticks, as in *From `marker.qc`, `TravelTime()` ...*. Add `in 0.13` after
-the file name to check against workflow/code/0.13/src instead of 0.12c. Inside a block, a
-line that is only `// [lines omitted]` (any indentation, optional text after the bracket)
-separates segments. Each segment must appear, in order, as consecutive source lines after
-tabs become four spaces and CR is dropped. Blocks with no `From` line (the text sketches use
-`text`) are skipped. Exit status 1 if any segment fails.
+Label. Every block that opens with a line that is exactly ```c is labeled by the paragraph
+immediately before it: the run of non-blank lines that ends at the last non-blank line above
+the fence, stopped by a blank line or by another fence. Anywhere in that paragraph, `From`
+(capital F, as a word) or `Also from`, followed by a space and a file name ending in `.qc` in
+backticks, names the source, as in *From `marker.qc`, `TravelTime()` ...* or in the middle
+of a sentence, as in "... three loops over Field's client list. From `botai.qc`:". If the
+paragraph names more than one, the last one counts. Write `in 0.13` directly after the file
+name (From `botai.qc` in 0.13) to check against workflow/code/0.13/src instead of 0.12c.
+Lower-case uses such as "read from `world.qc`" or "Values from `defs.qc`" are not labels.
+
+Continuation. A paragraph that contains `Also from` but names no `.qc` file, as in
+*Also from `Calc_G_time_1()`: ...*, continues the previous labeled block of the same chapter
+and is checked against that block's file and version. With no earlier labeled block it is
+unlabeled.
+
+Unlabeled blocks fail. A ```c block whose paragraph carries no label, or whose label names a
+file that is not stored, is reported with its line number and makes the exit status 1. Text
+sketches and other listings must use another fence language (`text`), which is ignored.
+
+Segments. Inside a block, a line that is only `// [lines omitted` and the rest of the
+bracket (any indentation, optional text after the bracket) separates segments. Each segment
+must appear, in order, as consecutive source lines after tabs become four spaces and CR is
+dropped. Exit status 1 if any segment fails or any block is unlabeled.
+
+Output: one line per failure as path:line: message, then per chapter
+`path: B blocks checked, S segments match, F do not, U blocks unlabeled`.
 """
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = {'0.12c': ROOT/'workflow/code/0.12c/src', '0.13': ROOT/'workflow/code/0.13/src'}
+FENCE_C = re.compile(r'^```c\s*$')
+LABEL = re.compile(r'(?<![A-Za-z])(?:From|Also from) `([A-Za-z0-9_]+\.qc)`( in 0\.13)?')
+ALSO = re.compile(r'(?<![A-Za-z])Also from\b')
+OMIT = re.compile(r'\s*// \[lines omitted')
 
 def source_lines(version, name):
     p = SRC[version]/name
+    if not p.is_file():
+        return None
     raw = p.read_bytes().decode('latin-1').replace('\r', '')
     return [l.replace('\t', '    ') for l in raw.split('\n')]
 
+def paragraph_before(text, i):
+    """Return the paragraph, joined into one line, that ends just above line i."""
+    k = i - 1
+    while k >= 0 and not text[k].strip():
+        k -= 1
+    lines = []
+    while k >= 0 and text[k].strip() and not text[k].startswith('```'):
+        lines.append(text[k]); k -= 1
+    return ' '.join(reversed(lines))
+
+def find_label(para, previous):
+    hits = list(LABEL.finditer(para))
+    if hits:
+        m = hits[-1]
+        return m.group(1), '0.13' if m.group(2) else '0.12c'
+    if ALSO.search(para) and previous:
+        return previous
+    return None
+
 def check(path):
     text = pathlib.Path(path).read_text(encoding='utf-8').split('\n')
-    bad = ok = 0
+    blocks = ok = bad = unlabeled = 0
+    previous = None
     i = 0
     while i < len(text):
-        if text[i].startswith('```c'):
+        if FENCE_C.match(text[i]):
             j = i + 1
-            while not text[j].startswith('```'): j += 1
+            while j < len(text) and not text[j].startswith('```'): j += 1
             body = text[i+1:j]
-            label = None
-            for k in range(i-1, max(i-4, -1), -1):
-                if re.match(r'\*?From ', text[k]):
-                    label = text[k]; break
+            label = find_label(paragraph_before(text, i), previous)
+            src = source_lines(label[1], label[0]) if label else None
             if label is None:
-                i = j + 1; continue
-            m = re.search(r'`([A-Za-z0-9_]+\.qc)`', label)
-            ver = '0.13' if re.search(r'in 0\.13', label) else '0.12c'
-            src = source_lines(ver, m.group(1))
-            segs, cur = [], []
-            for l in body:
-                if re.match(r'\s*// \[lines omitted', l):
-                    if cur: segs.append(cur)
-                    cur = []
-                else:
-                    cur.append(l)
-            if cur: segs.append(cur)
-            pos = 0
-            for s in segs:
-                found = None
-                for st in range(pos, len(src) - len(s) + 1):
-                    if src[st:st+len(s)] == s:
-                        found = st; break
-                if found is None:
-                    bad += 1
-                    print(f'{path}:{i+1}: segment not found in {ver} {m.group(1)}, in order: {s[0][:70]!r}')
-                else:
-                    ok += 1; pos = found + len(s)
+                unlabeled += 1
+                print(f'{path}:{i+1}: ```c block has no From label naming a .qc file in the paragraph before it')
+            elif src is None:
+                unlabeled += 1
+                print(f'{path}:{i+1}: label names {label[0]}, which is not stored under {label[1]}')
+            else:
+                previous = label
+                blocks += 1
+                name, ver = label
+                segs, cur = [], []
+                for l in body:
+                    if OMIT.match(l):
+                        if cur: segs.append(cur)
+                        cur = []
+                    else:
+                        cur.append(l)
+                if cur: segs.append(cur)
+                pos = 0
+                for s in segs:
+                    found = None
+                    for st in range(pos, len(src) - len(s) + 1):
+                        if src[st:st+len(s)] == s:
+                            found = st; break
+                    if found is None:
+                        bad += 1
+                        print(f'{path}:{i+1}: segment not found in {ver} {name}, in order: {s[0][:70]!r}')
+                    else:
+                        ok += 1; pos = found + len(s)
             i = j
         i += 1
-    return ok, bad
+    return blocks, ok, bad, unlabeled
 
 if __name__ == '__main__':
-    tot_bad = 0
+    failed = 0
     for p in sys.argv[1:]:
-        ok, bad = check(p)
-        print(f'{p}: {ok} segments match, {bad} do not')
-        tot_bad += bad
-    sys.exit(1 if tot_bad else 0)
+        blocks, ok, bad, unlabeled = check(p)
+        print(f'{p}: {blocks} blocks checked, {ok} segments match, {bad} do not, {unlabeled} blocks unlabeled')
+        failed += bad + unlabeled
+    sys.exit(1 if failed else 0)
