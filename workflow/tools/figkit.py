@@ -64,7 +64,7 @@ def source(file, line, text):
 
 
 class Figure:
-    def __init__(self, width, height, title, desc):
+    def __init__(self, width, height, title, desc, data=False):
         self.w, self.h = width, height
         self.out = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
@@ -73,7 +73,11 @@ class Figure:
             f'<desc>{escape(desc)}</desc>',
             '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" '
             'markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" '
-            f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker></defs>',
+            f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker>' +
+            ('<marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" '
+             'markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">'
+             f'<path d="M0,0 L10,5 L0,10 z" fill="{DATA}"/></marker>' if data else '') +
+            '</defs>',
             f'<rect x="0" y="0" width="{width}" height="{height}" fill="#FFFFFF"/>']
 
     def add(self, element):
@@ -107,6 +111,9 @@ class Figure:
             self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" '
                      f'fill="{GUIDE}" stroke="{INK}" stroke-width="1"/>')
             self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="6" fill="{INK}"/>')
+        elif kind == 'data':
+            self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" '
+                     f'fill="{DATA_T}" stroke="{DATA}" stroke-width="2.5"/>')
         elif kind == 'state':
             self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="10" '
                      f'fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
@@ -130,6 +137,33 @@ class Figure:
         end = ' marker-end="url(#ah)"' if head else ''
         self.add(f'<polyline points="{d}" fill="none" stroke="{INK}" '
                  f'stroke-width="2"{end}/>')
+
+    def data_arrow(self, points):
+        """Data read or write: dashed orange, toward the reader of the value."""
+        d = ' '.join(f'{x:g},{y:g}' for x, y in points)
+        self.add(f'<polyline points="{d}" fill="none" stroke="{DATA}" stroke-width="2" '
+                 'stroke-dasharray="8 5" marker-end="url(#ahd)"/>')
+
+    # Map views (style guide, Visual roles): markers, links, bits and zones.
+    def dot(self, x, y):
+        self.add(f'<circle cx="{x:g}" cy="{y:g}" r="7" fill="{DATA}"/>')
+
+    def link(self, points, width=1.5, gap=11):
+        """A link between two marker centres, trimmed to leave the dots clear."""
+        (x1, y1), (x2, y2) = points[0], points[-1]
+        def trim(ax, ay, bx, by, t):
+            dx, dy = bx - ax, by - ay
+            n = (dx * dx + dy * dy) ** 0.5
+            return ax + dx * t / n, ay + dy * t / n
+        pts = list(points)
+        pts[0] = trim(*pts[0], *pts[1], gap)
+        pts[-1] = trim(*pts[-1], *pts[-2], gap + (2 if width > 2 else 0))
+        d = ' '.join(f'{x:g},{y:g}' for x, y in pts)
+        self.add(f'<polyline points="{d}" fill="none" stroke="{INK}" '
+                 f'stroke-width="{width:g}" marker-end="url(#ah)"/>')
+
+    def tag(self, x, y, s, anchor='middle'):
+        self.text(x, y, s, 14, 'bold', anchor, DATA)
 
     def ground(self, x, y, w, h):
         self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" '

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 750" width="720" height="750" font-family="Arial, Helvetica, sans-serif">
+<title>The waypoint load across frames</title>
+<desc>Call graph in five time bands, read top to bottom; within a band calls run left to right. At map load, worldspawn sets dropper to think 0.2 seconds ahead, and the spawn function of each map entity that can be a marker calls AddToQue, which numbers it. When dropper thinks, InitFrogbots calls LoadMarkers, which first runs the map function for dm6, dm4 or ztndm3 (any other map sets invalid_map and the load stops) and then spawns twenty loader entities with spawn_load. On the next pass of the engine the first loader runs Calc_G_time_1, which visits every marker once and calls TravelTime for each link. On each later frame each of the twenty loaders runs Calc_G_time_2, which visits up to 40 markers and calls Calc_G_time_2_apply for each link; a whole pass with no change sets markers_loaded and removes the loaders. Afterwards the think-pass readers call the zone and sub-zone lookups and ExistsPath, and an item calls AssignVirtualGoal when it is taken or respawns. All functions drawn are Field's code except worldspawn, id's code as modified by Field.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="750" fill="#FFFFFF"/>
+<line x1="28" y1="8" x2="692" y2="8" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="30" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="start">1  Map load: the engine runs every entity’s spawn function</text>
+<rect x="28" y="40" width="170" height="56" rx="10" fill="#FFFFFF" stroke="#52677A" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="113" y="73.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">worldspawn()</text>
+<rect x="250" y="40" width="300" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="400" y="63" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">dropper.think = InitFrogbots</text>
+<text x="400" y="84" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">nextthink 0.2 s ahead</text>
+<polyline points="198,68 248,68" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="28" y="112" width="170" height="56" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
+<rect x="28" y="112" width="170" height="6" fill="#182532"/>
+<text x="113" y="138" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">spawn function</text>
+<text x="113" y="159" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">of a map entity</text>
+<rect x="250" y="112" width="300" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="400" y="135" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">AddToQue()</text>
+<text x="400" y="156" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">numbers it m1, m2, …</text>
+<polyline points="198,140 248,140" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="28" y1="184" x2="692" y2="184" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="206" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="start">2  0.2 s later: dropper thinks</text>
+<rect x="28" y="216" width="150" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="103" y="243.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">InitFrogbots()</text>
+<rect x="214" y="216" width="150" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="289" y="243.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">LoadMarkers()</text>
+<polyline points="178,238 212,238" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="420" y="216" width="272" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="556" y="239" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">map_dm6(), map_dm4()</text>
+<text x="556" y="260" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">or map_ztndm3()</text>
+<rect x="420" y="284" width="272" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="556" y="307" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">spawn_load() × 20</text>
+<text x="556" y="328" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">first loader to Calc_G_time_1()</text>
+<polyline points="364,238 392,238 392,238 418,238" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="392,238 392,312 418,312" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="400" y="230" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">1</text>
+<text x="400" y="304" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">2</text>
+<text x="28" y="302" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">any other map: invalid_map,</text>
+<text x="28" y="322" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">and the load stops</text>
+<line x1="28" y1="360" x2="692" y2="360" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="382" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="start">3  Next pass of the engine: the first loader thinks</text>
+<rect x="28" y="392" width="330" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="193" y="415" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Calc_G_time_1()</text>
+<text x="193" y="436" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">every marker once: link times, start values</text>
+<rect x="410" y="392" width="282" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="551" y="415" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">TravelTime()</text>
+<text x="551" y="436" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">once per link</text>
+<polyline points="358,420 408,420" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="28" y1="464" x2="692" y2="464" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="486" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="start">4  Each later frame: each of the 20 loaders thinks once</text>
+<rect x="28" y="496" width="330" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="193" y="519" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Calc_G_time_2()</text>
+<text x="193" y="540" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">up to 40 markers, one shared cursor</text>
+<rect x="410" y="496" width="282" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="551" y="519" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Calc_G_time_2_apply()</text>
+<text x="551" y="540" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">once per link</text>
+<polyline points="358,524 408,524" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="28" y="576" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">a whole pass with no change sets markers_loaded and removes the loaders</text>
+<line x1="28" y1="592" x2="692" y2="592" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="614" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="start">5  Afterwards, in the think pass</text>
+<rect x="28" y="624" width="330" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="193" y="647" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">BestEnemy(), EvalGoal(), UpdateGoal(),</text>
+<text x="193" y="668" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">EvalPath(), frogbot_marker_touch()</text>
+<rect x="410" y="624" width="282" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="551" y="647" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Zk_marker(), Sk_time_()</text>
+<text x="551" y="668" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">ExistsPath()</text>
+<polyline points="358,652 408,652" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="28" y="720" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">an item is taken or respawns</text>
+<rect x="410" y="694" width="282" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="551" y="721.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">AssignVirtualGoal()</text>
+<polyline points="240,716 408,716" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+</svg>

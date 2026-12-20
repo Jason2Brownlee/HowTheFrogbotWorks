@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" width="720" height="700" font-family="Arial, Helvetica, sans-serif">
+<title>One loader think in the later frames: Calc_G_time_2</title>
+<desc>Flow. Each loader thinks once a frame and continues from the shared cursor m. For a marker it calls Calc_G_time_2_apply once for each of its six link slots and counts the marker. It then moves the cursor on. At the end of the entity list the cursor wraps to the first entity; if no_change is still true, the tables are final, markers_loaded and load_frogbots are set and the loaders are removed; otherwise no_change is set true and a new pass begins. After 40 markers the think returns. Calc_G_time_2_apply does nothing for an empty slot; otherwise, for each of 24 goals and 16 zones, and for 32 sub-zones only when the link stays inside one zone, it asks whether the time through this link is strictly shorter than the stored one and, if so, stores the new time and, for goals and zones, the member it leads to, and sets no_change false. Both functions are Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="700" fill="#FFFFFF"/>
+<text x="28" y="24" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">each loader’s think, once a frame, from the shared cursor m</text>
+<polyline points="208,32 208,48" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="208,50 306,84 208,118 110,84" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="208" y="89.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">FL_MARKER?</text>
+<rect x="76" y="140" width="264" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="208" y="163" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Calc_G_time_2_apply() for</text>
+<text x="208" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">each of six slots; count_ + 1</text>
+<rect x="76" y="224" width="264" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="208" y="251.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">m = nextent(m)</text>
+<polygon points="208,286 308,320 208,354 108,320" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="208" y="325.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">end of the list?</text>
+<polygon points="208,390 308,424 208,458 108,424" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="208" y="429.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">no_change?</text>
+<rect x="76" y="484" width="264" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="208" y="507" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">markers_loaded = TRUE</text>
+<text x="208" y="528" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">loaders removed</text>
+<rect x="440" y="396" width="252" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="566" y="419" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">no_change = TRUE</text>
+<text x="566" y="440" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">a new pass begins</text>
+<polygon points="208,582 308,616 208,650 108,616" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="208" y="621.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">40 markers?</text>
+<polyline points="208,118 208,138" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="216" y="136" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="306,84 370,84 370,246 342,246" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="314" y="76" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="208,196 208,222" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="208,268 208,284" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="208,354 208,388" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="216" y="372" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="108,320 56,320 56,564 208,564 208,580" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="100" y="312" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">no</text>
+<polyline points="208,458 208,482" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="216" y="476" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="308,424 438,424" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="316" y="416" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="566,452 566,564 208,564" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="308,616 480,616" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="316" y="608" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<text x="484" y="622" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">return: next think</text>
+<polyline points="108,616 34,616 34,44 206,44" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="100" y="608" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">no</text>
+<rect x="440" y="132" width="252" height="72" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="566" y="152.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">each destination: 24 goals,</text>
+<text x="566" y="173.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">16 zones and, inside one</text>
+<text x="566" y="194.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">zone, 32 sub-zones</text>
+<polyline points="340,168 438,168" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="440" y="228" width="252" height="76" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="566" y="250.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">if P_time + m_P’s time is less</text>
+<text x="566" y="271.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">than m’s: store it and the</text>
+<text x="566" y="292.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">member; no_change = FALSE</text>
+<polyline points="566,204 566,226" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+</svg>

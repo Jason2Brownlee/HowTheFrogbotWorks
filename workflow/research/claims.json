@@ -104,7 +104,7 @@
     "kind": "code reading",
     "basis": "L02, map_dm4.qc content; marker.qc function list",
     "limit": "Traced by Chapter 2.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-5",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-5 (Figures 2.1, 2.3)",
     "status": "supported"
   },
   {
@@ -365,7 +365,7 @@
     "kind": "code reading",
     "basis": "L02, marker.qc 417-746",
     "limit": "Traced by reading; checked on random graphs by workflow/tools/route_model.py, not on dm6 data.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-6",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-6 (Figure 2.4)",
     "status": "supported"
   },
   {
@@ -383,7 +383,7 @@
     "kind": "code reading",
     "basis": "L02, marker.qc 613-647, 755-1000; botai.qc 187-191; workflow/tools/route_model.py; review 004 F1",
     "limit": "Shown by reasoning and by the random-graph model, whose zones are random and seldom connected (30 graphs: 54,132 pairs exact, 3,846 finite overshoots, 361,672 read 1000 or more of 419,650 pairs with a route; model figures, not book figures). Not measured on game data; see C122.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7 (Figure 2.5)",
     "status": "qualified"
   },
   {
@@ -597,7 +597,7 @@
     "id": "C67",
     "claim": "A LOOKAHEAD link is scored with the route time and danger of its target's .P0 but with only the first link's time, so its total omits the second link's time (0.5190 s on dm6's m121 -> m57); the bot still walks to the target and the direction term still uses the target.",
     "kind": "code reading",
-    "basis": "L02, botai.qc EvalPath 820-842 (test_marker and marker_pos set before from_marker = from_marker.P0), 872-876; Table 2.4 link times",
+    "basis": "L02, botai.qc EvalPath 820-842 (test_marker and marker_pos set before from_marker = from_marker.P0), 872-876; Table 2.7 link times (Table 2.4 before reader_02)",
     "limit": "Whether Field intended the discount is not recorded; 0.13 drops LOOKAHEAD (botpath.qc EvalPath).",
     "home": "content/docs/05-following-a-route.md#sec-5-5",
     "status": "supported"
@@ -1094,7 +1094,7 @@
     "kind": "derivation",
     "basis": "L02, marker.qc 520-551 (Calc_G_time_1 sub-zone seeding) and 613-647 (in-zone relaxation); map_dm4.qc, map_dm6.qc, map_ztndm3.qc links and zones; python3 -I workflow/tools/zone_reach.py, run 20 Dec 2026; review 004 F1 and §7",
     "limit": "Derived from code and map data, not run. Counts only lookups from inside the target's zone; lookups from outside can also read 1000 when the nearest member cannot reach the target in-zone, which needs positions and is not counted. Which targets are teleporters, spawn spots or items, and so how often play reaches such a lookup, needs the BSP entity lists; dm6 m53 and dm4 m68, m98, m100 are placed waypoints and so are not teleporter cases.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-7 (Figure 2.6)",
     "status": "supported"
   },
   {

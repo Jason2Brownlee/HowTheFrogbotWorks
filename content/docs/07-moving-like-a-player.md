@@ -331,7 +331,7 @@ Animation is id's contract. The bot's think is `player_run_`, which the engine r
 
 ## 7.10 The dm6 duel: one link at running speed {#sec-7-10}
 
-The running example is a hand trace under stated assumptions, not a recorded game. Chapter 2 gives the link from m57 to m122 a travel time of 0.5190 seconds, its length of 166.09 units divided by 320 ([Table 2.4](02-the-waypoint-graph.md#table-2-4)). That figure assumes the bot runs the whole link at full speed.
+The running example is a hand trace under stated assumptions, not a recorded game. Chapter 2 gives the link from m57 to m122 a travel time of 0.5190 seconds, its length of 166.09 units divided by 320 ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). That figure assumes the bot runs the whole link at full speed.
 
 Suppose the bot arrives at m57 at full speed. Then the assumption holds on the flat: on every frame friction takes 12% of 320 and the forward key gives it back, so the bot runs at exactly 320 units per second and crosses the link in the time Chapter 2 computed. If instead it starts the link from rest, it reaches 320 after five frames of 0.03 seconds and arrives about 0.04 seconds late. The link rises 57 units, and how the floor rises is not known without the map; on stairs each riser of at most 18 units is a wall that `obstruction` detects and the step retry climbs, keeping the horizontal speed.
 

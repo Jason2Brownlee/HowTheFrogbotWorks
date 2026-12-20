@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600" font-family="Arial, Helvetica, sans-serif">
+<title>AssignVirtualGoal: a stand-in for each member of the item's zone</title>
+<desc>Flow. Starting from the item that was just taken or respawned, the function walks every marker of that item's zone through .Z_head and .Z_next. A marker with no pending think is its own virtual goal. For a marker that is waiting, the first of its links P0 to P5, in slot order, with the same goal number and no pending think becomes the stand-in. If there is none, a marker whose think is SUB_regen with a positive .nextthink stays its own virtual goal, and anything else gets dropper, which is worth nothing. AssignVirtualGoal is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="600" fill="#FFFFFF"/>
+<text x="28" y="24" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">self: the item just taken or respawned</text>
+<rect x="60" y="36" width="272" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="196" y="63.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">first member: self.Z_head</text>
+<polygon points="196,102 302,140 196,178 90,140" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="196" y="135.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">member waiting?</text>
+<text x="196" y="155.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.nextthink set</text>
+<polygon points="196,212 328,262 196,312 64,262" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="196" y="247.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">a link .P0 to .P5,</text>
+<text x="196" y="267.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">same goal number,</text>
+<text x="196" y="287.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">not waiting?</text>
+<polygon points="196,350 314,392 196,434 78,392" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="196" y="387.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">think SUB_regen,</text>
+<text x="196" y="407.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.nextthink &gt; 0?</text>
+<rect x="430" y="112" width="262" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="561" y="145.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">itself</text>
+<rect x="430" y="234" width="262" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="561" y="257" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">the first such link,</text>
+<text x="561" y="278" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">in slot order</text>
+<rect x="430" y="364" width="262" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="561" y="397.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">itself: a bot may wait</text>
+<rect x="60" y="460" width="272" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="196" y="493.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">dropper: worth nothing</text>
+<rect x="430" y="460" width="262" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="561" y="483" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.virtual_goal set;</text>
+<text x="561" y="504" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">next member: .Z_next</text>
+<polyline points="196,80 196,100" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="302,140 428,140" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="308" y="132" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="196,178 196,212" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="204" y="196" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="328,262 428,262" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="334" y="254" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="196,312 196,348" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="204" y="330" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="314,392 428,392" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="320" y="384" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="196,434 196,458" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="204" y="452" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="692,140 704,140" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="692,262 704,262" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="692,392 704,392" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="704,140 704,488 694,488" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="332,488 428,488" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="561,516 561,548 40,548 40,100 196,100" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="40,100 194,100" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="52" y="576" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">loop while a member remains; an item in no zone updates nothing</text>
+</svg>

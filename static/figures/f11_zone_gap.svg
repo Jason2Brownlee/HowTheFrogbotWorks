@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="Arial, Helvetica, sans-serif">
+<title>A lookup that reads 1000 on dm6: from m66 to m53</title>
+<desc>Map view, schematic layout. Zone 13 holds m13, m53 and m66; m102 is in zone 9. Inside zone 13, m66 and m13 link to each other and m53 links to both, but no link inside the zone leads to m53: its only incoming link comes from m102. A lookup from m66 to m53 takes the nearest zone-13 member, m66 itself at 0 seconds, and adds m66's sub-zone time to m53, S2_time, which stays at 1000. The route through m102 takes 0.9903 + 0.5340 = 1.5243 seconds.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="440" fill="#FFFFFF"/>
+<rect x="40" y="52" width="176" height="276" fill="#E4E9ED"/>
+<text x="52" y="76" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">zone 9</text>
+<rect x="252" y="52" width="440" height="276" fill="#E4E9ED"/>
+<text x="680" y="76" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="end">zone 13</text>
+<polyline points="137,164 341,164" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="341,176 137,176" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="596,121 596,259" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="584,259 584,121" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="362.666,167.311 579.334,112.689" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="362.141,174.261 579.859,265.739" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="579.07,108.764 360,84 136.325,166.205" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="126" cy="170" r="7" fill="#B75A1B"/>
+<circle cx="352" cy="170" r="7" fill="#B75A1B"/>
+<circle cx="590" cy="110" r="7" fill="#B75A1B"/>
+<circle cx="590" cy="270" r="7" fill="#B75A1B"/>
+<text x="126" y="200" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m102</text>
+<text x="342" y="200" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m53 (sub-zone 2)</text>
+<text x="606" y="98" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">m66</text>
+<text x="606" y="292" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">m13</text>
+<text x="470" y="262" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="middle">NO_LOOK</text>
+<text x="606" y="196" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="start">NO_LOOK</text>
+<text x="240" y="160" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">0.5340 s</text>
+<text x="360" y="72" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">0.9903 s</text>
+<text x="28" y="362" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Lookup m66 → m53: Z13_marker() gives m66 itself, 0 s; S2_time at m66 is 1000.</text>
+<text x="28" y="386" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Route through zone 9: 0.9903 + 0.5340 = 1.5243 s. The zone’s own links never reach m53.</text>
+<text x="28" y="416" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">Layout schematic; m13 is a map entity whose position is unknown.</text>
+</svg>

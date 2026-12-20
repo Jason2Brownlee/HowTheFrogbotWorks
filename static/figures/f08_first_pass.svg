@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 650" width="720" height="650" font-family="Arial, Helvetica, sans-serif">
+<title>The first loader's think: Calc_G_time_1 and TravelTime</title>
+<desc>Flow. Calc_G_time_1 walks every entity once. For an entity without FL_MARKER it only moves on. For a marker in a zone it calls TravelTime for each link that is set and stores the result in .P0_time to .P5_time; TravelTime gives 0.5 seconds if the link starts at a trigger_teleport and otherwise the straight-line distance between the two points divided by sv_maxspeed. Every marker, zoned or not, then gets its starting values: 0 for its own goal, zone and sub-zone, 1000 and the entity dropper for every other, and itself as its touch marker. At the end of the entity list the first loader is switched to Calc_G_time_2 and the cursor goes back to the first entity. Both functions are Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="650" fill="#FFFFFF"/>
+<text x="28" y="24" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">the first loader’s think, after LoadMarkers()</text>
+<polyline points="208,32 208,48" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="208,50 306,84 208,118 110,84" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="208" y="89.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">FL_MARKER?</text>
+<polygon points="208,152 306,186 208,220 110,186" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="208" y="181.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">in a zone?</text>
+<text x="208" y="201.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.Z_</text>
+<rect x="76" y="250" width="264" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="208" y="273" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">each link that is set:</text>
+<text x="208" y="294" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">TravelTime(), then .Pn_time</text>
+<rect x="76" y="338" width="264" height="76" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="208" y="360.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">start values: own goal, zone,</text>
+<text x="208" y="381.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">sub-zone 0; others 1000 and</text>
+<text x="208" y="402.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">dropper; itself as touch marker</text>
+<rect x="76" y="444" width="264" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="208" y="471.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">m = nextent(m)</text>
+<polygon points="208,502 308,536 208,570 108,536" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="208" y="541.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">end of the list?</text>
+<rect x="76" y="590" width="264" height="52" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="208" y="621.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">first loader to Calc_G_time_2()</text>
+<polyline points="208,118 208,150" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="216" y="136" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="306,84 370,84 370,466 342,466" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="314" y="76" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="208,220 208,248" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="216" y="238" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="110,186 56,186 56,376 74,376" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="102" y="178" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">no</text>
+<polyline points="208,306 208,336" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="208,414 208,442" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="208,488 208,500" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="208,570 208,588" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="216" y="586" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="108,536 34,536 34,44 208,44" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="100" y="528" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">no</text>
+<rect x="430" y="250" width="262" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="561" y="273" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">TravelTime()</text>
+<text x="561" y="294" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">one link, m to to_marker</text>
+<polyline points="340,278 428,278" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="561,330 676,372 561,414 446,372" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="561" y="367.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">link starts at a</text>
+<text x="561" y="387.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">trigger_teleport?</text>
+<polyline points="561,306 561,328" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="430" y="456" width="112" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="486" y="489.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">0.5 s</text>
+<rect x="560" y="456" width="132" height="76" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="626" y="478.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">distance</text>
+<text x="626" y="499.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">÷ sv_maxspeed</text>
+<text x="626" y="520.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">(320 to 400)</text>
+<polyline points="486,386.609 486,454" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="478" y="416" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">yes</text>
+<polyline points="626,390.261 626,454" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="634" y="416" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+</svg>

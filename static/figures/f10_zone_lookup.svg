@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" font-family="Arial, Helvetica, sans-serif">
+<title>What Z12 stores on m58, and how a lookup from m121 reads it</title>
+<desc>Code figure in two parts. At load, the map file's Z12(m58), the eighth Z12 call on dm6, runs Z12, which stores on m58 zone 12, itself as its zone's member and the lookup function Z12_marker, and calls Set_sub_arrival_time, which stores sub-zone 8 and the function S8_time_. In the think pass, EvalGoal, with from_marker m121, calls m58's two function fields. Z12_marker reads m121's .Z12_ and .Z12_time into the globals middle_marker and zone_time; S8_time_ adds middle_marker's .S8_time and leaves the sum in traveltime. All four functions are Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="520" fill="#FFFFFF"/>
+<text x="28" y="24" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="start">At load: the map file’s Z12(m58), the eighth Z12 call</text>
+<rect x="28" y="40" width="150" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="103" y="73.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Z12()</text>
+<rect x="28" y="124" width="220" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="138" y="147" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Set_sub_arrival_time()</text>
+<text x="138" y="168" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">nested tests on S_index</text>
+<polyline points="103,96 103,122" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="330" y="40" width="362" height="84" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="511" y="66.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">m58: .Z_ = 12, .Z12_ = m58,</text>
+<text x="511" y="87.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.S_ = 8, .zone_marker = Z12_marker,</text>
+<text x="511" y="108.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.sub_arrival_time = S8_time_</text>
+<polyline points="178,68 328,68" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="248,152 300,152 300,110 328,110" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<line x1="28" y1="208" x2="692" y2="208" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="234" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="start">In the think pass: EvalGoal() prices m58 from m121</text>
+<rect x="28" y="256" width="172" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="114" y="279" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">EvalGoal()</text>
+<text x="114" y="300" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">from_marker = m121</text>
+<rect x="240" y="256" width="220" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="350" y="279" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Z12_marker()</text>
+<text x="350" y="300" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">via m58.zone_marker</text>
+<rect x="240" y="352" width="220" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="350" y="375" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">S8_time_()</text>
+<text x="350" y="396" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">via m58.sub_arrival_time</text>
+<polyline points="200,284 216,284 216,380 238,380" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="216,284 238,284" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="224" y="276" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">1</text>
+<text x="224" y="372" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">2</text>
+<rect x="488" y="256" width="204" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="590" y="279" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">m121: .Z12_, .Z12_time</text>
+<text x="590" y="300" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m57; at most 0.3643 s</text>
+<polyline points="488,284 462,284" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="488" y="352" width="204" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="590" y="375" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">m57: .S8_time</text>
+<text x="590" y="396" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">1.3223 s</text>
+<polyline points="488,380 462,380" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="240" y="444" width="452" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="466" y="467" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">traveltime = zone_time + middle_marker.S8_time</text>
+<text x="466" y="488" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">at most 0.3643 + 1.3223 = 1.6866 s</text>
+<polyline points="350,408 350,442" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+</svg>

@@ -384,7 +384,7 @@ Three consequences follow from the arithmetic, and none is stated in a comment.
 
 **A bot that would be early dawdles.** When the goal is an item that is not yet there and every total is within `goal_late_time`, no route-time term applies, and the choice is direction and noise alone, among the links and staying put. The bot drifts near its goal and starts to hurry when the remaining wait, less the random margin, falls below its route time. We infer that the margin keeps a bot from arriving exactly at the respawn every time; the figures 5, 10 and 2.5 have no recorded rationale.
 
-`LOOKAHEAD` has a side effect. The total of a `LOOKAHEAD` link is the time of the first link plus the route time from the marker after the target, so the time of the second link is left out. On the running example's route the link m121 → m57 is scored as 0.3643 s plus m122's route time, 0.5190 s less than the true route through m57 ([Table 2.4](02-the-waypoint-graph.md#table-2-4)). We infer that `LOOKAHEAD` marks links whose target is a poor place to judge from, a ledge top or a landing, and that the discount was not intended; the code gives neither reason.
+`LOOKAHEAD` has a side effect. The total of a `LOOKAHEAD` link is the time of the first link plus the route time from the marker after the target, so the time of the second link is left out. On the running example's route the link m121 → m57 is scored as 0.3643 s plus m122's route time, 0.5190 s less than the true route through m57 ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). We infer that `LOOKAHEAD` marks links whose target is a poor place to judge from, a ledge top or a landing, and that the discount was not intended; the code gives neither reason.
 
 ## 5.6 Danger from explosions and teleporters {#sec-5-6}
 
@@ -738,7 +738,7 @@ Teleporters exist as a marker type, and `LocateMarker`, `ExplodeAlert` and `Trav
 
 The running example is a hand trace under stated assumptions, not a recorded game. The bot holds the rocket launcher, its goal is the opponent ([§4.9](04-choosing-a-goal.md#sec-4-9)), and the opponent's touch marker is m58. The positions of map entities such as m23 and m41 are unknown without dm6's entity list, so their route times cannot be computed, and the assumption that the bot takes m57 is the example's E7.
 
-At marker m121, `frogbot_marker_touch` runs. The goal is a player, so `.goal_respawn_time` is the time of the choice and `goal_late_time` is negative: every candidate gets a route-time term. *C* is the route time from m121 to m58, 1.6866 seconds along the route if that is the fastest (the four link times of [Table 2.4](02-the-waypoint-graph.md#table-2-4)). Four links are scored after "stay":
+At marker m121, `frogbot_marker_touch` runs. The goal is a player, so `.goal_respawn_time` is the time of the choice and `goal_late_time` is negative: every candidate gets a route-time term. *C* is the route time from m121 to m58, 1.6866 seconds along the route if that is the fastest (the four link times of [Table 2.7](02-the-waypoint-graph.md#table-2-7)). Four links are scored after "stay":
 
 - **P0 → m57, 3204 = `DIFFICULT` + `WAIT_GROUND` + `JUMP_LEDGE` + `LOOKAHEAD`.** `LOOKAHEAD` scores it from m57's `.P0`, m122: *T* = 0.4991 + 0.3042 = 0.8033 s, which is below *C*, so the term is 30 − (0.3643 + 0.8033) = 28.83 at skill 100, plus direction and noise.
 - **P1 → m41, no description.** The door is shut, so m41 is scored like any marker.

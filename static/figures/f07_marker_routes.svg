@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" width="720" height="404" font-family="Arial, Helvetica, sans-serif">
+<title>Three routes by which an entity becomes a marker</title>
+<desc>Call graph and flow. A placed waypoint: the map file's N calls spawn_marker, which sets FL_MARKER and a .view_ofs of 81 81 25, so its point is its origin, and then AddToQue. A deathmatch spawn spot: info_player_deathmatch calls AddToQue and sets the same flag and .view_ofs itself. An item: StartItem calls AddToQue and schedules PlaceItem 0.2 seconds later; if droptofloor finds the floor, PlaceItem sets FL_MARKER and a .view_ofs of 31 31 25, a point 25 units above the floor in the middle of the box, and calls AssignVirtualGoal; if not, it removes the item. StartItem is id's code as modified by Field; the other functions are Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="404" fill="#FFFFFF"/>
+<rect x="28" y="28" width="250" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="153" y="51" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">N()</text>
+<text x="153" y="72" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">spawn_marker(), AddToQue()</text>
+<rect x="28" y="108" width="250" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="153" y="131" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">info_player_deathmatch()</text>
+<text x="153" y="152" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">AddToQue(), then sets fields</text>
+<rect x="28" y="216" width="250" height="56" rx="10" fill="#FFFFFF" stroke="#52677A" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="153" y="239" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">StartItem()</text>
+<text x="153" y="260" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">AddToQue()</text>
+<rect x="28" y="316" width="250" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="153" y="339" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">PlaceItem()</text>
+<text x="153" y="360" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.2 s later, as its think</text>
+<polyline points="153,272 153,314" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="452" y="52" width="240" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="75" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">FL_MARKER, .view_ofs</text>
+<text x="572" y="96" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">(81, 81, 25): point = origin</text>
+<rect x="452" y="216" width="240" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="239" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">FL_MARKER, .view_ofs</text>
+<text x="572" y="260" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">(31, 31, 25): 25 above floor</text>
+<polyline points="278,56 420,56 420,80 450,80" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="278,136.0 420,136.0 420,80.0" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5"/>
+<polygon points="384,306 464,344 384,382 304,344" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="384" y="339.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">droptofloor()</text>
+<text x="384" y="359.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">finds floor?</text>
+<polyline points="278,344 302,344" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="384,306 384,244 450,244" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="392" y="298" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<rect x="540" y="320" width="152" height="48" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
+<rect x="540" y="320" width="152" height="6" fill="#182532"/>
+<text x="616" y="352.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">remove()</text>
+<polyline points="464,344 538,344" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="474" y="336" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="572" y="294" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="middle">then AssignVirtualGoal()</text>
+</svg>

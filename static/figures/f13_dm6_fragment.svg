@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 660" width="720" height="660" font-family="Arial, Helvetica, sans-serif">
+<title>The dm6 duel's part of the waypoint graph, as the loader leaves it</title>
+<desc>Map view. Six placed waypoints in side view at their stored coordinates: m58, m120, m122 and m57 in zone 12 on a raised walkway, m121 in zone 9 below and to the right, and m112 in zone 1 far below. m121 links to m57 with description 3204 (DIFFICULT, WAIT_GROUND, JUMP_LEDGE, LOOKAHEAD), to the door entity m41 and the item m23 (goal 11) in zone 9, and to m112 with DM6_DOOR. The route m121, m57, m122, m120, m58 is drawn heavy, with link times 0.3643, 0.5190 (HIGH_ENOUGH), 0.4991 and 0.3042 seconds; the link to m112 takes 0.8278 seconds. Zone 1 holds m112 and the map entities m44 (goal 5), m45, m46 and m47 (goal 6), entered from m112. Map entities have no stored position and are placed schematically on the right.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="660" fill="#FFFFFF"/>
+<rect x="36" y="52" width="420" height="118" fill="#E4E9ED"/>
+<text x="48" y="74" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">zone 12</text>
+<rect x="290" y="196" width="290" height="176" fill="#E4E9ED"/>
+<text x="302" y="218" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">zone 9</text>
+<rect x="396" y="440" width="296" height="150" fill="#E4E9ED"/>
+<text x="680" y="578" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="end">zone 1</text>
+<rect x="300" y="290" width="190" height="72" fill="none" stroke="#3B4C5C" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="410" y="466" width="160" height="128" fill="none" stroke="#3B4C5C" stroke-width="1" stroke-dasharray="2 4"/>
+<polyline points="483.068,238.136 437.265,171.513" fill="none" stroke="#182532" stroke-width="4" marker-end="url(#ah)"/>
+<polyline points="419.568,157.025 301.71,113.962" fill="none" stroke="#182532" stroke-width="4" marker-end="url(#ah)"/>
+<polyline points="278.549,108.467 159.343,97.221" fill="none" stroke="#182532" stroke-width="4" marker-end="url(#ah)"/>
+<polyline points="135.55,97.8084 72.8231,108.263" fill="none" stroke="#182532" stroke-width="4" marker-end="url(#ah)"/>
+<polyline points="482.893,256.141 446.407,307.059" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="479.31,251.804 349.99,311.396" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="493.952,257.168 585.448,453.232" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="580.311,468.217 539.789,488.983" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="489.3" cy="247.2" r="7" fill="#B75A1B"/>
+<circle cx="429.9" cy="160.8" r="7" fill="#B75A1B"/>
+<circle cx="289.5" cy="109.5" r="7" fill="#B75A1B"/>
+<circle cx="146.4" cy="96" r="7" fill="#B75A1B"/>
+<circle cx="60" cy="110.4" r="7" fill="#B75A1B"/>
+<circle cx="590.1" cy="463.2" r="7" fill="#B75A1B"/>
+<circle cx="440" cy="316" r="7" fill="#B75A1B"/>
+<circle cx="340" cy="316" r="7" fill="#B75A1B"/>
+<circle cx="530" cy="494" r="7" fill="#B75A1B"/>
+<circle cx="440" cy="494" r="7" fill="#B75A1B"/>
+<circle cx="440" cy="548" r="7" fill="#B75A1B"/>
+<circle cx="530" cy="548" r="7" fill="#B75A1B"/>
+<text x="60" y="136.4" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m58</text>
+<text x="146.4" y="122" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m120</text>
+<text x="289.5" y="95.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m122</text>
+<text x="425.9" y="188.8" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">m57</text>
+<text x="503.3" y="269.2" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">m121</text>
+<text x="604.1" y="468.2" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">m112</text>
+<text x="440" y="340" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m41 door</text>
+<text x="340" y="340" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m23 goal 11</text>
+<text x="530" y="518" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m44 goal 5</text>
+<text x="440" y="518" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m45</text>
+<text x="440" y="572" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m46</text>
+<text x="530" y="572" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m47 goal 6</text>
+<text x="359.7" y="121.15" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">0.5190</text>
+<text x="217.95" y="88.75" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">0.4991</text>
+<text x="103.2" y="89.2" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">0.3042</text>
+<text x="355.7" y="169.15" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="middle">HIGH_ENOUGH</text>
+<text x="445.6" y="214" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">0.3643</text>
+<text x="499.6" y="170" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="start">DIFFICULT</text>
+<text x="499.6" y="188" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="start">WAIT_GROUND</text>
+<text x="499.6" y="206" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="start">JUMP_LEDGE</text>
+<text x="499.6" y="224" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="start">LOOKAHEAD</text>
+<text x="555.7" y="351.2" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="start">DM6_DOOR</text>
+<text x="555.7" y="371.2" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">0.8278</text>
+<line x1="60" y1="600" x2="150" y2="600" stroke="#182532" stroke-width="2"/>
+<text x="105" y="622" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">100 units</text>
+<text x="28" y="648" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">Side view: x to the right, height up. Heavy: the duel’s route. Dotted outline: position unknown.</text>
+</svg>
