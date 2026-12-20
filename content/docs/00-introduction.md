@@ -3,7 +3,7 @@ title: "Introduction"
 weight: 9
 ---
 
-A bot for a first-person shooter has an awkward job. It has to read a map it cannot see, decide what is worth fetching or fighting, aim, and then do all of it through the same controls a person would use. A human player does most of this without thinking. A program has to spell out every step.
+A bot for a first-person shooter has an awkward job. It has to read a map it cannot see, decide what is worth fetching or fighting, aim, and then act on all of it. A program is free to move its bot directly; the harder course is to act only through the controls a person would use. A human player does most of this without thinking. A program has to spell out every step.
 
 In January 1998 Robert Field released Frogbot Physics, a stand-alone QuakeC patch that took the hard route. It gave a bot the player's own movement, so that the bot could be driven, in Field's words, "by arrow keys and jump and fire buttons just like a player uses." His readme called it "a subset of the Frogbot mod I am currently developing." The bot itself, the Frogbot, followed in a run of numbered releases.
 
@@ -17,17 +17,21 @@ This book asks one question of the source code.
 
 The first part is literal. A Frogbot counts against the server's player limit and appears on the scoreboard, but it is not a connected client, and the engine does not move it as a player. Each frame the bot sets a handful of fields that stand for a direction key, the jump button, the fire button and the crosshair, and Field's own QuakeC then works out how a player with those inputs would accelerate, slide and fall.
 
-The second part allows a disappointing answer. The bot only plays on maps that someone has annotated by hand. It carries waypoint data for exactly three maps, dm4, dm6 and ztndm3, and refuses to load bots anywhere else. Much of what looks like skill could live in those annotations and in numbers chosen by trial, rather than in general logic. We will not assume either way. For each behavior we follow the condition that changes what the bot does and ask what it reads: the map's waypoints, a hand-tuned number, the bot's skill setting or something the code computes from the game.
+The second part allows a disappointing answer. The bot only plays on maps that someone has annotated by hand. Field shipped waypoint data for three maps, dm4, dm6 and ztndm3, compiled into the code, and the bot refuses to load on any other map until someone writes waypoints for it and compiles them in. Much of what looks like skill could live in those annotations and in numbers chosen by trial, rather than in general logic. We will not assume either way. For each behavior we follow the condition that changes what the bot does and ask what it reads: the map's waypoints, a hand-tuned number, the bot's skill setting or something the code computes from the game.
 
 Field's readme files tell us what he wanted the bot to do. The code tells us what it actually does. Where the two disagree, we follow the code.
 
-## How we will read the code
+## How we will read the code {#reading-the-code}
 
 We read the source as a working program, following one bot through one server frame. Each chapter takes one stage of that frame, such as choosing where to go, finding the way, looking and firing, or moving, and traces the behavior through every function and file it touches, with short excerpts, call graphs and state diagrams. A chapter ends when each decision on that path is tied to a named function and to what it depends on. Where Field's code builds on id Software's QuakeC, we compare the two so you can see what he reused, what he changed and what he added. Measured that way, about three quarters of the code a bot runs each frame is Field's own, and all of its decision-making is. The same source builds a NetQuake and a QuakeWorld version of the bot. They share almost all of the decision-making code, and where they differ we follow the QuakeWorld version and note the other.
 
 One game runs through the whole book. On dm6, a single bot at the default skill plays one human opponent. It spawns, settles on that opponent as its enemy, fetches a rocket launcher, then turns to hunt the opponent along a route that includes a jump onto a ledge, hears the opponent fire and answers with a rocket. Each chapter explains its own part of that encounter. The game is a trace of the code under stated conditions, not a recording, so where it depends on the map's geometry or on chance we say what we assumed.
 
-Code excerpts are kept short. A single function, or the few lines that make a decision, teaches more than a listing that runs for pages. When we leave lines out of an excerpt, the excerpt says so. Larger ideas are drawn as diagrams that use the same shapes and colors throughout the book.
+Code excerpts are kept short. A single function, or the few lines that make a decision, teaches more than a listing that runs for pages. When we leave lines out of an excerpt, the excerpt says so. Larger ideas are drawn as diagrams that use the same shapes and colors throughout the book. The key below gives all of them; most figures need only the first few, and each figure's caption says what kind of figure it is.
+
+![Key to the book's diagrams: in code figures, a teal rounded box is Field's code, a white rounded box id's code, a dashed white box id's code as modified by Field, a gray square box with a heavy top rule the engine, an orange square box data, a diamond a decision, a gray dotted box code not used or only in 0.13, a solid arrow a call and a dashed orange arrow a data read or write; in map views, orange dots are waypoints and arrows are links; in state diagrams, white rounded boxes are states and arrows are transitions](/figures/legend_diagram_vocabulary.svg)
+
+*Key to the diagrams. Lineage colors appear only in code figures such as call graphs and timelines.*
 
 ## Who this book is for
 

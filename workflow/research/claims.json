@@ -298,10 +298,10 @@
   },
   {
     "id": "C34",
-    "claim": "SetAttribs sets ten per-bot fields by straight lines in skill from 0 to 100 (Table 1.3); above skill 100 it sets .cheat_aim = (skill - 100) * 0.01 and clamps skill to 100 for the other formulas, but does not set .accuracy, which keeps the pool entity's previous value (0 for an entity that never held a bot). .firing_reflex equals 1 / .mouse_accel. 0.5729578 = (180/pi)/100: SetMouse divides .mouse_vel by target distance and multiplies by target velocity, so at skill 100 it converts radians per second into degrees per second.",
+    "claim": "SetAttribs sets ten per-bot fields by straight lines in skill from 0 to 100 (Table 1.6); above skill 100 it sets .cheat_aim = (skill - 100) * 0.01 and clamps skill to 100 for the other formulas, but does not set .accuracy, which keeps the pool entity's previous value (0 for an entity that never held a bot). .firing_reflex equals 1 / .mouse_accel. 0.5729578 = (180/pi)/100: SetMouse divides .mouse_vel by target distance and multiplies by target velocity, so at skill 100 it converts radians per second into degrees per second.",
     "kind": "code reading",
     "basis": "L02, botimp.qc SetAttribs 32-68; consumers botai.qc SetFireButton 1353-1377, EvalGoal 217, 224-226 (prediction_error_, lookahead_time_), EvalGoal2 263-285 and UpdateGoal 335-337, 444-467 (lookahead_time_), EvalPath 880 (lookahead_time_), globals copied in FrameAI 1841 and UpdateGoal 307, BestLook 1109, FrameAI 1841, 1976-1978, 2098-2162, 2238-2244; client.qc PlayerPostThink_apply 1362",
-    "limit": "Readme: skill 0-200, 100 'the hardest noncheating skill'. The effect of the unset .accuracy on firing is derived in Chapter 6 (C83). Code check 1 (F6) found Table 1.3 incomplete; repaired 19 Dec 2026 by follow_0020_02: .prediction_error_ is read only in EvalGoal (217; UpdateGoal 307 only copies it); lookahead_time_ is read in EvalGoal, EvalGoal2, UpdateGoal (its inline enemy scoring and chaining) and EvalPath, so Table 1.3 names all four (chapters 4, 5). Review 001's 'not UpdateGoal' holds for .prediction_error only.",
+    "limit": "Readme: skill 0-200, 100 'the hardest noncheating skill'. The effect of the unset .accuracy on firing is derived in Chapter 6 (C83). Code check 1 (F6) found Table 1.3 incomplete; repaired 19 Dec 2026 by follow_0020_02: .prediction_error_ is read only in EvalGoal (217; UpdateGoal 307 only copies it); lookahead_time_ is read in EvalGoal, EvalGoal2, UpdateGoal (its inline enemy scoring and chaining) and EvalPath, so Table 1.3 names all four (chapters 4, 5). Review 001's 'not UpdateGoal' holds for .prediction_error only. Table 1.3 was renumbered Table 1.6 by reader_01 (20 Dec 2026), when the FrameAI block table was split by pass.",
     "home": "content/docs/01-one-server-frame.md#sec-1-5",
     "status": "supported"
   },
@@ -310,8 +310,8 @@
     "claim": "A dead bot respawns through id's button rule: FrameAI's think sets .button2 with probability 0.5 per think while .takedamage is 0, pass 1 clears it every frame, and PlayerDeathThink (pass 3) waits for all buttons up after DEAD_DEAD and then calls respawn (CopyToBodyQue, PutClientInServer) when a button is down. A stuck bot kills itself through impulse 11 (FrameAI pass 3 -> PlayerPostThink_apply -> ClientKill).",
     "kind": "code reading",
     "basis": "L02, botai.qc FrameAI 1687, 2213-2226, 2263-2281, 2334-2339; client.qc PlayerDeathThink 777-806, respawn 376-382, ClientKill 392-405, PlayerPostThink_apply 1120-1135; player.qc PlayerDie 592-643",
-    "limit": "Death animation timing (id's player_die* frames) followed by contract only.",
-    "home": "content/docs/01-one-server-frame.md#sec-1-6",
+    "limit": "Death animation timing (id's player_die* frames) followed by contract only. reader_01 (20 Dec 2026) drew the cycle as Figure 1.4 and added to the contract what the figure needs: PlayerDie sets DEAD_DYING (player.qc 600) and PlayerDead sets DEAD_DEAD at the last death frame or 1 s after GibPlayer (511, GibPlayer's think); FrameAI calls PlayerDeathThink only at deadflag >= DEAD_DEAD (botai.qc 2337). See C126.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-6 (Figure 1.4, Table 1.7)",
     "status": "supported"
   },
   {
@@ -1090,7 +1090,7 @@
   },
   {
     "id": "C122",
-    "claim": "A sub-zone time (.S1_time to .S32_time) is the shortest time over links whose two ends share the marker's zone, because Calc_G_time_2_apply relaxes them only when m.Z_ == m_P.Z_ and Calc_G_time_1 starts every other sub-zone at 1000. A lookup from A to B in A's own zone takes the zone member A itself (time 0) and returns A's in-zone time to B, so it reads 1000 whenever the zone's own links do not lead from A to B, even if the full link graph does. Counting only the map files' links and zones, this happens for 77 of 1,436 ordered same-zone pairs on dm4 (14 target markers: m1, m3, m5-m9, m25, m31, m38, m52, m68, m98, m100), 71 of 1,432 on dm6 (5: m2, m4, m22, m42, m53) and 29 of 2,076 on ztndm3 (2: m4, m5). 13 of the 21 targets are entered only from another zone; 10 have a single outgoing link, the pattern of a teleporter trigger, which is never a lookup's destination. The running example is unaffected (zone 12's own links lead from m57 to m58).",
+    "claim": "A sub-zone time (.S1_time to .S32_time) is the shortest time over links whose two ends share the marker's zone, because Calc_G_time_2_apply relaxes them only when m.Z_ == m_P.Z_ and Calc_G_time_1 starts every other sub-zone at 1000. A lookup from A to B in A's own zone takes the zone member A itself (time 0) and returns A's in-zone time to B, so it reads 1000 whenever the zone's own links do not lead from A to B, even if the full link graph does. Counting only the map files' links and zones, this happens for 77 of 1,436 ordered same-zone pairs on dm4 (14 target markers: m1, m3, m5-m9, m25, m31, m38, m52, m68, m98, m100), 71 of 1,432 on dm6 (5: m2, m4, m22, m42, m53) and 29 of 2,076 on ztndm3 (2: m4, m5). 13 of the 21 targets are entered only from another zone (no link from their own zone); the other 8, all on dm4 (m8, m25, m31, m38, m52, m68, m98, m100), are reached in-zone from some members and not from others. 12 have a single outgoing link (dm4 m1, m3, m5, m7, m9 and m25; dm6 m2, m4, m22 and m42; ztndm3 m4 and m5), 11 of them with no in-zone in-link, the pattern of a teleporter trigger, which is never a lookup's destination; m25 is an item (goal 8). The running example is unaffected (zone 12's own links lead from m57 to m58).",
     "kind": "derivation",
     "basis": "L02, marker.qc 520-551 (Calc_G_time_1 sub-zone seeding) and 613-647 (in-zone relaxation); map_dm4.qc, map_dm6.qc, map_ztndm3.qc links and zones; python3 -I workflow/tools/zone_reach.py, run 20 Dec 2026; review 004 F1 and §7",
     "limit": "Derived from code and map data, not run. Counts only lookups from inside the target's zone; lookups from outside can also read 1000 when the nearest member cannot reach the target in-zone, which needs positions and is not counted. Which targets are teleporters, spawn spots or items, and so how often play reaches such a lookup, needs the BSP entity lists; dm6 m53 and dm4 m68, m98, m100 are placed waypoints and so are not teleporter cases.",
@@ -1117,11 +1117,29 @@
   },
   {
     "id": "C125",
-    "claim": "An item's spawn function sets FL_REMOVE for health and armor above deathmatch 5, weapons above deathmatch 3, ammunition in deathmatch 4 or 6, and the invulnerability, invisibility and quad powerups when game_disable_powerups is set, which SetGame derives from bit 1 (GAME_ENABLE_POWERUPS) of the samelevel setting, so powerups are removed unless the server turns the powerup option on. PlaceItem then clears the model and sets nextthink to -1, leaving .think (PlaceItem) unchanged, but still sets FL_MARKER and keeps the queue number; AssignVirtualGoal therefore treats the item as waiting and, since it is not on SUB_regen with a positive nextthink, points it at a linked same-goal item or dropper.",
+    "claim": "An item's spawn function sets FL_REMOVE for health and armor above deathmatch 5, weapons above deathmatch 3, ammunition in deathmatch 4 or 6, and the invulnerability, invisibility and quad powerups when game_disable_powerups is set, which SetGame derives from the bit of value 1 (GAME_ENABLE_POWERUPS) of the samelevel setting, so powerups are removed unless the server turns the powerup option on. PlaceItem then clears the model and sets nextthink to -1, leaving .think (PlaceItem) unchanged, but still sets FL_MARKER and keeps the queue number; AssignVirtualGoal therefore treats the item as waiting and, since it is not on SUB_regen with a positive nextthink, points it at a linked same-goal item or dropper.",
     "kind": "code reading",
     "basis": "L02, items.qc 76-80, 108-115, 150, 370, 409, 447, 626 (and the other weapons' else branches), 943 (and the other ammunition), 1317-1318, 1394-1395, 1455-1456; botimp.qc 72, 141; defs.qc 1098; marker.qc 245-285; readme.txt command list ('powerup - toggles powerups on and off'); review 004 F4",
     "limit": "'Off by default' assumes the engine's default samelevel of 0; neither frogbot.cfg nor quake.rc in the archive sets it. What goal scoring does with a removed powerup at default settings is not traced here (Chapter 4).",
     "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "status": "supported"
+  },
+  {
+    "id": "C126",
+    "claim": "A Frogbot entity passes through six states with named transitions (Figure 1.4): pool entity -> added (AddBot: EntityAt, ClientConnect_apply -> Add_client -> AddToList, SetAttribs) -> alive, unaware (PutClientInServer sets .state = 0) -> alive, aware (first think sets AWARE_SURROUNDINGS) -> dying (T_Damage -> .th_die = PlayerDie, deadflag DEAD_DYING) -> dead (PlayerDead, DEAD_DEAD, at the last death frame or 1 s after GibPlayer) -> alive, unaware (PlayerDeathThink: all buttons up, then one down -> respawn: CopyToBodyQue, PutClientInServer). ClientKill on impulse 11 respawns a living bot at once; RemoveBot returns a bot in any state on the client list to the pool through ClientDisconnect (RemoveFromAllLists). A bot can also die or kill itself while still unaware.",
+    "kind": "code reading",
+    "basis": "L02, botimp.qc AddBot 812, 862-864, RemoveBot 913-946; lists.qc Add_client; client.qc PutClientInServer 638, 650, respawn 376-382, ClientKill 392-405, PlayerDeathThink 777-806, ClientDisconnect 1652-1693; player.qc PlayerDead 507-512, PlayerDie 592-643, GibPlayer (think PlayerDead after 1 s), player_diea11 663; botai.qc 2193-2201, 2334-2339. Checked by workflow/tools/life_cycle_svg.py against the stored source and code_inventory.json.",
+    "limit": "A dead bot never reaches PlayerPostThink_apply (MOVETYPE_TOSS), so ClientKill acts only on a living bot. Death machinery followed by contract.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-6 (Figure 1.4)",
+    "status": "supported"
+  },
+  {
+    "id": "C127",
+    "claim": "For the running example's bot (skill 100, fresh pool entity), with time 0 its first frame: thinks are scheduled at 0 (the first think, which only sets AWARE_SURROUNDINGS), 0.2 (time + 0.2 because 0 + 0.19..0.21 is past), then in 0.39-0.41 and 0.58-0.62 s; the fire think runs at 0 and then every .firing_reflex = 0.1 s, because .fire_nextthink starts at 0 and is reset to time + reflex when behind. Each runs on the first frame at or after its scheduled time.",
+    "kind": "derivation",
+    "basis": "L02, botai.qc 1796-1810, 2238-2245; botimp.qc SetAttribs 67. Computed by workflow/tools/first_second_svg.py (Figure 1.5).",
+    "limit": "Frame length is not modeled; a frame gap over about 0.19 s would reset the schedule to time + 0.2. Not run.",
+    "home": "content/docs/01-one-server-frame.md#sec-1-7 (Figure 1.5)",
     "status": "supported"
   }
 ]

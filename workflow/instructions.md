@@ -35,13 +35,13 @@ For each material finding give a precise location, the problem, its consequence,
 |---|---|
 | `sound` | The claim stands. Continue to the scheduled task. |
 | `limited` | A stated limit bounds the conclusion. Record it. Queue a small clarification when useful. |
-| `repair` | A central claim, reader promise or deliverable fails. Queue one focused correction per independent defect. The tool adds a focused recheck before the normal queue resumes. |
+| `repair` | A central claim, reader promise or deliverable fails. Queue one focused correction per independent defect. The tool adds a focused recheck before the normal queue resumes. A chapter code check (plan entry `"recheck": false`) is the exception: it queues all its corrections as one repair task and no recheck. |
 
 A review is work, not a vote. No extra approval chat. Do not hide a failed check to keep moving. Prefer a smaller defensible answer to a new research program. A blocked verification remains open until checked, narrowed or removed. If the same issue recurs, identify the premise that must change. Retain the route to publication.
 
 ## Author reading and unexpected ideas
 
-Give Jason opportunities to read the technical argument, each developed chapter and the complete book. His notes can be informal. Resolve objections on their merits. Record adopted, declined and deferred points and any resulting changes to the scope. An ad hoc chat can investigate any one observation, change, paper, experiment or challenge. Preserve the previous next task unless a dependency has actually changed. A completed work can still accept a side task.
+Give Jason opportunities to read the technical argument, each developed chapter and the complete book. Each chapter's reader round follows its code check and repair: Jason reads the chapter in the local Hugo site, and the chat fixes the diagrams and the points he raises. A repair task that follows a single code check verifies its own edits and does not queue a further review or recheck. His notes can be informal. Resolve objections on their merits. Record adopted, declined and deferred points and any resulting changes to the scope. An ad hoc chat can investigate any one observation, change, paper, experiment or challenge. Preserve the previous next task unless a dependency has actually changed. A completed work can still accept a side task.
 
 ## What Jason sees
 

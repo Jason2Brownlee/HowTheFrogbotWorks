@@ -80,7 +80,7 @@ A *marker*, as in Chapter 2, is an entity with the flag `FL_MARKER`: a waypoint 
 | `.path_state` | bits | the chosen link's description, plus `DIFFICULT` or `DM6_DOOR` set at run time | `frogbot_marker_touch`, SetArrows, SetMouse | SetArrows, `AvoidHazards`, `VelocityForArrow`, SetMouse, `SetFireButton`, `SelectWeapon` |
 | `.goalentity`, `goalentity_`; `goalentity_marker` | entity | the goal (Chapter 4) and its waypoint | `UpdateGoal`; `frogbot_marker_touch` 908 | `frogbot_marker_touch`, `EvalPath` |
 | `.goal_respawn_time` | time | when the goal will be there | `UpdateGoal` 536 | `frogbot_marker_touch` 984–986 |
-| `.lookahead_time`, `lookahead_time_` | seconds | skill setting, 5 to 30 s ([Table 1.3](01-one-server-frame.md#table-1-3)) | `SetAttribs` | `EvalPath` 880 |
+| `.lookahead_time`, `lookahead_time_` | seconds | skill setting, 5 to 30 s ([Table 1.6](01-one-server-frame.md#table-1-6)) | `SetAttribs` | `EvalPath` 880 |
 | `.arrow_time` on a marker | time | the marker is dangerous until then | `ExplodeAlert`; `teleport_touch` | `EvalPath` 848 |
 | `rocket_alert`, `rocket_endpos` | flag, point | where the enemy's next rocket would land | `frogbot_marker_touch` 952–973 | `EvalPath` 855–863 |
 | `.arrow_time`, `.arrow_time2` on the bot | time | a hazard or turning rule has taken the key | `NewVelocityForArrow`, `AvoidEdge`, `RunAlongEdge` (Chapter 8); `PlayerPostThink_apply` 1365 | SetArrows 1924–1926 |
@@ -794,8 +794,8 @@ At m120 the link to m58 improves the route time and wins. At m58, the opponent's
 | `GrenadeAlert2`; `W_Attack` 1122 | grenade alert end | derived constant | 2.5 s | id's fuse |
 | `RocketAlert` 1648; `W_Attack` 1182 | rocket alert end | derived constant | 5 s | id's rocket lifetime |
 | all of [Table 5.4](#table-5-4) | the 15 rows | tuned constant | | |
-| `EvalPath` 880 | the horizon *L* | skill setting | `.lookahead_time` 5–30 s | Table 1.3 |
-| SetArrows 1976–1978 | dodge size | skill setting | `.dodge_amount` 0–1 | Table 1.3 |
+| `EvalPath` 880 | the horizon *L* | skill setting | `.lookahead_time` 5–30 s | Table 1.6 |
+| SetArrows 1976–1978 | dodge size | skill setting | `.dodge_amount` 0–1 | Table 1.6 |
 | `check_marker`, `FrameAI` 1823 | nearest touched marker; locate after silence | general logic | | |
 | `LocateMarker` | nearest marker in sight, teleporters excluded | general logic | | |
 | `frogbot_marker_touch` 910–942 | goal item here, backpack here, intermediate marker | general logic | | |

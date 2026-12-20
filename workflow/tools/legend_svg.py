@@ -98,13 +98,15 @@ text(X0+150,top+92,'respawn()',15,anchor='middle')
 text(X0,top+130,'State: rounded box, ink outline,',15)
 text(X0,top+150,'white fill. Transition: ink arrow',15)
 text(X0,top+170,'labeled with its event or function.',15)
-text(X0,top+206,'Lineage colors appear only in',15)
-text(X0,top+226,'code figures; map views and state',15)
-text(X0,top+246,'diagrams use ink, orange and gray.',15)
+text(X0,top+196,'Group of states: light gray ground',15)
+text(X0,top+216,'with its label.',15)
+text(X0,top+252,'Lineage colors appear only in',15)
+text(X0,top+272,'code figures; map views and state',15)
+text(X0,top+292,'diagrams use ink, orange and gray.',15)
 H=int(y2k+5*26+30)
 svg=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
 '<title>Diagram vocabulary used in every figure of the book</title>',
-"<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines and transitions labeled ink arrows.</desc>",
+"<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label.</desc>",
 '<defs>',
 f'<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker>',
 f'<marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{DATA}"/></marker>',

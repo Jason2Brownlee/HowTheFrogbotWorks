@@ -11,7 +11,7 @@ Row format, one row per decisive input:
 
 ## Chapter 1
 
-Recorded by the Chapter 1 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 1, §1.8 and Table 1.3](../../content/docs/01-one-server-frame.md#sec-1-8). Claims C31-C36.
+Recorded by the Chapter 1 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 1, §1.8 and Tables 1.6 and 1.8](../../content/docs/01-one-server-frame.md#sec-1-8). Claims C31-C36.
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ Recorded by the Chapter 2 technical core (20 December 2026) from the stored 0.12
 | `AssignVirtualGoal`, `ExistsPath` | marker.qc 222-289 | | stand-in search in slot order; link adjacency | general logic over map data |  |  |
 | spawn functions | items.qc 108-115 (`StartItem`), 62-99 (`PlaceItem`); client.qc 707-718; triggers.qc 396-466 (teleporters), 134-575 (other triggers queue only); doors.qc 441-449, 724; buttons.qc 158; plats.qc 177, 278; marker.qc 297-301 | | which entity kinds queue and set `FL_MARKER` | general logic over the BSP |  |  |
 | table sizes | map files | | 6 links, 24 goals, 16 zones, 32 sub-zones, 300 markers, queue blocks of 50 | tuned constant | counts | none recoverable; QuakeC has no arrays |
-| `PlaceItem`, `info_player_deathmatch` | items.qc 76-80, 150, 370, 409, 447, 626, 943, 1318, 1395, 1456; botimp.qc 72; client.qc 720 | | `FL_REMOVE` by `deathmatch` mode or the `powerup` option (bit 1 of `samelevel`, off by default); rune precaching | server option |  | outside the count |
+| `PlaceItem`, `info_player_deathmatch` | items.qc 76-80, 150, 370, 409, 447, 626, 943, 1318, 1395, 1456; botimp.qc 72; client.qc 720 | | `FL_REMOVE` by `deathmatch` mode or the `powerup` option (value 1 of `samelevel`, off at an assumed default of 0); rune precaching | server option |  | outside the count |
 
 **Counts (excluding server options):** map data 9, tuned constant 7 (one id's), derived constant 6, skill setting 0, general logic 7. Server options 1 row (`FL_REMOVE` by `deathmatch` mode or the `powerup` option; rune precaching). Table sizes are one tuned-constant row. Row classes were counted by script from the chapter's Table 2.5. Corrected by follow_0029_02 (20 December 2026, review 004 F2 and F6): the item z 25 moved from tuned to derived, and the teleporter point (derived) and the destination's + 27 (tuned, id's) were added; before, tuned 7 and derived 4 over 27 rows, now 29 rows. Chapter 9's Table 9.1 has not been rerun.
 
@@ -162,8 +162,8 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 | `UpdateTotalDamage` | 621-653 | health gains | health items | derived constant | +100 to 250 below 150; +25 to 100 below 75 | id's megahealth and health box rules; the 15-point box is priced as 25 |
 | `goal_shells`, `goal_spikes`, `goal_rockets`, `goal_cells` | `items.qc`:934, 974, 1014, 1054 | 0 at the carrying limit | ammunition | derived constant | 100, 200, 100, 100 | `ammo_touch`'s limits |
 | `UpdateWeapons` | 789-790 | `firepower_ * 4` with quad | quad damage | derived constant | factor 4 | id's quad; ignores `quad_factor` 8 (OctaPower option) |
-| `EvalGoal` | 224-226 | `lookahead_time_` as horizon and numerator | `.lookahead_time` | skill setting | 5-30 s | Table 1.3 |
-| `EvalGoal` | 217 | `goal_time * prediction_error_ * random()` | `.prediction_error` | skill setting | 1-0 (0 at skill 100) | Table 1.3 |
+| `EvalGoal` | 224-226 | `lookahead_time_` as horizon and numerator | `.lookahead_time` | skill setting | 5-30 s | Table 1.6 |
+| `EvalGoal` | 217 | `goal_time * prediction_error_ * random()` | `.prediction_error` | skill setting | 1-0 (0 at skill 100) | Table 1.6 |
 | `UpdateGoal` | `items.qc`:624, 662, 700, 942, 982, 1062, 1108, 1130 | `G19`-`G24` in spawn functions | item kind | general logic | six kinds | same on every map (closes C30's open item) |
 | `UpdateGoal` | 405-411; `items.qc` 1746-1814 | `dynamic_item` with a waypoint | dropped backpack | general logic | | id's 120 s removal kept |
 | `UpdateGoal` | 317-354 | enemy with a waypoint is a candidate; `virtual_enemy` = enemy or `dropper` | `.enemy`, `.touch_marker` | general logic | | over Chapter 3; `dropper` holds a start inventory (`botimp.qc` 130-131) |
@@ -221,8 +221,8 @@ Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12
 | `frogbot_marker_touch` | 1065-1068 | `'0 0 40'`, `'0 0 16'`, `* 2048` | door trace | tuned constant | 40, 16, 2048 units | none recoverable |
 | `FrameAI` | 1930 | `random() < 0.5` | abandon a link held at an edge | tuned constant | 0.5 per think | none recoverable |
 | `FrameAI` | 1971, 1976-1978 | `fabs(yawerror) < 90`; `* 0.01` | dodge cone; scale on firepower | tuned constant | 90°; 0.01 per rating point | none recoverable |
-| `EvalPath` | 880 | `lookahead_time_ - total_goal_time` | `.lookahead_time` | skill setting | 5-30 s | Table 1.3 |
-| `FrameAI` | 1976-1978 | `self.dodge_amount * look_object_.firepower * 0.01` | `.dodge_amount` | skill setting | 0-1 | Table 1.3 |
+| `EvalPath` | 880 | `lookahead_time_ - total_goal_time` | `.lookahead_time` | skill setting | 5-30 s | Table 1.6 |
+| `FrameAI` | 1976-1978 | `self.dodge_amount * look_object_.firepower * 0.01` | `.dodge_amount` | skill setting | 0-1 | Table 1.6 |
 | `check_marker`; `FrameAI` | `marker.qc`:52-59; 1823-1827 | nearest touched marker; locate after 5 s | touches | general logic | | |
 | `LocateMarker` | `marker.qc`:82-110 | nearest marker in sight; teleporters excluded | positions | general logic | | |
 | `frogbot_marker_touch` | 910-942 | goal item here, backpack here, intermediate marker | touch, goal | general logic | | |
@@ -276,11 +276,11 @@ Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12
 | `SetFireButton` | 1200 | keep firing a continuous weapon | probability | tuned constant | 0.666667 per fire think | none recoverable |
 | `SetFireButton` | 1290, 1311, 1318 | blast check | trace; scaling | tuned constant | 600 units; 1/f and f | none recoverable |
 | `SetFireButton` | 1353-1354, 1358 | tolerance shape; 90 in 1440; 22.5 in the cheat tolerance | | tuned constant | u²; 90; 22.5 degrees | comments give products only |
-| `BestLook` | 1109 | `random() < self.look_anywhere` | `.look_anywhere` | skill setting | 0-1 | Table 1.3 |
-| SetMouse; turning block | 2098; `client.qc`:1328, 1361 | tracking scale | `.mouse_vel` | skill setting | 0-57.29578 | Table 1.3 |
-| SetMouse | 2161-2162 | `angle_error * mouse_accel` | `.mouse_accel` | skill setting | 2-10 s⁻² | Table 1.3 |
-| turning block | `client.qc`:1362 | fast turn releases the key | `.stop_turn_speed` | skill setting | 135-540 degrees/s | Table 1.3 |
-| `FrameAI` | 2242-2244 | fire think period | `.firing_reflex` | skill setting | 0.5-0.1 s | Table 1.3 |
+| `BestLook` | 1109 | `random() < self.look_anywhere` | `.look_anywhere` | skill setting | 0-1 | Table 1.6 |
+| SetMouse; turning block | 2098; `client.qc`:1328, 1361 | tracking scale | `.mouse_vel` | skill setting | 0-57.29578 | Table 1.6 |
+| SetMouse | 2161-2162 | `angle_error * mouse_accel` | `.mouse_accel` | skill setting | 2-10 s⁻² | Table 1.6 |
+| turning block | `client.qc`:1362 | fast turn releases the key | `.stop_turn_speed` | skill setting | 135-540 degrees/s | Table 1.6 |
+| `FrameAI` | 2242-2244 | fire think period | `.firing_reflex` | skill setting | 0.5-0.1 s | Table 1.6 |
 | `SetFireButton` | 1354 | tolerance ceiling | `.accuracy` | skill setting | 45-22.5 degrees | unset above skill 100 (C83) |
 | `SetFireButton` | 1356-1374 | blend and pull | `.cheat_aim` | skill setting | 0-1 above skill 100 | C82, C83 |
 | `BestLook` | 1115-1140 | toward a visible enemy, else motion and facing | enemy, velocity, view | general logic | | C79 |

@@ -93,6 +93,22 @@ class PackTest(unittest.TestCase):
         self.write('workflow/prompts/example/first.md','Tampered')
         self.flow('check',fails=True)
 
+    def test_single_review_without_recheck(self):
+        self.write('workflow/plan.json',[
+            self.task('check',gate=True,recheck=False),self.task('last')])
+        self.flow('refresh')
+        self.assertIn('no recheck',(self.p/'workflow/next.md').read_text())
+        self.flow('begin')
+        r=self.read('build/report.json')
+        two=[dict(title='Fix A',task='Fix A.',done='A holds'),
+             dict(title='Fix B',task='Fix B.',done='B holds')]
+        r.update(summary='Regression test',checks=['Temporary copy'],verdict='repair',insert=two)
+        self.write('build/report.json',r)
+        self.flow('finish',fails=True)
+        self.finish(verdict='repair',insert=two[:1])
+        self.assertEqual([x['title'] for x in self.read('workflow/plan.json')],
+                         ['Fix A','last'])
+
     def test_conflict_and_snapshot(self):
         local=self.home/'author'
         self.write('README.md','Original')

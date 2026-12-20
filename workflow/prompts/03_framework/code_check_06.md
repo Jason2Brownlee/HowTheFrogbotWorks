@@ -16,7 +16,7 @@ Subject — Chapter 6 — Looking, aiming and firing. Use content/docs/06-lookin
 
 Finish when every excerpt and claim in the chapter is confirmed against the code or a repair is queued.
 
-Act as an independent reviewer. Read the entire relevant snapshot first. Follow the gate rubric in workflow/instructions.md. Return a verdict with evidence and prioritized repairs. Queue each necessary correction and a focused recheck. Do not demand approval or start the repairs here.
+Act as an independent reviewer. Read the entire relevant snapshot first. Follow the gate rubric in workflow/instructions.md. Return a verdict with evidence and prioritized repairs. This is the chapter's only review: queue all necessary corrections as one repair task with exact replacement text, and no recheck. The repair task verifies its own edits against the stored source and the bundled checks. Do not demand approval or start the repairs here.
 
 Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip for all housekeeping and bulk files. Give small reader edits inline, with exact paths, anchors and replacement text. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

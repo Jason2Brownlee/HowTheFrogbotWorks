@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 484" width="720" height="484" font-family="Arial, Helvetica, sans-serif">
+<title>How AddBot turns a pool entity into a player</title>
+<desc>Call graph, left to right. ImpulseCommands, run for a human, calls AddBots or AddBot; LoadFrogbot calls AddBot when saved bots are read back. AddBot calls, in order, EntityAt to take a pool entity, ClientConnect_apply, which calls Add_client and then AddToList to put the bot on the client list, SetAttribs to turn skill into settings, and PutClientInServer, which calls SelectSpawnPoint and NewItems. SelectSpawnPoint is id's code as modified by Field (dashed outline); every other function shown is Field's code (teal).</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="484" fill="#FFFFFF"/>
+<rect x="28" y="88" width="168" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="112" y="111" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">ImpulseCommands()</text>
+<text x="112" y="132" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">a human's command</text>
+<rect x="28" y="184" width="168" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="112" y="207" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">AddBots()</text>
+<text x="112" y="228" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">one or more bots</text>
+<rect x="28" y="304" width="168" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="112" y="327" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">LoadFrogbot()</text>
+<text x="112" y="348" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">saved bots, new level</text>
+<rect x="222" y="196" width="80" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="262" y="229.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">AddBot()</text>
+<rect x="344" y="40" width="178" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="433" y="63" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">EntityAt()</text>
+<text x="433" y="84" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">takes a pool entity</text>
+<rect x="344" y="112" width="178" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="433" y="135" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">ClientConnect_apply()</text>
+<text x="433" y="156" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">joins the client list</text>
+<rect x="344" y="232" width="178" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="433" y="255" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">SetAttribs()</text>
+<text x="433" y="276" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">skill to ten settings</text>
+<rect x="344" y="304" width="178" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="433" y="327" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">PutClientInServer()</text>
+<text x="433" y="348" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">places the bot</text>
+<rect x="540" y="112" width="156" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="618" y="145.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Add_client()</text>
+<rect x="540" y="184" width="156" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="618" y="217.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">AddToList()</text>
+<rect x="540" y="304" width="156" height="56" rx="10" fill="#FFFFFF" stroke="#52677A" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="618" y="337.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">SelectSpawnPoint()</text>
+<rect x="540" y="376" width="156" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="618" y="409.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">NewItems()</text>
+<polyline points="112,144 112,182" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="196,116 210,116 210,224 220,224" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="196,212 210,212 210,224 220,224" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="196,332 210,332 210,224 220,224" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="302,224 316,224" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="316,68 316,332" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="316,68 342,68" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="325" y="60" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">1</text>
+<polyline points="316,140 342,140" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="325" y="132" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">2</text>
+<polyline points="316,260 342,260" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="325" y="252" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">3</text>
+<polyline points="316,332 342,332" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="325" y="324" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">4</text>
+<polyline points="522,140 538,140" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="618,168 618,182" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="522,332 538,332" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="532,332 532,404 538,404" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="28" y="466" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">Numbers give the order of the calls AddBot() makes.</text>
+</svg>

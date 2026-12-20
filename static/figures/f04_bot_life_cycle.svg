@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 582" width="720" height="582" font-family="Arial, Helvetica, sans-serif">
+<title>The life cycle of a Frogbot entity</title>
+<desc>State diagram. A pool entity becomes an added bot when AddBot takes it with EntityAt and runs ClientConnect_apply and SetAttribs. PutClientInServer clears its state, so it is alive and unaware. Its first think sets AWARE_SURROUNDINGS, making it alive and aware. When killed, PlayerDie makes it dying; PlayerDead makes it dead. PlayerDeathThink waits for its buttons to be released and pressed again and calls respawn, which returns it to alive and unaware. ClientKill, on impulse 11, respawns an alive bot at once. From any state on the client list, RemoveBot returns it to the pool through ClientDisconnect.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="582" fill="#FFFFFF"/>
+<rect x="28" y="146" width="664" height="416" fill="#E4E9ED"/>
+<text x="676" y="172" font-size="15" font-weight="bold" fill="#3B4C5C" text-anchor="end">on the client list</text>
+<rect x="56" y="28" width="200" height="52" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="156" y="59.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">pool entity</text>
+<rect x="56" y="190" width="200" height="52" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="156" y="221.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">added</text>
+<rect x="56" y="318" width="200" height="52" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="156" y="349.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">alive, unaware</text>
+<rect x="464" y="318" width="200" height="52" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="564" y="349.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">alive, aware</text>
+<rect x="56" y="486" width="200" height="52" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="156" y="517.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">dead</text>
+<rect x="464" y="486" width="200" height="52" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="564" y="517.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">dying</text>
+<polyline points="156,80 156,188" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="168" y="102" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">AddBot(): EntityAt(),</text>
+<text x="168" y="122" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">ClientConnect_apply(),</text>
+<text x="168" y="142" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">SetAttribs()</text>
+<polyline points="156,242 156,316" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="168" y="266" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">PutClientInServer():</text>
+<text x="168" y="286" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">.state = 0</text>
+<polyline points="256,332 462,332" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="376" y="294" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">first think sets</text>
+<text x="376" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">AWARE_SURROUNDINGS</text>
+<polyline points="464,356 258,356" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="360" y="374" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">ClientKill(), impulse 11:</text>
+<text x="360" y="394" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">respawn()</text>
+<polyline points="564,370 564,484" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="576" y="414" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">killed:</text>
+<text x="576" y="434" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">PlayerDie()</text>
+<polyline points="464,512 258,512" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="360" y="486" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">PlayerDead()</text>
+<text x="360" y="536" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">deadflag DEAD_DEAD</text>
+<polyline points="116,486 116,372" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="126" y="406" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">PlayerDeathThink():</text>
+<text x="126" y="426" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">buttons up, then one</text>
+<text x="126" y="446" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">down: respawn()</text>
+<polyline points="420,146 420,54 258,54" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="432" y="50" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">RemoveBot(), newest first,</text>
+<text x="432" y="70" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">through ClientDisconnect()</text>
+</svg>

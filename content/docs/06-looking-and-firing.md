@@ -9,7 +9,7 @@ A Frogbot looks at its enemy when it has one in view, and otherwise at a waypoin
 
 ## 6.1 Where looking, aiming and firing happen {#sec-6-1}
 
-Three blocks of `FrameAI` and one block of `PlayerPostThink_apply` do this chapter's work ([Table 1.2](01-one-server-frame.md#table-1-2)). In the think pass, after the enemy ([§3.4](03-noticing-an-enemy.md#sec-3-4)), the goal ([§4.1](04-choosing-a-goal.md#sec-4-1)) and the path step ([§5.1](05-following-a-route.md#sec-5-1)), the block Field labels `// SetMouse` chooses a look target if there is none and sets the turning accelerations, and the `// SelectWeapon` block may ask for another weapon. After the think, on every frame, the fire think decides the fire button. In the post-physics stage `FrogbotPostPhysics` calls `PlayerPostThink_apply`, which changes weapon on a pending impulse, calls `W_Attack` if the fire button is down, and then turns the view.
+Three blocks of `FrameAI` and one block of `PlayerPostThink_apply` do this chapter's work ([Table 1.4](01-one-server-frame.md#table-1-4)). In the think pass, after the enemy ([§3.4](03-noticing-an-enemy.md#sec-3-4)), the goal ([§4.1](04-choosing-a-goal.md#sec-4-1)) and the path step ([§5.1](05-following-a-route.md#sec-5-1)), the block Field labels `// SetMouse` chooses a look target if there is none and sets the turning accelerations, and the `// SelectWeapon` block may ask for another weapon. After the think, on every frame, the fire think decides the fire button. In the post-physics stage `FrogbotPostPhysics` calls `PlayerPostThink_apply`, which changes weapon on a pending impulse, calls `W_Attack` if the fire button is down, and then turns the view.
 
 ```text
 [BestLook / EvalLook]            <- .look_anywhere
@@ -257,7 +257,7 @@ The next lines compute how fast the target moves across the bot's view.
                                 }
 ```
 
-`rel_hor_dir` is the horizontal unit vector toward the aim point, and `yaw_tangent_` is that vector turned 90 degrees to the left, the direction in which a point at the target moves when the bot's yaw grows. The dot product of the target's velocity with `yaw_tangent_`, divided by the distance, is the target's angular velocity about the bot in radians per second. `.mouse_vel` multiplies it: at skill 100 by 180/π, so `.track_yawspeed` is that angular velocity in degrees per second, and at skill *s* by *s*/100 of it. The pitch lines, omitted, do the same in the vertical plane. Field's comment calls `.mouse_vel` "a skill factor from 0 to 1"; `SetAttribs` makes it 0 to 57.29578, so the comment is older than the code ([Table 1.3](01-one-server-frame.md#table-1-3)).
+`rel_hor_dir` is the horizontal unit vector toward the aim point, and `yaw_tangent_` is that vector turned 90 degrees to the left, the direction in which a point at the target moves when the bot's yaw grows. The dot product of the target's velocity with `yaw_tangent_`, divided by the distance, is the target's angular velocity about the bot in radians per second. `.mouse_vel` multiplies it: at skill 100 by 180/π, so `.track_yawspeed` is that angular velocity in degrees per second, and at skill *s* by *s*/100 of it. The pitch lines, omitted, do the same in the vertical plane. Field's comment calls `.mouse_vel` "a skill factor from 0 to 1"; `SetAttribs` makes it 0 to 57.29578, so the comment is older than the code ([Table 1.6](01-one-server-frame.md#table-1-6)).
 
 For a projectile weapon and a clear shot at the enemy, the aim point moves ahead by the tracking speed times the projectile's flight time, distance over speed: 600 units per second for grenades and 1000 for rockets and nails, the launch speeds `W_Attack` gives them (`weapons.qc` 1106–1110, 1175) and that `W_FireSpikes` gives nails (684, 729). With the haste rune, a rune game option, the aim assumes nails fly twice as fast. At skill 100 the lead angle is the target's crossing speed over the projectile speed in radians, the first-order intercept: an opponent crossing at 320 units per second is led by 0.32 radians, 18.3 degrees, for a rocket. The grenade lead ignores the grenade's 200 units per second of lift and its fall. At skill 50 the bot leads half as much and tracks half the target's motion.
 
@@ -694,7 +694,7 @@ Two things in this beat are general. The bot aims at the floor, not the body, wi
 | `DesiredWeapon` 1456 | lightning gun band | derived constant | 600 units | `W_FireLightning` 547 |
 | turning block (`client.qc` 1343, 1378) | view rounding | derived constant | 360/256 degrees | comment in `FixedAngle` |
 | all of [Table 6.5](#table-6-5) | the 14 rows | tuned constant | | |
-| `BestLook` 1109 | `.look_anywhere` | skill setting | 0–1 | [Table 1.3](01-one-server-frame.md#table-1-3) |
+| `BestLook` 1109 | `.look_anywhere` | skill setting | 0–1 | [Table 1.6](01-one-server-frame.md#table-1-6) |
 | SetMouse 2098; turning block | `.mouse_vel` | skill setting | 0–57.3 | |
 | SetMouse 2161–2162 | `.mouse_accel` | skill setting | 2–10 s⁻² | |
 | turning block (`client.qc` 1362) | `.stop_turn_speed` | skill setting | 135–540 degrees/s | |

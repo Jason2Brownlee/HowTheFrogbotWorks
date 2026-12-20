@@ -2420,3 +2420,428 @@ Applied review 004 F3, F4, F5, F7 and F8 (Correction C) to Chapter 2, after rere
 - Chapter 2 (review 004 F2, C123): whether dm4, dm6 or ztndm3 has a trigger_teleport with a targetname (removed at spawn, keeping its number) or an info_teleport_destination that nothing targets needs the BSP entity lists, like m1-m51.
 - Chapter 4 (C125): the powerup option is bit 1 of samelevel and off by default, so at the example's settings the quad, ring and pentagram are FL_REMOVE items with nextthink -1; how goal scoring treats them and whether §4's quad and ring discussion and E6 need a sentence is queued in code_check_04.
 
+## 33. [Recheck — Check the chapter against the code — Chapter 2 — The waypoint graph and its route times](prompts/03_framework/recheck_0029.md)
+
+Rechecked Chapter 2 after the review 004 corrections against the stored 0.12c source, id's QuakeWorld QuakeC for one contrast, the stored 0.13 source for §2.12, code_inventory.json and lineage.json. Verdict limited; review filed as workflow/research/reviews/005_recheck_chapter_02.md. All 14 excerpts and 44 segments match exactly (the project's checker and an independent matcher), every Table 2.1 caller exists, every lineage label and token count agrees with the inventory, the map-data counts, the dm6 route arithmetic, the zone-1 analysis, the 77, 71 and 29 in-zone no-route pairs and the 0.13 paragraph recompute, and review 004's F1 to F8 are correctly repaired (F2 and F4 checked line by line against triggers.qc and items.qc). Classes and the 9/7/6/0/7 counts stand, and nothing outside the stopping rule was added. Two P2 statements remain: F1, §2.7 says the 21 in-zone targets are markers their zone's own links never reach, but eight on dm4 are reached from some members (13 of 21 have no in-zone in-link); F2, the opening says Field typed or recorded every waypoint's position, but 54, 51 and 51 markers are the level's own entities whose positions come from the level. Seven P3 items: Table 2.1 omits the item spawn functions that call G19-G24; §2.2 says four typed-in rows where five are; §2.1 says everything in the chapter runs once; §2.8 drops the nextthink > 0 condition; the powerup default (value 1 of samelevel) is stated as a fact; §2.11 omits a pre-game T_Damage reader of .T; and C122, waypoints.md and the status line count 10 single-outgoing-link targets where the files have 12. One focused correction (Correction D, exact text in review 005 §8) is queued; no manuscript change made here.
+
+**Checks**
+
+- make begin run once; next.md and prompts/03_framework/recheck_0029.md carry identical prompt blocks and status.json names recheck_0029, so the prompt is not stale.
+- Read project.md, instructions.md, operator.md, style.md (to the visual section), brief.json chapter 2, status.md, review 004, the whole of content/docs/02-the-waypoint-graph.md, the Chapter 2 ledger, claims C39-C48 and C122-C125, waypoints.md and chapter_map.md rows for the new functions.
+- python3 workflow/tools/check_excerpts.py on Chapter 2: 14 blocks, 44 segments match, 0 fail, 0 unlabeled. A separate matcher written for this review (contiguous source lines, in order, tab = four spaces, caption file) found the same 44 segments at the lines listed in review 005 §3.
+- Grep and enclosing-function check of every caller in Table 2.1 (InvalidMap, LoadMarkers, AssignVirtualGoal, ExistsPath, set_view_ofs_z, AddToQue_apply, the item callers of G19-G24, every .zone_marker() call, every to_marker and from_marker assignment outside marker.qc); code_inventory.json callers compared; one gap (F3).
+- Read triggers.qc 380-470 against id_qw/triggers.qc, items.qc 62-125 and every FL_REMOVE site, client.qc 700-748, doors.qc 436-452 and 715-728, buttons.qc, plats.qc, lists.qc 140-176, world.qc 1-60 and 240-295, botimp.qc 60-150 and 520-556, defs.qc 1090-1112 and 1544-1730, and marker.qc 1-460, 560-760 and 976-1000; the stored 0.13 route_calc.qc, loadmap.qc, maps.h and route_lookup.qc for §2.12.
+- Independent parser over the three map files: N, links, descriptions, zones, goal indices, zoned markers, .T, .view_ofs_z, LSQ, dm6_door and Z14-Z16 all agree with Tables 2.3 and 2.5; Table 2.4 recomputed from the N coordinates; zone 12 chain, S8_time 1.3223 s, the five links into zone 1 and their descriptions, m41's six descriptions and the section 2.9 sketch recomputed.
+- My own same-zone reachability script reproduces zone_reach.py: 77 of 1,436, 71 of 1,432 and 29 of 2,076 pairs, 14, 5 and 2 targets; target properties show 13 of 21 with no in-zone in-link and 12 with a single outgoing link (the records say 10) and eight dm4 targets reached from some members.
+- python3 -I workflow/tools/route_model.py run unchanged: assertions pass; 54,132 exact, 3,846 finite overshoots, 361,672 at 1000 or more of 419,650 pairs with a route. python3 workflow/tools/partition.py: Chapter 2 row 9/7/6/0/7, 29 counted, 1 server option.
+- lineage.json and code_inventory.json read for the labels and token counts of info_player_deathmatch, PlaceItem, info_teleport_destination, StartItem, trigger_teleport and GetSource; id_qw/triggers.qc 470 for id's + 27.
+- All 21 distinct internal links and anchors in Chapter 2 resolve; no task id, review id or claim id appears in the chapter body. make check passed before the review file was added.
+- Not checked: engine sources were not re-fetched (SV_LinkEdict widening and ED_Alloc reuse rest on L23); nothing was compiled or run; BSP entity lists, m1-m51 identities and the m121 to m57 geometry are unavailable; the think order of items against the first loader remains the chapter's labeled inference; 0.13 stages after Calc_G_time_3_path are unread.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: F labels over-include; Chapter 5 confirmed only the dm6 door chain on a supported map (C76); Chapter 6 found no trap or button function on the look-aim-fire path, so which traps a bot reaches still needs the BSP entity lists for dm4, dm6 and ztndm3.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+- Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.
+- Chapter 1: the bot life cycle is a text sketch; the teaching pass draws it (or folds it into the chapter's main diagram).
+- Chapter 2 rendering is unchecked in Hugo (Tables 2.1-2.5, text sketches); run make test-site and make site locally.
+- Chapter 2: positions and identities of m1-m51 need the BSP entity lists; entity order affects Calc_G_time_1 relative to other loaders (inferred).
+- Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.
+- Chapter 2: 0.13 Calc_G_time_3_path to _14 and route_lookup.qc beyond the S lookups are unread.
+- Chapter 3 rendering is unchecked in Hugo (Tables 3.1-3.3, the text sketch); run make test-site and make site locally.
+- Chapter 3: the sound wrapper overwrites the global enemy_; no caller was checked for a sound played while another think still uses enemy_.
+- Chapter 3: 0.13's sight_from_marker and SightMarker (used by BestEnemy_apply) are unread.
+- Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server.
+- Chapter 4 rendering is unchecked in Hugo (Tables 4.1-4.5, the KaTeX display in §4.5, the text sketch); run make test-site and make site locally.
+- Chapter 4: dm6 item identities and positions are unknown, so whether the launcher is the first goal (E5) and whether the opponent outscores every armor and powerup (E6) are assumptions; a dm6 entity list would settle both.
+- Chapter 4: C61 (the enemy self-pair blocks chaining) is a derivation from the zone lookup's self time of 0; not run.
+- Chapter 4: the teaching pass should draw the scoring flow and may want a small worked table of (L - t)/(t + 5).
+- Chapter 5 rendering is unchecked in Hugo (Tables 5.1-5.5, the route-time case table in §5.5, the text sketch in §5.1); run make test-site and make site locally.
+- Chapter 5: the path-step state diagram is a text sketch; the visual pass draws it.
+- Chapter 5: E7 (m57 wins at m121) stays an assumption; scoring P1 (m41) and P2 (m23) needs their positions from dm6's entity list.
+- Chapter 5: the size of the direction-and-noise spread (C66) and of the LOOKAHEAD discount (C67) in play is unmeasured; a small model of EvalPath on dm6's placed-waypoint subgraph could size them.
+- Chapter 5/0.13: callers of route_lookup.qc's next-marker tables were found by grep only (C75); the REVERSIBLE/path_normal gate appears always open.
+- Chapter 6 rendering is unchecked in Hugo (Tables 6.1-6.6, the KaTeX display in §6.7, the text sketch in §6.1); run make test-site and make site locally.
+- Chapter 6: the look-aim-fire pipeline is a text sketch; the visual pass draws it.
+- Chapter 6: how long an emulated turn takes to settle at each skill is unmeasured; a throwaway model of the yaw block was sensitive to frame time and not monotone in mouse_accel. A small recorded model (like route_model.py) could measure it.
+- Chapter 6: C85's offset rests on the engine's one-unit widening (C39, NetQuake source); the pitch limits' link to the engine's pitch range and the one-byte-angle reading of 360/256 rounding are inferred, not checked against engine source.
+- Chapter 6: whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units (DesiredWeapon picks the lightning gun without a water test) and what a stale desired_weapon does beyond W_ChangeWeapon's refusal are untraced (C88).
+- Chapter 6/NetQuake: the qwaim view shift in FrameAI 1768-1774 and FixedAngle are named once, not traced.
+- Chapter 4 excerpts: check_excerpts.py reports 2 failing segments in content/docs/04-choosing-a-goal.md (goal_armor2 line 107 and goal_client line 221 keep a trailing source tab as a tab instead of four spaces); for the Chapter 4 code check.
+- Chapter 5: the NetQuake back-arrow rule is now checked against engine source (C72) and the engine's STEPSIZE 18 confirmed (L23); that HIGH_ENOUGH's 18 is meant as the step height remains inference.
+- Chapter 7 rendering is unchecked in Hugo (Tables 7.1-7.5, inline KaTeX in §7.4-§7.6, the text sketch in §7.1); run make test-site and make site locally.
+- Chapter 7: the frame-of-movement diagram is a text sketch; the visual pass draws it (at most eight nodes) and may add the velocity sketch of C99.
+- Chapter 7: whether dm4, dm6 or ztndm3 has a func_train (FL_ONTRAIN), water a bot enters, or lips an airborne bot steps onto (C95) needs the BSP entity lists or a run.
+- Chapter 7: the engine source read is id's 1999 GPL release; whether the 1998 NetQuake and QuakeWorld servers Field used match it (edge friction, water rules) is not established (C94).
+- Chapter 7: 0.13 double_botphysics was located, not traced (C100); Frogbot Physics 0.00's botphys.qc was not compared with 0.12c's (frogphys00.zip not stored).
+- Chapter 7: the frame-time dependence of DIFFICULT air turning (C96) and the step-retry difference (C95) are derivations from the code, not measured; a small recorded model could size them.
+- Chapter 8 rendering is unchecked in Hugo (Tables 8.1-8.6, the KaTeX display in §8.3, the text sketch in §8.1); run make test-site and make site locally.
+- Chapter 8: the AvoidHazards decision diagram is a text sketch; the visual pass draws it (at most eight nodes).
+- Chapter 8: C106 (the bot refuses landings within 84 units of itself, so it turns back from gaps of roughly 32-80 units) is a derivation; whether such gaps lie on routes of dm4, dm6 or ztndm3 needs the BSPs or a run.
+- Chapter 8: the trace counts (C110) and the reverse-key stopping distance (C109) are derived from the code, not measured.
+- Chapter 8: whether the dm6 jump m121 -> m57 meets the ledge face and uses the airborne step retry depends on E7 (C111).
+- Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were located, not traced (C112).
+- Chapter 9 rendering is unchecked in Hugo (Tables 9.1 and 9.2, wide; numbered list in §9.7); run make test-site and make site locally.
+- Chapter 9 sums the ledger and lineage records as they stand; code checks 1-8 may change rows, so code_check_09 reruns workflow/tools/partition.py and reconciles the counts in the prose.
+- Chapter 9: the counts measure how often a kind of input decides something, not its contribution to play; sizing that would need runs that vary one class at a time (not planned).
+- Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only).
+- Chapter 1/C32: EntityAt(first_frogbot, k) assumes the pool is contiguous. Narrowed by review 002 §7: slots freed during map loading (Field's light removes every light; info_player_start removes itself) are reused by the next map entity (ED_Alloc reuses slots freed before sv.time 2), so only an entity freed after loading and before InitFrogbots, below the last used slot, could leave a hole. Needs the dm4, dm6 and ztndm3 entity lists or a run.
+- Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. If the stuck time passes numberofclients while the bot is dead, impulse 11 waits (a dead bot never reaches PlayerPostThink_apply, and PutClientInServer does not clear .impulse) and kills the bot right after it respawns. Derivation, not run (reviews 001 §7, 002 §7).
+- Chapter 9 counts are stale in Table 9.1 rows 1 and 2, its totals and the prose (276 rows, 92 tuned, 45 derived, 124 of 276, 293 ledger rows, 'at most four of the 92'). Chapter 1 now counts 28 rows (tuned 9); Chapter 2 now counts 29 (map data 9, tuned 7 of which one is id's, derived 6, general logic 7; was 27 with derived 4). partition.py on 20 Dec 2026 gives 279 counted, 32 map data, 93 tuned, 47 derived, 21 skill, 86 general logic (8 over map data), 45% hand-chosen, 17 server options, so 296 ledger rows; Table 9.2 is unchanged. The new tuned row (GetSource's + 27, id's) has no recoverable rationale, so 'at most four' rows with an explained figure still holds. code_check_09 reconciles.
+- Chapter 1: the QuakeWorld pool of 24 is derived from Field's code and id's engine source (the pre-load StartFrame counts exactly the 32 client slots, review 002 R1), not run.
+- Chapter 1: the life-cycle figure the teaching pass draws must include the RemoveBot edge back to the pool.
+- Appendix B: check_excerpts.py fails its one block because it quotes part of map_dm6.qc line 24 (the text is there, by grep -F); either teach the tool a marked partial-line form or relabel the listing as text with the locator. For the Appendix B or final consistency pass.
+- Chapter 6 code check: §6.9's table note says .prediction_error blurs respawn times in UpdateGoal; UpdateGoal copies it (botai.qc 307) and EvalGoal reads it (217), as Chapter 1 Table 1.3 says (review 002 §8).
+- Chapter 6 code check: SetMouse divides the yaw tangent by the 3D distance (botai.qc 2091, 2098, 2120), so yaw tracking matches the target's angular velocity only for a target level with the bot; Chapter 6 says it matches without that limit (review 002 §8). Chapter 1 §1.5 now states the limit (review 003 F5).
+- Chapter 7 §7.1 says 'The engine then moves every entity'; QuakeWorld skips the human players in that pass (review 002 R4, C31). One-word fix ('every non-player entity') for code_check_07 or the Chapter 7 teaching pass.
+- Figure 1.2's engine box and alt text still say the engine moves every entity; the caption corrects it and teach_01 relabels the box.
+- Chapter 1/SelectSpawnPoint (C121, review 003 F1): §1.5 now says the fallback can return the world entity; derived from the code, not run in an engine. Chapter 5 code check: with .touch_marker = world for up to five seconds after such a spawn (FrameAI's comment asserts it is never world, botai.qc 1829), what SetPath and BestEnemy do is untraced.
+- Chapter 7 code check: the NetQuake display shadow is cross-wired: a bot's .aiment is the client-slot entity at its colormap (botimp.qc 817), a human's is the pool entity at its scoreboard position (client.qc 1582); §7 names only the bot side (review 003 §8).
+- Chapter 2 (review 004 F1, C122): §2.6, §2.7 and the practical section now state the in-zone 'no route' case with zone_reach.py's counts (77, 71, 29). How much it matters in play depends on what dm6 m2, m4, m22, m42, dm4 m1, m3, m5-m9, m25, m31, m38, m52 and ztndm3 m4, m5 are (12 have a single outgoing link, 11 of them with no in-zone in-link, the pattern of a teleporter trigger, which is never a lookup destination; review 005 F8 corrects the 10 of the earlier records); needs the BSP entity lists. Placed waypoints dm6 m53 and dm4 m68, m98, m100 are affected regardless. Lookups from outside the target's zone that hit 1000 are not counted (need positions). Chapters 3 and 5 say 'shortest route' of lookup results; their code checks should keep that wording consistent with C122.
+- Chapter 2 (review 004 F5): items become markers in PlaceItem in the same frame as InitFrogbots; that every item's slot precedes the first loader's is inferred from ED_Alloc slot reuse (the bot pool and waypoints take freed slots before the loaders spawn), not run.
+- Chapter 2 (review 004 F2, C123): whether dm4, dm6 or ztndm3 has a trigger_teleport with a targetname (removed at spawn, keeping its number) or an info_teleport_destination that nothing targets needs the BSP entity lists, like m1-m51.
+- Chapter 4 (C125): the powerup option is bit 1 of samelevel and off by default, so at the example's settings the quad, ring and pentagram are FL_REMOVE items with nextthink -1; how goal scoring treats them and whether §4's quad and ring discussion and E6 need a sentence is queued in code_check_04.
+- Chapter 2 (review 005, verdict limited): Correction D (follow_0033_01) is queued with exact text for F1 (the 21 in-zone 'no route' targets are not all unreached: eight on dm4 are reached from some members), F2 (the opening and practical section say Field typed all positions; the 54, 51 and 51 entity markers take theirs from the level), F3 (Table 2.1 omits the item callers of G19-G24), F4-F7 and F9 (copy and one-clause fixes) and the F8 record counts; no Chapter 2 manuscript text has changed.
+- Chapter 2 (review 005 F7): the powerups-off default rests on the engine's samelevel default of 0; neither frogbot.cfg nor quake.rc in the archive sets it. Correction D states the assumption in §2.3 and Table 2.5.
+
+## 34. [Streamline the plan to one code check per chapter and add a reader round](prompts/extra/extra_0034.md)
+
+At Jason's request (20 Dec 2026) the plan now gives each remaining chapter one code check and one repair task with no recheck chat, then a reader round in which Jason reads the chapter in Hugo and the chat replaces its ASCII-art text sketches with SVG figures. Queue head follow_0033_01 (Chapter 2's last repair) is unchanged; reader_01 and reader_02 follow it, then code_check_03, its repair, reader_03, and so on to Chapter 9. The nine later author-notes tasks (author_chapter_01-09) are removed because the reader round replaces them. flow.py now honours a plan flag "recheck": false and allows at most one repair insert for such a gate; test_pack.py covers it.
+
+**Decisions**
+
+- Chapter code checks 03-09 carry "recheck": false: one review, all corrections in one repair task, no recheck. Whole-book gates (foundation_review, reader_review, short_review, final_review, release_review) keep the automatic recheck.
+- The reader round sits after each chapter's code check and repair and before the teaching and plain-language passes, so figures are drawn from checked text and the teaching pass reuses them instead of redrawing.
+- Chapters 1 and 2 have finished their checks, so reader_01 and reader_02 come right after follow_0033_01 and before code_check_03.
+- author_chapter_01-09 are dropped (reversible): the reader round covers per-chapter notes; author_framework and author_book keep Jason's end-to-end readings.
+- teach_01-09 now reuse the reader-round figures and draw new ones only where needed.
+- Recorded as A7 and two local working rules in project.md; instructions.md and operator.md describe the exception.
+
+**Checks**
+
+- make test passes, including the new test_single_review_without_recheck (two inserts refused, one insert queued with no recheck).
+- Text sketch inventory by grep of ```text fences: Ch1 §1.6, Ch2 §2.1 and §2.9, Ch3 §3.1, Ch4 §4.1, Ch5 §5.1, Ch6 §6.1, Ch7 §7.1, Ch8 §8.1, Ch9 none; each reader prompt names its chapter's sketches.
+- No manuscript file changed in this chat.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: F labels over-include; Chapter 5 confirmed only the dm6 door chain on a supported map (C76); Chapter 6 found no trap or button function on the look-aim-fire path, so which traps a bot reaches still needs the BSP entity lists for dm4, dm6 and ztndm3.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+- Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.
+- Chapter 1: the bot life cycle is a text sketch (§1.6); reader_01 draws it as a state diagram.
+- Chapter 2 rendering is unchecked in Hugo (Tables 2.1-2.5, text sketches); run make test-site and make site locally.
+- Chapter 2: positions and identities of m1-m51 need the BSP entity lists; entity order affects Calc_G_time_1 relative to other loaders (inferred).
+- Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.
+- Chapter 2: 0.13 Calc_G_time_3_path to _14 and route_lookup.qc beyond the S lookups are unread.
+- Chapter 3 rendering is unchecked in Hugo (Tables 3.1-3.3, the text sketch); run make test-site and make site locally.
+- Chapter 3: the sound wrapper overwrites the global enemy_; no caller was checked for a sound played while another think still uses enemy_.
+- Chapter 3: 0.13's sight_from_marker and SightMarker (used by BestEnemy_apply) are unread.
+- Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server.
+- Chapter 4 rendering is unchecked in Hugo (Tables 4.1-4.5, the KaTeX display in §4.5, the text sketch); run make test-site and make site locally.
+- Chapter 4: dm6 item identities and positions are unknown, so whether the launcher is the first goal (E5) and whether the opponent outscores every armor and powerup (E6) are assumptions; a dm6 entity list would settle both.
+- Chapter 4: C61 (the enemy self-pair blocks chaining) is a derivation from the zone lookup's self time of 0; not run.
+- Chapter 4: reader_04 replaces the §4.1 text sketch and draws the scoring flow; the teaching pass may add a small worked table of (L - t)/(t + 5).
+- Chapter 5 rendering is unchecked in Hugo (Tables 5.1-5.5, the route-time case table in §5.5, the text sketch in §5.1); run make test-site and make site locally.
+- Chapter 5: the path-step state diagram is a text sketch (§5.1); reader_05 draws it.
+- Chapter 5: E7 (m57 wins at m121) stays an assumption; scoring P1 (m41) and P2 (m23) needs their positions from dm6's entity list.
+- Chapter 5: the size of the direction-and-noise spread (C66) and of the LOOKAHEAD discount (C67) in play is unmeasured; a small model of EvalPath on dm6's placed-waypoint subgraph could size them.
+- Chapter 5/0.13: callers of route_lookup.qc's next-marker tables were found by grep only (C75); the REVERSIBLE/path_normal gate appears always open.
+- Chapter 6 rendering is unchecked in Hugo (Tables 6.1-6.6, the KaTeX display in §6.7, the text sketch in §6.1); run make test-site and make site locally.
+- Chapter 6: the look-aim-fire pipeline is a text sketch (§6.1); reader_06 draws it.
+- Chapter 6: how long an emulated turn takes to settle at each skill is unmeasured; a throwaway model of the yaw block was sensitive to frame time and not monotone in mouse_accel. A small recorded model (like route_model.py) could measure it.
+- Chapter 6: C85's offset rests on the engine's one-unit widening (C39, NetQuake source); the pitch limits' link to the engine's pitch range and the one-byte-angle reading of 360/256 rounding are inferred, not checked against engine source.
+- Chapter 6: whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units (DesiredWeapon picks the lightning gun without a water test) and what a stale desired_weapon does beyond W_ChangeWeapon's refusal are untraced (C88).
+- Chapter 6/NetQuake: the qwaim view shift in FrameAI 1768-1774 and FixedAngle are named once, not traced.
+- Chapter 4 excerpts: check_excerpts.py reports 2 failing segments in content/docs/04-choosing-a-goal.md (goal_armor2 line 107 and goal_client line 221 keep a trailing source tab as a tab instead of four spaces); for the Chapter 4 code check.
+- Chapter 5: the NetQuake back-arrow rule is now checked against engine source (C72) and the engine's STEPSIZE 18 confirmed (L23); that HIGH_ENOUGH's 18 is meant as the step height remains inference.
+- Chapter 7 rendering is unchecked in Hugo (Tables 7.1-7.5, inline KaTeX in §7.4-§7.6, the text sketch in §7.1); run make test-site and make site locally.
+- Chapter 7: the frame-of-movement diagram is a text sketch (§7.1); reader_07 draws it (at most eight nodes) and may add the velocity sketch of C99.
+- Chapter 7: whether dm4, dm6 or ztndm3 has a func_train (FL_ONTRAIN), water a bot enters, or lips an airborne bot steps onto (C95) needs the BSP entity lists or a run.
+- Chapter 7: the engine source read is id's 1999 GPL release; whether the 1998 NetQuake and QuakeWorld servers Field used match it (edge friction, water rules) is not established (C94).
+- Chapter 7: 0.13 double_botphysics was located, not traced (C100); Frogbot Physics 0.00's botphys.qc was not compared with 0.12c's (frogphys00.zip not stored).
+- Chapter 7: the frame-time dependence of DIFFICULT air turning (C96) and the step-retry difference (C95) are derivations from the code, not measured; a small recorded model could size them.
+- Chapter 8 rendering is unchecked in Hugo (Tables 8.1-8.6, the KaTeX display in §8.3, the text sketch in §8.1); run make test-site and make site locally.
+- Chapter 8: the AvoidHazards decision diagram is a text sketch (§8.1); reader_08 draws it (at most eight nodes).
+- Chapter 8: C106 (the bot refuses landings within 84 units of itself, so it turns back from gaps of roughly 32-80 units) is a derivation; whether such gaps lie on routes of dm4, dm6 or ztndm3 needs the BSPs or a run.
+- Chapter 8: the trace counts (C110) and the reverse-key stopping distance (C109) are derived from the code, not measured.
+- Chapter 8: whether the dm6 jump m121 -> m57 meets the ledge face and uses the airborne step retry depends on E7 (C111).
+- Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were located, not traced (C112).
+- Chapter 9 rendering is unchecked in Hugo (Tables 9.1 and 9.2, wide; numbered list in §9.7); run make test-site and make site locally.
+- Chapter 9 sums the ledger and lineage records as they stand; code checks 1-8 may change rows, so code_check_09 reruns workflow/tools/partition.py and reconciles the counts in the prose.
+- Chapter 9: the counts measure how often a kind of input decides something, not its contribution to play; sizing that would need runs that vary one class at a time (not planned).
+- Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only).
+- Chapter 1/C32: EntityAt(first_frogbot, k) assumes the pool is contiguous. Narrowed by review 002 §7: slots freed during map loading (Field's light removes every light; info_player_start removes itself) are reused by the next map entity (ED_Alloc reuses slots freed before sv.time 2), so only an entity freed after loading and before InitFrogbots, below the last used slot, could leave a hole. Needs the dm4, dm6 and ztndm3 entity lists or a run.
+- Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. If the stuck time passes numberofclients while the bot is dead, impulse 11 waits (a dead bot never reaches PlayerPostThink_apply, and PutClientInServer does not clear .impulse) and kills the bot right after it respawns. Derivation, not run (reviews 001 §7, 002 §7).
+- Chapter 9 counts are stale in Table 9.1 rows 1 and 2, its totals and the prose (276 rows, 92 tuned, 45 derived, 124 of 276, 293 ledger rows, 'at most four of the 92'). Chapter 1 now counts 28 rows (tuned 9); Chapter 2 now counts 29 (map data 9, tuned 7 of which one is id's, derived 6, general logic 7; was 27 with derived 4). partition.py on 20 Dec 2026 gives 279 counted, 32 map data, 93 tuned, 47 derived, 21 skill, 86 general logic (8 over map data), 45% hand-chosen, 17 server options, so 296 ledger rows; Table 9.2 is unchanged. The new tuned row (GetSource's + 27, id's) has no recoverable rationale, so 'at most four' rows with an explained figure still holds. code_check_09 reconciles.
+- Chapter 1: the QuakeWorld pool of 24 is derived from Field's code and id's engine source (the pre-load StartFrame counts exactly the 32 client slots, review 002 R1), not run.
+- Chapter 1: the life-cycle figure reader_01 draws must include the RemoveBot edge back to the pool.
+- Appendix B: check_excerpts.py fails its one block because it quotes part of map_dm6.qc line 24 (the text is there, by grep -F); either teach the tool a marked partial-line form or relabel the listing as text with the locator. For the Appendix B or final consistency pass.
+- Chapter 6 code check: §6.9's table note says .prediction_error blurs respawn times in UpdateGoal; UpdateGoal copies it (botai.qc 307) and EvalGoal reads it (217), as Chapter 1 Table 1.3 says (review 002 §8).
+- Chapter 6 code check: SetMouse divides the yaw tangent by the 3D distance (botai.qc 2091, 2098, 2120), so yaw tracking matches the target's angular velocity only for a target level with the bot; Chapter 6 says it matches without that limit (review 002 §8). Chapter 1 §1.5 now states the limit (review 003 F5).
+- Chapter 7 §7.1 says 'The engine then moves every entity'; QuakeWorld skips the human players in that pass (review 002 R4, C31). One-word fix ('every non-player entity') for code_check_07 or the Chapter 7 teaching pass.
+- Figure 1.2's engine box and alt text still say the engine moves every entity; the caption corrects it and reader_01 relabels the box.
+- Chapter 1/SelectSpawnPoint (C121, review 003 F1): §1.5 now says the fallback can return the world entity; derived from the code, not run in an engine. Chapter 5 code check: with .touch_marker = world for up to five seconds after such a spawn (FrameAI's comment asserts it is never world, botai.qc 1829), what SetPath and BestEnemy do is untraced.
+- Chapter 7 code check: the NetQuake display shadow is cross-wired: a bot's .aiment is the client-slot entity at its colormap (botimp.qc 817), a human's is the pool entity at its scoreboard position (client.qc 1582); §7 names only the bot side (review 003 §8).
+- Chapter 2 (review 004 F1, C122): §2.6, §2.7 and the practical section now state the in-zone 'no route' case with zone_reach.py's counts (77, 71, 29). How much it matters in play depends on what dm6 m2, m4, m22, m42, dm4 m1, m3, m5-m9, m25, m31, m38, m52 and ztndm3 m4, m5 are (12 have a single outgoing link, 11 of them with no in-zone in-link, the pattern of a teleporter trigger, which is never a lookup destination; review 005 F8 corrects the 10 of the earlier records); needs the BSP entity lists. Placed waypoints dm6 m53 and dm4 m68, m98, m100 are affected regardless. Lookups from outside the target's zone that hit 1000 are not counted (need positions). Chapters 3 and 5 say 'shortest route' of lookup results; their code checks should keep that wording consistent with C122.
+- Chapter 2 (review 004 F5): items become markers in PlaceItem in the same frame as InitFrogbots; that every item's slot precedes the first loader's is inferred from ED_Alloc slot reuse (the bot pool and waypoints take freed slots before the loaders spawn), not run.
+- Chapter 2 (review 004 F2, C123): whether dm4, dm6 or ztndm3 has a trigger_teleport with a targetname (removed at spawn, keeping its number) or an info_teleport_destination that nothing targets needs the BSP entity lists, like m1-m51.
+- Chapter 4 (C125): the powerup option is bit 1 of samelevel and off by default, so at the example's settings the quad, ring and pentagram are FL_REMOVE items with nextthink -1; how goal scoring treats them and whether §4's quad and ring discussion and E6 need a sentence is queued in code_check_04.
+- Chapter 2 (review 005, verdict limited): Correction D (follow_0033_01) is queued with exact text for F1 (the 21 in-zone 'no route' targets are not all unreached: eight on dm4 are reached from some members), F2 (the opening and practical section say Field typed all positions; the 54, 51 and 51 entity markers take theirs from the level), F3 (Table 2.1 omits the item callers of G19-G24), F4-F7 and F9 (copy and one-clause fixes) and the F8 record counts; no Chapter 2 manuscript text has changed.
+- Chapter 2 (review 005 F7): the powerups-off default rests on the engine's samelevel default of 0; neither frogbot.cfg nor quake.rc in the archive sets it. Correction D states the assumption in §2.3 and Table 2.5.
+- Chapter 2: the two text sketches (§2.1 load pipeline, §2.9 dm6 fragment) are replaced by reader_02, after follow_0033_01.
+
+## 35. [Apply review 005's corrections to Chapter 2](prompts/03_framework/follow_0033_01.md)
+
+Applied Correction D of review 005 (workflow/research/reviews/005_recheck_chapter_02.md §8) to Chapter 2 after rereading every anchor against the stored 0.12c source and map files. Manuscript (content/docs/02-the-waypoint-graph.md, shipped whole): the opening and the practical section now say Field typed the links, descriptions, zones, most goal numbers and the positions of the 60, 73 and 81 placed waypoints, while the level supplies the positions of the 54, 51 and 51 entity markers (F2); §2.1 says the load runs once (F5); §2.2 counts five map-file rows (F4); Table 2.1 splits G and Z and names the item callers of G19-G24 (F3); §2.3 and Table 2.5 state value 1 of samelevel and the assumed engine default of 0 (F7); §2.7 says 13 of the 21 in-zone 'no route' targets have no in-zone link and eight on dm4 are reached from some members only (F1); §2.8 adds the positive .nextthink condition (F6); §2.11 names T_Damage's pre-game reader of .T (F9). Records: C122 (claims.md, claims.json) and waypoints.md §3 finding 8 now give 12 single-outgoing-link targets, 11 with no in-zone in-link, m25 an item (F8); C125 and the Chapter 2 ledger row say 'value 1 of samelevel'. check_excerpts.py: 44 segments match, 0 fail; partition.py: Chapter 2 still 9, 7, 6, 0, 7.
+
+**Decisions**
+
+- Opening paragraph: besides review 005's replacement, the preceding sentence 'For each waypoint the list gives a position, ...' became 'Each waypoint has a position, ...', because the reread showed it still credited the file with the entity markers' positions, which the F2 replacement denies.
+- §2.11 (F9): the replacement says the bot is 'hit while invincible and whose touch marker is UNREACHABLE' instead of 'standing on an UNREACHABLE marker', because the branch sits in T_Damage under invincible_finished >= time and reads targ.touch_marker.T (combat.qc 166-177).
+- Practical section, third paragraph: 'zone_reach.py reports the unreachable members' became 'reports each such member and how many members of its zone cannot reach it', the same F1 overstatement outside the review's list; it matches the script's output.
+- waypoints.md finding 8: the 'eight reached from some members' sentence names their zones (m8 in zone 2, the rest in zone 10), since only zone 10 is the split zone.
+- C125's limit was already in claims.md; no change was needed there beyond the 'value 1' wording.
+
+**Checks**
+
+- Every old string of review 005 §8 occurs exactly once in the chapter before editing (grep -cF).
+- Reread anchors: items.qc 624, 662, 700, 942, 982, 1062, 1108, 1130 call G21, G22, G20, G24, G23, G19, G24, G23 in weapon_supershotgun, weapon_nailgun, weapon_supernailgun, item_shells, item_spikes, item_cells and item_weapon; defs.qc 1098 GAME_ENABLE_POWERUPS = 1; botimp.qc 72, 141; no samelevel in frogbot.cfg, frontend.cfg or quake.rc; marker.qc 274 tests nextthink > 0 && think == SUB_regen; combat.qc 166-177 pre-game T_Damage branch; waypoints.md §2 gives 60/73/81 placed and 54/51/51 entity markers.
+- python3 -I workflow/tools/zone_reach.py: 77/71/29 pairs, 14/5/2 targets (unchanged). A throwaway listing of out-degree, in-zone in-links and goal for each of the 21 targets confirmed 13 with no in-zone in-link, the other 8 on dm4, 12 with one outgoing link (11 of them without in-zone in-link), m25 goal 8, m5 -> m6 (zone 10 -> 8).
+- python3 -I workflow/tools/check_excerpts.py content/docs/02-the-waypoint-graph.md: 14 blocks, 44 segments match, 0 do not, 0 unlabeled.
+- python3 -I workflow/tools/partition.py: Chapter 2 row 9, 7, 6, 0, 7 (4), 29 counted, 1 server option; totals unchanged (279).
+- python3 -I workflow/publication/book.py check passed; claims.json parses.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: F labels over-include; Chapter 5 confirmed only the dm6 door chain on a supported map (C76); Chapter 6 found no trap or button function on the look-aim-fire path, so which traps a bot reaches still needs the BSP entity lists for dm4, dm6 and ztndm3.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+- Chapter 1 rendering is unchecked in Hugo (Tables 1.1-1.4, KaTeX in Table 1.3, the text sketch in §1.6); run make test-site and make site locally.
+- Chapter 1: the bot life cycle is a text sketch (§1.6); reader_01 draws it as a state diagram.
+- Chapter 2 rendering is unchecked in Hugo (Tables 2.1-2.5, text sketches); run make test-site and make site locally.
+- Chapter 2: positions and identities of m1-m51 need the BSP entity lists; entity order affects Calc_G_time_1 relative to other loaders (inferred).
+- Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.
+- Chapter 2: 0.13 Calc_G_time_3_path to _14 and route_lookup.qc beyond the S lookups are unread.
+- Chapter 3 rendering is unchecked in Hugo (Tables 3.1-3.3, the text sketch); run make test-site and make site locally.
+- Chapter 3: the sound wrapper overwrites the global enemy_; no caller was checked for a sound played while another think still uses enemy_.
+- Chapter 3: 0.13's sight_from_marker and SightMarker (used by BestEnemy_apply) are unread.
+- Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server.
+- Chapter 4 rendering is unchecked in Hugo (Tables 4.1-4.5, the KaTeX display in §4.5, the text sketch); run make test-site and make site locally.
+- Chapter 4: dm6 item identities and positions are unknown, so whether the launcher is the first goal (E5) and whether the opponent outscores every armor and powerup (E6) are assumptions; a dm6 entity list would settle both.
+- Chapter 4: C61 (the enemy self-pair blocks chaining) is a derivation from the zone lookup's self time of 0; not run.
+- Chapter 4: reader_04 replaces the §4.1 text sketch and draws the scoring flow; the teaching pass may add a small worked table of (L - t)/(t + 5).
+- Chapter 5 rendering is unchecked in Hugo (Tables 5.1-5.5, the route-time case table in §5.5, the text sketch in §5.1); run make test-site and make site locally.
+- Chapter 5: the path-step state diagram is a text sketch (§5.1); reader_05 draws it.
+- Chapter 5: E7 (m57 wins at m121) stays an assumption; scoring P1 (m41) and P2 (m23) needs their positions from dm6's entity list.
+- Chapter 5: the size of the direction-and-noise spread (C66) and of the LOOKAHEAD discount (C67) in play is unmeasured; a small model of EvalPath on dm6's placed-waypoint subgraph could size them.
+- Chapter 5/0.13: callers of route_lookup.qc's next-marker tables were found by grep only (C75); the REVERSIBLE/path_normal gate appears always open.
+- Chapter 6 rendering is unchecked in Hugo (Tables 6.1-6.6, the KaTeX display in §6.7, the text sketch in §6.1); run make test-site and make site locally.
+- Chapter 6: the look-aim-fire pipeline is a text sketch (§6.1); reader_06 draws it.
+- Chapter 6: how long an emulated turn takes to settle at each skill is unmeasured; a throwaway model of the yaw block was sensitive to frame time and not monotone in mouse_accel. A small recorded model (like route_model.py) could measure it.
+- Chapter 6: C85's offset rests on the engine's one-unit widening (C39, NetQuake source); the pitch limits' link to the engine's pitch range and the one-byte-angle reading of 360/256 rounding are inferred, not checked against engine source.
+- Chapter 6: whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units (DesiredWeapon picks the lightning gun without a water test) and what a stale desired_weapon does beyond W_ChangeWeapon's refusal are untraced (C88).
+- Chapter 6/NetQuake: the qwaim view shift in FrameAI 1768-1774 and FixedAngle are named once, not traced.
+- Chapter 4 excerpts: check_excerpts.py reports 2 failing segments in content/docs/04-choosing-a-goal.md (goal_armor2 line 107 and goal_client line 221 keep a trailing source tab as a tab instead of four spaces); for the Chapter 4 code check.
+- Chapter 5: the NetQuake back-arrow rule is now checked against engine source (C72) and the engine's STEPSIZE 18 confirmed (L23); that HIGH_ENOUGH's 18 is meant as the step height remains inference.
+- Chapter 7 rendering is unchecked in Hugo (Tables 7.1-7.5, inline KaTeX in §7.4-§7.6, the text sketch in §7.1); run make test-site and make site locally.
+- Chapter 7: the frame-of-movement diagram is a text sketch (§7.1); reader_07 draws it (at most eight nodes) and may add the velocity sketch of C99.
+- Chapter 7: whether dm4, dm6 or ztndm3 has a func_train (FL_ONTRAIN), water a bot enters, or lips an airborne bot steps onto (C95) needs the BSP entity lists or a run.
+- Chapter 7: the engine source read is id's 1999 GPL release; whether the 1998 NetQuake and QuakeWorld servers Field used match it (edge friction, water rules) is not established (C94).
+- Chapter 7: 0.13 double_botphysics was located, not traced (C100); Frogbot Physics 0.00's botphys.qc was not compared with 0.12c's (frogphys00.zip not stored).
+- Chapter 7: the frame-time dependence of DIFFICULT air turning (C96) and the step-retry difference (C95) are derivations from the code, not measured; a small recorded model could size them.
+- Chapter 8 rendering is unchecked in Hugo (Tables 8.1-8.6, the KaTeX display in §8.3, the text sketch in §8.1); run make test-site and make site locally.
+- Chapter 8: the AvoidHazards decision diagram is a text sketch (§8.1); reader_08 draws it (at most eight nodes).
+- Chapter 8: C106 (the bot refuses landings within 84 units of itself, so it turns back from gaps of roughly 32-80 units) is a derivation; whether such gaps lie on routes of dm4, dm6 or ztndm3 needs the BSPs or a run.
+- Chapter 8: the trace counts (C110) and the reverse-key stopping distance (C109) are derived from the code, not measured.
+- Chapter 8: whether the dm6 jump m121 -> m57 meets the ledge face and uses the airborne step retry depends on E7 (C111).
+- Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were located, not traced (C112).
+- Chapter 9 rendering is unchecked in Hugo (Tables 9.1 and 9.2, wide; numbered list in §9.7); run make test-site and make site locally.
+- Chapter 9 sums the ledger and lineage records as they stand; code checks 1-8 may change rows, so code_check_09 reruns workflow/tools/partition.py and reconciles the counts in the prose.
+- Chapter 9: the counts measure how often a kind of input decides something, not its contribution to play; sizing that would need runs that vary one class at a time (not planned).
+- Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only).
+- Chapter 1/C32: EntityAt(first_frogbot, k) assumes the pool is contiguous. Narrowed by review 002 §7: slots freed during map loading (Field's light removes every light; info_player_start removes itself) are reused by the next map entity (ED_Alloc reuses slots freed before sv.time 2), so only an entity freed after loading and before InitFrogbots, below the last used slot, could leave a hole. Needs the dm4, dm6 and ztndm3 entity lists or a run.
+- Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. If the stuck time passes numberofclients while the bot is dead, impulse 11 waits (a dead bot never reaches PlayerPostThink_apply, and PutClientInServer does not clear .impulse) and kills the bot right after it respawns. Derivation, not run (reviews 001 §7, 002 §7).
+- Chapter 9 counts are stale in Table 9.1 rows 1 and 2, its totals and the prose (276 rows, 92 tuned, 45 derived, 124 of 276, 293 ledger rows, 'at most four of the 92'). Chapter 1 now counts 28 rows (tuned 9); Chapter 2 now counts 29 (map data 9, tuned 7 of which one is id's, derived 6, general logic 7; was 27 with derived 4). partition.py on 20 Dec 2026 gives 279 counted, 32 map data, 93 tuned, 47 derived, 21 skill, 86 general logic (8 over map data), 45% hand-chosen, 17 server options, so 296 ledger rows; Table 9.2 is unchanged. The new tuned row (GetSource's + 27, id's) has no recoverable rationale, so 'at most four' rows with an explained figure still holds. code_check_09 reconciles.
+- Chapter 1: the QuakeWorld pool of 24 is derived from Field's code and id's engine source (the pre-load StartFrame counts exactly the 32 client slots, review 002 R1), not run.
+- Chapter 1: the life-cycle figure reader_01 draws must include the RemoveBot edge back to the pool.
+- Appendix B: check_excerpts.py fails its one block because it quotes part of map_dm6.qc line 24 (the text is there, by grep -F); either teach the tool a marked partial-line form or relabel the listing as text with the locator. For the Appendix B or final consistency pass.
+- Chapter 6 code check: §6.9's table note says .prediction_error blurs respawn times in UpdateGoal; UpdateGoal copies it (botai.qc 307) and EvalGoal reads it (217), as Chapter 1 Table 1.3 says (review 002 §8).
+- Chapter 6 code check: SetMouse divides the yaw tangent by the 3D distance (botai.qc 2091, 2098, 2120), so yaw tracking matches the target's angular velocity only for a target level with the bot; Chapter 6 says it matches without that limit (review 002 §8). Chapter 1 §1.5 now states the limit (review 003 F5).
+- Chapter 7 §7.1 says 'The engine then moves every entity'; QuakeWorld skips the human players in that pass (review 002 R4, C31). One-word fix ('every non-player entity') for code_check_07 or the Chapter 7 teaching pass.
+- Figure 1.2's engine box and alt text still say the engine moves every entity; the caption corrects it and reader_01 relabels the box.
+- Chapter 1/SelectSpawnPoint (C121, review 003 F1): §1.5 now says the fallback can return the world entity; derived from the code, not run in an engine. Chapter 5 code check: with .touch_marker = world for up to five seconds after such a spawn (FrameAI's comment asserts it is never world, botai.qc 1829), what SetPath and BestEnemy do is untraced.
+- Chapter 7 code check: the NetQuake display shadow is cross-wired: a bot's .aiment is the client-slot entity at its colormap (botimp.qc 817), a human's is the pool entity at its scoreboard position (client.qc 1582); §7 names only the bot side (review 003 §8).
+- Chapter 2 (review 004 F1, review 005 F1 and F8, C122): §2.6, §2.7 and the practical section state the in-zone 'no route' case with zone_reach.py's counts (77, 71, 29; 21 targets, 13 with no in-zone link, 8 on dm4 reached from some members only). How much it matters in play depends on what dm6 m2, m4, m22, m42, dm4 m1, m3, m5-m9, m25, m31, m38, m52 and ztndm3 m4, m5 are (12 have a single outgoing link, 11 of them with no in-zone in-link, the pattern of a teleporter trigger, which is never a lookup destination; m25 is an item, goal 8); needs the BSP entity lists. Placed waypoints dm6 m53 and dm4 m68, m98, m100 are affected regardless. Lookups from outside the target's zone that hit 1000 are not counted (need positions). Chapters 3 and 5 say 'shortest route' of lookup results; their code checks should keep that wording consistent with C122.
+- Chapter 2 (review 004 F5): items become markers in PlaceItem in the same frame as InitFrogbots; that every item's slot precedes the first loader's is inferred from ED_Alloc slot reuse (the bot pool and waypoints take freed slots before the loaders spawn), not run.
+- Chapter 2 (review 004 F2, C123): whether dm4, dm6 or ztndm3 has a trigger_teleport with a targetname (removed at spawn, keeping its number) or an info_teleport_destination that nothing targets needs the BSP entity lists, like m1-m51.
+- Chapter 4 (C125): the powerup option is bit 1 of samelevel and off by default, so at the example's settings the quad, ring and pentagram are FL_REMOVE items with nextthink -1; how goal scoring treats them and whether §4's quad and ring discussion and E6 need a sentence is queued in code_check_04.
+- Chapter 2 (review 005 F7): the powerups-off default rests on the engine's samelevel default of 0; neither frogbot.cfg nor quake.rc in the archive sets it. §2.3, Table 2.5, C125 and the ledger now state it as an assumption.
+- Chapter 2: the two text sketches (§2.1 load pipeline, §2.9 dm6 fragment) are replaced by reader_02, after follow_0033_01.
+- Chapter 2 (review 005 §11): the info_player_deathmatch caption and §2.11 call the // CTF precaching Zoid's, which rests on the readme credit and Field's markers, not a diff ('marked CTF' would be safer until then); AddToQue_apply silently stops storing beyond 300 entities in the shipped build (no supported map is near, 132 at most); teleport destinations are lookup destinations, so some of the eight dm4 targets reached from some members only may be destinations bots land on (needs the entity list). For reader_02 or the final consistency pass.
+
+## 36. [Read the chapter in Hugo and fix its diagrams — Chapter 1 — One server frame for one bot](prompts/03_framework/reader_01.md)
+
+Reader round for Chapter 1 from Jason's notes (workflow/research/reader_01_notes.md). The §1.6 text sketch is replaced by a generated state diagram (Figure 1.4, with RemoveBot back to the pool), and four more generated figures are added: the frame timeline relabeled with each step's chapter (Figure 1.1), how AddBot turns a pool entity into a player (1.2), one player in FrameAI's second pass (1.3) and the example bot's first 0.7 s (1.5). Each generator under workflow/tools (shared figkit.py) checks every box and edge against the stored source or code_inventory.json. The long function table is split by stage (Tables 1.1, 1.2, 1.7) and the FrameAI block table by pass (1.3-1.5, with linked chapter cells); the skill dial is now Table 1.6 and the inputs Table 1.8, with references updated in Chapters 3-6 and 9, claims and the ledger. The diagram key moved to the Introduction; Chapter 1 names Field only for authorship. Introduction notes go to the introduction and closing tasks; the waypoint-library claim is queued as waypoint_libraries.
+
+**Decisions**
+
+- Legend moved from Chapter 1 to the Introduction's 'How we will read the code' (unnumbered, anchor reading-the-code); Chapter 1 gives a one-sentence key (reversible).
+- Style: name Field only for authorship, lineage, comments and readmes; the program's structures are 'the Frogbot's'. Chapter 1 applied; later chapters in their reader rounds.
+- Style: reader rounds give each excerpted function with branching control flow a generated figure, split long function tables by stage or pass beside their prose, keep figures out of the opening answer and the practical section, and use no Mermaid (needs page scripts, not Pandoc-portable).
+- Vocabulary: state diagrams may group states on a #E4E9ED ground with a label (style.md and the legend updated) for Figure 1.4's 'on the client list'.
+- Chapter 1 renumbering: Figures 1.1 frame timeline (was 1.2), 1.2 bot joins, 1.3 think pass, 1.4 life cycle, 1.5 first thinks; Tables 1.1 frame functions, 1.2 load and join, 1.3-1.5 FrameAI blocks by pass, 1.6 skill dial (was 1.3), 1.7 death and respawn, 1.8 decisive inputs (was 1.4). Stable IDs f02_bot_joins, f03_think_pass, f04_bot_life_cycle, f05_first_thinks.
+- Notes dispositions are recorded in workflow/research/reader_01_notes.md: adopted (diagrams, table splits, §1.6 figure, legend move, Field naming, per-function figures, time figure), declined (Mermaid; 'unique' and player preference), deferred (reading guide and method to introduction; conclusion scope to closing), queued (waypoint_libraries).
+- Introduction edits (controls sentence, three-maps sentence, legend and anchor) are given to Jason inline; Chapter 1's link to #reading-the-code depends on them.
+- New claims C126 (life cycle) and C127 (first thinks schedule); C34 and C35 updated. make refresh run after the hand edits to plan.json (reader_02-09, introduction, closing, new waypoint_libraries).
+
+**Checks**
+
+- Generators run: frame_timeline_svg.py, join_call_graph_svg.py, think_pass_svg.py, life_cycle_svg.py, first_second_svg.py, legend_svg.py; each passed its source and inventory trace checks.
+- Each new or changed SVG rendered with cairosvg at 720 px and at 446 px (about 118 mm) in color and grayscale and inspected; overlaps and cramped labels fixed (Figure 1.2 column widths, Figure 1.3 diamond text and rails, Figure 1.4 label spacing, Figure 1.1 chapter tag against the wrap arrow).
+- Chapter 1 rendered with Pandoc and headless Chrome and inspected (figures, split tables, captions).
+- check_excerpts.py: Chapter 1 4 blocks, 20 segments, 0 failures (unchanged); no new failures elsewhere (Chapter 4's 2 and Appendix B's 1 are the known open issues).
+- workflow/publication/book.py check passes (labels, anchors, every figure and table referenced); make refresh, make check and make test pass.
+
+**Open**
+
+- Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.
+- Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified (only id's 1999 GPL release is available); an earlier QuakeWorld QuakeC could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. progs106.zip has no recorded origin (its files in Physics 0.00 match by digest).
+- Lineage: id's share in the 15 replaced frame-path functions is an upper estimate; chapters settle each by hand reading.
+- Path labels in code_inventory.md are computed from call edges and over-include; the E label does not check which entity classes exist on dm4, dm6 and ztndm3 (BSPs not supplied). Chapters confirm stages; the example task can supply the map's entity list if needed.
+- The stored 0.13 tree will not compile as stored, because progs.src lists the omitted Creepcam files.
+- The Hugo site has not been rendered in this chat; run make test-site and make site locally.
+- C06 remainder: the February 1998 Metropolis interview (November 1997 start, dynamic waypoints abandoned) was not reachable; if Jason holds a copy, attach it to an ad hoc chat to verify and possibly add it to Appendix A.
+- Not located: release 0.11 (announced 14 Jul 1998), the unsuffixed 0.12, and frogbot_demo.zip (9 Jan 1999). Releases 0.00-0.11b ship without source; their readmes are now read (L11).
+- Announcement dates for 0.12 and 0.13 (Inside3D, Metropolis, Blue's News) are unverified; the appendix relies on readme dates instead.
+- The appendix's Hugo rendering (wide Table A.1) is unchecked; run make test-site and make site locally.
+- Usage limits: KTX logic not diffed line by line against FBCA 1.01kt; older nQuake releases with a 'Frogbot config' (implied by FTE's guard) and other engines such as mvdsv not checked; FBCA versions before 0.83 (0.12c-based) not inspected.
+- The new Table A.2 and §A.4 rendering are unchecked in Hugo; run make test-site and make site locally.
+- Map: F labels over-include; Chapter 5 confirmed only the dm6 door chain on a supported map (C76); Chapter 6 found no trap or button function on the look-aim-fire path, so which traps a bot reaches still needs the BSP entity lists for dm4, dm6 and ztndm3.
+- Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
+- Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
+- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50, ztndm3 m2) needs the BSP entity lists, like m1-m51.
+- Chapter 1 as revised by reader_01 (Figures 1.1-1.5, Tables 1.1-1.8, KaTeX in Table 1.6) and the Introduction's diagram key were rendered with Pandoc and headless Chrome, not Hugo (the review ZIP carries no layouts); run make serve locally and check the figures and the split tables.
+- Chapter 2 rendering is unchecked in Hugo (Tables 2.1-2.5, text sketches); run make test-site and make site locally.
+- Chapter 2: positions and identities of m1-m51 need the BSP entity lists; entity order affects Calc_G_time_1 relative to other loaders (inferred).
+- Chapter 2: engine widening read from the NetQuake world.c only; the QuakeWorld server copy is unread.
+- Chapter 2: 0.13 Calc_G_time_3_path to _14 and route_lookup.qc beyond the S lookups are unread.
+- Chapter 3 rendering is unchecked in Hugo (Tables 3.1-3.3, the text sketch); run make test-site and make site locally.
+- Chapter 3: the sound wrapper overwrites the global enemy_; no caller was checked for a sound played while another think still uses enemy_.
+- Chapter 3: 0.13's sight_from_marker and SightMarker (used by BestEnemy_apply) are unread.
+- Chapter 3: the engine's nomonsters trace contract is taken from the engine source read for Chapter 2, not rechecked for the QuakeWorld server.
+- Chapter 4 rendering is unchecked in Hugo (Tables 4.1-4.5, the KaTeX display in §4.5, the text sketch); run make test-site and make site locally.
+- Chapter 4: dm6 item identities and positions are unknown, so whether the launcher is the first goal (E5) and whether the opponent outscores every armor and powerup (E6) are assumptions; a dm6 entity list would settle both.
+- Chapter 4: C61 (the enemy self-pair blocks chaining) is a derivation from the zone lookup's self time of 0; not run.
+- Chapter 4: reader_04 replaces the §4.1 text sketch and draws the scoring flow; the teaching pass may add a small worked table of (L - t)/(t + 5).
+- Chapter 5 rendering is unchecked in Hugo (Tables 5.1-5.5, the route-time case table in §5.5, the text sketch in §5.1); run make test-site and make site locally.
+- Chapter 5: the path-step state diagram is a text sketch (§5.1); reader_05 draws it.
+- Chapter 5: E7 (m57 wins at m121) stays an assumption; scoring P1 (m41) and P2 (m23) needs their positions from dm6's entity list.
+- Chapter 5: the size of the direction-and-noise spread (C66) and of the LOOKAHEAD discount (C67) in play is unmeasured; a small model of EvalPath on dm6's placed-waypoint subgraph could size them.
+- Chapter 5/0.13: callers of route_lookup.qc's next-marker tables were found by grep only (C75); the REVERSIBLE/path_normal gate appears always open.
+- Chapter 6 rendering is unchecked in Hugo (Tables 6.1-6.6, the KaTeX display in §6.7, the text sketch in §6.1); run make test-site and make site locally.
+- Chapter 6: the look-aim-fire pipeline is a text sketch (§6.1); reader_06 draws it.
+- Chapter 6: how long an emulated turn takes to settle at each skill is unmeasured; a throwaway model of the yaw block was sensitive to frame time and not monotone in mouse_accel. A small recorded model (like route_model.py) could measure it.
+- Chapter 6: C85's offset rests on the engine's one-unit widening (C39, NetQuake source); the pitch limits' link to the engine's pitch range and the one-byte-angle reading of 360/256 rounding are inferred, not checked against engine source.
+- Chapter 6: whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units (DesiredWeapon picks the lightning gun without a water test) and what a stale desired_weapon does beyond W_ChangeWeapon's refusal are untraced (C88).
+- Chapter 6/NetQuake: the qwaim view shift in FrameAI 1768-1774 and FixedAngle are named once, not traced.
+- Chapter 4 excerpts: check_excerpts.py reports 2 failing segments in content/docs/04-choosing-a-goal.md (goal_armor2 line 107 and goal_client line 221 keep a trailing source tab as a tab instead of four spaces); for the Chapter 4 code check.
+- Chapter 5: the NetQuake back-arrow rule is now checked against engine source (C72) and the engine's STEPSIZE 18 confirmed (L23); that HIGH_ENOUGH's 18 is meant as the step height remains inference.
+- Chapter 7 rendering is unchecked in Hugo (Tables 7.1-7.5, inline KaTeX in §7.4-§7.6, the text sketch in §7.1); run make test-site and make site locally.
+- Chapter 7: the frame-of-movement diagram is a text sketch (§7.1); reader_07 draws it (at most eight nodes) and may add the velocity sketch of C99.
+- Chapter 7: whether dm4, dm6 or ztndm3 has a func_train (FL_ONTRAIN), water a bot enters, or lips an airborne bot steps onto (C95) needs the BSP entity lists or a run.
+- Chapter 7: the engine source read is id's 1999 GPL release; whether the 1998 NetQuake and QuakeWorld servers Field used match it (edge friction, water rules) is not established (C94).
+- Chapter 7: 0.13 double_botphysics was located, not traced (C100); Frogbot Physics 0.00's botphys.qc was not compared with 0.12c's (frogphys00.zip not stored).
+- Chapter 7: the frame-time dependence of DIFFICULT air turning (C96) and the step-retry difference (C95) are derivations from the code, not measured; a small recorded model could size them.
+- Chapter 8 rendering is unchecked in Hugo (Tables 8.1-8.6, the KaTeX display in §8.3, the text sketch in §8.1); run make test-site and make site locally.
+- Chapter 8: the AvoidHazards decision diagram is a text sketch (§8.1); reader_08 draws it (at most eight nodes).
+- Chapter 8: C106 (the bot refuses landings within 84 units of itself, so it turns back from gaps of roughly 32-80 units) is a derivation; whether such gaps lie on routes of dm4, dm6 or ztndm3 needs the BSPs or a run.
+- Chapter 8: the trace counts (C110) and the reverse-key stopping distance (C109) are derived from the code, not measured.
+- Chapter 8: whether the dm6 jump m121 -> m57 meets the ledge face and uses the airborne step retry depends on E7 (C111).
+- Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were located, not traced (C112).
+- Chapter 9 rendering is unchecked in Hugo (Tables 9.1 and 9.2, wide; numbered list in §9.7); run make test-site and make site locally.
+- Chapter 9 sums the ledger and lineage records as they stand; code checks 1-8 may change rows, so code_check_09 reruns workflow/tools/partition.py and reconciles the counts in the prose.
+- Chapter 9: the counts measure how often a kind of input decides something, not its contribution to play; sizing that would need runs that vary one class at a time (not planned).
+- Chapter 9: the partition under deathmatch 4 or teamplay is not computed (17 option rows recorded only).
+- Chapter 1/C32: EntityAt(first_frogbot, k) assumes the pool is contiguous. Narrowed by review 002 §7: slots freed during map loading (Field's light removes every light; info_player_start removes itself) are reused by the next map entity (ED_Alloc reuses slots freed before sv.time 2), so only an entity freed after loading and before InitFrogbots, below the last used slot, could leave a hole. Needs the dm4, dm6 and ztndm3 entity lists or a run.
+- Chapter 7 code check: pass 3's stuck test (botai.qc 2265-2281) is not gated on .takedamage; a gibbed bot's head (origin lowered 24, box floor 0) reads solid at origin - 24 and gets JUMPSPEED. If the stuck time passes numberofclients while the bot is dead, impulse 11 waits (a dead bot never reaches PlayerPostThink_apply, and PutClientInServer does not clear .impulse) and kills the bot right after it respawns. Derivation, not run (reviews 001 §7, 002 §7).
+- Chapter 9 counts are stale in Table 9.1 rows 1 and 2, its totals and the prose (276 rows, 92 tuned, 45 derived, 124 of 276, 293 ledger rows, 'at most four of the 92'). Chapter 1 now counts 28 rows (tuned 9); Chapter 2 now counts 29 (map data 9, tuned 7 of which one is id's, derived 6, general logic 7; was 27 with derived 4). partition.py on 20 Dec 2026 gives 279 counted, 32 map data, 93 tuned, 47 derived, 21 skill, 86 general logic (8 over map data), 45% hand-chosen, 17 server options, so 296 ledger rows; Table 9.2 is unchanged. The new tuned row (GetSource's + 27, id's) has no recoverable rationale, so 'at most four' rows with an explained figure still holds. code_check_09 reconciles.
+- Chapter 1: the QuakeWorld pool of 24 is derived from Field's code and id's engine source (the pre-load StartFrame counts exactly the 32 client slots, review 002 R1), not run.
+- Appendix B: check_excerpts.py fails its one block because it quotes part of map_dm6.qc line 24 (the text is there, by grep -F); either teach the tool a marked partial-line form or relabel the listing as text with the locator. For the Appendix B or final consistency pass.
+- Chapter 6 code check: §6.9's table note says .prediction_error blurs respawn times in UpdateGoal; UpdateGoal copies it (botai.qc 307) and EvalGoal reads it (217), as Chapter 1 Table 1.3 says (review 002 §8).
+- Chapter 6 code check: SetMouse divides the yaw tangent by the 3D distance (botai.qc 2091, 2098, 2120), so yaw tracking matches the target's angular velocity only for a target level with the bot; Chapter 6 says it matches without that limit (review 002 §8). Chapter 1 §1.5 now states the limit (review 003 F5).
+- Chapter 7 §7.1 says 'The engine then moves every entity'; QuakeWorld skips the human players in that pass (review 002 R4, C31). One-word fix ('every non-player entity') for code_check_07 or the Chapter 7 teaching pass.
+- Chapter 1/SelectSpawnPoint (C121, review 003 F1): §1.5 now says the fallback can return the world entity; derived from the code, not run in an engine. Chapter 5 code check: with .touch_marker = world for up to five seconds after such a spawn (FrameAI's comment asserts it is never world, botai.qc 1829), what SetPath and BestEnemy do is untraced.
+- Chapter 7 code check: the NetQuake display shadow is cross-wired: a bot's .aiment is the client-slot entity at its colormap (botimp.qc 817), a human's is the pool entity at its scoreboard position (client.qc 1582); §7 names only the bot side (review 003 §8).
+- Chapter 2 (review 004 F1, review 005 F1 and F8, C122): §2.6, §2.7 and the practical section state the in-zone 'no route' case with zone_reach.py's counts (77, 71, 29; 21 targets, 13 with no in-zone link, 8 on dm4 reached from some members only). How much it matters in play depends on what dm6 m2, m4, m22, m42, dm4 m1, m3, m5-m9, m25, m31, m38, m52 and ztndm3 m4, m5 are (12 have a single outgoing link, 11 of them with no in-zone in-link, the pattern of a teleporter trigger, which is never a lookup destination; m25 is an item, goal 8); needs the BSP entity lists. Placed waypoints dm6 m53 and dm4 m68, m98, m100 are affected regardless. Lookups from outside the target's zone that hit 1000 are not counted (need positions). Chapters 3 and 5 say 'shortest route' of lookup results; their code checks should keep that wording consistent with C122.
+- Chapter 2 (review 004 F5): items become markers in PlaceItem in the same frame as InitFrogbots; that every item's slot precedes the first loader's is inferred from ED_Alloc slot reuse (the bot pool and waypoints take freed slots before the loaders spawn), not run.
+- Chapter 2 (review 004 F2, C123): whether dm4, dm6 or ztndm3 has a trigger_teleport with a targetname (removed at spawn, keeping its number) or an info_teleport_destination that nothing targets needs the BSP entity lists, like m1-m51.
+- Chapter 4 (C125): the powerup option is bit 1 of samelevel and off by default, so at the example's settings the quad, ring and pentagram are FL_REMOVE items with nextthink -1; how goal scoring treats them and whether §4's quad and ring discussion and E6 need a sentence is queued in code_check_04.
+- Chapter 2 (review 005 F7): the powerups-off default rests on the engine's samelevel default of 0; neither frogbot.cfg nor quake.rc in the archive sets it. §2.3, Table 2.5, C125 and the ledger now state it as an assumption.
+- Chapter 2: the two text sketches (§2.1 load pipeline, §2.9 dm6 fragment) are replaced by reader_02, after follow_0033_01.
+- Chapter 2 (review 005 §11): the info_player_deathmatch caption and §2.11 call the // CTF precaching Zoid's, which rests on the readme credit and Field's markers, not a diff ('marked CTF' would be safer until then); AddToQue_apply silently stops storing beyond 300 entities in the shipped build (no supported map is near, 132 at most); teleport destinations are lookup destinations, so some of the eight dm4 targets reached from some members only may be destinations bots land on (needs the entity list). For reader_02 or the final consistency pass.
+- Waypoint libraries: Jason reports waypoint files for many more maps in QuakeBotArchive bin/frogbot; the Introduction now says only that Field shipped three maps compiled in. Queued as waypoint_libraries (before integrate).
+- Naming: Chapters 2-9 still write 'Field's' for the program's structures (for example 'Field's client list'); each reader round applies the new style rule (plan text of reader_02 to reader_09 updated).
+- Chapter 1 figures abstract by design, as their captions say: Figure 1.3 leaves out UpdateWeapons; Figure 1.4 leaves out death and ClientKill from 'alive, unaware'; Figure 1.2 leaves out SaveFrogbot, SetColorName, UpdateFrags and AddRandomBot.
+- Reading of Jason's 'no pictures in the first and last sections': taken as the opening answer and the practical section; if he meant §1.1 too, Figure 1.1 can move to the end of §1.4 (workflow/research/reader_01_notes.md).
+
+**Manual**
+
+- content/docs/00-introduction.md
+

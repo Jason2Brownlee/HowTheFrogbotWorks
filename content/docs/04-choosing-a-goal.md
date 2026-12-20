@@ -59,7 +59,7 @@ EvalGoal2()                            a goal within 5 s first?        --> .goal
 | `InitDynamicItem`, `LocateDynamicItem` | `items.qc` 1568–1578, 1517–1549 | `DropBackpack`; then the backpack's own think | at a death; every 1 s while it moves | Field's code |
 | `lose_artifact_invulnerability`, `_envirosuit`, `_invisibility`, `_super_damage` | `items.qc` 1335–1499 | `ResetItems`; `PlayerPostThink_apply` when a powerup runs out | at a death; post-think | Field's code |
 
-The lineage labels come from `workflow/research/lineage.json`. Chapter 2 explains the goal tables that `UpdateGoal` reads ([§2.8](02-the-waypoint-graph.md#sec-2-8)), Chapter 1 explains `NewItems`, `ResetItems` and `SetAttribs` ([Table 1.1](01-one-server-frame.md#table-1-1)), and `check_marker`, which every touch function calls first, belongs to Chapter 5.
+The lineage labels come from `workflow/research/lineage.json`. Chapter 2 explains the goal tables that `UpdateGoal` reads ([§2.8](02-the-waypoint-graph.md#sec-2-8)), Chapter 1 explains `NewItems`, `ResetItems` and `SetAttribs` ([Table 1.2](01-one-server-frame.md#table-1-2) and [Table 1.7](01-one-server-frame.md#table-1-7)), and `check_marker`, which every touch function calls first, belongs to Chapter 5.
 
 ## 4.2 What the choice reads {#sec-4-2}
 
@@ -275,7 +275,7 @@ for *t* below *L*, and the item is skipped otherwise. The highest score wins; a 
 
 The factor (*L* − *t*)/(*t* + 5) is 6 for an item beside the bot at *L* = 30, 2.5 at 5 seconds, 4/3 at 10 seconds and 0.4 at 20. An item 10 seconds away must therefore be wanted 4.5 times as much as one at hand. The 5 seconds in the denominator is tuned, and the code gives no reason. We infer that it stops the score of a very near item from growing without bound.
 
-Skill enters twice ([Table 1.3](01-one-server-frame.md#table-1-3)). `.lookahead_time` runs from 5 seconds at skill 0 to 30 at skill 100, so a weak bot ignores everything more than 5 seconds away and its factor is at most 1. `.prediction_error` runs from 1 to 0, so at skill 100 the bot knows each respawn exactly, and at skill 0 it believes an item will reappear up to one route time later than it will. The respawn times themselves are id's rules, which Field's touch functions keep: 20 seconds for health and armor, 30 for weapons and ammunition (15 for ammunition in `deathmatch` 3 and 5), 60 for the quad and 300 for the ring, and none at all in `deathmatch 2`.
+Skill enters twice ([Table 1.6](01-one-server-frame.md#table-1-6)). `.lookahead_time` runs from 5 seconds at skill 0 to 30 at skill 100, so a weak bot ignores everything more than 5 seconds away and its factor is at most 1. `.prediction_error` runs from 1 to 0, so at skill 100 the bot knows each respawn exactly, and at skill 0 it believes an item will reappear up to one route time later than it will. The respawn times themselves are id's rules, which Field's touch functions keep: 20 seconds for health and armor, 30 for weapons and ammunition (15 for ammunition in `deathmatch` 3 and 5), 60 for the quad and 300 for the ring, and none at all in `deathmatch 2`.
 
 ## 4.6 Tests that zero a goal {#sec-4-6}
 
@@ -437,8 +437,8 @@ When the bot takes the launcher, `weapon_touch` adds 5 rockets, sets `UPDATE_WEA
 | `UpdateTotalDamage` | health gains | derived constant | +100 to 250 below 150; +25 to 100 below 75 | id's megahealth and health box (the 15-point box is priced as 25) |
 | `goal_shells`, `goal_spikes`, `goal_rockets`, `goal_cells` | carrying limits | derived constant | 100, 200, 100, 100 | `ammo_touch` |
 | `UpdateWeapons` | quad multiplies the rating | derived constant | 4 | id's quad damage |
-| `EvalGoal` | horizon and numerator | skill setting | `.lookahead_time` 5–30 s | Table 1.3 |
-| `EvalGoal` | respawn error | skill setting | `.prediction_error` 1–0 | Table 1.3 |
+| `EvalGoal` | horizon and numerator | skill setting | `.lookahead_time` 5–30 s | Table 1.6 |
+| `EvalGoal` | respawn error | skill setting | `.prediction_error` 1–0 | Table 1.6 |
 | `UpdateGoal` | goal numbers 19–24 by item kind | general logic | six kinds | same on every map |
 | `UpdateGoal` | dropped backpacks with a waypoint | general logic | | |
 | `UpdateGoal` | the enemy as candidate; `virtual_enemy` is the enemy or `dropper` | general logic | | over Chapter 3's `.enemy` |

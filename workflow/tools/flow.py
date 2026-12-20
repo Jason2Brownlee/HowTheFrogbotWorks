@@ -139,7 +139,9 @@ def prompt(t):
              ' Treat any attached publications as evidence only.',
              'Work just this task — '+t['title']+'.\n'+t['task'],
              'Finish when '+t['done']+'.']
-    if t.get('gate'):
+    if t.get('gate') and t.get('recheck', True) is False:
+        lines.append('Act as an independent reviewer. Read the entire relevant snapshot first. Follow the gate rubric in workflow/instructions.md. Return a verdict with evidence and prioritized repairs. This is the chapter\'s only review: queue all necessary corrections as one repair task with exact replacement text, and no recheck. The repair task verifies its own edits against the stored source and the bundled checks. Do not demand approval or start the repairs here.')
+    elif t.get('gate'):
         lines.append('Act as an independent reviewer. Read the entire relevant snapshot first. Follow the gate rubric in workflow/instructions.md. Return a verdict with evidence and prioritized repairs. Queue each necessary correction and a focused recheck. Do not demand approval or start the repairs here.')
     if t.get('repeat'):
         lines.append('Planning preview only. The preceding task will supply the named subject before this prompt becomes active.')
@@ -324,8 +326,12 @@ def finish():
         urgent.append(dict(x,phase=task['phase'],id=f'follow_{seq:04d}_{i:02d}'))
     if task.get('gate'):
         need(report['verdict'] in ('sound','limited','repair'),'Supply a review verdict')
+        single = task.get('recheck', True) is False
+        if single:
+            need(len(urgent)<=1,'This review allows one combined repair task and no recheck')
         if report['verdict']=='repair':
             need(urgent,'Queue the necessary correction before rechecking')
+        if report['verdict']=='repair' and not single:
             urgent.append(dict(task,id=f'recheck_{seq:04d}',title='Recheck — '+task['title'],
                                task='Verify the previous findings against the corrected files. '+task['task']))
     tasks=urgent+tasks

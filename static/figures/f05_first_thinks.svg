@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="Arial, Helvetica, sans-serif">
+<title>The running example's bot in its first 0.7 seconds</title>
+<desc>Time line from the bot's first frame, 0 to 0.7 seconds, at skill 100. Every frame runs FrameAI's first and third passes, the engine's physics and the post-think. The bot thinks at 0, where its first think only sets AWARE_SURROUNDINGS, and at 0.2, its first aware think. Later thinks fall between 0.39 and 0.41 and between 0.58 and 0.62 seconds. The fire think runs every 0.1 seconds from 0. Each event runs on the first frame at or after the time drawn. Fixed times are solid marks; a think that falls somewhere in an interval is a tinted block spanning it.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="330" fill="#FFFFFF"/>
+<line x1="196" y1="40" x2="196" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="196" y1="292" x2="196" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="196" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0</text>
+<line x1="265.143" y1="40" x2="265.143" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="265.143" y1="292" x2="265.143" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="265.143" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.1</text>
+<line x1="334.286" y1="40" x2="334.286" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="334.286" y1="292" x2="334.286" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="334.286" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.2</text>
+<line x1="403.429" y1="40" x2="403.429" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="403.429" y1="292" x2="403.429" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="403.429" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.3</text>
+<line x1="472.571" y1="40" x2="472.571" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="472.571" y1="292" x2="472.571" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="472.571" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.4</text>
+<line x1="541.714" y1="40" x2="541.714" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="541.714" y1="292" x2="541.714" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="541.714" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.5</text>
+<line x1="610.857" y1="40" x2="610.857" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="610.857" y1="292" x2="610.857" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="610.857" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.6</text>
+<line x1="680" y1="40" x2="680" y2="292" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="680" y1="292" x2="680" y2="298" stroke="#182532" stroke-width="1"/>
+<text x="680" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.7</text>
+<line x1="196" y1="292" x2="680" y2="292" stroke="#182532" stroke-width="1"/>
+<text x="28" y="314" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">seconds</text>
+<text x="28" y="60" font-size="16" font-weight="bold" fill="#182532" text-anchor="start">Every frame</text>
+<text x="28" y="79" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">passes 1 and 3,</text>
+<text x="28" y="98" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">physics, post-think</text>
+<text x="28" y="146" font-size="16" font-weight="bold" fill="#182532" text-anchor="start">Think</text>
+<text x="28" y="165" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">pass 2, when due</text>
+<text x="28" y="232" font-size="16" font-weight="bold" fill="#182532" text-anchor="start">Fire think</text>
+<text x="28" y="251" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">every .firing_reflex,</text>
+<text x="28" y="270" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">0.1 s at skill 100</text>
+<rect x="196" y="50" width="484" height="28" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<rect x="191" y="136" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<text x="206" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">1st: sets</text>
+<text x="206" y="202" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">the flag</text>
+<rect x="329.286" y="136" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<text x="334.286" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">2nd: first</text>
+<text x="334.286" y="202" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">aware think</text>
+<rect x="463.657" y="136" width="17.8286" height="28" rx="3" fill="#E0F0F0" stroke="#087F83" stroke-width="2"/>
+<text x="472.571" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">3rd, in</text>
+<text x="472.571" y="202" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.39–0.41</text>
+<rect x="595.029" y="136" width="31.6571" height="28" rx="3" fill="#E0F0F0" stroke="#087F83" stroke-width="2"/>
+<text x="610.857" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">4th, in</text>
+<text x="610.857" y="202" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">0.58–0.62</text>
+<rect x="191" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<rect x="260.143" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<rect x="329.286" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<rect x="398.429" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<rect x="467.571" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<rect x="536.714" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<rect x="605.857" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+<rect x="675" y="222" width="10" height="28" rx="3" fill="#087F83" stroke="#087F83" stroke-width="1"/>
+</svg>
