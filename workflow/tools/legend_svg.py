@@ -130,10 +130,27 @@ pitems=['The bot: ink dot, its view direction an ink arrow','Another player: whi
 'Blocked line of sight: gray dashed, crossed','Drawn to one scale, with a scale bar']
 for i,s2 in enumerate(pitems):
     text(TX,ptop+22+i*21,s2,15)
-H=int(ptop+200)
+# --- Panel E: plots (added by reader_04, 21 December 2026, for Figure 4.7)
+y=int(ptop+226)
+header(y,'Plots')
+y+=30; qtop=y
+gx0,gy0,gx1,gy1=L+30,qtop+150,L+190,qtop+10
+for i in range(5):
+    xx=gx0+(gx1-gx0)*i/4; a(f'<line x1="{xx}" y1="{gy1}" x2="{xx}" y2="{gy0}" stroke="{GUIDE}" stroke-width="1"/>')
+    yy=gy0-(gy0-gy1)*i/4; a(f'<line x1="{gx0}" y1="{yy}" x2="{gx1}" y2="{yy}" stroke="{GUIDE}" stroke-width="1"/>')
+a(f'<polyline points="{gx0},{gy1} {gx0},{gy0} {gx1},{gy0}" fill="none" stroke="{INK}" stroke-width="1"/>')
+a(f'<path d="M{gx0},{gy1+8} Q{gx0+30},{gy0-30} {gx1},{gy0-6}" fill="none" stroke="{INK}" stroke-width="2.5"/>')
+a(f'<path d="M{gx0},{gy1+60} Q{gx0+30},{gy0-10} {gx0+110},{gy0}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-dasharray="9 6"/>')
+a(f'<circle cx="{gx0+46}" cy="{gy0-62}" r="4.5" fill="{INK}"/>')
+qitems=['Axes: thin ink lines with numbered ticks and units','Grid: light gray rules',
+'Curves: ink, told apart by dash pattern, named in a key','Exact values: ink dots with their numbers',
+'Exact formula or measurement: the caption says which']
+for i,s2 in enumerate(qitems):
+    text(TX,qtop+22+i*21,s2,15)
+H=int(qtop+176)
 svg=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
 '<title>Diagram vocabulary used in every figure of the book</title>',
-"<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label. Perception views: the bot is an ink dot with an arrow for its view direction, another player a white circle with a letter, the field of view a light gray wedge between ink rays, the hearing range a thin dashed ink circle, a wall a heavy ink bar, a clear line of sight a thin ink line and a blocked one a gray dashed line with a cross; they are drawn to one scale.</desc>",
+"<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label. Perception views: the bot is an ink dot with an arrow for its view direction, another player a white circle with a letter, the field of view a light gray wedge between ink rays, the hearing range a thin dashed ink circle, a wall a heavy ink bar, a clear line of sight a thin ink line and a blocked one a gray dashed line with a cross; they are drawn to one scale. Plots: thin ink axes with numbered ticks and units, a light gray grid, ink curves told apart by dash pattern and named in a key, and exact values as ink dots with their numbers.</desc>",
 '<defs>',
 f'<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker>',
 f'<marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{DATA}"/></marker>',

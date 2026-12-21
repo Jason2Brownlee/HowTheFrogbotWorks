@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 884" width="720" height="884" font-family="Arial, Helvetica, sans-serif">
+<title>EvalGoal: the tests that rule a candidate out</title>
+<desc>Flow chart. EvalGoal calls the candidate's desire function and saves the result. A desire of 0 or less is not scored. A respawning item that a teammate touched in the last 2.5 seconds is not scored. Otherwise the route time t from the bot's waypoint is looked up. If a stronger enemy is hunting the bot and reaches the item at least 1.25 seconds sooner, its negative desire is added, and the item is not scored unless the desire stays above 0. An item in dm6's zone 1 is not scored while the door on the route is shut and the bot is looking at an enemy with a rating of 50 or more. Every other candidate goes on to the wait and the score. EvalGoal is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="884" fill="#FFFFFF"/>
+<polygon points="236,18 366,58 236,98 106,58" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="53.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">its .desire()</text>
+<text x="236" y="73.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">above 0?</text>
+<polygon points="236,138 401,184 236,230 71,184" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="179.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">a teammate touched it</text>
+<text x="236" y="199.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">while it respawns?</text>
+<rect x="66" y="268" width="340" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="301.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">t = route time from the bot's waypoint</text>
+<polygon points="236,348 416,404 236,460 56,404" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="389.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">stronger enemy</text>
+<text x="236" y="409.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">hunting the bot gets there</text>
+<text x="236" y="429.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">≥ 1.25 s sooner?</text>
+<rect x="96" y="496" width="280" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="529.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">desire + its negative desire</text>
+<polygon points="236,582 351,618 236,654 121,618" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="623.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">still above 0?</text>
+<polygon points="236,708 416,764 236,820 56,764" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="749.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">dm6 door</text>
+<text x="236" y="769.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">shut on the route, bot looking</text>
+<text x="236" y="789.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">at an armed enemy?</text>
+<rect x="492" y="370" width="200" height="68" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="592" y="399" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">not scored:</text>
+<text x="592" y="420" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">saved desire 0 or less</text>
+<polyline points="366,58 464,58" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="372" y="50" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="401,184 464,184" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="407" y="176" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="351,618 464,618" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="357" y="610" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="416,764 464,764" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="422" y="756" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="464,58 464,764" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="464,404 490,404" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="236,98 236,136" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="116" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="236,230 236,266" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="248" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="236,324 236,346" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="236,460 236,494" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="478" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="236,552 236,580" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="236,654 236,706" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="672" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="56,404 30,404 30,687 234,687" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="36" y="396" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="236,820 236,850" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="838" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="250" y="868" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">on to the wait and the score</text>
+</svg>

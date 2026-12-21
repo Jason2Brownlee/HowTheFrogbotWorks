@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 478" width="720" height="478" font-family="Arial, Helvetica, sans-serif">
+<title>How a bot prices and chooses its goal</title>
+<desc>Code figure with eight nodes in four rows. UpdateTotalDamage and UpdateWeapons, run at a pickup, a hit or a shot, write every player's .desire_* fields, .total_damage and .firepower. The desire functions goal_* and goal_client, one call per candidate, read those fields of the bot and of its enemy and write a desire, the bot's own plus the enemy's. EvalGoal reads the desire and scores it as desire times (L - t) / (t + 5), keeping the best goal. EvalGoal2 reads the best goal and asks whether a goal within 5 seconds should come first; the result is written to .goalentity. Rows two to four run inside UpdateGoal every 2 to 3 seconds. All of it is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="478" fill="#FFFFFF"/>
+<rect x="64" y="38" width="270" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="199" y="65" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">UpdateTotalDamage(),</text>
+<text x="199" y="86" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">UpdateWeapons()</text>
+<rect x="452" y="38" width="240" height="64" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="65" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.desire_*, .total_damage,</text>
+<text x="572" y="86" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.firepower of every player</text>
+<polyline points="334,70 450,70" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="64" y="154" width="270" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="199" y="181" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">goal_*(), goal_client()</text>
+<text x="199" y="202" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">one call per candidate</text>
+<rect x="452" y="154" width="240" height="64" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="181" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">desire</text>
+<text x="572" y="202" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">own + enemy's</text>
+<polyline points="334,186 450,186" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="64" y="270" width="270" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="199" y="297" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">EvalGoal()</text>
+<text x="199" y="318" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">desire × (L − t) / (t + 5)</text>
+<rect x="452" y="270" width="240" height="64" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="297" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">best goal</text>
+<text x="572" y="318" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">highest score</text>
+<polyline points="334,302 450,302" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="64" y="386" width="270" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="199" y="413" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">EvalGoal2()</text>
+<text x="199" y="434" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">a goal within 5 s first?</text>
+<rect x="452" y="386" width="240" height="64" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="413" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.goalentity</text>
+<text x="572" y="434" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the bot's goal</text>
+<polyline points="334,418 450,418" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="572,102 572,128 199,128 199,152" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="572,218 572,244 199,244 199,268" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="572,334 572,360 199,360 199,384" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="64" y="26" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">at a pickup, a hit or a shot</text>
+<polyline points="58,154 40,154 40,450 58,450" fill="none" stroke="#182532" stroke-width="1"/>
+<text x="30" y="302.0" font-size="15" fill="#3B4C5C" text-anchor="middle" transform="rotate(-90 30 302.0)">UpdateGoal(), every 2 to 3 s</text>
+</svg>

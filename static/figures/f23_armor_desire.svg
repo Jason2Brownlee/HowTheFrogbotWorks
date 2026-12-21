@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 752" width="720" height="752" font-family="Arial, Helvetica, sans-serif">
+<title>goal_armor2: the yellow armor's desire</title>
+<desc>Flow chart. If the bot's own .desire_armor2 is above 0, the desire is the bot's own plus the enemy's .desire_armor2. Otherwise five tests follow in turn: the bot's own .total_armor is 100 or less, it holds the rocket launcher, it has rockets, its health is at least 50, and no quad damage is running. If all pass, the desire is the enemy's .desire_armor2 alone; if any fails, it is 0. goal_armor2 is Field's code; the red armor's goal_armorInv is the same without the first of the five tests.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="752" fill="#FFFFFF"/>
+<polygon points="214,24 364,66 214,108 64,66" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="61.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">own .desire_armor2</text>
+<text x="214" y="81.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">above 0?</text>
+<rect x="456" y="36" width="236" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="574" y="61" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">goal_desire =</text>
+<text x="574" y="82" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">own + enemy's .desire_armor2</text>
+<polyline points="364,66 454,66" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="370" y="58" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="214,108 214,152" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="126" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polygon points="214,154 339,190 214,226 89,190" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="185.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">own .total_armor</text>
+<text x="214" y="205.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">≤ 100?</text>
+<polyline points="339,190 424,190" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="345" y="182" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="214,226 214,252" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="244" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="214,254 339,290 214,326 89,290" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="285.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">holds the</text>
+<text x="214" y="305.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">rocket launcher?</text>
+<polyline points="339,290 424,290" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="345" y="282" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="214,326 214,352" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="344" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="214,354 339,390 214,426 89,390" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="395.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">has rockets?</text>
+<polyline points="339,390 424,390" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="345" y="382" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="214,426 214,452" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="444" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="214,454 339,490 214,526 89,490" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="495.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">health ≥ 50?</text>
+<polyline points="339,490 424,490" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="345" y="482" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="214,526 214,552" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="544" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="214,554 339,590 214,626 89,590" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="585.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">no quad</text>
+<text x="214" y="605.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">damage running?</text>
+<polyline points="339,590 424,590" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="345" y="582" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<rect x="456" y="360" width="236" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="574" y="395.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">goal_desire = 0</text>
+<polyline points="424,190 424,590" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="424,390 454,390" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="214,626 214,664" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="646" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<rect x="64" y="666" width="300" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="214" y="691" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">goal_desire =</text>
+<text x="214" y="712" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">enemy's .desire_armor2 alone</text>
+</svg>

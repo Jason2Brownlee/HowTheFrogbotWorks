@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 664" width="720" height="664" font-family="Arial, Helvetica, sans-serif">
+<title>EvalGoal: from desire to score</title>
+<desc>Flow chart. The route time t is looked up from the bot's waypoint to the candidate's. The wait is the candidate's .goal_respawn_time minus now, plus t times the bot's prediction error times a random number below 1. If t is below the wait, t becomes the wait. If t is not below the lookahead time L, the candidate is not scored. Otherwise its score is the desire times (L - t) / (t + 5), and a score above the best so far makes it the best goal. EvalGoal is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="664" fill="#FFFFFF"/>
+<rect x="46" y="26" width="380" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="51" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">t = route time</text>
+<text x="236" y="72" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">from the bot's waypoint to the candidate's</text>
+<rect x="46" y="116" width="380" height="82" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="141.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">wait = .goal_respawn_time − now</text>
+<text x="236" y="162.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">+ t × prediction error × random()</text>
+<text x="236" y="183.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">(below t for an item that is there)</text>
+<polygon points="236,232 361,270 236,308 111,270" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="265.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">t below</text>
+<text x="236" y="285.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the wait?</text>
+<rect x="476" y="244" width="216" height="52" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="584" y="275.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">t = the wait</text>
+<polygon points="236,356 351,392 236,428 121,392" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="397.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">t &lt; L?</text>
+<rect x="46" y="466" width="380" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="501.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">score = desire × (L − t) / (t + 5)</text>
+<polygon points="236,558 376,596 236,634 96,596" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="591.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">score above</text>
+<text x="236" y="611.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the best so far?</text>
+<rect x="476" y="566" width="216" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="584" y="591" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">best_goal = it,</text>
+<text x="584" y="612" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">best_score = score</text>
+<polyline points="236,86 236,114" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="236,198 236,230" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="361,270 474,270" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="367" y="262" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="584,296 584,336 238,336" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="236,308 236,354" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="326" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="351,392 474,392" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="357" y="384" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="476" y="397" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">not scored</text>
+<polyline points="236,428 236,464" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="446" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="236,526 236,556" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="376,596 474,596" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="382" y="588" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+</svg>

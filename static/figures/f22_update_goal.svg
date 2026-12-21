@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 742" width="720" height="742" font-family="Arial, Helvetica, sans-serif">
+<title>UpdateGoal: the candidates and the two passes over them</title>
+<desc>Flow chart. UpdateGoal first sets the next refresh 2 seconds plus a random fraction ahead. If the bot's enemy has a waypoint, the enemy is priced with its own desire function and becomes virtual_enemy: a positive desire is scored like an item with no wait, and a desire of zero or less becomes the repulsion if the enemy's own enemy is the bot. Without such an enemy, virtual_enemy is the dropper helper. EvalGoal then scores the stand-in of each goal number 1 to 24 from the bot's waypoint, and each dropped backpack that has a waypoint. If no goal scored, .goalentity becomes the world entity. Otherwise the best goal's saved desire is set to zero, the enemy is tested inline as a goal to fetch first, then EvalGoal2 tests every item candidate again, and the winner becomes .goalentity, with its wait as .goal_respawn_time. UpdateGoal is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="742" fill="#FFFFFF"/>
+<rect x="48" y="24" width="376" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="47" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">UpdateGoal()</text>
+<text x="236" y="68" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">next refresh in 2 + random() s</text>
+<polygon points="236,116 371,156 236,196 101,156" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="151.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">enemy has</text>
+<text x="236" y="171.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">a waypoint?</text>
+<rect x="468" y="130" width="224" height="52" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="580" y="161.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">virtual_enemy = dropper</text>
+<rect x="48" y="236" width="376" height="82" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="261.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">price the enemy, virtual_enemy = it:</text>
+<text x="236" y="282.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">desire &gt; 0: score it, no wait</text>
+<text x="236" y="303.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">else, if it hunts the bot: repulsion</text>
+<rect x="48" y="358" width="376" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="383" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">EvalGoal() on each goal number</text>
+<text x="236" y="404" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">touch_marker_.Gk_.virtual_goal, k = 1 … 24</text>
+<rect x="48" y="444" width="376" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="469" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">EvalGoal() on each dropped backpack</text>
+<text x="236" y="490" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">dynamic_item with a waypoint</text>
+<polygon points="236,536 361,574 236,612 111,574" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="569.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">a goal</text>
+<text x="236" y="589.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">scored?</text>
+<rect x="468" y="548" width="224" height="52" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="580" y="579.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.goalentity = world</text>
+<rect x="48" y="648" width="376" height="70" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="667.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">chaining: best goal's desire set 0,</text>
+<text x="236" y="688.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">enemy inline, then EvalGoal2() on</text>
+<text x="236" y="709.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">every candidate again</text>
+<rect x="468" y="651" width="224" height="64" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="580" y="678" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.goalentity,</text>
+<text x="580" y="699" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.goal_respawn_time</text>
+<polyline points="236,80 236,114" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="236,196 236,234" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="214" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="371,156 466,156" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="377" y="148" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="580,182 580,338 238,338" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="236,318 236,356" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="236,418 236,442" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="236,504 236,534" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="361,574 466,574" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="367" y="566" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="236,612 236,646" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="630" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="424,683 466,683" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+</svg>

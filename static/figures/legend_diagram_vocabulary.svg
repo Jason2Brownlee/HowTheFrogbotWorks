@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1250" width="720" height="1250" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1482" width="720" height="1482" font-family="Arial, Helvetica, sans-serif">
 <title>Diagram vocabulary used in every figure of the book</title>
-<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label. Perception views: the bot is an ink dot with an arrow for its view direction, another player a white circle with a letter, the field of view a light gray wedge between ink rays, the hearing range a thin dashed ink circle, a wall a heavy ink bar, a clear line of sight a thin ink line and a blocked one a gray dashed line with a cross; they are drawn to one scale.</desc>
+<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label. Perception views: the bot is an ink dot with an arrow for its view direction, another player a white circle with a letter, the field of view a light gray wedge between ink rays, the hearing range a thin dashed ink circle, a wall a heavy ink bar, a clear line of sight a thin ink line and a blocked one a gray dashed line with a cross; they are drawn to one scale. Plots: thin ink axes with numbered ticks and units, a light gray grid, ink curves told apart by dash pattern and named in a key, and exact values as ink dots with their numbers.</desc>
 <defs>
 <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker>
 <marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker>
 </defs>
-<rect x="0" y="0" width="720" height="1250" fill="#FFFFFF"/>
+<rect x="0" y="0" width="720" height="1482" fill="#FFFFFF"/>
 <text x="28" y="40" font-size="17" font-weight="bold" fill="#182532" text-anchor="start">Code figures: call graphs, flows and timelines</text>
 <line x1="28" y1="49" x2="692" y2="49" stroke="#E4E9ED" stroke-width="1"/>
 <rect x="28" y="64" width="200" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
@@ -116,4 +116,25 @@
 <text x="252" y="1177" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Clear line of sight: thin ink line</text>
 <text x="252" y="1198" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Blocked line of sight: gray dashed, crossed</text>
 <text x="252" y="1219" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Drawn to one scale, with a scale bar</text>
+<text x="28" y="1276" font-size="17" font-weight="bold" fill="#182532" text-anchor="start">Plots</text>
+<line x1="28" y1="1285" x2="692" y2="1285" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58.0" y1="1316" x2="58.0" y2="1456" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="1456.0" x2="218" y2="1456.0" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="98.0" y1="1316" x2="98.0" y2="1456" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="1421.0" x2="218" y2="1421.0" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="138.0" y1="1316" x2="138.0" y2="1456" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="1386.0" x2="218" y2="1386.0" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="178.0" y1="1316" x2="178.0" y2="1456" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="1351.0" x2="218" y2="1351.0" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="218.0" y1="1316" x2="218.0" y2="1456" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="1316.0" x2="218" y2="1316.0" stroke="#E4E9ED" stroke-width="1"/>
+<polyline points="58,1316 58,1456 218,1456" fill="none" stroke="#182532" stroke-width="1"/>
+<path d="M58,1324 Q88,1426 218,1450" fill="none" stroke="#182532" stroke-width="2.5"/>
+<path d="M58,1376 Q88,1446 168,1456" fill="none" stroke="#182532" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="104" cy="1394" r="4.5" fill="#182532"/>
+<text x="252" y="1328" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Axes: thin ink lines with numbered ticks and units</text>
+<text x="252" y="1349" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Grid: light gray rules</text>
+<text x="252" y="1370" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Curves: ink, told apart by dash pattern, named in a key</text>
+<text x="252" y="1391" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Exact values: ink dots with their numbers</text>
+<text x="252" y="1412" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Exact formula or measurement: the caption says which</text>
 </svg>

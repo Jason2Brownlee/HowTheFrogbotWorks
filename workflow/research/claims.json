@@ -505,19 +505,19 @@
   },
   {
     "id": "C57",
-    "claim": "Health and armor desires are derived, not tuned: UpdateTotalDamage sets .total_damage = min(health/(1-armortype), health+armorvalue), the damage absorbable under T_Damage's armor rule, and each armor or health desire is the gain in that quantity from the item under id's pickup rules (armor 1-armortype 0.2/0.4/0.7, armorvalue 200/150/100, cut-offs at total_armor 160/90/30; megahealth +100 to 250; health box +25 to 100). Two tuned weights double the green armor's and the health box's gain. Weapon, ammunition, powerup (200 + total_damage) and enemy desires are tuned literals with no recoverable rationale beyond continuity at their floors.",
+    "claim": "Health and armor desires are derived, not tuned: UpdateTotalDamage sets .total_damage = min(health/(1-armortype), health+armorvalue), the damage absorbable under T_Damage's armor rule, and each armor or health desire is the gain in that quantity from the item under id's pickup rules (armor 1-armortype 0.2/0.4/0.7, armorvalue 200/150/100, cut-offs at total_armor 160/90/30; megahealth +100 to 250; health box +25 to 100). Two tuned weights double the green armor's and the health box's gain. Weapon, ammunition, powerup (200 + total_damage, priced only when the powerup option is on) and enemy desires are tuned literals with no recoverable rationale beyond meeting their floors without a jump; the shell and nail desires drop from up to 2.5 to 0 when the rating reaches 20.",
     "kind": "code reading",
     "basis": "L02, botai.qc UpdateTotalDamage 565-657, UpdateWeapons 665-804; combat.qc T_Damage 99-106; items.qc item_armor1/2/Inv, health_touch, armor_touch 317",
-    "limit": "ceil rounding in T_Damage ignored; the rotten 15-point box is priced as 25.",
+    "limit": "ceil rounding in T_Damage ignored; the rotten 15-point box is priced as 25. Corrected 21 Dec 2026 by follow_0041_01 (review 007 Correction F). Powerup condition (F1) and the shell and nail jump (F4) added.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-4",
     "status": "supported"
   },
   {
     "id": "C58",
-    "claim": "Every item desire reads the bot's own .desire_* field and, for most items, adds the enemy's (virtual_enemy) desire for it: weight 1 for the grenade and rocket launchers, rockets, yellow and red armor; 0.5 for the super shotgun, nailguns, lightning gun and cells; 0 for green armor, health, shells, nails and powerups. With no enemy, virtual_enemy is dropper, which NewItems gave a start inventory, so denial is priced against a fresh player. Yellow and red armor are fetched for the enemy's gain alone when the bot holds a loaded launcher, has health >= 50 and no quad (yellow also own total_armor <= 100), and armor_touch then sets HURT_SELF. The pentagram and biosuit have goal_NULL and are never goals.",
+    "claim": "Most item desire functions read at most the bot's own .desire_* field and, for most items, the enemy's (virtual_enemy) desire for it: weight 1 for the grenade and rocket launchers, rockets, yellow and red armor; 0.5 for the super shotgun, nailguns, lightning gun and cells; 0 for green armor, health, shells, nails and powerups. The exceptions read more: yellow and red armor test the bot's weapons, rockets, health and quad (yellow also its .total_armor); the ammunition functions the bot's carried count; the deathmatch-not-1 weapon forms whether the bot holds the weapon (items_); the quad and ring the bot's .total_damage (priced only when the powerup option is on); goal_health_backpack .invincible_time. With no enemy, virtual_enemy is dropper, which NewItems gave a start inventory, so denial is priced against a fresh player. Yellow and red armor are fetched for the enemy's gain alone when the bot holds a loaded launcher, has health >= 50 and no quad (yellow also own total_armor <= 100), and armor_touch then sets HURT_SELF. The pentagram and biosuit have goal_NULL and are never goals.",
     "kind": "code reading",
-    "basis": "L02, items.qc goal_* 50-1586, 317-329, 1331, 1372; botai.qc UpdateGoal 319, 354; botimp.qc 124-131; client.qc NewItems 145-210",
-    "limit": "Purpose of the denial-only branch and HURT_SELF inferred; Chapter 6 traces the firing.",
+    "basis": "L02, items.qc goal_* 50-1586, 317-329, 1331, 1372; botai.qc UpdateGoal 319, 354; botimp.qc 124-131; client.qc NewItems 145-210; items.qc 394-398, 433-436, 616, 934, 974, 1014, 1054, 1389, 1450, 1582",
+    "limit": "Purpose of the denial-only branch and HURT_SELF inferred; Chapter 6 traces the firing. Corrected 21 Dec 2026 by follow_0041_01 (review 007 Correction F). Exceptions to 'two things' (F3) and the powerup condition (F1) added.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-4",
     "status": "supported"
   },
@@ -550,19 +550,19 @@
   },
   {
     "id": "C62",
-    "claim": "UpdateGoal runs at a think every 2 + random() s, and at the next think after .goal_refresh_time is set 0: any pickup of the bot's goal (UpdateGoalEntity), the bot touching its goal item while present, SetEnemy choosing an enemy that is not the goal, an enemy's hit while hunting its enemy, ResetItems for the enemy, and the reset after respawn. A respawn does not refresh. Desires update at the next think after a pickup (UPDATE_WEAPONS) and with probability 0.2 per think after firing (DELAY_UPDATE_WEAPONS), for humans too.",
+    "claim": "UpdateGoal runs at a think every 2 + random() s, and at the next think after .goal_refresh_time is set 0: any pickup that removes the bot's goal (UpdateGoalEntity; not a deathmatch 4 backpack, removed without the call, nor a weapon left in place in deathmatch 2 and 3), the bot touching its goal item while present, SetEnemy when the goal is the enemy, the enemy stays unseen past .enemy_time and BestEnemy picks another or none, a hit by a player of another team whose .firepower exceeds the bot's look target's while the goal is the enemy (or both are world), ResetItems for a departing player who was both the bot's enemy and its goal, and the reset after respawn. A respawn does not refresh. Desires update at the next think after a pickup (UPDATE_WEAPONS) and with probability 0.2 per think after firing (DELAY_UPDATE_WEAPONS), for humans too.",
     "kind": "code reading",
-    "basis": "L02, botai.qc 305, 548-557, 1812-1819, 1883-1884, 1906-1911, 2198; combat.qc 149-150; client.qc 125-126; items.qc touch functions",
-    "limit": "none",
+    "basis": "L02, botai.qc 305, 548-557, 1812-1819, 1873-1884, 1906-1911, 2198; combat.qc 144-152; client.qc 118-127; items.qc touch functions, 588-597, 1605-1619",
+    "limit": "none. Corrected 21 Dec 2026 by follow_0041_01 (review 007 Correction F). Conditions of three events and the deathmatch 4 backpack exception added (F7).",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-8",
     "status": "supported"
   },
   {
     "id": "C63",
-    "claim": "In the dm6 duel at spawn both players rate 10 and the bot's desires are red armor 400, yellow 300, quad and ring 300, rocket launcher 180, lightning gun 135, megahealth 100, green armor 85.7, grenade launcher 80, rockets 40, opponent 0; so the launcher is the first goal only if its score wins (for example under 5.9 s against a yellow armor 10 s away). The human opponent's .enemy is the bot, but its desire is 0, so there is no repulsion. After the pickup the opponent is worth 90 (190 when looked at) and the launcher remains a candidate at 140 with a wait just under 30 s (score below 1). Corrects example.md beats 3 and 4.",
+    "claim": "In the dm6 duel at spawn both players rate 10 and the bot's desires are red armor 400, yellow 300, rocket launcher 180, lightning gun 135, megahealth 100, green armor 85.7, grenade launcher 80, rockets 40, opponent 0; the quad and ring (300 each) are absent because E2 leaves the powerup option off (C132). So the launcher is the first goal only if its score wins (for example under 5.9 s against a yellow armor 10 s away). The human opponent's .enemy is the bot, but its desire is 0, so there is no repulsion. After the pickup (rating 50 before the bonus, 100 after) the opponent is worth 90 (190 when looked at), the launcher remains a candidate at 140 with a wait just under 30 s (score below 1), the lightning gun falls to 95, the grenade launcher rises to 90 and rockets to 70, and the armor and health prices are unchanged (Table 4.17); the bot turns to the opponent only where no armor outscores it (E6). Corrects example.md beats 3 and 4.",
     "kind": "derivation",
     "basis": "L02, botai.qc UpdateWeapons, UpdateTotalDamage, EvalGoal, FrameAI 2181-2190; client.qc goal_client; items.qc goal functions; example.md E5, E6",
-    "limit": "Item positions on dm6 unknown; hand trace, not run.",
+    "limit": "Item positions on dm6 unknown; hand trace, not run. Corrected 21 Dec 2026 by follow_0041_01 (review 007 Correction F). Powerups removed from the price list and E6 (F1). Before-and-after prices tabulated as Table 4.17 by reader_04 (21 Dec 2026); the new values (lightning gun 95, grenade launcher 90) recomputed from UpdateWeapons 726-750 and the weights of goal_lightning1 and goal_grenadelauncher1.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-9",
     "status": "inferred"
   },
@@ -580,7 +580,7 @@
     "claim": "In 0.13 UpdateGoal, EvalGoal and EvalGoal2 move to botgoals.qc and UpdateWeapons to botweap.qc; the enemy is never a goal (EvalClient and EvalClient2 commented out), goal_client is used only for repulsion, the teammate test, the 1.25 s rule and the dm6 door test are commented out, and under #define _runaway_ a weaker hunted bot drops any goal with enemy-to-goal time squared <= enemy-to-bot squared + bot-to-goal squared; a .teamflag bit on the chosen goal is read only by a FIXME debug print in check_marker. Desire functions and goal_client are identical.",
     "kind": "code reading",
     "basis": "L03, 0.13 botgoals.qc 9-485, marker_util.qc check_marker; code_inventory.json in_013",
-    "limit": "0.13 is an unpolished test build; read, not compiled.",
+    "limit": "0.13 is an unpolished test build; read, not compiled. Whether KTX's C translation of the descendant code keeps this behaviour was not checked (§4.12, review 007 F2).",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-12",
     "status": "supported"
   },
@@ -1120,7 +1120,7 @@
     "claim": "An item's spawn function sets FL_REMOVE for health and armor above deathmatch 5, weapons above deathmatch 3, ammunition in deathmatch 4 or 6, and the invulnerability, invisibility and quad powerups when game_disable_powerups is set, which SetGame derives from the bit of value 1 (GAME_ENABLE_POWERUPS) of the samelevel setting, so powerups are removed unless the server turns the powerup option on. PlaceItem then clears the model and sets nextthink to -1, leaving .think (PlaceItem) unchanged, but still sets FL_MARKER and keeps the queue number; AssignVirtualGoal therefore treats the item as waiting and, since it is not on SUB_regen with a positive nextthink, points it at a linked same-goal item or dropper.",
     "kind": "code reading",
     "basis": "L02, items.qc 76-80, 108-115, 150, 370, 409, 447, 626 (and the other weapons' else branches), 943 (and the other ammunition), 1317-1318, 1394-1395, 1455-1456; botimp.qc 72, 141; defs.qc 1098; marker.qc 245-285; readme.txt command list ('powerup - toggles powerups on and off'); review 004 F4",
-    "limit": "'Off by default' assumes the engine's default samelevel of 0; neither frogbot.cfg nor quake.rc in the archive sets it. What goal scoring does with a removed powerup at default settings is not traced here (Chapter 4).",
+    "limit": "'Off by default' assumes the engine's default samelevel of 0; neither frogbot.cfg nor quake.rc in the archive sets it. What goal scoring does with a removed powerup at default settings is traced in C132 (review 007) and stated in Chapter 4 §4.3 and §4.4 (follow_0041_01).",
     "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
     "status": "supported"
   },
@@ -1177,5 +1177,41 @@
     "limit": "Not run. Whether the trace from one unit above the map origin is blocked depends on the map; the QuakeWorld server's interpreter was not read. The SetPath half of the C121 question stays with code_check_05. Chapter 3 §3.3 states it as a code reading, not a run.",
     "home": "content/docs/03-noticing-an-enemy.md#sec-3-3",
     "status": "inferred"
+  },
+  {
+    "id": "C132",
+    "claim": "At default settings (powerup option off) the quad, ring and pentagram are never priced. Each removed powerup is still a marker and a member of its goal number (FL_REMOVE is read only in PlaceItem), cannot be picked up (powerup_touch returns for a non-zero nextthink), and AssignVirtualGoal treats it as waiting: its virtual goal is the first link P0-P5 with the same goal number and nextthink 0, else dropper (think is PlaceItem, not SUB_regen). From every waypoint where it is the nearest member, UpdateGoal therefore prices that linked item or dropper (goal_NULL, 0, which stops EvalGoal at goal_desire > 0), and any other member of the same number that is not linked to it is not priced from there. The same holds for every item a server setting removes and for items consumed in deathmatch 2.",
+    "kind": "code reading",
+    "basis": "L02, items.qc 76-80, 93, 108-115, 1215, 1317-1318, 1394-1395, 1455-1456; marker.qc AssignVirtualGoal 245-289; botai.qc UpdateGoal 356-403, EvalGoal 174-176; botimp.qc 72, 127-128, 141; defs.qc 1098; example.md E2; review 007 section 4",
+    "limit": "Assumes samelevel 0 (engine default, C125). Whether dm4, dm6 or ztndm3 numbers a powerup, and whether one shares a number with an unlinked item, needs the BSP entity lists. Confirmed against Chapter 4 (opening, §4.3, §4.4, §4.9, practical section) by follow_0041_01.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-4",
+    "status": "supported"
+  },
+  {
+    "id": "C133",
+    "claim": "If a bot's .touch_marker is the world entity after the SelectSpawnPoint fallback (C121), UpdateGoal reads touch_marker_.Gk_ as the world entity for every k, whose .virtual_goal is again the world, and EvalGoal calls world.desire(), a null function field; in id's NetQuake interpreter that is PR_RunError(\"NULL function\"). FrameAI clears .goal_refresh_time at the first think after a spawn (2198), so this happens at the first aware think unless a marker touch has replaced the waypoint; unlike C131 it needs no blocked trace.",
+    "kind": "derivation",
+    "basis": "L02, botai.qc 174, 356-357, 1821-1827, 2193-2200; client.qc 654-656; L24, WinQuake/pr_exec.c 618-622; C121, C131; review 007 F8",
+    "limit": "Not run. The QuakeWorld server's interpreter was not read. How often the fallback occurs is unmeasured (C121). Stated in Chapter 4 §4.3 by follow_0041_01.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-3",
+    "status": "inferred"
+  },
+  {
+    "id": "C134",
+    "claim": "While a taken megahealth rots the player's extra health its think is item_megahealth_rot, not SUB_regen, and its goal_respawn_time is not yet set; AssignVirtualGoal therefore gives it a linked present member of its goal number or dropper, so it is not priced at all until the rot ends, when item_megahealth_rot sets the 20 s respawn and SUB_regen (in deathmatch 4 and 2 it does not return). Health, armor and ammunition do not respawn in deathmatch 2, weapons are never taken there or in deathmatch 3, and powerups, when the powerup option leaves them on the map, respawn in every mode.",
+    "kind": "code reading",
+    "basis": "L02, items.qc health_touch 211-228 (220-226 for deathmatch 4), item_megahealth_rot 264-288, 237-240, 338-341, 544-552, 588-597, 910-918, 1222; marker.qc 252-277; review 007 F5",
+    "limit": "Stated in Chapter 4 §4.5 and Table 4.5 by follow_0041_01; the respawn row is Table 4.12 since reader_04.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-5",
+    "status": "supported"
+  },
+  {
+    "id": "C135",
+    "claim": "For a candidate that is present (its .goal_respawn_time is at or before now), EvalGoal's predicted wait, .goal_respawn_time - time + t x prediction_error x random(), is always below the route time t, because prediction_error is at most 1 and random() is below 1; so the wait raises t only for an item that is still respawning, and the skill-dependent error only ever delays a predicted respawn.",
+    "kind": "derivation",
+    "basis": "botai.qc EvalGoal 217-220; botimp.qc SetAttribs 52, 65; items.qc touch functions set .goal_respawn_time = time + respawn",
+    "limit": "Derivation, not run; assumes bot skill of at least 0. Stated in Chapter 4 §4.5 and Figure 4.6 by reader_04.",
+    "home": "content/docs/04-choosing-a-goal.md#sec-4-5",
+    "status": "supported"
   }
 ]

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 486" width="720" height="486" font-family="Arial, Helvetica, sans-serif">
+<title>goal_client: the desire to chase the enemy</title>
+<desc>Flow chart. If the enemy is invisible, or else invulnerable, enemy_desire is 0. Otherwise, if the bot is looking at its enemy, enemy_desire is the bot's .total_damage plus 100, times its .firepower, minus the enemy's .total_damage times the enemy's .firepower, all times 0.01; if it is not looking at it, the same without the 100. goal_client is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="486" fill="#FFFFFF"/>
+<g transform="translate(0 10)">
+<polygon points="190,18 315,50 190,82 65,50" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="190" y="55.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">enemy invisible?</text>
+<polygon points="190,114 325,146 190,178 55,146" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="190" y="151.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">enemy invulnerable?</text>
+<polygon points="190,214 330,252 190,290 50,252" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="190" y="247.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">looking at</text>
+<text x="190" y="267.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the enemy?</text>
+<rect x="456" y="70" width="236" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="574" y="103.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">enemy_desire = 0</text>
+<polyline points="315,50 422,50" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="321" y="42" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="325,146 422,146" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="331" y="138" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="422,50 422,146" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="422,98 454,98" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="190,82 190,112" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="198" y="100" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="190,178 190,212" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="198" y="196" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<rect x="28" y="330" width="324" height="120" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="190" y="353.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">enemy_desire =</text>
+<text x="190" y="374.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">((own .total_damage + 100)</text>
+<text x="190" y="395.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">× own .firepower</text>
+<text x="190" y="416.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">− enemy's .total_damage</text>
+<text x="190" y="437.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">× enemy's .firepower) × 0.01</text>
+<rect x="368" y="330" width="324" height="120" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="530" y="353.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">enemy_desire =</text>
+<text x="530" y="374.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">(own .total_damage</text>
+<text x="530" y="395.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">× own .firepower</text>
+<text x="530" y="416.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">− enemy's .total_damage</text>
+<text x="530" y="437.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">× enemy's .firepower) × 0.01</text>
+<polyline points="190,290 190,328" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="198" y="308" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="330,252 530,252 530,328" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="336" y="244" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+</g>
+</svg>

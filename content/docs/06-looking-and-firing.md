@@ -45,7 +45,7 @@ Three blocks of `FrameAI` and one block of `PlayerPostThink_apply` do this chapt
 | `CheckNewWeapon` | `botai.qc` 1542–1563 | `SelectWeapon`; `SetFireButton` 1231 | think pass; fire think | Field's code |
 | `SetFireButton` | `botai.qc` 1196–1389 | the fire think | fire think | Field's code |
 | `PlayerPostThink_apply`, weapon and turning blocks | `client.qc` 1107–1149, 1311–1390 | `FrogbotPostPhysics` (home of both: Chapter 7) | post-physics | Field's code; it replaces id's `PlayerPostThink` and keeps 17% of id's tokens |
-| `armor_touch`, the `HURT_SELF` lines | `items.qc` 317–330 | the engine, when a player touches armor | engine physics | Field's code; it replaces id's function and keeps 47% of id's tokens ([Table 4.1](04-choosing-a-goal.md#table-4-1)) |
+| `armor_touch`, the `HURT_SELF` lines | `items.qc` 317–330 | the engine, when a player touches armor | engine physics | Field's code; it replaces id's function and keeps 47% of id's tokens ([Table 4.15](04-choosing-a-goal.md#table-4-15)) |
 | `W_Attack` | `weapons.qc` 961–1215 | `PlayerPostThink_apply` 1148 | post-physics | Field's code; it replaces id's function, keeps about 38% of id's tokens and carries CTF-marked rune lines |
 | `W_ChangeWeapon` | `weapons.qc` 1239–1322 | `PlayerPostThink_apply` 1130 | post-physics | Field's code; it replaces id's function and keeps 36% of id's tokens |
 | `T_Damage`, `T_RadiusDamage` | `combat.qc` 61–239, 247–300 | the weapon functions and projectile touches | at a hit | Field's code; they replace id's functions and keep 48% and 41% of id's tokens |

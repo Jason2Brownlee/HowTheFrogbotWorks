@@ -24,7 +24,7 @@ A row is one decisive input as a chapter recorded it, and rows are not equal. On
 | [1 One server frame](01-one-server-frame.md#table-1-8) | 1 | 8 | 4 | 10 | 4 | 0 | 27 | 33 | 2 |
 | [2 The waypoint graph](02-the-waypoint-graph.md#sec-2-10) | 9 | 7 | 4 | 0 | 7 | 4 | 27 | 59 | 1 |
 | [3 Noticing an enemy](03-noticing-an-enemy.md#sec-3-9) | 1 | 9 | 2 | 0 | 13 | 2 | 25 | 40 | 2 |
-| [4 Choosing a goal](04-choosing-a-goal.md#table-4-5) | 2 | 24 | 5 | 2 | 15 | 1 | 48 | 54 | 6 |
+| [4 Choosing a goal](04-choosing-a-goal.md#sec-4-10) | 2 | 24 | 5 | 2 | 15 | 1 | 48 | 54 | 6 |
 | [5 Following a route](05-following-a-route.md#table-5-5) | 8 | 15 | 4 | 2 | 15 | 1 | 44 | 52 | 0 |
 | [6 Looking and firing](06-looking-and-firing.md#table-6-6) | 5 | 14 | 10 | 7 | 16 | 0 | 52 | 37 | 4 |
 | [7 Moving like a player](07-moving-like-a-player.md#table-7-5) | 3 | 6 | 11 | 0 | 9 | 0 | 29 | 31 | 1 |

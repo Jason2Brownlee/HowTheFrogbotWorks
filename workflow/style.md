@@ -199,7 +199,7 @@ Use a single restrained draft notice on the home and README while developing. Us
 
 **Visual roles.** Fixed on 19 December 2026 by the running-example task and drawn in the legend figure `static/figures/legend_diagram_vocabulary.svg` (generator `workflow/tools/legend_svg.py`). They override the general color table above wherever the two differ, and no figure adds a role, color or line style without first changing this table and the legend together.
 
-There are four kinds of figure. Lineage colors appear only in code figures.
+There are five kinds of figure. Lineage colors appear only in code figures.
 
 *Code figures* (call graphs, flows, timelines):
 
@@ -220,6 +220,8 @@ A box takes the lineage label of its function from research/lineage.json (mappin
 *Map views* (waypoint graphs): a marker is a filled `#B75A1B` dot of radius 7 labeled with its m number; an ordinary link is a 1.5-unit `#182532` arrow; the link the bot chose is a 4-unit `#182532` arrow; a link refused this time is a 2-unit `#9CA8B3` dashed line with a cross; a description bit is its `defs.qc` name in bold `#B75A1B` capitals beside its link; a zone is a `#E4E9ED` ground with its label. Positions follow the waypoint coordinates (x to the right, y up the page) unless the caption says the layout is schematic; distance on the page has no other meaning.
 
 *Perception views* (added by reader_03, 20 December 2026, for Figure 3.6): a top-down schematic of what a bot can see and hear. The bot is a filled `#182532` dot of radius 9 with a 2-unit `#182532` arrow for its view direction; another player is a white circle of radius 9 with a 2-unit `#182532` outline and a letter; the field of view is a `#E4E9ED` wedge between 1-unit `#182532` rays; the hearing range is a 1-unit `#182532` circle dashed 5 4; a wall is a 6-unit `#182532` bar; a clear line of sight is a 1.5-unit `#182532` line; a blocked one is a 2-unit `#9CA8B3` line dashed 6 4 with a cross where it is blocked. Angles and distances are to one scale with a scale bar; the players' places are illustrative unless the caption says otherwise.
+
+*Plots* (added by reader_04, 21 December 2026, for Figure 4.7): a graph of an exact formula or a recorded measurement, never of a guess. Axes are 1-unit `#182532` lines with numbered ticks, axis names and units; the grid is 1-unit `#E4E9ED` rules; curves are 2.5-unit `#182532` lines told apart by dash pattern alone (solid, dashed 9 6, dotted 2 5 with round caps) and named in a key inside the plot area; an exact value the prose cites is a `#182532` dot of radius 4.5 with its number. The caption says whether the plot is an exact formula or a measurement and gives its source.
 
 *State diagrams*: a state is a white rounded rectangle with a 2-unit `#182532` outline; a transition is a solid `#182532` arrow labeled with its event or function; a group of states that a transition leaves or enters as a whole is a `#E4E9ED` ground with its label (added by reader_01, 20 December 2026, for Figure 1.4).
 

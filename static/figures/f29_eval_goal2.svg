@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 800" width="720" height="800" font-family="Arial, Helvetica, sans-serif">
+<title>EvalGoal2: a goal on the way, in both orders</title>
+<desc>Flow chart. UpdateGoal starts with best_goal2 the best goal and best_score2 its score. For each candidate with a saved desire above 0 and a time t of at most 5 seconds, wait included, EvalGoal2 prices two orders. Candidate first: the time T to the best goal is t plus the route time from the candidate to the best goal, at least the best goal's wait, and the score is the candidate's desire times f(t) plus the best goal's desire times f(T). Best goal first: T is the best goal's time plus the route time from it to the candidate, at least the candidate's wait, and the score is the best goal's score plus the candidate's desire times f(T). In each order, if T is below L and the score beats best_score2, best_goal2 becomes the candidate in the first order and the best goal in the second. f(x) is (L - x) / (x + 5). EvalGoal2 is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="800" fill="#FFFFFF"/>
+<rect x="56" y="24" width="360" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="236" y="47" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">best_goal2 = best goal,</text>
+<text x="236" y="68" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">best_score2 = its score</text>
+<polygon points="236,112 406,162 236,212 66,162" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="147.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">for each candidate:</text>
+<text x="236" y="167.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">saved desire &gt; 0</text>
+<text x="236" y="187.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">and t ≤ 5 s?</text>
+<polyline points="236,80 236,110" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="406,162 478,162" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="412" y="154" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="484" y="167" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">not tried</text>
+<rect x="56" y="246" width="360" height="104" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="272" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">candidate first:</text>
+<text x="236" y="293" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">T = t + route time to the best goal,</text>
+<text x="236" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">at least the best goal's wait;</text>
+<text x="236" y="335" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">score = D × f(t) + D_best × f(T)</text>
+<polyline points="236,212 236,244" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="230" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="236,380 386,424 236,468 86,424" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="419.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">T &lt; L and score</text>
+<text x="236" y="439.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">above best_score2?</text>
+<polyline points="236,350 236,378" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="480" y="394" width="212" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="586" y="419" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">best_goal2 =</text>
+<text x="586" y="440" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the candidate</text>
+<polyline points="386,424 478,424" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="392" y="416" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<rect x="56" y="520" width="360" height="104" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="236" y="546" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">best goal first:</text>
+<text x="236" y="567" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">T = its time + route time to the</text>
+<text x="236" y="588" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">candidate, at least the candidate's</text>
+<text x="236" y="609" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">wait; score = its score + D × f(T)</text>
+<polyline points="236,468 236,518" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="486" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="586,454 586,498 238,498" fill="none" stroke="#182532" stroke-width="2"/>
+<polygon points="236,654 386,698 236,742 86,698" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="693.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">T &lt; L and score</text>
+<text x="236" y="713.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">above best_score2?</text>
+<polyline points="236,624 236,652" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="480" y="668" width="212" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="586" y="693" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">best_goal2 =</text>
+<text x="586" y="714" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the best goal</text>
+<polyline points="386,698 478,698" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="392" y="690" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="236,742 236,764" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="760" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="250" y="778" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">next candidate</text>
+</svg>

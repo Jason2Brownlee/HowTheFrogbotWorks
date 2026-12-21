@@ -122,6 +122,8 @@ Decisive branches reached: `goal_client` (not `goal_client6`: `deathmatch` is 1,
 
 *Correction, 19 December 2026 (Chapter 4 technical core):* the launcher does not drop out. Its 30 s respawn is counted from the pickup, so a think later the wait is just under 30 s, below `lookahead_time`, and the launcher stays a candidate through its own marker at desire 50 + 90 = 140 with a score below 1. E6 must also beat the yellow armor (300), red armor (400), powerups (300) and rockets (70), whose desires exceed the opponent's 90. Once the opponent is the best goal and within 5 s, `EvalClient2` pairs it with itself and no item can be chained first (C61).
 
+*Correction, 21 December 2026 (review 007 Correction F, applied by follow_0041_01):* at E2 (`samelevel 0`) the powerup option is off, so the quad, ring and pentagram are removed at load and never priced (C132). The desires at spawn and E6's comparison exclude them: E6 should read "the opponent's score beats every item present at E2's settings", that is the armor, health, weapons and ammunition, and the powerups (300) above are not part of it. The earlier notes stand otherwise.
+
 ### Beat 5: choosing the link at m121 (Chapter 5)
 
 Stage: a later think, SetPath block, when the bot's touch marker becomes m121.

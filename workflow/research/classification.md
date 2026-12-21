@@ -127,7 +127,7 @@ Recorded by the Chapter 3 technical core (19 December 2026) from the stored 0.12
 
 ## Chapter 4
 
-Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12c source; nothing in these functions branches on the build except effects lines in the powerup code, which do not affect the choice. Chapter text: [Chapter 4, §4.10 and Tables 4.4-4.5](../../content/docs/04-choosing-a-goal.md#sec-4-10). Claims C56-C65. Every row is in `botai.qc` unless another file is named. Desire values are in *desire points*: hit points for health, armor, powerups and the enemy; points of the unitless 0-100 `.firepower` scale for weapons and ammunition (the two are added as one currency).
+Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12c source; nothing in these functions branches on the build except effects lines in the powerup code, which do not affect the choice. Chapter text: [Chapter 4, §4.10](../../content/docs/04-choosing-a-goal.md#sec-4-10); since reader_04 (21 December 2026) the rows are shown beside their prose in Tables 4.5, 4.7, 4.9-4.14 and 4.16, counts unchanged. Claims C56-C65. Every row is in `botai.qc` unless another file is named. Desire values are in *desire points*: hit points for health, armor, powerups and the enemy; points of the unitless 0-100 `.firepower` scale for weapons and ammunition (the two are added as one currency).
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|
@@ -147,21 +147,20 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 | `UpdateWeapons` | 716-719 | `desire_rockets` | rockets carried | tuned constant | 20 - rockets; 5 from 15 rockets | floor meets the line; figures none |
 | `UpdateWeapons` | 721-724 | `desire_cells` | cells carried | tuned constant | (50 - cells) x 0.2; 2.5 from 37.5 cells | floor meets the line; figures none |
 | `UpdateWeapons` | 726-729 | `desire_rocketlauncher = 100 - firepower_` | rating before bonus | tuned constant | 100; at least `desire_rockets` | none recoverable |
-| `UpdateWeapons` | 740-746 | `desire_grenadelauncher` | rating | tuned constant | 50 - rating; 0 from 50 | none recoverable |
+| `UpdateWeapons` | 740-746 | `desire_grenadelauncher` | rating | tuned constant | 50 - rating; 0 from 50; at least `desire_rockets` (745-746) | none recoverable |
 | `UpdateWeapons` | 755-764 | small ammunition, only when rating < 20 | nails, shells | tuned constant | nails 2.5 - 0.0125 x nails; shells 2.5 - 0.05 x shells, 0 from 50 | nails reach 0 at the 200 limit; figures none |
-| `UpdateWeapons` | 766-774 | `desire_supershotgun`; nailguns = max with nails | rating | tuned constant | 20 - rating; 0 from 20 | none recoverable |
+| `UpdateWeapons` | 766-777 | `desire_supershotgun`; nailguns = max with nails | rating | tuned constant | 20 - rating; 0 from 20; super shotgun at least `desire_shells` (776-777), nailguns at least `desire_nails` | none recoverable; shells and nails drop from up to 2.5 to 0 at rating 20 (a jump) |
 | `FrameAI` | 1812-1816 | `DELAY_UPDATE_WEAPONS`: `random() < 0.2` | delayed update after firing | tuned constant | 0.2 per think (mean about 1 s) | none recoverable |
 | item desire functions | `items.qc`:611-1058 | `+ virtual_enemy.desire_*` (x 1 or x 0.5) | weight on the enemy's desire | tuned constant | 1: launchers, rockets, yellow and red armor; 0.5: super shotgun, nailguns, lightning gun, cells; 0: green armor, health, shells, nails, powerups | none recoverable |
 | `goal_armor2`, `goal_armorInv` | `items.qc`:394-401, 433-439 | denial when own desire is 0 | launcher with rockets, health, quad, own armor | tuned constant | health >= 50; yellow only if own `.total_armor` <= 100 | none recoverable; `armor_touch` then sets `HURT_SELF` (Ch. 6) |
-| `goal_artifact_invisibility`, `goal_artifact_super_damage` | `items.qc`:1389, 1450 | `200 + self.total_damage` | powerup desire | tuned constant | 200 hit points | none recoverable |
-| `item_artifact_invulnerability`, `item_artifact_envirosuit` | `items.qc`:1331, 1372 | `.desire = goal_NULL` | pentagram, biosuit | tuned constant | desire 0: never a goal | none recoverable |
+| `item_artifact_envirosuit`, `item_artifact_invulnerability` | `items.qc`:1372, 1331 | `.desire = goal_NULL` | biosuit; the pentagram under the powerup option | tuned constant | desire 0: never a goal | none recoverable; the biosuit is present at default settings |
 | `DropBackpack` | `items.qc`:1782-1789 | which ammunition backpack is a goal | cells, rockets, nails | tuned constant | cells > 5 x rockets; any rockets; nails >= 50 | none recoverable |
 | `LocateDynamicItem` | `items.qc`:1536 | `nextthink = time + 1` while moving | backpack relocation | tuned constant | 1 s | none recoverable |
 | `UpdateTotalDamage` | 567-573 | `min(health / (1 - armortype), health + armorvalue)` | damage absorbable | derived constant | hit points | id's armor rule, `combat.qc` 99-106 (ceil rounding ignored) |
 | `UpdateTotalDamage` | 575-619 | armor gains and cut-offs | armor items | derived constant | 1 - armortype 0.2, 0.4, 0.7; armorvalue 200, 150, 100; total_armor 160, 90, 30 | the armor spawn functions and `armor_touch`'s refusal test |
 | `UpdateTotalDamage` | 621-653 | health gains | health items | derived constant | +100 to 250 below 150; +25 to 100 below 75 | id's megahealth and health box rules; the 15-point box is priced as 25 |
 | `goal_shells`, `goal_spikes`, `goal_rockets`, `goal_cells` | `items.qc`:934, 974, 1014, 1054 | 0 at the carrying limit | ammunition | derived constant | 100, 200, 100, 100 | `ammo_touch`'s limits |
-| `UpdateWeapons` | 789-790 | `firepower_ * 4` with quad | quad damage | derived constant | factor 4 | id's quad; ignores `quad_factor` 8 (OctaPower option) |
+| `UpdateWeapons` | 789-790 | `firepower_ * 4` with quad | quad damage | derived constant | factor 4 | id's quad; ignores `quad_factor` 8 (OctaPower option); acts only while a player has quad damage (none at default settings; book-wide rule for code_check_09) |
 | `EvalGoal` | 224-226 | `lookahead_time_` as horizon and numerator | `.lookahead_time` | skill setting | 5-30 s | Table 1.6 |
 | `EvalGoal` | 217 | `goal_time * prediction_error_ * random()` | `.prediction_error` | skill setting | 1-0 (0 at skill 100) | Table 1.6 |
 | `UpdateGoal` | `items.qc`:624, 662, 700, 942, 982, 1062, 1108, 1130 | `G19`-`G24` in spawn functions | item kind | general logic | six kinds | same on every map (closes C30's open item) |
@@ -169,24 +168,25 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 | `UpdateGoal` | 317-354 | enemy with a waypoint is a candidate; `virtual_enemy` = enemy or `dropper` | `.enemy`, `.touch_marker` | general logic | | over Chapter 3; `dropper` holds a start inventory (`botimp.qc` 130-131) |
 | `EvalGoal` | 176 | `goal_desire > 0` | desire | general logic | | |
 | `EvalGoal`, `UpdateGoal` | 187-191, 328-330 | zone lookup from the bot's waypoint | route time | general logic over map data | s | Chapter 2's tables |
-| `EvalGoal` | 217-220 | `goal_respawn_time` raises the time | respawn wait | general logic | id's 20 s (health, armor), 30 s (weapons, ammunition), 60 s (quad), 300 s (ring) | id's respawn rules kept by Field's touch functions |
+| `EvalGoal` | 217-220 | `goal_respawn_time` raises the time | respawn wait | general logic | id's 20 s (health, armor; the megahealth after its rot, `items.qc` 280-287), 30 s (weapons, ammunition) | id's respawn rules kept by Field's touch functions; a rotting megahealth is not its own stand-in (C134) |
 | `EvalGoal` | 224-233 | `desire * (L - t) / (t + 5)`, skip if t >= L | score | general logic | | |
 | `EvalGoal2`, `UpdateGoal` | 243-295, 424-476 | both orders of a pair | chaining | general logic | | |
 | `UpdateGoal` | 416 vs 424-476 | "don't pick twice" for items, absent for the enemy | enemy self-pair | general logic | | dead-ends chaining when the enemy is best and within 5 s (C61) |
-| `goal_client` | `client.qc`:1515-1518 | invisible or invulnerable enemy | powerup timers | general logic | desire 0 | comment "can't see so how chase?" |
+| `goal_client` | `client.qc`:1515-1518 | invisible or invulnerable enemy | powerup timers | general logic | desire 0 | comment "can't see so how chase?"; acts only while the enemy has a powerup (none at default settings; book-wide rule for code_check_09) |
 | `goal_client` | `client.qc`:1520-1522 | `total_damage * firepower` against the enemy's | durability and rating | general logic | | |
 | `UpdateGoal` | 347-351 | `enemy_.enemy == self` with desire <= 0 | repulsion | general logic | | |
 | `UpdateWeapons` | 731-753, 776-783 | a held weapon gives its ammunition the weapon's desire; lightning = max | inventory | general logic | | |
-| refresh events | `botai.qc` 553-554, 1883-1884, 2198; `combat.qc` 149-150; `client.qc` 125-126; item touches | `goal_refresh_time = 0` | events | general logic | | a respawn does not refresh |
+| refresh events | `botai.qc` 553-554, 1873-1884, 2198; `combat.qc` 144-152; `client.qc` 118-127; item touches | `goal_refresh_time = 0` | events | general logic | | a respawn does not refresh; a `deathmatch 4` backpack is removed without `UpdateGoalEntity` (`items.qc` 1605-1619) |
 | `UpdateGoal` | 535-536 | `.goalentity`, `.goal_respawn_time` | hand-on | general logic | | read by SetEnemy (Ch. 3) and `frogbot_marker_touch` (Ch. 5) |
 | `ClientConnect_apply` | `client.qc`:1548-1551 | `goal_client` if `deathmatch <= 3`, else `goal_client6` (300 - enemy's `.total_damage`) | `deathmatch` | server option | 300 hit points tuned | |
 | weapon spawn functions | `items.qc`:637-640 and the like | `goal_*1` if `deathmatch == 1`, else `goal_*2` (0 if held) | `deathmatch` | server option | | weapons stay in 2 and 3 |
 | `EvalGoal` | 178-185; `marker.qc` 46-50 | teammate touched the respawning item | `teamplay` (`.realteam`) | server option | 0.25 sampling, 2.5 s | never fires without teamplay |
+| powerup spawn functions; `goal_artifact_invisibility`, `goal_artifact_super_damage` | `items.qc`:1318, 1395, 1456; 1389, 1450; `botimp.qc` 72 | quad, ring and pentagram present only with `GAME_ENABLE_POWERUPS`; then quad and ring priced `200 + self.total_damage` | powerup option, value 1 of `samelevel` (off by default) | server option | 200 hit points tuned | removed at load otherwise (`PlaceItem` 76-80), never priced; a removed item keeps its goal number and gets a stand-in (C125, C132) |
 | `UpdateWeapons` | 669, 795-803 | rating 100, or 800 with quad; desires not updated | `deathmatch 4` | server option | | |
 | `DropBackpack` | `items.qc`:1746, 1792-1795; 1580-1586 | backpack priced by `goal_health_backpack` | `deathmatch 4` | server option | 20, 0 when invulnerable | a backpack gives 10 health there |
-| item touch functions | `items.qc`:237-240, 338-341, 910-918 | no respawn in `deathmatch 2`; ammunition 15 s in 3 and 5 | `deathmatch` | server option | | |
+| item touch functions | `items.qc`:237-240, 280-286, 338-341, 910-918, 1222 | health, armor and ammunition: no respawn in `deathmatch 2`; ammunition 15 s in 3 and 5; quad 60 s, ring 300 s under the powerup option | `deathmatch`; powerup option | server option | | weapons stay in 2 and 3 (`items.qc` 544-552, 588-597) |
 
-*Counts at default settings: map data 2, tuned constant 24, derived constant 5, skill setting 2, general logic 15; server option 6.*
+*Counts at default settings: map data 2, tuned constant 23, derived constant 5, skill setting 2, general logic 15; server option 7.* Revised 21 December 2026 by follow_0041_01 (review 007 Correction F): the quad's and ring's desire moved from the tuned rows to the powerup-option row; floors, respawn and refresh rows restated.
 
 ## Chapter 5
 
