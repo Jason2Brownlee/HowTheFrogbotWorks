@@ -197,7 +197,7 @@ Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12
 | `frogbot_marker_touch`, `EvalPath` | 998-1044 | candidates are `.P0`-`.P5` of the touched marker | links | map data | 331, 446, 467 links | the map file |
 | `frogbot_marker_touch` | 903-906 | ignore a touch while airborne and not swimming | `WAIT_GROUND` | map data | 7, 1, 1 links | comment "when to register touch" |
 | `EvalPath` | 832-836 | refuse while `origin_z + 18 <` the touched marker's point | `HIGH_ENOUGH`, `.view_ofs_z` | map data | 0, 1, 0 links | none in a comment |
-| `EvalPath` | 838-842 | score from the target's `.P0` unless it is the goal's marker | `LOOKAHEAD` | map data | 9, 15, 4 links | comment "look ahead to .P0"; omits the second link's time (C67) |
+| `EvalPath` | 838-842 | score from the target's `.P0` unless it is the goal's marker | `LOOKAHEAD` | map data | 9, 15, 4 links | comment "look ahead to .P0"; omits the second link's time (C67); 26 of 28 lead to the approach of a single-link entity, read as a teleporter (C136) |
 | `frogbot_marker_touch`; `FrameAI` | 1082-1087; 1961 | look at the linked marker, `NOTARGET_ENEMY`, no dodge | `DIFFICULT` from the file | map data | 15, 10, 4 links | |
 | `EvalPath` | 814-830 | door marker refused while open; `DM6_DOOR` links refused while `origin_x > -64` | `dm6_door`, `DM6_DOOR` | map data | m41; 0, 5, 0 links; 64 units | C10: dm6's geometry in general code |
 | `frogbot_marker_touch` | 1059-1075 | door task when the goal is in zone 1 and `.Z1_task & DM6_DOOR` | task zone 1 | map data | dm6 only | `.Z1_task` built at load from the descriptions |

@@ -82,7 +82,7 @@ class PackTest(unittest.TestCase):
         self.finish(title='A new idea')
         self.assertEqual(self.read('workflow/status.json')['next'],'audit')
         self.flow('begin')
-        self.finish(verdict='repair',insert=[dict(title='Fix claim',task='Fix X.',done='X holds')])
+        self.finish(verdict='repair',insert=[dict(reason='Missing source',title='Fix claim',task='Fix X.',done='X holds')])
         self.assertEqual([x['title'] for x in self.read('workflow/plan.json')],
                          ['Fix claim','Recheck — audit','last'])
         self.flow('begin')
@@ -100,8 +100,8 @@ class PackTest(unittest.TestCase):
         self.assertIn('no recheck',(self.p/'workflow/next.md').read_text())
         self.flow('begin')
         r=self.read('build/report.json')
-        two=[dict(title='Fix A',task='Fix A.',done='A holds'),
-             dict(title='Fix B',task='Fix B.',done='B holds')]
+        two=[dict(reason='Blocked verification',title='Fix A',task='Fix A.',done='A holds'),
+             dict(reason='Missing data',title='Fix B',task='Fix B.',done='B holds')]
         r.update(summary='Regression test',checks=['Temporary copy'],verdict='repair',insert=two)
         self.write('build/report.json',r)
         self.flow('finish',fails=True)
@@ -180,6 +180,46 @@ class PackTest(unittest.TestCase):
             self.assertIn(f'(#0{n}-method--practical-meaning)',md)
         self.write('content/docs/01-method.md',md.split('## ')[0])
         self.execute([BOOK,'check'],fails=True)
+
+    def test_focus_and_context(self):
+        helper = 'workflow/tools/focus.py'
+        chapter = 'content/docs/01-case.md'
+        self.write(chapter, '---\ntitle: "Chapter 1: Case"\nweight: 10\n---\n\nOpening\n\n'
+                   '## 1.1 Example\n\nExampleFunction()\n\n'
+                   '## What this means in practice {#practical-meaning}\n\nEnding\n')
+        self.write('workflow/research/brief.json',dict(project='Example',question='How?',mode='catalog',
+                   chapters=[dict(label='Chapter 1',file=chapter,focus='Check the example')]))
+        self.flow('refresh')
+        for name in ('next','ad_hoc'):
+            prompt = (self.p/f'workflow/{name}.md').read_text()
+            self.assertIn('Read workflow/context.md',prompt)
+            self.assertNotIn('Read workflow/project.md',prompt)
+        self.assertLessEqual(len((self.p/'workflow/context.md').read_text().split()),1500)
+        self.write('workflow/status.json',dict(open=['Chapter 1: issue','Chapter 10: other']))
+        self.write('workflow/research/claims.json',[dict(id='C1',home=chapter,claim='one',status='supported'),
+                                                  dict(id='C2',home='other')])
+        self.write('workflow/research/chapter_map.md','| Ch. 1 | `a.qc` | `Home` |')
+        self.write('workflow/research/code_inventory.json',dict(functions=[
+            dict(file='a.qc',function=name) for name in ('Home','ExampleFunction','Unrelated')]))
+        def extract(*args):
+            return self.execute([helper,*args]).stdout
+        short=extract('short')
+        self.assertIn('Opening',short)
+        self.assertIn('Ending',short)
+        self.assertNotIn('ExampleFunction',short)
+        self.assertEqual(json.loads(extract('claims','1'))['id'],'C1')
+        self.assertEqual(extract('issues','1').strip(),'1 Chapter 1: issue')
+        self.assertEqual(len(extract('functions','1','--full').splitlines()),2)
+        self.assertTrue(json.loads(extract('functions','1','--full','-q','Home'))['home_here'])
+        self.execute([helper,'claims','0'],fails=True)
+
+    def test_followup_requires_reason(self):
+        self.flow('begin')
+        r=self.read('build/report.json')
+        r.update(summary='Test',checks=['Test'],insert=[dict(title='Extra',task='Read',done='Done')])
+        self.write('build/report.json',r)
+        self.flow('finish',fails=True)
+        self.assertEqual(self.read('workflow/status.json')['next'],'first')
 
     def test_study(self):
         self.write('workflow/models/config.json',dict(run_id='r01',seed=17))

@@ -8,14 +8,14 @@
 ## Copy this entire block
 
 ```text
-Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/project.md, workflow/instructions.md, workflow/operator.md, workflow/style.md, workflow/research/brief.json and workflow/status.md. Confirm that workflow/next.md names foundation_review. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
+Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names foundation_review. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
 
 Work just this task — Retrace the bot from the code.
-Without reading the chapters first, reconstruct from the stored source the path of one server frame for one bot and the main decisions it makes. Then compare with the book. Look for a missing subsystem, a misattributed function (Field's or id's), a claim drawn from a comment rather than code and any 0.13 behavior presented as 0.12c. Check chapters against the claims ledger. Queue corrections until the remaining limits can be stated honestly.
+Start from the stored 0.12c code before reading chapters or earlier findings. Independently reconstruct one frame, its stages, branches and decisive inputs. Compare against all nine chapters and the supporting appendices. Test omissions, counterexamples, attribution, build differences, comments mistaken for behavior and 0.13 leakage. Check the partition programmatically and trace disputed rows and claims to source.
 
-Finish when the logic is stable enough for a reader-facing explanatory pass.
+Finish when the technical answer has been independently tested and remaining limits stated.
 
-Act as an independent reviewer. Read the entire relevant snapshot first. Follow the gate rubric in workflow/instructions.md. Return a verdict with evidence and prioritized repairs. Queue each necessary correction and a focused recheck. Do not demand approval or start the repairs here.
+Review independently before consulting previous verdicts. Use workflow/instructions.md § Independent reviews. Record material findings before fixing feasible defects and verifying changes. Only for unresolved material failures use repair and insert one consolidated correction. Only repair triggers an automatic focused recheck.
 
 Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip for all housekeeping and bulk files. Give small reader edits inline, with exact paths, anchors and replacement text. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

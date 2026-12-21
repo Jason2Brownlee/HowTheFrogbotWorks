@@ -20,7 +20,7 @@ Use a concrete situation before a general assertion. When explaining an abstract
 
 Keep the single current text in Hugo. Every edit must read as material meant for a reader of the book. Publish what can presently be supported. A small honest section is enough while the theory evolves. Keep uncertainties that change the scientific conclusion visible in the narrative. Leave blank stubs, TODOs, editorial rationale, old versions, milestones, review statuses, task codes, internal filenames and planning language outside the manuscript. Git holds earlier versions.
 
-The technical pass writes the shortest sound argument in finished sentences. The teaching pass adds the problem, mechanism, worked explanations and visual support. The short-path pass rewrites the answer at two scales, chapter and book. Integrate each pass into the existing treatment. Replace repeated introductions and remove redundant conclusions. Do not stack three alternative drafts.
+Use reader rounds to explain the problem, mechanism and worked examples and to repair gaps in the existing text. Review openings and practical endings together once across the book. Remove redundant introductions and conclusions.
 
 ## Architecture
 
@@ -148,7 +148,7 @@ Number tables and figures independently in order of appearance within the chapte
 
 ## Visual explanations
 
-Every difficult concept should have a useful visual explanation within reach. Favor an annotated worked example, a trace, a state transition, a comparison at fixed input, or two panels varying one assumption. Reuse a shared diagram when it lowers the cost of learning. Abstract relationships often benefit most from a diagram. Prefer a table where geometry would imply a false metric. Avoid decorative images and a separate diagram for each equation.
+Use an additional visual only when it reduces the effort of understanding the concept. Favor an annotated worked example, a trace, a state transition, a comparison at fixed input, or two panels varying one assumption. Reuse a shared diagram when it lowers the cost of learning. Abstract relationships often benefit most from a diagram. Prefer a table where geometry would imply a false metric. Avoid decorative images and a separate diagram for each equation.
 
 ```markdown
 [Figure 3.1](#f04) shows where the two costs meet.
@@ -227,6 +227,6 @@ A box takes the lineage label of its function from research/lineage.json (mappin
 
 *Where the key lives.* The legend figure is shown once, unnumbered, in the Introduction's section on how the book reads the code (`00-introduction.md#reading-the-code`), moved there from Chapter 1 at Jason's request (20 December 2026). A chapter's first code figure is preceded by a one-sentence key to the shapes it uses and a link to the Introduction.
 
-*Figures and tables in the reader round* (Jason's Chapter 1 reading notes, 20 December 2026). Every function the book excerpts gets prose on why, what and how, then the excerpt, then, when its control flow has more than one branch or more than two calls, a figure that abstracts it (a flow, a state diagram or a call graph). Split a long function table by stage or pass and place each part beside the prose it serves; link each "explained in" cell to the chapter or section. Keep the opening answer and *What this means in practice* free of figures; a summary figure goes in the last numbered section that fits, such as the running example. Figures are editable SVGs written by small generators under `workflow/tools/` (shared helpers in `figkit.py`) that check every box and edge against the stored source or `code_inventory.json` before writing; no Mermaid or other renderer that needs scripts in the page, because the book must build the same in Hugo and Pandoc.
+*Figures and tables in the reader round* (Jason's Chapter 1 reading notes, 20 December 2026). Every function the book excerpts gets prose on why, what and how, then the excerpt. As revised on 22 December 2026, replace every ASCII diagram, draw diagrams requested in the notes and fix figures flagged as unclear. Add other figures only when they clarify a specific difficulty. Branch or call counts alone never require a diagram. Split a long function table by stage or pass and place each part beside the prose it serves; link each "explained in" cell to the chapter or section. Keep the opening answer and *What this means in practice* free of figures; a summary figure goes in the last numbered section that fits, such as the running example. Figures are editable SVGs written by small generators under `workflow/tools/` (shared helpers in `figkit.py`) that check every box and edge against the stored source or `code_inventory.json` before writing; no Mermaid or other renderer that needs scripts in the page, because the book must build the same in Hugo and Pandoc.
 
 Use 16-unit Arial, Helvetica, sans-serif labels (15 for secondary text, never below 14). A flow diagram should usually show no more than about eight nodes. Abstract rather than wrap; split a larger one into an overview and a detail figure. Check every figure in color, in grayscale and at 118 mm wide: lineage must stay legible from fill and dash alone.

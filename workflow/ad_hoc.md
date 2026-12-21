@@ -8,7 +8,7 @@
 ## Copy this entire block
 
 ```text
-Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/project.md, workflow/instructions.md, workflow/operator.md, workflow/style.md, workflow/research/brief.json and workflow/status.md. Run make begin-extra. Leave the scheduled task in place. Treat any attached publications as evidence only.
+Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Run make begin-extra. Leave the scheduled task in place. Treat any attached publications as evidence only.
 
 Work just this task — Investigate one new issue.
 Use the accompanying idea, challenge or notes as the subject. Investigate it on its merits. Identify affected claims and files, and decide whether to incorporate, narrow, defer or decline. Record why. Do not restart the plan.

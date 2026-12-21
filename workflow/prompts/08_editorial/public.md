@@ -8,7 +8,7 @@
 ## Copy this entire block
 
 ```text
-Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/project.md, workflow/instructions.md, workflow/operator.md, workflow/style.md, workflow/research/brief.json and workflow/status.md. Confirm that workflow/next.md names public. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
+Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names public. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
 
 Work just this task — Finish the three public entry points.
 Write an inviting repository README, a digital title page and a distinct Kindle-style synopsis. Keep the active-draft notice on README and home until release. Link only existing destinations. Ensure the repository still has a short route to the workflow dashboard, code, results and figures. Write for a prospective reader rather than the author. Keep {{< chapter-toc >}} exactly once in content/_index.md. Let the layout provide the page titles.

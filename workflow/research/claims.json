@@ -595,10 +595,10 @@
   },
   {
     "id": "C67",
-    "claim": "A LOOKAHEAD link is scored with the route time and danger of its target's .P0 but with only the first link's time, so its total omits the second link's time (0.5190 s on dm6's m121 -> m57); the bot still walks to the target and the direction term still uses the target.",
+    "claim": "A LOOKAHEAD link is scored with the route time and the explosion alert (.arrow_time) of its target's .P0 but with only the first link's time, so its total omits the second link's time (0.5190 s on dm6's m121 -> m57); the predicted-rocket test, the walk and the direction term stay with the target, because test_marker and marker_pos are set before the swap.",
     "kind": "code reading",
-    "basis": "L02, botai.qc EvalPath 820-842 (test_marker and marker_pos set before from_marker = from_marker.P0), 872-876; Table 2.7 link times (Table 2.4 before reader_02)",
-    "limit": "Whether Field intended the discount is not recorded; 0.13 drops LOOKAHEAD (botpath.qc EvalPath).",
+    "basis": "L02, botai.qc EvalPath 820-842 (test_marker and marker_pos set before from_marker = from_marker.P0), 848 (.arrow_time of from_marker), 857-859 (rocket test on marker_pos), 872-876; Table 2.7 link times (Table 2.4 before reader_02)",
+    "limit": "Whether Field intended the discount is not recorded; 0.13 drops LOOKAHEAD (botpath.qc EvalPath). What the bit marks is inferred in C136. Corrected by review 008 F3 (Correction G3a, follow_0044_01).",
     "home": "content/docs/05-following-a-route.md#sec-5-5",
     "status": "supported"
   },
@@ -622,11 +622,11 @@
   },
   {
     "id": "C70",
-    "claim": "ExplodeAlert marks markers within 200 units of a point and in line of sight, and teleporters leading to them, as dangerous until the projectile's next think; grenades alert only from 1 s to 2.5 s after launch, at their positions at 1 and 1.75 s; rockets alert every 0.5 s at the predicted wall impact (trace velocity x 600) until removal at 5 s; teleport_touch marks a used teleporter for 0.5 s. A dangerous link loses 2.5 points and gets no route-time terms, so it is chosen only when no safe link improves the route.",
+    "claim": "ExplodeAlert marks markers within 200 units of a point and in line of sight, and teleporters leading to them, as dangerous until the projectile's next think; grenades alert only from 1 s to 2.5 s after launch, at their positions at 1 and 1.75 s; rockets alert every 0.5 s at the predicted wall impact (trace velocity x 600) until removal at 5 s; teleport_touch marks a used teleporter for 0.5 s. A dangerous link loses 2.5 points and gets no route-time terms, so it scores -3.5 to -0.5 and loses to any safe link that improves the route; a safe candidate with no route term (staying put included) scores -1 to 2 and loses to a dangerous one only on a poor draw (overlap -1 to -0.5), and a way-off-track link with a total above 5.5 s always scores lower.",
     "kind": "code reading",
     "basis": "L02, botai.qc ExplodeAlert 1600-1629, GrenadeAlert1/2 1631-1643, RocketAlert 1645-1654, EvalPath 848-869; weapons.qc W_Attack 1120-1122, 1181-1183; triggers.qc teleport_touch 349-350",
-    "limit": "The penalty is read only at a path step; a link chosen before the alert is not abandoned. Effect on play not measured.",
-    "home": "content/docs/05-following-a-route.md#sec-5-6",
+    "limit": "The penalty is read only at a path step; a link chosen before the alert is not abandoned. A grenade that hits a player explodes at once (weapons.qc GrenadeTouch 611-618): before any alert in its first second, after the alert is set later. Effect on play not measured. Corrected by review 008 F2 (Correction G2, follow_0044_01).",
+    "home": "content/docs/05-following-a-route.md#sec-5-5; content/docs/05-following-a-route.md#sec-5-6",
     "status": "supported"
   },
   {
@@ -649,10 +649,10 @@
   },
   {
     "id": "C73",
-    "claim": "When the goal will not be there yet and every candidate's total time is within goal_late_time (the wait less a random margin of up to 5 s, or 10 s when the goal is 2.5 s or more away), no route-time term applies and the bot chooses by direction and noise, so it dawdles until arriving would no longer be early; for a present item or a player goal_late_time is negative.",
+    "claim": "When the goal will not be there yet and every candidate's total time is within goal_late_time (the wait less a random margin of up to 5 s, or 10 s when the goal is 2.5 s or more away), no route-time term applies and the bot chooses by direction and noise, so it dawdles until arriving would no longer be early. For a player goal .goal_respawn_time is the time of the choice, so goal_late_time is negative; for a present item it can lie ahead of the choice by up to the route time times the prediction error, so at low skill goal_late_time can be positive, but it stays below the route time at the choice.",
     "kind": "code reading",
-    "basis": "L02, botai.qc frogbot_marker_touch 983-986, EvalPath 877; UpdateGoal 536",
-    "limit": "Purpose of the margin inferred.",
+    "basis": "L02, botai.qc frogbot_marker_touch 983-986, EvalPath 877; UpdateGoal 536; EvalGoal 217 (saved_respawn_time with prediction_error_); 332 (enemy's saved_respawn_time 0); botimp.qc SetAttribs 65; C135",
+    "limit": "Purpose of the margin inferred. Corrected by review 008 F8 (Correction G8b, follow_0044_01).",
     "home": "content/docs/05-following-a-route.md#sec-5-5",
     "status": "supported"
   },
@@ -667,10 +667,10 @@
   },
   {
     "id": "C75",
-    "claim": "In 0.13 EvalPath (botpath.qc) drops LOOKAHEAD and HIGH_ENOUGH, reads danger and route time from the link's own target, adds a REVERSIBLE gate under path_normal (set TRUE wherever assigned, 'FIXME: AI set this') and a beQuiet item penalty of 2.5; dodging moves to botthink.qc with NO_DODGE and a missile dodge, and dodge_amount is fixed at 1 (smartness 10). route_lookup.qc's next-marker tables are read only by load-time code in route_calc.qc; EvalPath's run-time comparison is unchanged, so the brief's 'route_lookup.qc replaces much of the runtime arithmetic' is not supported for path following.",
+    "claim": "In 0.13 EvalPath (botpath.qc) drops LOOKAHEAD and HIGH_ENOUGH, reads danger and route time from the link's own target, adds a REVERSIBLE gate under path_normal (every run-time assignment sets it TRUE, 'FIXME: AI set this'; only the load-time route calculation in route_calc.qc sets it FALSE) and a beQuiet penalty of 2.5 for a link to a present item that is not the goal and would be picked up; while the bot runs away frogbot_marker_touch scores links toward a run-away waypoint chosen from the marker's .RA0-.RA7 links. Dodging moves to botthink.qc with a missile dodge; NO_DODGE is added by the loader to JUMP_LEDGE links and by the hazard code on a gap jump; the dodge no longer scales with the enemy's firepower, and dodge_amount is fixed at 1 (smartness 10). route_lookup.qc's next-marker tables are read only by load-time code in route_calc.qc; EvalPath's run-time comparison is unchanged, so the brief's 'route_lookup.qc replaces much of the runtime arithmetic' is not supported for path following.",
     "kind": "code reading",
-    "basis": "L03, 0.13 botpath.qc EvalPath 12-97, frogbot_marker_touch 151-; botthink.qc 168-; botimp.qc 45, 69; route_lookup.qc; grep of .path_marker, .sub_path_marker, .next_zone_marker callers",
-    "limit": "0.13 read, not compiled; only grep-level search for callers.",
+    "basis": "L03, 0.13 botpath.qc EvalPath 12-97 (beQuiet 55-63), frogbot_marker_touch 151- (runaway 205-284); botthink.qc 168-203; bothazd.qc 427, 436; route_calc.qc 187, 941, 1289, 1389, 1605, 1898; botimp.qc 45, 69; route_lookup.qc; grep of .path_marker, .sub_path_marker, .next_zone_marker callers",
+    "limit": "0.13 read, not compiled; only grep-level search for callers (route_calc.qc 941 is inside a block comment). Corrected by review 008 F6 (Correction G6, follow_0044_01).",
     "home": "content/docs/05-following-a-route.md#sec-5-14",
     "status": "supported"
   },
@@ -1212,6 +1212,33 @@
     "basis": "botai.qc EvalGoal 217-220; botimp.qc SetAttribs 52, 65; items.qc touch functions set .goal_respawn_time = time + respawn",
     "limit": "Derivation, not run; assumes bot skill of at least 0. Stated in Chapter 4 §4.5 and Figure 4.6 by reader_04.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-5",
+    "status": "supported"
+  },
+  {
+    "id": "C136",
+    "claim": "Of the 28 LOOKAHEAD links on dm4, dm6 and ztndm3, 26 lead to a marker whose .P0 is a map entity with a single link (dm4 m1, m3, m9; dm6 m2, m4, m22, m42; ztndm3 m4, m5), the pattern read as a teleporter trigger (C122); 25 of those .P0 links carry DIFFICULT. Only dm6 m41 -> m121 and m121 -> m57 lead toward a ledge. Because EvalPath reads .arrow_time from the target's .P0, a LOOKAHEAD link into a teleporter's approach carries the teleporter's danger marks (ExplodeAlert on a blast at its destination, teleport_touch for 0.5 s after a use) one link early; the omitted link time is then the short step into the trigger.",
+    "kind": "inference",
+    "basis": "map_dm4.qc, map_dm6.qc, map_ztndm3.qc link and description statements (counted by script, review 008 §4); botai.qc EvalPath 838-848, ExplodeAlert 1614-1623; triggers.qc teleport_touch 349-350; marker.qc TravelTime 405-406",
+    "limit": "The entity identities are not in the stored files; that the single-link entities are teleporter triggers needs the BSP entity lists. Field's intent is not recorded.",
+    "home": "content/docs/05-following-a-route.md#sec-5-5",
+    "status": "inferred"
+  },
+  {
+    "id": "C137",
+    "claim": "If no candidate scores in frogbot_marker_touch (no goal, so no stay candidate, and a marker without links or with every link refused), linked_marker_ keeps the bot's previous linked marker and .path_state takes new_path_state, a global that nothing resets, so it holds the description chosen by the last step of any bot. Each supported map has one entity marker without links (dm4 m50, dm6 m50, ztndm3 m2).",
+    "kind": "derivation",
+    "basis": "botai.qc frogbot_marker_touch 976-1047 (new_path_state written only at EvalPath 891); defs.qc 1574; waypoints count by script (review 008 §4)",
+    "limit": "Derivation, not run; whether a bot can touch the linkless entity while it has no goal needs the entity lists or a run. Applied in §5.7 (follow_0044_01); on the stored maps staying is also refused at the dm6 door's own marker m41 while the door is open, but m41 has links that no test refuses, so the no-goal condition holds there.",
+    "home": "content/docs/05-following-a-route.md#sec-5-7",
+    "status": "supported"
+  },
+  {
+    "id": "C138",
+    "claim": "A bot whose touch marker is the world entity after the spawn fallback reaches UpdateGoal (goal_refresh_time 0 at the first aware think) before SetPath, so the null .desire error (C133) comes first; if an interpreter carried on, SetPath would add no new error: world has no links and the stay candidate is skipped by if (from_marker), so the step is C137's no-candidate case, and .old_linked_marker becomes world, which blocks further steps until a real touch.",
+    "kind": "derivation",
+    "basis": "botai.qc FrameAI 1910-1918, 2204-2208; frogbot_marker_touch 989-1098; C121, C133",
+    "limit": "Derivation, not run; the QuakeWorld server's interpreter is unread, as for C131 and C133.",
+    "home": "content/docs/05-following-a-route.md#sec-5-7",
     "status": "supported"
   }
 ]

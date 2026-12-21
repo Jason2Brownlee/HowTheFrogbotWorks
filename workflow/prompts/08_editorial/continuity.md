@@ -8,10 +8,10 @@
 ## Copy this entire block
 
 ```text
-Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/project.md, workflow/instructions.md, workflow/operator.md, workflow/style.md, workflow/research/brief.json and workflow/status.md. Confirm that workflow/next.md names continuity. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
+Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names continuity. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
 
 Work just this task — Copyedit and verify navigation.
-Read in order and remove duplicate motivation, unexplained terms, weak transitions and project history. Audit chapter and appendix weights, numbered sections, figures, tables, captions, filenames, notes, return links, internal destinations and chapter titles. Run make check and inspect the assembled Markdown. Preserve scientific meaning.
+Read in order and remove duplicate motivation, unexplained terms, weak transitions and project history. Audit chapter and appendix weights, numbered sections, figures, tables, captions, filenames, notes, return links, internal destinations and chapter titles. Run make check and inspect the assembled Markdown. Preserve scientific meaning. Check the known Appendix B partial-line excerpt and Chapter 2 compiler wording. Automate structural scans first.
 
 Finish when the whole manuscript reads continuously and every navigational reference has the right destination.
 
