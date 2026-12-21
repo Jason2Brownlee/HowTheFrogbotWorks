@@ -91,7 +91,7 @@ Recorded by the Chapter 2 technical core (20 December 2026) from the stored 0.12
 
 ## Chapter 3
 
-Recorded by the Chapter 3 technical core (19 December 2026) from the stored 0.12c source; nothing in these functions branches on the build. Chapter text: [Chapter 3, §3.9 and Table 3.3](../../content/docs/03-noticing-an-enemy.md#sec-3-9). Claims C49-C55. The `T_Damage` block (home Chapter 6) and SetMouse's aim-trace switch (home Chapter 6) are classified here because they write `.enemy` ([chapter_map.md §3](chapter_map.md#3-blocks-explained-outside-their-functions-home)). No skill field is read on any of these paths.
+Recorded by the Chapter 3 technical core (19 December 2026) from the stored 0.12c source; nothing in these functions branches on the build. Chapter text: [Chapter 3, §3.9 and Tables 3.4-3.6, 3.8 and 3.9](../../content/docs/03-noticing-an-enemy.md#sec-3-9) (split beside their prose by reader_03, 20 December 2026; rows unchanged). Claims C49-C55. The `T_Damage` block (home Chapter 6) and SetMouse's aim-trace switch (home Chapter 6) are classified here because they write `.enemy` ([chapter_map.md §3](chapter_map.md#3-blocks-explained-outside-their-functions-home)). No skill field is read on any of these paths.
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|

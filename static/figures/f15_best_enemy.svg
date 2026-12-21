@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 828" width="720" height="828" font-family="Arial, Helvetica, sans-serif">
+<title>BestEnemy: scoring every player on another team</title>
+<desc>Flow chart over the list of players, from first_client along .next. A player on the same team, or with no waypoint, is passed over. Otherwise its score starts as the route time from the bot's waypoint to the player's, with any time over 5 seconds replaced by 5 plus a random number below 1. If the line from 22 units above the bot's origin to 22 units above the player's is blocked, the route time back, capped the same way, is added. A score lower than the best so far makes the player the choice. After the last player the bot's .enemy is the choice, .enemy_time is one second ahead, the sighting memory is cleared and .enemy_dist is the smallest route time seen times half sv_maxspeed, or 600 with no enemy. BestEnemy is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="828" fill="#FFFFFF"/>
+<g transform="translate(0 10)">
+<polygon points="222,26 362,64 222,102 82,64" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="222" y="59.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">another player?</text>
+<text x="222" y="79.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">first_client, then .next</text>
+<polygon points="222,140 347,178 222,216 97,178" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="222" y="173.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">on another team?</text>
+<text x="222" y="193.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.realteam differs</text>
+<polygon points="222,252 357,292 222,332 87,292" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="222" y="287.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">has a waypoint?</text>
+<text x="222" y="307.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.touch_marker set</text>
+<rect x="57" y="362" width="330" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="222" y="387" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">score = route time to it</text>
+<text x="222" y="408" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">over 5 s: 5 + random()</text>
+<polygon points="222,454 347,494 222,534 97,494" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="222" y="489.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">line eye to eye</text>
+<text x="222" y="509.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">blocked?</text>
+<rect x="440" y="464" width="252" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="566" y="489" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">add route time back</text>
+<text x="566" y="510" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">with the same cap</text>
+<polygon points="222,586 347,626 222,666 97,626" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="222" y="621.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">score below</text>
+<text x="222" y="641.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the best so far?</text>
+<rect x="440" y="596" width="252" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="566" y="621" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">this player is</text>
+<text x="566" y="642" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the choice so far</text>
+<rect x="64" y="724" width="628" height="76" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="378" y="746.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.enemy = the choice;  .enemy_time = time + 1;  memory cleared</text>
+<text x="378" y="767.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.enemy_dist = smallest route time × sv_maxspeed / 2,</text>
+<text x="378" y="788.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">or 600 units with no enemy</text>
+<polyline points="222,102 222,138" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="230" y="120" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="82,64 28,64 28,762 62,762" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="54" y="56" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="347,178 706,178" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="353" y="170" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="357,292 706,292" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="363" y="284" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="222,216 222,250" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="230" y="234" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="222,332 222,360" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="230" y="348" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="222,422 222,452" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="347,494 438,494" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="353" y="486" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="566,524 566,566 224,566" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="222,534 222,584" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="230" y="552" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="347,626 438,626" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="353" y="618" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="692,626 706,626" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="222,666 222,694 706,694" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="230" y="684" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="706,694 706,22 222,22 222,24" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="698" y="40" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="end">next player</text>
+</g>
+</svg>

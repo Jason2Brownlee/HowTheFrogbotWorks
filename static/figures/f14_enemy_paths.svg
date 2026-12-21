@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 488" width="720" height="488" font-family="Arial, Helvetica, sans-serif">
+<title>How a player's look target and enemy are set</title>
+<desc>Code figure with six nodes. Three pieces of Field's code write a player's .look_object: check_sound, which sound calls for every sound a player makes, when the source is already the listener's enemy, less than 1000 units away and passes Visible_360; the SetEnemy block of FrameAI at an aware think, when the enemy passes Visible_360 if it is the goal and Visible_infront otherwise; and T_Damage at a hit, when the attacker's .firepower is higher than the look target's. SetEnemy calls BestEnemy when there is no enemy, or the enemy has been unseen past .enemy_time. BestEnemy writes .enemy with the lowest-scoring player on another team, and T_Damage writes .enemy with an attacker on another team.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="488" fill="#FFFFFF"/>
+<rect x="48" y="28" width="222" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="159" y="53" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">sound() → check_sound()</text>
+<text x="159" y="74" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">at a sound by a player</text>
+<rect x="48" y="138" width="222" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="159" y="163" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">FrameAI(): SetEnemy</text>
+<text x="159" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">at an aware think</text>
+<rect x="48" y="254" width="222" height="92" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="159" y="295" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">T_Damage()</text>
+<text x="159" y="316" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">at a hit by a player</text>
+<rect x="48" y="408" width="222" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="159" y="433" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">BestEnemy()</text>
+<text x="159" y="454" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">scores every player</text>
+<rect x="516" y="28" width="176" height="274" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="604" y="160" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">.look_object</text>
+<text x="604" y="181" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">whom it aims at</text>
+<rect x="516" y="316" width="176" height="152" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="604" y="387" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">.enemy</text>
+<text x="604" y="408" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">whom it fights</text>
+<polyline points="270,58 514,58" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="280" y="49" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">already its enemy,</text>
+<text x="280" y="78" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">&lt; 1000 units, Visible_360()</text>
+<polyline points="270,168 514,168" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="280" y="140" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">enemy seen: Visible_360()</text>
+<text x="280" y="159" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">if goal, else Visible_infront()</text>
+<polyline points="270,280 514,280" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="280" y="271" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">attacker's .firepower higher</text>
+<polyline points="270,326 514,326" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="280" y="346" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">and on another team</text>
+<polyline points="270,438 514,438" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="280" y="429" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">lowest score,</text>
+<text x="280" y="458" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">players on other teams</text>
+<polyline points="48,168 28,168 28,438 46,438" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="54" y="372" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">no enemy, or enemy unseen</text>
+<text x="54" y="391" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">past .enemy_time</text>
+</svg>

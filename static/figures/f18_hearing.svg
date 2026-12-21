@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 762" width="720" height="762" font-family="Arial, Helvetica, sans-serif">
+<title>Hearing: the sound wrapper and check_sound</title>
+<desc>Code figure in two parts. Above: each of the 106 sound calls first sets msg_entity to the source. Field's sound plays the sound through the renamed builtin sound_apply, number 8, copies msg_entity into enemy_ and calls check_sound. button_fire, multi_trigger and play_teleport, id's code as modified by Field, also set enemy_ to the player who caused the sound and call check_sound again. Below: check_sound does nothing unless the source is a player. Otherwise, for each player on the list as listener, if the listener is not ignoring enemies, the source is already its enemy and not yet its look target, and the two are less than 1000 units apart, and Visible_360 succeeds, the listener's .look_object becomes the source.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="762" fill="#FFFFFF"/>
+<text x="28" y="62" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">each of 106 calls,</text>
+<text x="28" y="81" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">after msg_entity</text>
+<text x="28" y="100" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">= source</text>
+<rect x="196" y="36" width="236" height="64" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="314" y="63" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">sound()</text>
+<text x="314" y="84" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">enemy_ = msg_entity</text>
+<rect x="500" y="36" width="192" height="64" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
+<rect x="500" y="36" width="192" height="6" fill="#182532"/>
+<text x="596" y="66" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">sound_apply()</text>
+<text x="596" y="87" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">builtin #8: plays it</text>
+<rect x="500" y="146" width="192" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="596" y="179.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">check_sound()</text>
+<rect x="28" y="136" width="300" height="76" rx="10" fill="#FFFFFF" stroke="#52677A" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="178" y="158.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">button_fire(), multi_trigger(),</text>
+<text x="178" y="179.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">play_teleport():</text>
+<text x="178" y="200.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">enemy_ = self.enemy</text>
+<polyline points="158,68 194,68" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="432,68 498,68" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="380,100 380,160 498,160" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="328,190 498,190" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="28" y1="240" x2="692" y2="240" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="266" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">inside check_sound(): enemy_ is the source</text>
+<polygon points="250,282 380,320 250,358 120,320" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="250" y="315.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">source a player?</text>
+<text x="250" y="335.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">enemy_.client_</text>
+<polyline points="380,320 458,320" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="386" y="312" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="470" y="325" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">nothing to do</text>
+<polygon points="250,404 450,486 250,568 50,486" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="250" y="461.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">listener not ignoring enemies,</text>
+<text x="250" y="481.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">source already its enemy</text>
+<text x="250" y="501.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">and not its look target,</text>
+<text x="250" y="521.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">under 1000 units apart?</text>
+<text x="28" y="376" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">each player on the list</text>
+<text x="28" y="395" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">as listener, from first_client</text>
+<polyline points="250,358 250,402" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="242" y="372" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">yes</text>
+<polygon points="250,608 370,646 250,684 130,646" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="250" y="651.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Visible_360()?</text>
+<polyline points="250,568 250,606" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="258" y="586" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<rect x="470" y="616" width="222" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="581" y="641" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">listener's .look_object</text>
+<text x="581" y="662" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">= source</text>
+<polyline points="370,646 468,646" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="376" y="638" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="450,486 708,486" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="456" y="478" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="250,684 250,712 708,712" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="258" y="702" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="692,646 708,646" fill="none" stroke="#182532" stroke-width="2"/>
+<polyline points="708,712 708,384 250,384 250,402" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="700" y="402" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="end">next listener: .next</text>
+<text x="700" y="738" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="end">after the last listener, check_sound returns</text>
+</svg>

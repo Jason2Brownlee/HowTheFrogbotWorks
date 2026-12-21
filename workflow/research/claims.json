@@ -472,16 +472,16 @@
     "claim": "SetEnemy never re-chooses while the enemy (or a look target that is a player) is visible; it calls BestEnemy only with no enemy or an enemy unseen past .enemy_time. Enemies also change through T_Damage (attacker with higher .firepower than the look target; other team becomes .enemy for 1 s, a teammate gets 2.5 s as .friend) and SetMouse's aim trace (an enemy client blocking the aim). NOTARGET_ENEMY, set by frogbot_marker_touch for DIFFICULT or DM6_DOOR, disables SetEnemy and hearing until the next marker, PlayerPain or the open dm6 door.",
     "kind": "code reading",
     "basis": "L02, botai.qc 1078-1093, 1846-1904, 2043, 2071-2081, 2181-2191; combat.qc 144-158; player.qc 354; client.qc 115-128",
-    "limit": "none",
+    "limit": "Narrowed by review 006 F1 (20 Dec 2026): NOTARGET_ENEMY gates only SetEnemy and check_sound; SetMouse's aim-trace switch (botai.qc 2075-2081) and T_Damage (combat.qc 144-152) still set .enemy while it is set, and a non-fatal hit clears it through PlayerPain (C130). Chapter 3 §3.4 and Table 3.2 state both exceptions since the follow_0038_01 repair (20 Dec 2026).",
     "home": "content/docs/03-noticing-an-enemy.md#sec-3-4",
     "status": "supported"
   },
   {
     "id": "C54",
-    "claim": "In 0.13 sound and check_sound are identical in botenemy.qc; BestEnemy (40% similar) scores each direction separately via BestEnemy_apply and keeps the lower, adds random() with no 5 s cap, and sets .enemy_dist from a marker distance (default 600); NonTeleport and lookcheat are gone; Visible_360/Visible_infront return enemy_visible, trace at 32 units, drop the 3 s memory and use cosine 0.7071067 (90 degrees) under the comment '120 degree fov'.",
+    "claim": "In 0.13 the text of sound and check_sound is unchanged, moved to botenemy.qc; BestEnemy (40% similar) scores each direction separately via BestEnemy_apply and keeps the lower, adds random() with no 5 s cap, and sets .enemy_dist from a marker distance (default 600); NonTeleport and lookcheat are gone; Visible_360/Visible_infront return enemy_visible, trace at 32 units, drop the 3 s memory and use cosine 0.7071067 (90 degrees) under the comment '120 degree fov'. 0.13's CheckCombatEnemy moves the test attacker != targ so that it also guards the look-target assignment, which 0.12c's T_Damage block makes for any attacker.",
     "kind": "code reading",
-    "basis": "L03, 0.13 botenemy.qc 93-193; botutil.qc 78-133; grep for lookcheat",
-    "limit": "sight_from_marker and SightMarker not read.",
+    "basis": "L03, 0.13 botenemy.qc 62-84, 93-193; botutil.qc 78-133; grep for lookcheat; 0.12c combat.qc 144-158",
+    "limit": "sight_from_marker and SightMarker not read. Because Visible_360 became void, the unchanged check_sound tests a value that is no longer returned (C128, an inference); Chapter 3 §3.11 says so since the follow_0038_01 repair (20 Dec 2026), after review 006 F5.",
     "home": "content/docs/03-noticing-an-enemy.md#sec-3-11",
     "status": "supported"
   },
@@ -1141,5 +1141,41 @@
     "limit": "Frame length is not modeled; a frame gap over about 0.19 s would reset the schedule to time + 0.2. Not run.",
     "home": "content/docs/01-one-server-frame.md#sec-1-7 (Figure 1.5)",
     "status": "supported"
+  },
+  {
+    "id": "C128",
+    "claim": "In 0.13 check_sound still writes if (Visible_360()) (botenemy.qc 107) although 0.13's Visible_360 is void() and reports through the global enemy_visible (botutil.qc 78-99); every other caller of Visible_360 (botthink.qc 62-63, 87-88) and of Visible_infront (102-103) was converted. In id's qcc a value-less return and the end of a function emit OP_RETURN/OP_DONE with operand 0, the reserved null global, which the interpreter copies to the return slot, so under id's tools the test is always false and a sound never turns a listener in 0.13.",
+    "kind": "derivation",
+    "basis": "L03, 0.13 botenemy.qc 93-127, botutil.qc 78-133, botthink.qc 62-103, readme.txt 86-88; L24, qcc/pr_comp.c 151-162, 556-566, 730; qcc/qcc.h 369; WinQuake/pr_exec.c 638-642; review 006 F5",
+    "limit": "Field compiled 0.13 with Mr Elusive's meqcc v1.2, whose code for a value-less return is unchecked; not compiled or run. The stored 0.13 tree does not compile as stored (Creepcam files omitted). Chapter 3 §3.11 states the conclusion as an inference with this caveat (follow_0038_01, 20 Dec 2026).",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-11",
+    "status": "inferred"
+  },
+  {
+    "id": "C129",
+    "claim": "BestEnemy has no life test, but a dead player is skipped: PlayerDie sets .touch_marker = world (player.qc 602), FrameAI relocates a player only while .takedamage is set (botai.qc 1821-1826), only PutClientInServer restores a waypoint (client.qc 654), and BestEnemy skips a candidate with no waypoint (botai.qc 118).",
+    "kind": "code reading",
+    "basis": "L02, player.qc PlayerDie 592-602; botai.qc 118, 1821-1826; client.qc 654; review 006 F3",
+    "limit": "none",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-3",
+    "status": "supported"
+  },
+  {
+    "id": "C130",
+    "claim": "NOTARGET_ENEMY gates only SetEnemy (botai.qc 1850) and check_sound (73). While it is set, SetMouse's aim trace still makes a player of another team who blocks the line to the look target (the next waypoint or the dm6 door) the enemy and look target (2075-2081), and T_Damage still sets .enemy for a stronger foe (combat.qc 144-152); a non-fatal hit clears the bit through PlayerPain (combat.qc 235, player.qc 354) unless the bot is invulnerable or team protection absorbs the damage (combat.qc 166-207 returns before th_pain).",
+    "kind": "code reading",
+    "basis": "L02, botai.qc 1078-1093, 1850, 2065-2081; combat.qc 144-152, 164-187, 221-236; player.qc 354; review 006 F1",
+    "limit": "How often a foe blocks the aim trace on a DIFFICULT or door step is unmeasured.",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-4",
+    "status": "supported"
+  },
+  {
+    "id": "C131",
+    "claim": "If a bot's .touch_marker is the world entity (the SelectSpawnPoint fallback, C121), BestEnemy's first term reads the world's zero zone fields as 0 for every candidate, and a blocked trace makes the second term call touch_marker_.zone_marker() on the world, a null function field; id's NetQuake interpreter answers PR_RunError(\"NULL function\"), which ends in Host_Error(\"Program error\").",
+    "kind": "derivation",
+    "basis": "L02, botai.qc 117-137, 1823-1826; marker.qc 976-980, 815-851; client.qc 654-656; L24, WinQuake/pr_exec.c 270-276, 618-622; review 006 F9",
+    "limit": "Not run. Whether the trace from one unit above the map origin is blocked depends on the map; the QuakeWorld server's interpreter was not read. The SetPath half of the C121 question stays with code_check_05. Chapter 3 §3.3 states it as a code reading, not a run.",
+    "home": "content/docs/03-noticing-an-enemy.md#sec-3-3",
+    "status": "inferred"
   }
 ]

@@ -101,12 +101,39 @@ text(X0,top+170,'labeled with its event or function.',15)
 text(X0,top+196,'Group of states: light gray ground',15)
 text(X0,top+216,'with its label.',15)
 text(X0,top+252,'Lineage colors appear only in',15)
-text(X0,top+272,'code figures; map views and state',15)
-text(X0,top+292,'diagrams use ink, orange and gray.',15)
-H=int(y2k+5*26+30)
+text(X0,top+272,'code figures; map views, perception',15)
+text(X0,top+292,'views and state diagrams use ink,',15)
+text(X0,top+312,'orange and gray.',15)
+# --- Panel D: perception views (added by reader_03, 20 December 2026)
+y=int(y2k+5*26+34)
+header(y,'Perception views')
+y+=30; ptop=y
+bx,by=L+62,ptop+96
+a(f'<clipPath id="pv"><rect x="{L}" y="{ptop}" width="200" height="192"/></clipPath>')
+a(f'<polygon clip-path="url(#pv)" points="{bx},{by} {bx+120},{by-208} {bx+120},{by+208}" fill="{GUIDE}"/>')
+for ry in (-208,208): a(f'<line clip-path="url(#pv)" x1="{bx}" y1="{by}" x2="{bx+120}" y2="{by+ry}" stroke="{INK}" stroke-width="1"/>')
+a(f'<path d="M{bx-17.1},{by+47} A50 50 0 0 1 {bx-17.1},{by-47}" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="5 4"/>')
+a(f'<line x1="{bx+75}" y1="{by-62}" x2="{bx+75}" y2="{by-8}" stroke="{INK}" stroke-width="6"/>')
+a(f'<line x1="{bx+12}" y1="{by+4}" x2="{bx+101}" y2="{by+36}" stroke="{INK}" stroke-width="1.5"/>')
+a(f'<line x1="{bx+11}" y1="{by-4}" x2="{bx+109}" y2="{by-41}" stroke="{GRAY}" stroke-width="2" stroke-dasharray="6 4"/>')
+cxx,cyy=bx+75,by-28
+a(f'<path d="M{cxx-6},{cyy-6} L{cxx+6},{cyy+6} M{cxx-6},{cyy+6} L{cxx+6},{cyy-6}" stroke="#5F6B76" stroke-width="2"/>')
+a(f'<circle cx="{bx+110}" cy="{by+40}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+text(bx+110,by+45,'A',13,'bold',anchor='middle')
+a(f'<circle cx="{bx+120}" cy="{by-45}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+text(bx+120,by-40,'C',13,'bold',anchor='middle')
+a(f'<circle cx="{bx}" cy="{by}" r="9" fill="{INK}"/>')
+a(f'<line x1="{bx+10}" y1="{by}" x2="{bx+46}" y2="{by}" stroke="{INK}" stroke-width="2" marker-end="url(#ah-ink)"/>')
+pitems=['The bot: ink dot, its view direction an ink arrow','Another player: white circle with a letter',
+'Field of view: light gray wedge between ink rays','Hearing range: thin dashed ink circle',
+'Wall: heavy ink bar','Clear line of sight: thin ink line',
+'Blocked line of sight: gray dashed, crossed','Drawn to one scale, with a scale bar']
+for i,s2 in enumerate(pitems):
+    text(TX,ptop+22+i*21,s2,15)
+H=int(ptop+200)
 svg=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
 '<title>Diagram vocabulary used in every figure of the book</title>',
-"<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label.</desc>",
+"<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label. Perception views: the bot is an ink dot with an arrow for its view direction, another player a white circle with a letter, the field of view a light gray wedge between ink rays, the hearing range a thin dashed ink circle, a wall a heavy ink bar, a clear line of sight a thin ink line and a blocked one a gray dashed line with a cross; they are drawn to one scale.</desc>",
 '<defs>',
 f'<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker>',
 f'<marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{DATA}"/></marker>',

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 676" width="720" height="676" font-family="Arial, Helvetica, sans-serif">
+<title>The SetEnemy block at an aware think</title>
+<desc>Flow chart. If the bot's NOTARGET_ENEMY bit is set the block is skipped. If the bot is looking at a player, it keeps that look target while Visible_360 succeeds: for the enemy it records the true distance, a friend is dropped once .enemy_time has passed, and a player out of sight is dropped. Otherwise, with no enemy, it calls BestEnemy. With an enemy, it tests Visible_360 if the enemy is its goal and Visible_infront if not; a success makes the enemy the look target. A failure keeps the enemy until .enemy_time has passed and then calls BestEnemy, which in the goal branch also refreshes the goal when the new choice differs. The block is Field's code inside FrameAI.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="676" fill="#FFFFFF"/>
+<polygon points="214,24 364,64 214,104 64,64" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="59.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">ignoring enemies?</text>
+<text x="214" y="79.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">NOTARGET_ENEMY set</text>
+<polyline points="364,64 428,64" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="370" y="56" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<text x="440" y="69" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">skip the block</text>
+<polygon points="214,144 344,184 214,224 84,184" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="179.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">looking at a player?</text>
+<text x="214" y="199.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.look_object.client_</text>
+<rect x="440" y="132" width="252" height="104" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="566" y="158" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">keep it while Visible_360():</text>
+<text x="566" y="179" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the enemy: true distance</text>
+<text x="566" y="200" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">a friend: until .enemy_time</text>
+<text x="566" y="221" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">out of sight: dropped</text>
+<polyline points="214,104 214,142" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="122" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="344,184 438,184" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="350" y="176" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="214,268 324,304 214,340 104,304" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="309.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">has an enemy?</text>
+<polyline points="214,224 214,266" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="242" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polygon points="214,386 384,446 214,506 44,446" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="431.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">enemy seen?</text>
+<text x="214" y="451.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Visible_360() if it is the goal,</text>
+<text x="214" y="471.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">else Visible_infront()</text>
+<polyline points="214,340 214,384" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="358" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<rect x="480" y="418" width="212" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="586" y="451.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.look_object = enemy</text>
+<polyline points="384,446 478,446" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="390" y="438" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="214,546 344,584 214,622 84,584" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="579.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">unseen past</text>
+<text x="214" y="599.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.enemy_time?</text>
+<polyline points="214,506 214,544" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="222" y="524" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="214" y="650" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="middle">no: keep the enemy for now</text>
+<polyline points="214,622 214,634" fill="none" stroke="#182532" stroke-width="2"/>
+<rect x="440" y="554" width="252" height="60" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="566" y="579" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">BestEnemy()</text>
+<text x="566" y="600" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">chooses again</text>
+<polyline points="344,584 438,584" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="350" y="576" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<text x="566" y="636" font-size="14" font-weight="normal" fill="#3B4C5C" text-anchor="middle">goal branch: a new choice refreshes the goal</text>
+<polyline points="324,304 708,304 708,584 694,584" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="330" y="296" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+</svg>

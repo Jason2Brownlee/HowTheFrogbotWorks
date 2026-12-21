@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 486" width="720" height="486" font-family="Arial, Helvetica, sans-serif">
+<title>T_Damage turns a victim toward its attacker</title>
+<desc>Flow chart of one block of T_Damage, which runs for every player that takes damage. If the attacker's .firepower is not higher than that of the victim's look target, nothing changes. Otherwise the attacker becomes the look target. An attacker on another team also becomes the enemy, held for 1 second, and the goal is refreshed if the victim was hunting its old enemy. A teammate who is not the victim itself is recorded as .friend and holds the look for 2.5 seconds. If the attacker is the victim itself, as with its own rocket's splash, only the look target changes. T_Damage is Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="486" fill="#FFFFFF"/>
+<text x="28" y="28" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">targ: the player hurt;  attacker: who hurt it</text>
+<polygon points="230,46 400,92 230,138 60,92" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="230" y="87.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">attacker's .firepower above</text>
+<text x="230" y="107.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the look target's?</text>
+<polyline points="400,92 434,92" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="406" y="84" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<text x="446" y="97" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">nothing changes</text>
+<rect x="100" y="172" width="260" height="48" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="230" y="201.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.look_object = attacker</text>
+<polyline points="230,138 230,170" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="238" y="154" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="230,248 380,290 230,332 80,290" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="230" y="285.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">on another team?</text>
+<text x="230" y="305.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.realteam differs</text>
+<polyline points="230,220 230,246" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="446" y="244" width="246" height="92" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="569" y="264" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.enemy = attacker,</text>
+<text x="569" y="285" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.enemy_time = time + 1;</text>
+<text x="569" y="306" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">goal refreshed if the</text>
+<text x="569" y="327" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">goal was the old enemy</text>
+<polyline points="380,290 444,290" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="386" y="282" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polygon points="230,362 380,404 230,446 80,404" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="230" y="399.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">attacker is not</text>
+<text x="230" y="419.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the victim itself?</text>
+<polyline points="230,332 230,360" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="238" y="350" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<rect x="446" y="374" width="246" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="569" y="399" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.friend = attacker,</text>
+<text x="569" y="420" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.enemy_time = time + 2.5</text>
+<polyline points="380,404 444,404" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="386" y="396" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<text x="230" y="466" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="middle">no (its own splash): only the look target changed</text>
+<polyline points="230,446 230,450" fill="none" stroke="#182532" stroke-width="2"/>
+</svg>

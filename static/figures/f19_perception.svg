@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" font-family="Arial, Helvetica, sans-serif">
+<title>What a bot can see and hear, seen from above</title>
+<desc>Perception view, schematic placement drawn to one scale. The bot faces right. Its field of view for Visible_infront is a 120-degree cone, 60 degrees either side of the view direction, with no limit on range. A dashed circle of radius 1000 units is the hearing range. Player A is in the cone with a clear line: both tests see it. Player B is behind the bot with a clear line, within 1000 units: Visible_360 sees it, Visible_infront only while the 3-second memory runs, and a sound by B, if B is the bot's enemy, turns the bot toward it. Player C is in the cone behind a wall: no test sees it and its sounds are not heard, but BestEnemy still knows its last waypoint. Player D has a clear line but is beyond 1000 units and outside the cone: like B, Visible_360 sees it and Visible_infront only while the memory runs, but its sounds are too far away.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="560" fill="#FFFFFF"/>
+<clipPath id="frame"><rect x="20" y="20" width="680" height="430"/></clipPath>
+<polygon clip-path="url(#frame)" points="268,288 718.0,-491.4 718.0,1067.4" fill="#E4E9ED"/>
+<line clip-path="url(#frame)" x1="268" y1="288" x2="718.0" y2="-491.4" stroke="#182532" stroke-width="1"/>
+<line clip-path="url(#frame)" x1="268" y1="288" x2="718.0" y2="1067.4" stroke="#182532" stroke-width="1"/>
+<text x="612" y="64" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">120° field of view</text>
+<text x="612" y="83" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Visible_infront()</text>
+<circle cx="268" cy="288" r="200" fill="none" stroke="#182532" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="28" y="100" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">1000 units: hearing</text>
+<line x1="378" y1="138" x2="378" y2="248" stroke="#182532" stroke-width="6"/>
+<text x="388" y="156" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">wall</text>
+<circle cx="408" cy="312" r="9" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="408" y="317" font-size="13" font-weight="bold" fill="#182532" text-anchor="middle">A</text>
+<circle cx="156" cy="340" r="9" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="156" y="345" font-size="13" font-weight="bold" fill="#182532" text-anchor="middle">B</text>
+<circle cx="432" cy="192" r="9" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="432" y="197" font-size="13" font-weight="bold" fill="#182532" text-anchor="middle">C</text>
+<circle cx="178" cy="38" r="9" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="178" y="43" font-size="13" font-weight="bold" fill="#182532" text-anchor="middle">D</text>
+<line x1="279.8" y1="290.0" x2="396.2" y2="310.0" stroke="#182532" stroke-width="1.5"/>
+<line x1="257.1" y1="293.1" x2="166.9" y2="334.9" stroke="#182532" stroke-width="1.5"/>
+<line x1="263.9" y1="276.7" x2="182.1" y2="49.3" stroke="#182532" stroke-width="1.5"/>
+<line x1="278.4" y1="281.9" x2="421.6" y2="198.1" stroke="#9CA8B3" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M372.0,217.6 L384.0,229.6 M372.0,229.6 L384.0,217.6" stroke="#5F6B76" stroke-width="2"/>
+<circle cx="268" cy="288" r="9" fill="#182532"/>
+<polyline points="278,288 326,288" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="254" y="314" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">bot</text>
+<text x="314" y="346" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">A: seen by both tests;</text>
+<text x="314" y="364" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">heard</text>
+<text x="114" y="370" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">B: Visible_360() only, or</text>
+<text x="114" y="388" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">Visible_infront() within 3 s;</text>
+<text x="114" y="406" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">heard</text>
+<text x="470" y="190" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">C: behind a wall: unseen,</text>
+<text x="470" y="208" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">unheard; BestEnemy still</text>
+<text x="470" y="226" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">knows its waypoint</text>
+<text x="194" y="34" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">D: Visible_360() only, or</text>
+<text x="194" y="52" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">Visible_infront() within 3 s;</text>
+<text x="194" y="70" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">too far to hear</text>
+<line x1="28" y1="486" x2="128" y2="486" stroke="#182532" stroke-width="2"/>
+<line x1="28" y1="480" x2="28" y2="492" stroke="#182532" stroke-width="2"/>
+<line x1="128" y1="480" x2="128" y2="492" stroke="#182532" stroke-width="2"/>
+<text x="138" y="491" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">500 units</text>
+<text x="28" y="522" font-size="14" font-weight="normal" fill="#3B4C5C" text-anchor="start">Clear line: thin ink. Blocked line: gray dashed, crossed at the wall.</text>
+<text x="28" y="540" font-size="14" font-weight="normal" fill="#3B4C5C" text-anchor="start">Every line runs eye to eye; players and items never block it.</text>
+</svg>

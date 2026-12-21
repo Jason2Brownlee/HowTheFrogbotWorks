@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 790" width="720" height="790" font-family="Arial, Helvetica, sans-serif">
+<title>Visible_360 and Visible_infront: when a bot sees a target</title>
+<desc>Flow chart for both functions. A target that cannot take damage is unseen. A target with the Ring of Shadows is unseen unless it is still within the refire delay of its last shot. With the lookcheat option on, NonTeleport can make the target seen without a trace and without starting the memory; it succeeds when both players have waypoints and the member of the bot's zone that the target reaches first is not a teleporter. Otherwise the line from 22 units above the bot's origin to 22 units above the target's must be clear of the world and brush entities. Visible_360 then returns true. Visible_infront also needs the target within 60 degrees of the view direction, a 120-degree cone, or a sighting memory still running. Every true result through the trace sets the memory to 3 seconds ahead. All three functions are Field's code.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="790" fill="#FFFFFF"/>
+<polygon points="236,26 366,64 236,102 106,64" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="59.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">can take damage?</text>
+<text x="236" y="79.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.takedamage</text>
+<polygon points="236,138 386,186 236,234 86,186" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="171.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">invisible, and</text>
+<text x="236" y="191.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">not within the refire</text>
+<text x="236" y="211.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">of its last shot?</text>
+<polygon points="236,278 386,324 236,370 86,324" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="319.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">lookcheat on, and</text>
+<text x="236" y="339.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">NonTeleport() true?</text>
+<polygon points="236,418 386,466 236,514 86,466" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="461.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">clear line eye to eye?</text>
+<text x="236" y="481.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">trace at +22 units</text>
+<polygon points="236,565 406,620 236,675 66,620" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="236" y="615.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">within 60° of the view,</text>
+<text x="236" y="635.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">or memory running?</text>
+<rect x="452" y="294" width="240" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="319" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">seen, through walls;</text>
+<text x="572" y="340" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">memory not set</text>
+<rect x="452" y="590" width="240" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="572" y="615" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">seen; memory set</text>
+<text x="572" y="636" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">to time + 3 s</text>
+<rect x="60" y="712" width="300" height="56" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="210" y="745.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">unseen</text>
+<text x="452" y="378" font-size="14" font-weight="normal" fill="#3B4C5C" text-anchor="start">NonTeleport(): both players have</text>
+<text x="452" y="396" font-size="14" font-weight="normal" fill="#3B4C5C" text-anchor="start">waypoints, and the target's way</text>
+<text x="452" y="414" font-size="14" font-weight="normal" fill="#3B4C5C" text-anchor="start">into the bot's zone does not</text>
+<text x="452" y="432" font-size="14" font-weight="normal" fill="#3B4C5C" text-anchor="start">start at a teleporter</text>
+<polyline points="236,102 236,136" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="120" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="236,234 236,276" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="252" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="386,324 450,324" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="392" y="316" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="236,370 236,416" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="388" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
+<polyline points="386,466 572,466 572,588" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="392" y="458" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes, in Visible_360()</text>
+<polyline points="236,514 236,563" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="244" y="532" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes, in Visible_infront()</text>
+<polyline points="406,620 450,620" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="412" y="612" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
+<polyline points="106,64 30,64 30,740 58,740" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="100" y="56" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">no</text>
+<polyline points="86,186 30,186" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="80" y="178" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">yes</text>
+<polyline points="86,466 30,466" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="80" y="458" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">no</text>
+<polyline points="66,620 30,620" fill="none" stroke="#182532" stroke-width="2"/>
+<text x="60" y="612" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">no</text>
+</svg>
