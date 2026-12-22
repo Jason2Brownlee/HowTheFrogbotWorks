@@ -1,26 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" font-family="Arial, Helvetica, sans-serif">
-<title>LOOKAHEAD separates target and scoring marker</title>
-<desc>The original target supplies the movement point and predicted rocket test; its P0 supplies alert and route time when LOOKAHEAD applies.</desc>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
-<rect x="0" y="0" width="720" height="390" fill="#FFFFFF"/>
-<rect x="230" y="30" width="260" height="58" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
-<text x="360" y="54" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Link target</text>
-<text x="360" y="75" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">test_marker, marker_pos</text>
-<rect x="30" y="145" width="290" height="70" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
-<text x="175" y="175" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Keep original target</text>
-<text x="175" y="196" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">direction and predicted rocket</text>
-<rect x="400" y="145" width="290" height="70" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
-<text x="545" y="175" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">LOOKAHEAD, not goal</text>
-<text x="545" y="196" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">from_marker = from_marker.P0</text>
-<polyline points="300,88 300,113 175,113 175,143" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
-<polyline points="420,88 420,113 545,113 545,143" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
-<rect x="400" y="270" width="290" height="70" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
-<text x="545" y="300" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">.arrow_time; route time</text>
-<text x="545" y="321" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">total = path_time + traveltime</text>
-<polyline points="545,215 545,268" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
-<rect x="30" y="270" width="290" height="70" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
-<text x="175" y="300" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Winning target</text>
-<text x="175" y="321" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">linked_marker_ = test_marker</text>
-<polyline points="175,215 175,268" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
-<text x="360" y="372" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">The movement target does not advance to P0.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384" font-family="Arial, Helvetica, sans-serif">
+<title>What LOOKAHEAD leaves out on the link from m121 to m57</title>
+<desc>Side view of m121, m57 and m122. The bot walks the heavy link from m121 to m57 in 0.3643 seconds. The link from m57 to m122, 0.5190 seconds, is not counted. The route on from m122, 0.8033 seconds, is. The full route takes 1.6866 seconds and the score uses 1.1676.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="384" fill="#FFFFFF"/>
+<polyline points="489.668,227.336 427.365,136.713" fill="none" stroke="#182532" stroke-width="4" marker-end="url(#ah)"/>
+<polyline points="409.668,122.225 250.932,64.2251" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="229.6,60.45 101.6,60.45" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="495.9" cy="236.4" r="7" fill="#B75A1B"/>
+<circle cx="420" cy="126" r="7" fill="#B75A1B"/>
+<circle cx="240.6" cy="60.45" r="7" fill="#B75A1B"/>
+<text x="511.9" y="242.4" font-size="16" font-weight="bold" fill="#182532" text-anchor="start">m121</text>
+<text x="511.9" y="262.4" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">the bot is here</text>
+<text x="436" y="102" font-size="16" font-weight="bold" fill="#182532" text-anchor="start">m57</text>
+<text x="436" y="122" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">the bot walks here</text>
+<text x="240.6" y="24.45" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">m122</text>
+<text x="240.6" y="44.45" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">the link is scored from here</text>
+<text x="155.6" y="84.45" font-size="15" font-weight="bold" fill="#182532" text-anchor="middle">0.8033 s</text>
+<text x="155.6" y="103.45" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">on to m58, counted</text>
+<text x="477.95" y="179.2" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">0.3643 s, counted</text>
+<text x="483.95" y="198.2" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="start">LOOKAHEAD</text>
+<text x="338.3" y="133.225" font-size="15" font-weight="bold" fill="#182532" text-anchor="end">0.5190 s</text>
+<text x="338.3" y="152.225" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">not counted</text>
+<line x1="28" y1="282" x2="692" y2="282" stroke="#E4E9ED" stroke-width="1"/>
+<text x="28" y="312" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">whole route</text>
+<text x="250" y="312" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">0.3643</text>
+<text x="370" y="312" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">0.5190</text>
+<text x="310" y="312" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">+</text>
+<text x="490" y="312" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">0.8033</text>
+<text x="430" y="312" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">+</text>
+<text x="555" y="312" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">=</text>
+<text x="620" y="312" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">1.6866 s</text>
+<text x="28" y="340" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">time in the score</text>
+<text x="250" y="340" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">0.3643</text>
+<text x="370" y="340" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">left out</text>
+<text x="310" y="340" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">+</text>
+<text x="490" y="340" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">0.8033</text>
+<text x="430" y="340" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">+</text>
+<text x="555" y="340" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">=</text>
+<text x="620" y="340" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">1.1676 s</text>
+<text x="28" y="370" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="start">Side view: x to the right, height up. Heavy: the link the bot walks.</text>
 </svg>

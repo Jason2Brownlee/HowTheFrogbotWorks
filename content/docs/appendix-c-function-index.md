@@ -5,7 +5,7 @@ weight: 930
 
 *You have a function or a file name. Which chapter explains it, and whose code is it?*
 
-If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function, [§C.8](#sec-c-8) does the same for noticing an enemy and [§C.9](#sec-c-9) for choosing a goal. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
+If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function, [§C.8](#sec-c-8) does the same for noticing an enemy, [§C.9](#sec-c-9) for choosing a goal and [§C.10](#sec-c-10) for following a route. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
 
 ## C.1 How to read a row {#sec-c-1}
 
@@ -1231,3 +1231,45 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `weapon_touch`, `ammo_touch`, `BackpackTouch` | `items.qc` 523, 838, 1588 | the engine, when a player touches the item | id's code as modified by Field | [§4.8](04-choosing-a-goal.md#sec-4-8); respawn times in [§4.5](04-choosing-a-goal.md#sec-4-5) |
 | `health_touch`, `armor_touch`, `powerup_touch` | `items.qc` 191, 298, 1203 | the engine, when a player touches the item | Field's code; each replaces id's function and keeps 41–49% of id's tokens | [§4.8](04-choosing-a-goal.md#sec-4-8); `armor_touch`'s `HURT_SELF` in [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `lose_artifact_invulnerability`, `_envirosuit`, `_invisibility`, `_super_damage` | `items.qc` 1335–1499 | `ResetItems` at a death; `PlayerPostThink_apply` when a powerup runs out; for invulnerability also `ForceGib` at a match start | Field's code | [powerups, §4.4](04-choosing-a-goal.md#powerups) |
+
+## C.10 Who calls the route code {#sec-c-10}
+
+[Chapter 5](05-following-a-route.md) explains how a bot follows its route. [Table C.38](#table-c-38) lists the functions of the think pass, [Table C.39](#table-c-39) those that run when a player touches something or a projectile thinks, and [Table C.40](#table-c-40) id's movers on the route.
+
+###### Table C.38 — The functions of the think pass that follow a route {#table-c-38}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `FrameAI`, the nearest-waypoint block | `botai.qc` 1821–1827 | every think of a listed player, bot or human, while it can take damage | [§5.3](05-following-a-route.md#sec-5-3) |
+| `FrameAI` → SetPath | `botai.qc` 1913–1918 | `StartFrame` ([§1.4](01-one-server-frame.md#sec-1-4)); a bot's think with `AWARE_SURROUNDINGS` | [§5.1](05-following-a-route.md#sec-5-1) |
+| `FrameAI` → SetArrows, with dodging | `botai.qc` 1920–1997 | as SetPath | [§5.8](05-following-a-route.md#sec-5-8) |
+| `LocateMarker` | `marker.qc` 82–110 | `FrameAI` 1825 and 1994; `teleport_touch`; the dropped-item functions in `items.qc` (`InitDynamicItem`, `LocateDynamicItem`, `BackpackTouch`; `RuneTouch` in the rune mode) | [§5.3](05-following-a-route.md#sec-5-3) |
+| `frogbot_marker_touch` | `botai.qc` 901–1099 | SetPath | [§5.4](05-following-a-route.md#sec-5-4) to [§5.7](05-following-a-route.md#sec-5-7) |
+| `ExistsPath` | `marker.qc` 222–237 | `frogbot_marker_touch` | [§5.4](05-following-a-route.md#sec-5-4) |
+| `EvalPath` | `botai.qc` 812–893 | `frogbot_marker_touch`, up to seven times per step | [§5.5](05-following-a-route.md#sec-5-5) |
+| `BestArrowForDirection` | `botutil.qc` 8–74 | SetArrows; also `AvoidHazards`, `RunAlongEdge` and `AvoidEdge` in the pre-physics pass ([Chapter 8](08-avoiding-hazards.md)) | [§5.8](05-following-a-route.md#sec-5-8) |
+
+*All of it is Field's code. `LocateMarker` also runs at a touch. `frogbot_marker_touch` and `EvalPath` read route times through the fields `.zone_marker` and `.sub_arrival_time`, whose functions are in [Table C.32](#table-c-32). `EvalLook` and `BestLook`, which the step calls when the chosen link has no description, are [Chapter 6](06-looking-and-firing.md)'s. `NewVelocityForArrow`, which turns a hazard's arrow into velocity, is [Chapter 8](08-avoiding-hazards.md)'s.*
+
+###### Table C.39 — The functions that run at a touch or in a projectile's think {#table-c-39}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `marker_touch` | `marker.qc` 68–73 | the engine, when a player's box overlaps a placed waypoint, a spawn spot or a teleport destination, or touches a door with health or a name, such as the dm6 door (`doors.qc` 440–448) | [§5.3](05-following-a-route.md#sec-5-3) |
+| `check_marker` | `marker.qc` 44–60 | `marker_touch`; the touch functions of items, buttons, secret doors, lifts, trains and teleporters, on frames with `marker_time` | [§5.3](05-following-a-route.md#sec-5-3) |
+| `ExplodeAlert` | `botai.qc` 1600–1629 | `GrenadeAlert1`, `GrenadeAlert2`, `RocketAlert` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `GrenadeAlert1`, `GrenadeAlert2` | `botai.qc` 1638–1643, 1631–1636 | a grenade's think 1 s after launch (`W_Attack`, `weapons.qc` 1120–1122), then 0.75 s later | [§5.6](05-following-a-route.md#sec-5-6) |
+| `RocketAlert` | `botai.qc` 1645–1654 | a rocket's think from launch, every 0.5 s (`W_Attack`, `weapons.qc` 1181–1183) | [§5.6](05-following-a-route.md#sec-5-6) |
+| `teleport_touch` | `triggers.qc` 322–391 | the engine, when a player touches a teleporter | [§5.6](05-following-a-route.md#sec-5-6) |
+
+*All of it is Field's code. `teleport_touch` replaces id's function and keeps 45% of id's tokens.*
+
+###### Table C.40 — The functions of doors and teleporters on the route {#table-c-40}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `door_killed`, `door_use`, `door_go_up`, `door_go_down` | `doors.qc` 174–180, 127–152, 81–99, 66–79 | `T_Damage` when the door's health runs out; the door's own thinks | [§5.10](05-following-a-route.md#sec-5-10) |
+| `SUB_CalcMove`, `SUB_UseTargets` | `subs.qc` 46–78, 118–153 | `door_go_up`, `door_go_down` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `spawn_tfog`, `spawn_tdeath` | `triggers.qc` 239–263, 304–320 | `teleport_touch`; `PutClientInServer` at every spawn | [§5.6](05-following-a-route.md#sec-5-6); the fog's sound in [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+
+*All of it is id's code as modified by Field.*

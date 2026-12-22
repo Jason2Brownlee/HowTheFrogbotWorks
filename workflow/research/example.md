@@ -155,6 +155,8 @@ Decisive branches reached: the `JUMP_LEDGE` jump and 0.000625 = 0.5 / `sv_gravit
 
 *Addition, 19 December 2026 (Chapter 8 technical core):* at m121 the remaining rise (96) is outside the `JUMP_LEDGE` window (18 to 45.5625 units from rest), so no jump is pressed there and the wall branch is skipped on this link; at least 50.4375 units must be gained before the ledge jump if vertical speed at the trigger is zero (stairs by the step retry, or a slope), and the jump is pressed on the first frame the remaining rise is within the window. The test checks only the ideal apex height; Chapter 7's airborne step retry (C95) may lift a bot whose feet are within 18 units of the lip, so it is the margin for early or late contact. Whether this jump uses it depends on E7 (C111). Variant V9 is traced in Chapter 8 §8.5-8.7; on the ground `CanJumpOver` also refuses landings within 84 units of the bot itself (C106).
 
+*Addition, 22 December 2026 (rewrite_05):* the three references around the jump are, in the order `.touch_marker`, `.old_linked_marker`, `.linked_marker`: m121, m121, m57 on the way; m57, m121, m57 in the air (held by `WAIT_GROUND`) and still after landing; m57, m57, m122 after the step. The middle state assumes that the bot is in the air at its first think with m57 as the touch marker. Over about 12 units of height below the jump point the boxes already overlap while the bot is on the ground, and a think there would run the step early, with `HIGH_ENOUGH` refusing m122 (C150).
+
 ### Beat 7: m57 → m122, hearing the opponent (Chapters 5 and 3)
 
 Stage: the think at m57, then any frame on which the opponent fires.

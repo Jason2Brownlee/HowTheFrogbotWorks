@@ -190,7 +190,7 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 
 ## Chapter 5
 
-Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 5, §5.12 and Tables 5.13-5.14](../../content/docs/05-following-a-route.md#sec-5-12). Claims C66-C77. Line numbers are `botai.qc` unless a file is named. Per-map link counts are from [waypoints.md §2](waypoints.md) (dm4, dm6, ztndm3).
+Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 5, §5.12 and Tables 5.9-5.10](../../content/docs/05-following-a-route.md#sec-5-12). Claims C66-C77. Line numbers are `botai.qc` unless a file is named. Per-map link counts are from [waypoints.md §2](waypoints.md) (dm4, dm6, ztndm3).
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|

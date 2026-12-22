@@ -38,10 +38,10 @@ Source: Jason's notes file end-to-end-notes.txt, two parts (his own notes, then 
 |---|---|
 | QuakeC primer | done: 00-quakec-primer.md. |
 | Architecture before the trace | done: 00-introduction.md#architecture and f43. |
-| Algorithm before implementation | part: §1.4 done. Chapters 2, 3 and 4 done: rewrite_02 to rewrite_04. Chapters 5 to 8 queued: rewrite_05 to rewrite_07_08. |
-| Fewer reference tables | part: Chapter 2's four function inventories are now §C.7 Chapter 3's two are §C.8 and Chapter 4's three are §C.9. The others are queued in the same tasks. |
-| Break up long paragraphs | part: Chapters 1 to 4 and 9 have none of 150 words or more left. Chapters 5 to 8 are queued. |
-| Exceptional cases out of the normal account | part: §1.2 and Chapters 3 and 4 done. Others queued. |
+| Algorithm before implementation | part: §1.4 done. Chapters 2 to 5 done: rewrite_02 to rewrite_05. Chapters 6 to 8 queued: rewrite_06 and rewrite_07_08. |
+| Fewer reference tables | part: Chapter 2's four function inventories are now §C.7, Chapter 3's two are §C.8, Chapter 4's three are §C.9 and Chapter 5's seven are §C.10. The others are queued in the same tasks. |
+| Break up long paragraphs | part: Chapters 1 to 5 and 9 have none of 150 words or more left. Chapters 6 to 8 are queued. |
+| Exceptional cases out of the normal account | part: §1.2 and Chapters 3 to 5 done. Others queued. |
 
 ## Introduction and terminology
 
@@ -65,8 +65,8 @@ All done: two collections and pool (§1.2), 24-player limit in its own subsectio
 | Ch. 3: numerical enemy choice; invalid spawn moved | done: rewrite_03. Table 3.3 scores three opponents; the spawn case is in §4.3. |
 | Ch. 3: look target against turning; Figure 3.6 setup | done. |
 | Ch. 4: all seven notes | done: rewrite_04. §4.1 opens with six steps, then the score formula and its plot (moved from §4.5); desire, travel time and score are used throughout and *price* is introduced once; Table 4.7 replaces the rating paragraph and Table 4.8 follows the base rating to `.firepower`; Table 4.15 scores a health box and a rocket launcher in three plans; the enemy paired with itself has its own heading in §4.7. |
-| Ch. 5: marker_touch against frogbot_marker_touch; symbols; two meanings of .arrow_time; numbered cases (Table 5.7) | done. |
-| Ch. 5: three-marker trace; early flag table; §5.5 subsections; LOOKAHEAD demonstration | queued: rewrite_05. |
+| Ch. 5: marker_touch against frogbot_marker_touch; symbols; two meanings of .arrow_time; numbered cases (now Table 5.6) | done. |
+| Ch. 5: three-marker trace; early flag table; §5.5 subsections; LOOKAHEAD demonstration | done: rewrite_05. Table 5.1 gives the flags without bit values, Table 5.2 the trace, §5.5 has the five named subsections, and LOOKAHEAD is shown in §5.1 in words and in Figure 5.2 and Table 5.5 with the missing 0.5190 s. |
 | Ch. 6: split in two | part: two marked parts, queued in rewrite_06. Not two chapters, because Chapters 7 to 9, Appendix C and every figure number would move for no gain in what the reader learns. |
 | Ch. 6: seventh skill setting; numbered settling table (Table 6.8) | done. |
 | Ch. 6: other notes | queued: rewrite_06. |
@@ -99,7 +99,7 @@ All done: two collections and pool (§1.2), 24-player limit in its own subsectio
 
 ## Numbering changes
 
-Table 1.6→1.7, 1.7→1.8, 1.8→1.9; 5.7→5.8 and so on to 5.14→5.15; 6.8→6.9 and so on to 6.16→6.17; 9.3→9.4, 9.4→9.5, 9.5→9.6. Anchors did not change. Older notes and receipts use the old numbers. In rewrite_04, by anchor: Tables 4.1, 4.4 and 4.15 became C.35, C.36 and C.37; 4.2→4.1, 4.3→4.2, 4.5→4.3, 4.6→4.5, 4.7→4.6, 4.8→4.9, 4.9→4.10, 4.10→4.11, 4.11→4.12, 4.12→4.13, 4.13→4.14, 4.14→4.16, 4.16→4.17, 4.17→4.18; new 4.4, 4.7, 4.8, 4.15. Figures 4.1→4.2, 4.2→4.3, 4.3→4.4, 4.4→4.5, 4.5→4.6, 4.6→4.7, 4.7→4.1. The three worked changes moved from the practical section to §9.8, and the 0.13 section of Chapter 9 from §9.8 to §9.9.
+Table 1.6→1.7, 1.7→1.8, 1.8→1.9; 5.7→5.8 and so on to 5.14→5.15; 6.8→6.9 and so on to 6.16→6.17; 9.3→9.4, 9.4→9.5, 9.5→9.6. Anchors did not change. Older notes and receipts use the old numbers. In rewrite_04, by anchor: Tables 4.1, 4.4 and 4.15 became C.35, C.36 and C.37; 4.2→4.1, 4.3→4.2, 4.5→4.3, 4.6→4.5, 4.7→4.6, 4.8→4.9, 4.9→4.10, 4.10→4.11, 4.11→4.12, 4.12→4.13, 4.13→4.14, 4.14→4.16, 4.16→4.17, 4.17→4.18; new 4.4, 4.7, 4.8, 4.15. Figures 4.1→4.2, 4.2→4.3, 4.3→4.4, 4.4→4.5, 4.5→4.6, 4.6→4.7, 4.7→4.1. In rewrite_05, by anchor: Tables 5.1, 5.3, 5.4, 5.6, 5.8, 5.10 and 5.13 became C.38 to C.40, and the one row of 5.12 joined 5.4; 5.2→5.3, 5.5→5.4, 5.7→5.6, 5.9→5.7, 5.11→5.8, 5.14→5.9, 5.15→5.10; new 5.1, 5.2, 5.5. Figures 5.1 to 5.3 keep their numbers, and 5.2 is redrawn as a map view. The three worked changes moved from the practical section to §9.8, and the 0.13 section of Chapter 9 from §9.8 to §9.9.
 
 ## Short path
 

@@ -4420,3 +4420,24 @@ Chapter 4 reworked: §4.1 opens with the whole algorithm in six steps and the sc
 
 Removed or revised issues from previous receipt (one-based) — 48, 63
 
+## 69. [Chapter 5: marker traces and link scoring](prompts/08_editorial/rewrite_05.md)
+
+Chapter 5 reworked. §5.1 opens with the loop, a plain-words flag table (5.1) and a trace of .touch_marker, .old_linked_marker and .linked_marker around m57 (5.2). §5.5 is divided into the five named steps. LOOKAHEAD is shown with m121, m57 and m122 and the missing 0.5190 s in §5.1, Figure 5.2 (redrawn as a map view) and Table 5.5. Plain words or pseudocode precede the hard excerpts, exceptions have their own headings, and the seven function inventories moved to Appendix C §C.10. One statement corrected: at m121 staying put gets no route-time term, so 'every candidate gets a route-time term' became 'no candidate is early'. One new qualification: WAIT_GROUND protects the step at m57 only if the bot is in the air at its first think there (C150). State tables gained missing writers read from the source (armor_touch, deaths and spawns). Classification counts and lineage unchanged.
+
+**Checks**
+
+- check_excerpts.py on Chapters 1 to 9: all blocks match; Chapter 5 has 17 blocks and 25 segments (16 and 18 before, because two excerpts were split or closed)
+- function_index.py rewrote the index with no change to its rows, and reported no errors (364 functions, 200 table cells, 67 excerpt labels)
+- partition.py: output identical to the run before the edits; Chapter 5 row 8, 15, 4, 2, 15
+- Script comparison with the original Chapter 5: no anchor lost; the only numbers lost are bit values, now left to Table B.2, and line spans written out in full in §C.10; no prose paragraph of 120 words or more; no dead link within the chapter
+- path_detail_svg.py checks positions, links, descriptions and times against map_dm6.qc; Figure 5.2 inspected in color and in grayscale at 446 px (118 mm)
+- Chapter 5 converted with pandoc and all 34 pages inspected in Chrome
+- Not done: Hugo site build (hugo not installed), PDF or EPUB build; no QuakeC compiled or run
+
+**New or revised issues**
+
+- Chapter 5: E7 (m57 wins at m121) stays an assumption; scoring P1 (m41) and P2 (m23) needs their positions from dm6's entity list. C150: whether the bot can think on the ground inside m57's box, before the jump, depends on the unknown shape of the rise (E7).
+- Chapters 6 to 8 still hold paragraphs of 150 words or more, and the other notes queued as rewrite_06 and rewrite_07_08. The final audit of references should follow them. Dispositions: workflow/research/author_notes.md.
+
+Removed or revised issues from previous receipt (one-based) — 19, 63
+

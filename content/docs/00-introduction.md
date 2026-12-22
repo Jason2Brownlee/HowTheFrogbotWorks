@@ -108,7 +108,7 @@ Read [Chapter 1](01-one-server-frame.md) for the order of events, then the three
 | what a Quake word means | the [glossary](97-glossary.md) |
 | what a shape in a figure means | [How to Read the Diagrams](00-diagram-key.md) |
 | what the skill number sets | [§1.5](01-one-server-frame.md#sec-1-5) for the formulas, [§6.9](06-looking-and-firing.md#sec-6-9) for their effect on aim |
-| what a mark on a connection does | [Table 5.11](05-following-a-route.md#table-5-3) |
+| what a mark on a connection does | [Table 5.8](05-following-a-route.md#table-5-3) |
 | how to write a waypoint file | [§B.8](appendix-b-waypoint-format.md#sec-b-8) |
 | a published file for another map | [§B.9](appendix-b-waypoint-format.md#sec-b-9) |
 | the inputs behind the counts | [Table 9.1](09-logic-data-and-constants.md#table-9-1) |

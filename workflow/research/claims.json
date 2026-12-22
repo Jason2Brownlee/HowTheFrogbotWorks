@@ -1339,5 +1339,14 @@
     "limit": "Route times are assumed; not a step of the dm6 duel and not run. Assumes the opponent (desire -2.5) reaches neither item 1.25 s sooner.",
     "home": "content/docs/04-choosing-a-goal.md#chaining-example",
     "status": "supported"
+  },
+  {
+    "id": "C150",
+    "claim": "On m121 -> m57 WAIT_GROUND holds the step back only if the bot is in the air at the first think with m57 as its touch marker. m57's absmin is at height 31 and a player's box reaches 33 units above its origin after the engine's one-unit widening, so the boxes overlap vertically from an origin height of -2, while a jump from rest starts at 10.4375 (45.5625 below m57's point): over about 12 units of height a think on the ground, with m57 the nearest overlapping marker, runs the step early, and HIGH_ENOUGH then refuses m57 -> m122 because the origin plus 18 is below 56.",
+    "kind": "code derivation",
+    "basis": "L02, botai.qc 832-836, 901-906, 1917; marker.qc check_marker 44-60; botthink.qc 40-56; map_dm6.qc m57; box widening L23 as in section 2.3",
+    "limit": "Hand derivation, not run. The shape of the rise is unknown (E7), so whether a bot is ever on the ground in that range is unknown.",
+    "home": "content/docs/05-following-a-route.md#three-markers",
+    "status": "supported"
   }
 ]
