@@ -5,7 +5,7 @@ weight: 930
 
 *You have a function or a file name. Which chapter explains it, and whose code is it?*
 
-If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
+If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function, and [§C.8](#sec-c-8) does the same for noticing an enemy. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
 
 ## C.1 How to read a row {#sec-c-1}
 
@@ -1164,3 +1164,32 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `AssignVirtualGoal` | `marker.qc` | play and map load | `PlaceItem`, `SUB_regen`, `MatchStartItem` and the item touch functions (`health_touch`, `item_megahealth_rot`, `armor_touch`, `weapon_touch`, `ammo_touch`, `powerup_touch`) |
 
 *All of it is Field's code except `StartItem` and `trigger_teleport`, which are id's code as modified by Field. Both builds give the same label for every function in the table. Three of Field's functions replace one of id's and keep some of its text: `info_player_deathmatch` 7 tokens, `PlaceItem` 60 of its 145 and `info_teleport_destination` 16 of its 25. `info_player_deathmatch` contains lines that Field marks as CTF code.*
+
+## C.8 Who calls the perception code {#sec-c-8}
+
+[Chapter 3](03-noticing-an-enemy.md) explains how a bot notices and chooses an enemy. [Table C.33](#table-c-33) lists the functions of the think pass, and [Table C.34](#table-c-34) those that run at a sound or a hit, outside any think.
+
+###### Table C.33 — The functions of the think pass that notice an enemy {#table-c-33}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `FrameAI` → SetEnemy | `botai.qc` 1846–1904 | `StartFrame` ([§1.4](01-one-server-frame.md#sec-1-4)); a bot's think with `AWARE_SURROUNDINGS` | [§3.4](03-noticing-an-enemy.md#sec-3-4) |
+| `BestEnemy` | `botai.qc` 107–164 | SetEnemy (1882, 1897, 1903); `FrameAI`'s think for a human (2189) | [§3.3](03-noticing-an-enemy.md#sec-3-3) |
+| `Visible_360` | `botutil.qc` 102–126 | SetEnemy (1855, 1875); `check_sound` at a sound | [§3.5](03-noticing-an-enemy.md#sec-3-5) |
+| `Visible_infront` | `botutil.qc` 135–168 | SetEnemy (1890) | [§3.5](03-noticing-an-enemy.md#sec-3-5) |
+| `NonTeleport` | `botutil.qc` 82–94 | `Visible_360`, `Visible_infront`, only with `game_look_cheat` | [the look cheat, §3.5](03-noticing-an-enemy.md#the-look-cheat-and-nonteleport) |
+| `FrameAI` → SetMouse, the aim trace | `botai.qc` 2064–2081 | the bot's think | [§6.4](06-looking-and-firing.md#sec-6-4); its switch of enemy in [§3.4](03-noticing-an-enemy.md#sec-3-4) |
+
+*All of it is Field's code, and none of these functions has a counterpart in id's QuakeC.*
+
+###### Table C.34 — The functions that run at a sound or a hit {#table-c-34}
+
+| Function | File, lines | Called by | Lineage | Explained in |
+|---|---|---|---|---|
+| `sound` | `botai.qc` 94–99 | 106 calls in 11 files | Field's code, declared in place of id's builtin | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+| `sound_apply` | `defs.qc` 1160 | `sound` | engine builtin #8, id's `sound` under another name | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+| `check_sound` | `botai.qc` 65–86 | `sound`; `button_fire` (`buttons.qc`), `multi_trigger` and `play_teleport` (`triggers.qc`) | Field's code | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+| `spawn_tfog` | `triggers.qc` 239–263 | `teleport_touch` (`triggers.qc` 337, 344); `PutClientInServer` (`client.qc` 667) | id's code as modified by Field | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+| `T_Damage`, one block | `combat.qc` 144–158 | damage code | Field's code; it replaces id's `T_Damage` and keeps about 45% of id's tokens, but this block is not in id's version | [§3.7](03-noticing-an-enemy.md#sec-3-7); the rest in [Chapter 6](06-looking-and-firing.md) |
+
+*`button_fire`, `multi_trigger` and `play_teleport` are id's code as modified by Field. The modification that matters here is two added lines in each that credit the sound to a player, and for the teleport flash also the change to `spawn_tfog` that records the player.*

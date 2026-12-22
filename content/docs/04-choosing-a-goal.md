@@ -94,7 +94,15 @@ As in [Chapter 3](03-noticing-an-enemy.md), the think copies the bot's fields in
 
 *The enemy.* If the bot's enemy has a waypoint, `UpdateGoal` prices it first (317–352), through the enemy's own `.desire`, which `ClientConnect_apply` set to `goal_client` when `deathmatch` is 3 or less and to `goal_client6` otherwise. No other player is a candidate, so a bot never chases a player who is not its enemy.
 
-The same block sets `virtual_enemy`, whose desires the item prices add ([§4.4](#sec-4-4)): the enemy if it has a waypoint, else `dropper`. `dropper` is a helper entity that `InitParameters` gives a player's starting inventory by calling `NewItems` on it (`botimp.qc` 124–131), so with no enemy the bot prices denial against a freshly spawned player who does not exist. The bot's own waypoint is not tested. After the rare spawn that leaves `.touch_marker` as the world entity for five seconds ([§1.5](01-one-server-frame.md#sec-1-5)), every `touch_marker_.Gk_.virtual_goal` reads the world entity, whose `.desire` holds no function, and calling it is the "NULL function" program error of [§3.3](03-noticing-an-enemy.md#sec-3-3); unless a marker touch has given the bot a waypoint first, its first `UpdateGoal`, at the next think, stops the game. This is a code reading, not a run.
+The same block sets `virtual_enemy`, whose desires the item prices add ([§4.4](#sec-4-4)): the enemy if it has a waypoint, else `dropper`. `dropper` is a helper entity that `InitParameters` gives a player's starting inventory by calling `NewItems` on it (`botimp.qc` 124–131), so with no enemy the bot prices denial against a freshly spawned player who does not exist.
+
+### A spawn that leaves no waypoint {#spawn-without-waypoint}
+
+Neither `BestEnemy` nor `UpdateGoal` tests the bot's own waypoint. That matters after the rare spawn that leaves `.touch_marker` as the world entity for five seconds ([§1.5](01-one-server-frame.md#sec-1-5)). The two functions run in the same think, `BestEnemy` first.
+
+In `BestEnemy` ([§3.3](03-noticing-an-enemy.md#sec-3-3)), the first term reads the world's empty fields as 0 for every candidate. A blocked trace then makes the second term call the world's `.zone_marker`, which holds no function. id's NetQuake interpreter ends the game on such a call with a "NULL function" program error (`pr_exec.c` 621–622).
+
+If `BestEnemy` gets through, `UpdateGoal` meets the same fault. Every `touch_marker_.Gk_.virtual_goal` reads the world entity, whose `.desire` holds no function, and calling it is the same error. Unless a marker touch has given the bot a waypoint first, its first `UpdateGoal`, at the next think, stops the game. This is a code reading, not a run.
 
 [Figure 4.2](#f22-update-goal) draws `UpdateGoal` from start to end. Notice that the enemy is priced before any item, so that `virtual_enemy` is set when the item desires read it, and that the chaining pass runs only once some goal has scored.
 

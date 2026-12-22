@@ -4377,3 +4377,23 @@ Chapter 2 now meets the idea before the code. It opens with a directed, weighted
 
 Removed or revised issues from previous receipt (one-based) — 37, 42, 44, 64
 
+## 67. [Chapter 3: a worked choice of enemy](prompts/08_editorial/rewrite_03.md)
+
+Chapter 3 reworked: four-field example opens §3.2; §3.3 scores three opponents; plain words or pseudocode precede the excerpts; exceptions have their own headings; function tables moved to Appendix C §C.8; state tables recast; the spawn failure joined to §4.3 (C131 home updated). Three small completeness corrections from reading the source: check_sound also reads a human's .look_object, T_Damage also reads a human's .enemy (no effect), and 'two more places write .enemy' is limited to the frame path (BecomePlayer also clears it). Classification counts and lineage unchanged.
+
+**Checks**
+
+- check_excerpts.py on Chapters 3 and 4: all blocks match
+- function_index.py --check: passed (200 table cells, 67 excerpt labels)
+- partition.py: passed; Chapter 3 row unchanged (1, 9, 2, 0, 12; 3 server options)
+- book.py check and make check: passed
+- Script comparison with the original Chapter 3: no anchor or number lost; no prose paragraph of 150 words or more; changed sentences reviewed
+- Not done: Hugo site build or visual page inspection (hugo not installed); pandoc conversion of the chapter only; no code compiled or run
+
+**New or revised issues**
+
+- Chapter 4 §4.3 (C131) cites id's NetQuake pr_exec.c for the NULL-function error; the QuakeWorld server's interpreter is unread and whether the trace from one unit above the map origin is blocked on dm4, dm6 or ztndm3 needs the BSPs or a run. MVDSV 0.35 does stop with 'NULL function' when a null function is called (C145); the world-waypoint cases themselves were not reproduced.
+- Chapters 4 to 8 still hold 49 paragraphs of 150 words or more, and the other notes queued as rewrite_04 to rewrite_07_08. The final audit of references should follow them. Dispositions: workflow/research/author_notes.md.
+
+Removed or revised issues from previous receipt (one-based) — 44, 63
+

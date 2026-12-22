@@ -328,7 +328,7 @@
     "claim": "FrameAI's think pass also runs for human clients on Field's list: a living human relocates its waypoint after 5 s without a touch, gets AWARE_SURROUNDINGS once markers are loaded, and gets a BestEnemy when its .enemy_time runs out.",
     "kind": "code reading",
     "basis": "L02, botai.qc FrameAI 1793-1827, 2181-2191, 2202-2210",
-    "limit": "Answered by the Chapter 3 core (C53): a human's .enemy is read by check_sound (as listener), UpdateGoal (enemy_.enemy == self) and ResetItems; its .touch_marker by BestEnemy, UpdateGoal and NonTeleport.",
+    "limit": "Answered by the Chapter 3 core (C53): a human's .enemy is read by check_sound (as listener), UpdateGoal (enemy_.enemy == self) and ResetItems, and by T_Damage (combat.qc 149, no effect for a human); its .look_object also by check_sound (rewrite_03); its .touch_marker by BestEnemy, UpdateGoal and NonTeleport.",
     "home": "content/docs/01-one-server-frame.md#sec-1-4; content/docs/03-noticing-an-enemy.md#sec-3-4",
     "status": "supported"
   },
@@ -1174,8 +1174,8 @@
     "claim": "If a bot's .touch_marker is the world entity (the SelectSpawnPoint fallback, C121), BestEnemy's first term reads the world's zero zone fields as 0 for every candidate, and a blocked trace makes the second term call touch_marker_.zone_marker() on the world, a null function field; id's NetQuake interpreter answers PR_RunError(\"NULL function\"), which ends in Host_Error(\"Program error\").",
     "kind": "derivation",
     "basis": "L02, botai.qc 117-137, 1823-1826; marker.qc 976-980, 815-851; client.qc 654-656; L24, WinQuake/pr_exec.c 270-276, 618-622; review 006 F9",
-    "limit": "Not run. Whether the trace from one unit above the map origin is blocked depends on the map; the QuakeWorld server's interpreter was not read. The SetPath half of the C121 question stays with code_check_05. Chapter 3 §3.3 states it as a code reading, not a run.",
-    "home": "content/docs/03-noticing-an-enemy.md#sec-3-3",
+    "limit": "Not run. Whether the trace from one unit above the map origin is blocked depends on the map; the QuakeWorld server's interpreter was not read. The SetPath half of the C121 question stays with code_check_05. Chapter 4 §4.3 states it as a code reading, not a run.",
+    "home": "content/docs/04-choosing-a-goal.md#spawn-without-waypoint",
     "status": "inferred"
   },
   {
