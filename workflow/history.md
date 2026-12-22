@@ -4441,3 +4441,49 @@ Chapter 5 reworked. §5.1 opens with the loop, a plain-words flag table (5.1) an
 
 Removed or revised issues from previous receipt (one-based) — 19, 63
 
+## 70. [Chapter 6: two parts, aim and fire](prompts/08_editorial/rewrite_06.md)
+
+Chapter 6 reworked in two marked parts, Looking and aiming (6.1-6.5) and Choosing a weapon and firing (6.6-6.10). Table 6.1 separates desired aim, actual view and firing test, and the names are kept throughout. §6.4 opens with the mouse as a feedback controller, and Table 6.5 traces a 30-degree turn think by think. Weapon choice is one ordered table (6.7). The trigger is worked for a still target at skill 100 and 400 units, one draw refused and one accepted (6.8), before its modifiers. Exceptions have their own headings, state tables have five columns, the longest tables are split by part, and the function inventories and contracts moved to Appendix C §C.11 (Tables C.41 to C.45). All old anchors survive. Claims added: C151 (the traced turn) and C152 (the worked trigger). Clarified: C88, the lightning gun's pitch test passes a level or slightly higher enemy and fails one slightly below. One wording corrected: after an early brake the view restarts almost from rest, not from rest. State tables gained writers and readers read from the source. Classification counts (5, 14, 9, 7, 16; 5 options) and lineage unchanged. Chapter 4's link for HURT_SELF now goes to §6.6.
+
+**Checks**
+
+- check_excerpts.py: Chapter 6 has 19 blocks and 25 segments, all exact; Chapters 1 to 9 and the primer also pass.
+- partition.py: Chapter 6 still 5 map data, 14 tuned, 9 derived, 7 skill, 16 general logic, 5 server options; total 274.
+- function_index.py rewrote Appendix C's index (seven Explained-in links changed) and --check passes with 364 functions.
+- Script comparison with the old chapter: no anchor lost. Code names dropped from the chapter are in §C.11. Numbers dropped are old table numbers, the line ranges of T_Damage and T_RadiusDamage (kept in Appendix C's index), the end of the HURT_SELF shot (now excerpted) and the end of the fire check (2253, now 2254) and 384, now written 400 - 16. No prose paragraph of 150 words or more (longest 113).
+- Readers and writers in Tables 6.2 to 6.4 taken from a scan of all 0.12c source files.
+- Table 6.5 computed with workflow/models/src/turn.py; not stored as a new model run.
+- make refresh and make check pass. Not done: Hugo render (layouts omitted), PDF, engine run, new independent source review. Figures unchanged.
+- Applied update.zip to a second clean extraction with make apply, then make check.
+
+**New or revised issues**
+
+- Naming: Chapters 5 and 7-9 may still write 'Field's' for the program's structures (for example 'Field's client list'); each reader round applies the new style rule (Chapters 2, 3 and 4 done by reader_02, reader_03 and reader_04, Chapter 6 by rewrite_06).
+- Chapter 6 review 009: independent exhaustive caller/lineage check of the shared weapon functions (now Tables C.43 to C.45) and detailed 0.13 comparison not completed; static repairs verified, no engine run.
+- Chapters 7 and 8 still hold paragraphs of 150 words or more, and the other notes queued as rewrite_07_08. The final audit of references should follow it. Dispositions: workflow/research/author_notes.md.
+
+Removed or revised issues from previous receipt (one-based) — 39, 52, 63
+
+## 71. [Chapters 7 and 8: movement and hazards made visible](prompts/08_editorial/rewrite_07_08.md)
+
+Chapters 7 and 8 reworked. Chapter 7: Table 7.4 traces the ground flags for walking and landing; the NetQuake and QuakeWorld comparisons in 7.4 and 7.7 have their own subsections (Table 7.5); Figure 7.3 draws the steering circle with a worked case; the decisive inputs are split into Tables 7.9 to 7.11; 7.12 has headings. Chapter 8: Table 8.1 separates oldvelocity_, self.velocity and new_velocity and says how a prediction becomes real; Figure 8.2 shows the probe from the side, a new kind of figure with a key; the temporary platform, the 84-unit landing test and the bot's rejection by its own presence have subsections; pseudocode comes before the flight and the other hard excerpts. State tables have five columns, with readers read from the source. Function inventories moved to C.12 and C.13 (Tables C.46 to C.49). All old anchors survive. Claims added: C153, C154, C155. Clarified from source: NewVelocityForArrow, not AvoidHazards itself, writes .arrow, and a dead bot's think presses .button2 at random to respawn. Classification counts (7: 3, 6, 11, 0, 9; 8: 3, 9, 5, 0, 7; one option each) and lineage unchanged.
+
+**Checks**
+
+- check_excerpts.py on Chapters 7 and 8: 12 blocks, 19 segments match, none fail.
+- partition.py output identical before and after.
+- function_index.py regenerated Appendix C; --check passes (364 functions).
+- A script compared old and new text: no anchor lost; every number, code name and quotation of the old chapters is in the new text or C.12-C.13, apart from the version number 0.12 (kept in C.1) and one line range now given line by line. Reworded sentences were read against the old ones.
+- No prose paragraph reaches 150 words (longest 118).
+- C153 to C155 derived from the stored source; the arithmetic of C154 and C155 recomputed by script.
+- New figures f45 and f46 and the side-view key rendered with CairoSVG; both figures also inspected in grayscale at 446 px wide. Existing figures unchanged. Both chapters rendered with pandoc and Chromium and inspected at overview size.
+- make check passes. Not done: Hugo build (layouts are omitted from this ZIP), final PDF or EPUB, engine run; id's engine C source is not in the ZIP, so engine contracts are inherited, not rechecked.
+
+**New or revised issues**
+
+- Naming: Chapters 5 and 9 may still write 'Field's' for the program's structures (for example 'Field's client list'); the style rule is applied in Chapters 2, 3, 4, 6, 7 and 8.
+- Print: no PDF was built (no LaTeX here). Wide tables (A.1, B.4, Chapters 5 to 7, Appendix C), tall Figures 6.1, 7.1 and 8.1, repeated table headers and A4 margins are for the pdf task. print_pdf.py and paperback.yaml still assume 6 × 9.
+- The final audit of references should follow the chapter rewrites, which are finished. Dispositions: workflow/research/author_notes.md.
+
+Removed or revised issues from previous receipt (one-based) — 39, 62, 63
+

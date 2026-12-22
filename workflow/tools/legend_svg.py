@@ -1,4 +1,4 @@
-# Generates the six figures of the diagram key (content/docs/00-diagram-key.md),
+# Generates the seven figures of the diagram key (content/docs/00-diagram-key.md),
 # one for each kind of figure in the book. Colors, shapes and line styles follow
 # workflow/style.md (Visual roles); change that section and this file together.
 # Usage: python3 workflow/tools/legend_svg.py static/figures
@@ -160,5 +160,25 @@ def plot():
     f.write(OUT / 'legend_plots.svg')
 
 
-for draw in (code, map_view, states, perception, direction, plot):
+def side():
+    f = k.Figure(720, 214, 'Key to side views', 'A player box on a floor that ends at an edge, a '
+                 'dashed test box beyond the edge, an arrow for its drop and a gray level line.',
+                 data=True)
+    f.add(f'<path d="M{L},126 H130 V192 H{L} z" fill="{GUIDE}"/>')
+    f.add(f'<path d="M{L},126 H130 V192" fill="none" stroke="{INK}" stroke-width="2"/>')
+    f.add(f'<rect x="74" y="42" width="48" height="84" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+    f.add(f'<rect x="138" y="24" width="48" height="84" fill="none" stroke="{DATA}" stroke-width="2" '
+          'stroke-dasharray="8 5"/>')
+    f.add(f'<circle cx="98" cy="90" r="4.5" fill="{INK}"/><circle cx="162" cy="72" r="4.5" fill="{DATA}"/>')
+    f.arrow([(162, 110), (162, 190)]); line(f, 130, 170, 232, 170, 1.5, GRAY, '6 4')
+    key(f, 280, 40, ['Ink box: the bot, a player\'s box; the dot is its origin',
+                     'Dashed orange box: a place the code tests, with its origin',
+                     'Gray ground with an ink edge: solid floor',
+                     'Ink arrow: the drop, or a measured distance',
+                     'Gray dashed line: a level or a construction line', '',
+                     'Heights and distances share one scale.'], 25)
+    f.write(OUT / 'legend_side_views.svg')
+
+
+for draw in (code, map_view, states, perception, direction, side, plot):
     draw()

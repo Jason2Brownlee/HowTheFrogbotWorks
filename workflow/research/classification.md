@@ -243,7 +243,7 @@ Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12
 
 ## Chapter 6
 
-Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 6, §6.11 and Tables 6.5-6.6](../../content/docs/06-looking-and-firing.md#sec-6-11). Claims C78-C89. Line numbers are `botai.qc` unless a file is named; "turning block" is `client.qc` `PlayerPostThink_apply` 1311-1390. Per-map link counts are dm4, dm6, ztndm3 from [waypoints.md](waypoints.md).
+Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 6, §6.11 and Tables 6.11-6.15](../../content/docs/06-looking-and-firing.md#sec-6-11). Claims C78-C89. Line numbers are `botai.qc` unless a file is named; "turning block" is `client.qc` `PlayerPostThink_apply` 1311-1390. Per-map link counts are dm4, dm6, ztndm3 from [waypoints.md](waypoints.md).
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|
@@ -308,7 +308,7 @@ Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12
 
 ## Chapter 7
 
-Recorded by the Chapter 7 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build, with the engine contract read in id's GPL engine source (L23). Chapter text: [Chapter 7, §7.11 and Tables 7.4-7.5](../../content/docs/07-moving-like-a-player.md#sec-7-11). Claims C90-C100. Line numbers are `botphys.qc` unless a file is named; "pre-think pass" is `botai.qc` `FrameAI` 2258-2346 and "pre-physics pass" `botai.qc` 1682-1740. Rows marked *counted in Chapter N* repeat an input already in that chapter's section and are not counted again.
+Recorded by the Chapter 7 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build, with the engine contract read in id's GPL engine source (L23). Chapter text: [Chapter 7, §7.11 and Tables 7.8-7.11](../../content/docs/07-moving-like-a-player.md#sec-7-11). Claims C90-C100. Line numbers are `botphys.qc` unless a file is named; "pre-think pass" is `botai.qc` `FrameAI` 2258-2346 and "pre-physics pass" `botai.qc` 1682-1740. Rows marked *counted in Chapter N* repeat an input already in that chapter's section and are not counted again.
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|
@@ -349,7 +349,7 @@ Recorded by the Chapter 7 technical core (19 December 2026) from the stored 0.12
 
 ## Chapter 8
 
-Recorded by the Chapter 8 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build (the NetQuake build compiles the same text for every function here), with the engine contract of `droptofloor` and `findradius` read in id's GPL engine source (L23). Chapter text: [Chapter 8, §8.10 and Tables 8.5-8.6](../../content/docs/08-avoiding-hazards.md#sec-8-10). Claims C101-C112. Line numbers are `botthink.qc` for `AvoidHazards`, `AvoidEdge` and `RunAlongEdge`, and `botutil.qc` for `FallSpot`, `TestTopBlock`, `TestBottomBlock` and `CanJumpOver`.
+Recorded by the Chapter 8 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build (the NetQuake build compiles the same text for every function here), with the engine contract of `droptofloor` and `findradius` read in id's GPL engine source (L23). Chapter text: [Chapter 8, §8.10 and Tables 8.8-8.9](../../content/docs/08-avoiding-hazards.md#sec-8-10). Claims C101-C112. Line numbers are `botthink.qc` for `AvoidHazards`, `AvoidEdge` and `RunAlongEdge`, and `botutil.qc` for `FallSpot`, `TestTopBlock`, `TestBottomBlock` and `CanJumpOver`.
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|

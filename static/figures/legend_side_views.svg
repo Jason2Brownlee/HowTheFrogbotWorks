@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" width="720" height="214" font-family="Arial, Helvetica, sans-serif">
+<title>Key to side views</title>
+<desc>A player box on a floor that ends at an edge, a dashed test box beyond the edge, an arrow for its drop and a gray level line.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="214" fill="#FFFFFF"/>
+<path d="M28,126 H130 V192 H28 z" fill="#E4E9ED"/>
+<path d="M28,126 H130 V192" fill="none" stroke="#182532" stroke-width="2"/>
+<rect x="74" y="42" width="48" height="84" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<rect x="138" y="24" width="48" height="84" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="98" cy="90" r="4.5" fill="#182532"/><circle cx="162" cy="72" r="4.5" fill="#B75A1B"/>
+<polyline points="162,110 162,190" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="130" y1="170" x2="232" y2="170" stroke="#9CA8B3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="280" y="40" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Ink box: the bot, a player's box; the dot is its origin</text>
+<text x="280" y="65" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Dashed orange box: a place the code tests, with its origin</text>
+<text x="280" y="90" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Gray ground with an ink edge: solid floor</text>
+<text x="280" y="115" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Ink arrow: the drop, or a measured distance</text>
+<text x="280" y="140" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Gray dashed line: a level or a construction line</text>
+<text x="280" y="165" font-size="15" font-weight="normal" fill="#182532" text-anchor="start"></text>
+<text x="280" y="190" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Heights and distances share one scale.</text>
+</svg>

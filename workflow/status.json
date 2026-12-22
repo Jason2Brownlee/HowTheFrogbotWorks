@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 69,
-  "last": "rewrite_05",
-  "next": "rewrite_06",
-  "remaining": 13,
+  "completed": 71,
+  "last": "rewrite_07_08",
+  "next": "references",
+  "remaining": 11,
   "open": [
     "Licensing for a later task: A11 is decided (public licence stated up front). The copyright page is written; still to do in the metadata task: choose the repository's licence and confirm the rights wording; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
     "Lineage: the QuakeWorld progs version Field used is unidentified; qwqc150.zip (QuakeWorld QuakeC 1.50, April 1997) in the Quake Official Archive is a lead and could be diffed with workflow/tools/lineage.py.",
@@ -45,7 +45,7 @@
     "Chapter 2 (review 004 F2, C123): whether dm4, dm6 or ztndm3 has a trigger_teleport with a targetname (removed at spawn, keeping its number) or an info_teleport_destination that nothing targets needs the BSP entity lists, like m1-m51.",
     "Chapter 2 (review 005 F7): the powerups-off default rests on the engine's samelevel default of 0; neither frogbot.cfg nor quake.rc in the archive sets it. §B.2, Table 2.3, C125 and the ledger now state it as an assumption.",
     "Chapter 2 (review 005 §11): teleport destinations are lookup destinations, so some of the eight dm4 targets reached from some members only may be destinations bots land on (needs the entity list). The CTF wording and the 300-entity limit were settled by reader_02.",
-    "Naming: Chapters 5-9 still write 'Field's' for the program's structures (for example 'Field's client list'); each reader round applies the new style rule (Chapters 2, 3 and 4 done by reader_02, reader_03 and reader_04).",
+    "Naming: Chapters 5 and 9 may still write 'Field's' for the program's structures (for example 'Field's client list'); the style rule is applied in Chapters 2, 3, 4, 6, 7 and 8.",
     "Chapter 1 figures abstract by design, as their captions say: Figure 1.3 leaves out UpdateWeapons; Figure 1.4 leaves out death and ClientKill from 'alive, unaware'; Figure 1.2 leaves out SaveFrogbot, SetColorName, UpdateFrags and AddRandomBot.",
     "Reading of Jason's 'no pictures in the first and last sections': taken as the opening answer and the practical section; if he meant §1.1 too, Figure 1.1 can move to the end of §1.4 (workflow/research/reader_01_notes.md).",
     "Chapter 2 figures abstract by design, as their captions say: Figure 2.2 is an overview (detail in Table C.32 and Figures 2.3-2.5, 2.7); Figure 2.8 leaves out the other links of m57, m122, m120, m58 and zone 1's internal links, and places the map entities schematically until the dm6 entity list is read.",
@@ -58,7 +58,7 @@
     "Chapter 5 (C136): the teleporter reading of the LOOKAHEAD targets' first links (dm4 m1, m3, m9; dm6 m2, m4, m22, m42; ztndm3 m4, m5) needs the BSP entity lists, like m1-m51.",
     "Chapter 5 (C137): whether a bot can touch the linkless entity (dm4 m50, dm6 m50, ztndm3 m2) while it has no goal, leaving a stale global new_path_state, needs the entity lists or a run.",
     "Chapter 5 (C138): the world-waypoint trace is a derivation; the QuakeWorld server's interpreter is unread, as for C131 and C133.",
-    "Chapter 6 review 009: independent exhaustive Table 6.3 caller/lineage and detailed 0.13 comparison not completed; static repairs verified, no engine run.",
+    "Chapter 6 review 009: independent exhaustive caller/lineage check of the shared weapon functions (now Tables C.43 to C.45) and detailed 0.13 comparison not completed; static repairs verified, no engine run.",
     "Chapter 7 review 010: independent exhaustive engine contract, caller/lineage and complete 0.13 half-step verification not completed; engine C source absent from ZIP. No runtime test.",
     "Review 012: Chapter 9 independent exhaustive underlying call-edge/behavior/lineage audit incomplete; NetQuake 1.01/1.06 bases absent, no fresh lineage diff or engine run. Recorded partition reproduced; current descendant evidence inherited.",
     "ztndm3 BSP lead: bin/frogmaps.lha in the Quake Bot Archive holds ztndm3.bsp, so every open item that waits for the ztndm3 entity list can now be checked (m4 and m5 are trigger_teleport, m34 is the quad; waypoint_libraries.md section 3). dm4.bsp and dm6.bsp are still needed for the rest.",
@@ -68,8 +68,8 @@
     "Chapter 9 (C147): the DarkPlaces loader hang is explained by inferred double precision; its interpreter source was not read and no bots were run there. The port in #change-port is a plan, not built.",
     "Preface: Jason may add a personal recollection of the Frogbot; the place is after the second paragraph (workflow/research/preface_seed.md).",
     "Not located: releases 0.11 (announced 14 July 1998) and 0.12a (announced 17 October 1998, L32), and frogbot_demo.zip. Appendix A marks the first two as missing and asks readers for them. The announcement of 0.13 is not checked.",
-    "Print: no PDF was built (no LaTeX here). Wide tables (A.1, B.4, Chapters 5 to 7, Appendix C), tall Figures 6.1 and 7.1, repeated table headers and A4 margins are for the pdf task. print_pdf.py and paperback.yaml still assume 6 × 9.",
-    "Chapters 6 to 8 still hold paragraphs of 150 words or more, and the other notes queued as rewrite_06 and rewrite_07_08. The final audit of references should follow them. Dispositions: workflow/research/author_notes.md.",
+    "Print: no PDF was built (no LaTeX here). Wide tables (A.1, B.4, Chapters 5 to 7, Appendix C), tall Figures 6.1, 7.1 and 8.1, repeated table headers and A4 margins are for the pdf task. print_pdf.py and paperback.yaml still assume 6 × 9.",
+    "The final audit of references should follow the chapter rewrites, which are finished. Dispositions: workflow/research/author_notes.md.",
     "The notes promise five first changes and list four. If Jason remembers the fifth, add it to a rewrite task."
   ]
 }

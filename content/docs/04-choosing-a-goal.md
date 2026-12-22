@@ -306,7 +306,7 @@ void() goal_armor2 =
 
 *Code figure, an abstraction of `items.qc` 388–405. `.desire_armor2` is never negative (`botai.qc` 590, 601–602), so "above 0" is the code's `if (self.desire_armor2)`. The red armor's `goal_armorInv` (427–443) is the same without the test on the bot's own armor. Both are Field's code.*
 
-The touch function closes the loop. A bot that arrives at such an armor cannot take it, because its own is as good. `armor_touch` then sets the bot's `HURT_SELF` flag if the armor is its goal and it is neither looking at a player nor firing nor has a rocket in flight (`items.qc` 317–329). The firing code of [Chapter 6](06-looking-and-firing.md) reads that flag ([§6.7](06-looking-and-firing.md#sec-6-7)).
+The touch function closes the loop. A bot that arrives at such an armor cannot take it, because its own is as good. `armor_touch` then sets the bot's `HURT_SELF` flag if the armor is its goal and it is neither looking at a player nor firing nor has a rocket in flight (`items.qc` 317–329). The firing code of [Chapter 6](06-looking-and-firing.md) reads that flag ([§6.6](06-looking-and-firing.md#sec-6-6)).
 
 ### Weapons and ammunition are a tuned table {#weapons-and-ammunition}
 

@@ -5,7 +5,7 @@ weight: 930
 
 *You have a function or a file name. Which chapter explains it, and whose code is it?*
 
-If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function, [§C.8](#sec-c-8) does the same for noticing an enemy, [§C.9](#sec-c-9) for choosing a goal and [§C.10](#sec-c-10) for following a route. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
+If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function, [§C.8](#sec-c-8) does the same for noticing an enemy, [§C.9](#sec-c-9) for choosing a goal, [§C.10](#sec-c-10) for following a route, [§C.11](#sec-c-11) for looking, aiming and firing, [§C.12](#sec-c-12) for moving and [§C.13](#sec-c-13) for avoiding hazards. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
 
 ## C.1 How to read a row {#sec-c-1}
 
@@ -31,7 +31,7 @@ If you have a function's name, look it up in the alphabetical list in [§C.6](#s
 
 Six small functions belong to code that [Chapter 1](01-one-server-frame.md) covers without giving their names: `DeathBubbles`, part of dying under water, and the rune and hook code in `DropRune`, `Do_DropRune`, `RegenerationSound`, `HasteSound` and `player_chain1`.
 
-A few long functions are explained in parts. `FrameAI` is introduced in [§1.4](01-one-server-frame.md#sec-1-4), but its blocks are explained where their decisions belong: noticing an enemy in [§3.4](03-noticing-an-enemy.md#sec-3-4), the goal in [§4.1](04-choosing-a-goal.md#sec-4-1), the route and arrow in [§5.1](05-following-a-route.md#sec-5-1) and [§5.8](05-following-a-route.md#sec-5-8), aim and fire in [§6.4](06-looking-and-firing.md#sec-6-4) and [§6.7](06-looking-and-firing.md#sec-6-7), movement in [§7.1](07-moving-like-a-player.md#sec-7-1) and hazards in [§8.1](08-avoiding-hazards.md#sec-8-1). The turning in `PlayerPostThink_apply` is in [§6.5](06-looking-and-firing.md#sec-6-5), and the turn toward an attacker in `T_Damage` is in [§3.7](03-noticing-an-enemy.md#sec-3-7).
+A few long functions are explained in parts. `FrameAI` is introduced in [§1.4](01-one-server-frame.md#sec-1-4), but its blocks are explained where their decisions belong: noticing an enemy in [§3.4](03-noticing-an-enemy.md#sec-3-4), the goal in [§4.1](04-choosing-a-goal.md#sec-4-1), the route and arrow in [§5.1](05-following-a-route.md#sec-5-1) and [§5.8](05-following-a-route.md#sec-5-8), aim, weapon and fire in [§6.4](06-looking-and-firing.md#sec-6-4), [§6.6](06-looking-and-firing.md#sec-6-6) and [§6.7](06-looking-and-firing.md#sec-6-7), movement in [§7.1](07-moving-like-a-player.md#sec-7-1) and hazards in [§8.1](08-avoiding-hazards.md#sec-8-1). The turning in `PlayerPostThink_apply` is in [§6.5](06-looking-and-firing.md#sec-6-5), and the turn toward an attacker in `T_Damage` is in [§3.7](03-noticing-an-enemy.md#sec-3-7).
 
 **Lineage** says whose code the function is, by the rules of [§C.2](#sec-c-2). Where the two builds differ, the row gives the QuakeWorld build's lines, stage and label, as the chapters do, and a note under the table gives the NetQuake label.
 
@@ -202,7 +202,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
 | `NewVelocityForArrow` | 19–28 | frame | [§8.4](08-avoiding-hazards.md#sec-8-4) | Field's code |
-| `AvoidHazards` | 36–207 | frame | [§8.1](08-avoiding-hazards.md#sec-8-1) | Field's code |
+| `AvoidHazards` | 36–207 | frame | [§8.3](08-avoiding-hazards.md#sec-8-3) | Field's code |
 | `AvoidEdge` | 215–230 | frame | [§8.7](08-avoiding-hazards.md#sec-8-7) | Field's code |
 | `RunAlongEdge` | 238–276 | frame | [§8.7](08-avoiding-hazards.md#sec-8-7) | Field's code |
 
@@ -639,8 +639,8 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `muzzleflash` | 134–139 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
 | `player_shot1` | 144–155 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
 | `player_axe1` | 162 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
-| `player_axeb1` | 167 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
-| `player_axec1` | 172 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_axeb1` | 167 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
+| `player_axec1` | 172 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
 | `player_axed1` | 177 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
 | `player_chain1` | 183 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
 | `player_nail1` | 214–238 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
@@ -718,16 +718,16 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `Missile_Remove` | 352–356 | callback | [§5.6](05-following-a-route.md#sec-5-6) | Field's code |
 | `LightningHit` | 421–441 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
 | `LightningDamage` | 449–478 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
-| `W_FireLightning` | 481–578 | frame | [§6.6](06-looking-and-firing.md#sec-6-6) | id's code as modified by Field |
+| `W_FireLightning` | 481–578 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
 | `GrenadeExplode` | 583–610 | callback | [§5.6](05-following-a-route.md#sec-5-6) | id's code as modified by Field |
 | `GrenadeTouch` | 612–628 | callback | [§5.6](05-following-a-route.md#sec-5-6) | id's code as modified by Field |
 | `launch_spike` | 642–660 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
-| `W_FireSpikes` | 662–744 | frame | [§6.4](06-looking-and-firing.md#sec-6-4) | Field's code |
+| `W_FireSpikes` | 662–744 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
 | `W_SetCurrentAmmo` | 852–917 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
 | `W_BestWeapon` | 919–940 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
 | `W_Attack` | 961–1215 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
-| `SetWeapon` | 1218–1230 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | third-party code (CTF) |
-| `W_ChangeWeapon` | 1239–1322 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
+| `SetWeapon` | 1218–1230 | frame | [§6.12](06-looking-and-firing.md#sec-6-12) | third-party code (CTF) |
+| `W_ChangeWeapon` | 1239–1322 | frame | [§6.6](06-looking-and-firing.md#sec-6-6) | Field's code |
 | `CycleWeaponCommand` | 1331–1408 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
 | `CycleWeaponReverseCommand` | 1417–1490 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
 | `SuperDamageSound` | 1500–1532 | frame | [§6.7](06-looking-and-firing.md#sec-6-7) | id's code as modified by Field |
@@ -770,7 +770,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `AssignVirtualGoal` | `marker.qc` | [§2.8](02-the-waypoint-graph.md#sec-2-8) |
 | `AutoRemoveBot` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
 | `AvoidEdge` | `botthink.qc` | [§8.7](08-avoiding-hazards.md#sec-8-7) |
-| `AvoidHazards` | `botthink.qc` | [§8.1](08-avoiding-hazards.md#sec-8-1) |
+| `AvoidHazards` | `botthink.qc` | [§8.3](08-avoiding-hazards.md#sec-8-3) |
 
 **B**
 
@@ -984,8 +984,8 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `plat_center_touch` | `plats.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
 | `play_teleport` | `triggers.qc` | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
 | `player_axe1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
-| `player_axeb1` | `player.qc` | [Chapter 6](06-looking-and-firing.md) |
-| `player_axec1` | `player.qc` | [Chapter 6](06-looking-and-firing.md) |
+| `player_axeb1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `player_axec1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `player_axed1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `player_chain1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
 | `player_die_ax1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
@@ -1044,7 +1044,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `SetImpulses1` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
 | `SetImpulses2` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
 | `SetPlayerInfo` | `lists.qc` | [§7.12](07-moving-like-a-player.md#sec-7-12) |
-| `SetWeapon` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `SetWeapon` | `weapons.qc` | [§6.12](06-looking-and-firing.md#sec-6-12) |
 | `sound` | `botai.qc` | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
 | `spawn_load` | `marker.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
 | `spawn_marker` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
@@ -1115,11 +1115,11 @@ If you know a function's name but not its file, start here. *Explained in* is th
 |---|---|---|
 | `W_Attack` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `W_BestWeapon` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
-| `W_ChangeWeapon` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `W_ChangeWeapon` | `weapons.qc` | [§6.6](06-looking-and-firing.md#sec-6-6) |
 | `W_FireAxe` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
-| `W_FireLightning` | `weapons.qc` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `W_FireLightning` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `W_FireShotgun` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
-| `W_FireSpikes` | `weapons.qc` | [§6.4](06-looking-and-firing.md#sec-6-4) |
+| `W_FireSpikes` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `W_SetCurrentAmmo` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `weapon_nailgun` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `weapon_rocketlauncher` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
@@ -1273,3 +1273,125 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `spawn_tfog`, `spawn_tdeath` | `triggers.qc` 239–263, 304–320 | `teleport_touch`; `PutClientInServer` at every spawn | [§5.6](05-following-a-route.md#sec-5-6); the fog's sound in [§3.6](03-noticing-an-enemy.md#sec-3-6) |
 
 *All of it is id's code as modified by Field.*
+
+## C.11 Who calls the aiming and firing code {#sec-c-11}
+
+[Chapter 6](06-looking-and-firing.md) explains how a bot looks, aims and fires. [Table C.41](#table-c-41) lists the functions of the think pass, and [Table C.42](#table-c-42) those that run on the fire clock, after physics or at a touch. The other three tables cover the shared weapon and damage code by contract: [Table C.43](#table-c-43) for choosing and holding a weapon, [Table C.44](#table-c-44) for the shot and [Table C.45](#table-c-45) for the hit.
+
+###### Table C.41 — The functions of the think pass that look, aim and choose a weapon {#table-c-41}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `FrameAI` → SetMouse | `botai.qc` 1999–2172 | `StartFrame`; a bot's think with `AWARE_SURROUNDINGS` | [§6.4](06-looking-and-firing.md#sec-6-4) |
+| `BestLook` | `botai.qc` 1107–1188 | SetMouse when there is no look target; `frogbot_marker_touch` 1096 ([§5.7](05-following-a-route.md#sec-5-7)) | [§6.3](06-looking-and-firing.md#sec-6-3) |
+| `EvalLook` | `botai.qc` 30–57 | `BestLook`, once per link of the linked marker | [§6.3](06-looking-and-firing.md#sec-6-3) |
+| `FrameAI` → SelectWeapon | `botai.qc` 2174–2179 | as SetMouse, on 40% of thinks | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `SelectWeapon` | `botai.qc` 1571–1592 | `FrameAI` → SelectWeapon | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `DesiredWeapon` | `botai.qc` 1429–1534 | `SelectWeapon` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `RocketSafe` | `botai.qc` 1397–1421 | `DesiredWeapon` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `CheckNewWeapon` | `botai.qc` 1542–1563 | `SelectWeapon`; in a fire decision, `SetFireButton` 1231 | [§6.6](06-looking-and-firing.md#sec-6-6) |
+
+*All of it is Field's code.*
+
+###### Table C.42 — The functions that fire, turn the view and set up self-damage {#table-c-42}
+
+| Function | File, lines | Called by | Stage | Explained in |
+|---|---|---|---|---|
+| `FrameAI`, the fire check | `botai.qc` 2234–2254 | every frame, for each listed bot that can take damage; the fire decision only when due | think pass, after the think | [§6.7](06-looking-and-firing.md#sec-6-7) |
+| `SetFireButton` | `botai.qc` 1196–1389 | the fire check, when due | fire decision | [§6.7](06-looking-and-firing.md#sec-6-7) |
+| `PlayerPostThink_apply`, weapon and turning blocks | `client.qc` 1107–1149, 1311–1390 | `FrogbotPostPhysics` (home of both: [Chapter 7](07-moving-like-a-player.md)) | post-physics | [§6.5](06-looking-and-firing.md#sec-6-5) |
+| `armor_touch`, the `HURT_SELF` lines | `items.qc` 317–330 | the engine, when a player touches armor | engine physics | [§6.6](06-looking-and-firing.md#sec-6-6) |
+
+*All of it is Field's code. `PlayerPostThink_apply` replaces id's `PlayerPostThink` and keeps 17% of id's tokens; `armor_touch` replaces id's function and keeps 47% ([Table C.37](#table-c-37)).*
+
+###### Table C.43 — Choosing and holding a weapon, by contract {#table-c-43}
+
+| Function | File, lines | Contract | Lineage |
+|---|---|---|---|
+| `W_Attack` | `weapons.qc` 961–1215 | called by `PlayerPostThink_apply` 1148; fires the current weapon, sets `.attack_finished`; launches rockets (1000 units/s, `RocketAlert` as think) and grenades (600 forward, 200 up) itself | Field's code (replaces id's; about 38% of id's tokens; CTF rune lines) |
+| `W_ChangeWeapon` | `weapons.qc` 1239–1322 | called by `PlayerPostThink_apply` 1130; maps impulses 1–9 to weapons, refuses a weapon the player lacks or cannot feed | Field's code (replaces id's; 36%); calls `SetWeapon`, CTF-marked third-party code that only sets `.weapon` at default settings |
+| `W_SetCurrentAmmo` | `weapons.qc` 852–917 | sets `.currentammo`, the view model and the ammo icon | id's code as modified by Field |
+| `W_BestWeapon` | `weapons.qc` 919–940 | best weapon with ammo when the current one runs dry; never a launcher | id's code as modified by Field |
+| `CycleWeaponCommand`, `CycleWeaponReverseCommand` | `weapons.qc` 1331–1408, 1417–1490 | impulses 10 and 12; a bot never sends them | id's code as modified by Field |
+
+*Tables C.43 to C.45 give the lineage for the QuakeWorld build, or for NetQuake where a function exists only there. Percentages are the share of id's tokens a replaced function keeps.*
+
+###### Table C.44 — Firing and animation, by contract {#table-c-44}
+
+| Function | File | Contract | Lineage |
+|---|---|---|---|
+| `W_FireShotgun`, `FireBullets` | `weapons.qc` | 6 pellets of 4 damage with spread (0.04, 0.04); the super shotgun 14 with (0.14, 0.08) | id's code as modified by Field; `FireBullets` Field's code in the QuakeWorld build (replaces id's; 47%) |
+| `W_FireSpikes`, `launch_spike` | `weapons.qc` | nails at 1000 units/s from 16 units above the origin, 9 or 18 damage | Field's code (replaces id's; 49%; CTF lines); id's code as modified by Field |
+| `W_FireLightning`, `LightningDamage`, `LightningHit` | `weapons.qc` | 600-unit trace, 30 damage per cell; discharges all cells under water | id's code as modified by Field |
+| `SpawnBlood`, `crandom` | `weapons.qc` | blood effect; a random number from −1 to 1 | id's code as modified by Field; id's code |
+| `SuperDamageSound` | `weapons.qc` | quad sound, at most once a second | id's code as modified by Field (with CTF rune lines) |
+| `player_shot1`, `player_axe1`–`player_axed1`, `player_rocket1`, `player_nail1`, `player_light1`, `muzzleflash` (QuakeWorld) | `player.qc` | attack animations; the nail and lightning frames refire while `.button0` is down | id's code; `player_nail1` and `player_light1` id's code as modified by Field |
+
+###### Table C.45 — Damage and display, by contract {#table-c-45}
+
+| Function | File | Contract | Lineage |
+|---|---|---|---|
+| `T_Damage` | `combat.qc` | called by the weapon functions and projectile touches; applies quad, armor (`TeamArmorDam`), knockback, health, pain or death | Field's code (replaces id's; 48%) |
+| `T_RadiusDamage`, `CanDamage` | `combat.qc` | 120 − half the distance within 160 units, to targets `CanDamage` can see; half to the attacker, applied last | Field's code (replaces id's; 41%); id's code as modified by Field |
+| `TeamArmorDam` | `combat.qc` | protects a teammate's armor under the `armorplay` option | Field's code |
+| `PlayerPain` | `player.qc` | pain animation and sound | id's code as modified by Field |
+| `FixedAngle` | `mathutil.qc` | NetQuake only: rounds a displayed angle | Field's code |
+
+## C.12 Who calls the movement code {#sec-c-12}
+
+[Chapter 7](07-moving-like-a-player.md) explains how a bot moves. [Table C.46](#table-c-46) lists the functions that run before the engine's move, and [Table C.47](#table-c-47) those that run during it and after it.
+
+###### Table C.46 — The functions of friction, acceleration and the jump {#table-c-46}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `FrameAI`, the bot half of the pre-physics pass | `botai.qc` 1682–1740 | `StartFrame` | [§7.1](07-moving-like-a-player.md#sec-7-1) |
+| `DoubleFriction` (NetQuake only) | `botphys.qc` 252–266 | pre-physics pass, 1695 | [§7.4](07-moving-like-a-player.md#sec-7-4) |
+| `DoFriction` | `botphys.qc` 275–324 | pre-physics pass, 1699 | [§7.4](07-moving-like-a-player.md#sec-7-4) |
+| `VelocityForArrow` | `botphys.qc` 76–243 | pre-physics pass, 1737; `NewVelocityForArrow` (`botthink.qc` 26, [Chapter 8](08-avoiding-hazards.md)) | [§7.5](07-moving-like-a-player.md#sec-7-5) |
+| `FrameAI`, the pre-think pass | `botai.qc` 2258–2346 | `StartFrame` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
+| `PlayerPreThink_apply` | `client.qc` 815–1062 | pre-think pass, 2308; id's `PlayerPreThink` entry for humans | [§7.7](07-moving-like-a-player.md#sec-7-7) |
+
+*All of it is Field's code. `PlayerPreThink_apply` replaces id's `PlayerPreThink` and keeps 15% of id's tokens, but its water, water-jump and jump blocks are id's NetQuake `WaterMove`, `CheckWaterJump` and `PlayerJump` written inline.*
+
+###### Table C.47 — The functions that run in the engine's move and after it {#table-c-47}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `thud_touch` | `botphys.qc` 333–339 | the engine, as the bot's touch function during its move; installed by `PutClientInServer` (`client.qc` 626) | [§7.3](07-moving-like-a-player.md#sec-7-3) |
+| `player_run_` | `player.qc` 91–121 | the engine, as the bot's think every 0.1 s, after its move | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+| `player_run` | `player.qc` 123–129 | the last frame of each weapon and pain animation; `W_SetCurrentAmmo` | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+| `FrogbotPostPhysics` | `botphys.qc` 347–426 | the engine, as the think of `postphysics`, whose `nextthink` `StartFrame` sets to 0.001 | [§7.3](07-moving-like-a-player.md#sec-7-3) |
+| `obstruction` | `botphys.qc` 9–66 | `FrogbotPostPhysics` 359 | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+| `PlayerPostThink_apply` | `client.qc` 1105–1413 | `FrogbotPostPhysics` 385; id's `PlayerPostThink` entry for humans | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+| `SetPlayerInfo` (QuakeWorld only) | `lists.qc` 373–411 | `FrogbotPostPhysics` 402, under the proxy option | [§7.12](07-moving-like-a-player.md#sec-7-12) |
+
+*All of it is Field's code except `player_run_`, which is id's code as modified by Field. `PlayerPostThink_apply` replaces id's `PlayerPostThink` and keeps 17% of id's tokens. Its weapon and turning blocks are explained in [§6.5](06-looking-and-firing.md#sec-6-5) and [§6.7](06-looking-and-firing.md#sec-6-7).*
+
+## C.13 Who calls the hazard code {#sec-c-13}
+
+[Chapter 8](08-avoiding-hazards.md) explains how a bot avoids falling. [Table C.48](#table-c-48) lists the functions that decide and turn the bot, and [Table C.49](#table-c-49) those that test the floor and simulate a flight.
+
+###### Table C.48 — The functions that decide what to do about a hazard {#table-c-48}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `FrameAI`, the `Remove_Obstacles` and `Restore_Obstacles` blocks | `botai.qc` 1673–1680, 1780–1787 | `StartFrame` | [§8.1](08-avoiding-hazards.md#sec-8-1) |
+| `AvoidHazards` | `botthink.qc` 36–207 | pre-physics pass, `botai.qc` 1738 | [§8.1](08-avoiding-hazards.md#sec-8-1) to [§8.5](08-avoiding-hazards.md#sec-8-5) |
+| `NewVelocityForArrow` | `botthink.qc` 19–28 | `AvoidHazards` 91; `AvoidEdge` 227; `RunAlongEdge` 273 | [§8.4](08-avoiding-hazards.md#sec-8-4) |
+| `BestArrowForDirection` | `botutil.qc` 8–74 | `AvoidHazards` 90; `AvoidEdge` 226; `RunAlongEdge` 272; SetArrows ([Table C.38](#table-c-38)) | [§5.8](05-following-a-route.md#sec-5-8) |
+| `VelocityForArrow` | `botphys.qc` 76–243 | `NewVelocityForArrow` 26; the pre-physics pass ([Table C.46](#table-c-46)) | [§7.5](07-moving-like-a-player.md#sec-7-5) |
+| `AvoidEdge` | `botthink.qc` 215–230 | `AvoidHazards` 165, 202; `RunAlongEdge` 255, 265 | [§8.7](08-avoiding-hazards.md#sec-8-7) |
+| `RunAlongEdge` | `botthink.qc` 238–276 | `AvoidHazards` 179 | [§8.7](08-avoiding-hazards.md#sec-8-7) |
+
+###### Table C.49 — The functions that probe the floor and simulate a flight {#table-c-49}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `FallSpot` | `botutil.qc` 176–215 | `AvoidHazards`, eight calls from 124 to 195; `CanJumpOver` 365, 383 | [§8.5](08-avoiding-hazards.md#sec-8-5) |
+| `TestTopBlock` | `botutil.qc` 223–276 | `AvoidHazards` 129; `CanJumpOver` 370 | [§8.5](08-avoiding-hazards.md#sec-8-5) |
+| `TestBottomBlock` | `botutil.qc` 284–337 | `CanJumpOver` 371 | [§8.6](08-avoiding-hazards.md#sec-8-6) |
+| `CanJumpOver` | `botutil.qc` 345–452 | `AvoidHazards` 155, 158, 199; `RunAlongEdge` 243, 246 | [§8.6](08-avoiding-hazards.md#sec-8-6) |
+| `droptofloor`, `traceline`, `pointcontents`, `findradius` | engine builtins | `FallSpot`; `TestTopBlock`, `TestBottomBlock`, `RunAlongEdge`; `FallSpot`; `CanJumpOver` | [§8.5](08-avoiding-hazards.md#sec-8-5) |
+
+*In both tables every QuakeC function or block is Field's code, and both builds compile the same function text. Builtins belong to the engine.*

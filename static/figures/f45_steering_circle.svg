@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Arial, Helvetica, sans-serif">
+<title>Steering onto a circle through the marker</title>
+<desc>Seen from above. The bot moves up the page at 320 units per second. The marker is 160 units ahead and 80 to the left. The circle that touches the velocity at the bot and passes through the marker has radius 200.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="320" fill="#FFFFFF"/>
+<path d="M20,275 A200,200 0 0 1 420,275" fill="none" stroke="#9CA8B3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M220,275 H420" fill="none" stroke="#9CA8B3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M220,275 L340,115" fill="none" stroke="#9CA8B3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="220" cy="275" r="3" fill="#9CA8B3"/>
+<path d="M406,275 V261 H420" fill="none" stroke="#182532" stroke-width="1"/>
+<polyline points="420,275 345,125" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="420,275 420,163" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="420,275 354,275" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<circle cx="340" cy="115" r="7" fill="#B75A1B"/>
+<circle cx="420" cy="275" r="5" fill="#182532"/>
+<text x="220" y="299" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">center of the circle</text>
+<text x="308" y="267" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">radius 200</text>
+<text x="374" y="299" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">n</text>
+<text x="434" y="281" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">bot</text>
+<text x="432" y="183" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">v, 320 units/s</text>
+<text x="362" y="199" font-size="16" font-weight="bold" fill="#B75A1B" text-anchor="middle">r</text>
+<text x="354" y="103" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">linked marker,</text>
+<text x="354" y="122" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">160 ahead and 80 left</text>
+<text x="220" y="63" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">path if the turn is held</text>
+<text x="545" y="160" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">r · r = 32,000</text>
+<text x="545" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">r · n = 80</text>
+<text x="545" y="208" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">ω = 2v (r · n) / (r · r)</text>
+<text x="545" y="232" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">ω = 1.6 rad/s</text>
+<text x="545" y="256" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">ω = 91.7°/s</text>
+</svg>

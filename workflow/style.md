@@ -201,7 +201,7 @@ Use a single restrained draft notice on the home and README while developing. Us
 
 **Visual roles.** Fixed on 19 December 2026 by the running-example task and drawn in the legend figure `static/figures/legend_diagram_vocabulary.svg` (generator `workflow/tools/legend_svg.py`). They override the general color table above wherever the two differ, and no figure adds a role, color or line style without first changing this table and the legend together.
 
-There are six kinds of figure, each with its own legend SVG on the diagram key page. Lineage colors appear only in code figures.
+There are seven kinds of figure, each with its own legend SVG on the diagram key page. Lineage colors appear only in code figures.
 
 *Code figures* (call graphs, flows, timelines):
 
@@ -226,9 +226,11 @@ A box takes the lineage label of its function from research/lineage.json (mappin
 
 *State diagrams*: a state is a white rounded rectangle with a 2-unit `#182532` outline; a transition is a solid `#182532` arrow labeled with its event or function; a group of states that a transition leaves or enters as a whole is a `#E4E9ED` ground with its label (added by reader_01, 20 December 2026, for Figure 1.4).
 
-*Direction diagrams* (Figures 5.3 and 6.2): a direction or velocity is a solid ink arrow, the direction the code is given a dashed orange arrow, a construction line thin, gray and dashed.
+*Direction diagrams* (Figures 5.3, 6.2 and 7.3; the last also uses the map view's waypoint dot): a direction or velocity is a solid ink arrow, the direction the code is given a dashed orange arrow, a construction line thin, gray and dashed.
 
-*Where the key lives.* `00-diagram-key.md` shows one legend SVG for each kind, unnumbered (moved from the Introduction at Jason's request, December 2026). `workflow/tools/legend_svg.py` writes all six. A chapter's first code figure links to that page.
+*Side views* (added by rewrite_07_08, 22 December 2026, for Figure 8.2): the bot is a white box with a 2-unit `#182532` outline and a dot at its origin; a place the code tests is a box with a 2-unit `#B75A1B` outline dashed 8 5 and a dot of that color; solid floor is a `#E4E9ED` ground with a 2-unit `#182532` edge; a drop or a measured distance is a `#182532` arrow; a level or construction line is thin, `#9CA8B3` and dashed. Heights and distances share one scale.
+
+*Where the key lives.* `00-diagram-key.md` shows one legend SVG for each kind, unnumbered (moved from the Introduction at Jason's request, December 2026). `workflow/tools/legend_svg.py` writes all seven. A chapter's first code figure links to that page.
 
 *Figures and tables in the reader round* (Jason's Chapter 1 reading notes, 20 December 2026). Every function the book excerpts gets prose on why, what and how, then the excerpt. As revised on 22 December 2026, replace every ASCII diagram, draw diagrams requested in the notes and fix figures flagged as unclear. Add other figures only when they clarify a specific difficulty. Branch or call counts alone never require a diagram. Split a long function table by stage or pass and place each part beside the prose it serves; link each "explained in" cell to the chapter or section. Keep the opening answer and *What this means in practice* free of figures; a summary figure goes in the last numbered section that fits, such as the running example. Figures are editable SVGs written by small generators under `workflow/tools/` (shared helpers in `figkit.py`) that check every box and edge against the stored source or `code_inventory.json` before writing; no Mermaid or other renderer that needs scripts in the page, because the book must build the same in Hugo and Pandoc.
 

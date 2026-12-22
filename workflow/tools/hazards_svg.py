@@ -38,3 +38,29 @@ for speed,limit,dash in [(0,128,'9 6'),(270,256,'')]:
   f.add(f'<circle cx="{x(d)}" cy="{y(speed*d/320-400*(d/320)**2)}" r="4.5" fill="{INK}"/>')
 f.text(380,75,'Jump: solid',16); f.text(175,290,'Run off: dashed',16); f.text(480,y(-36)-8,'fallheight',15)
 f.write(P/'f40_flight_samples.svg')
+
+# Side view of the two ground probes at the moment each first loses the floor (Chapter 8, C104).
+for n,s in [(108,'self.origin_z - 36'),(122,"'0 0 18'"),(123,'16 / hor_speed'),(170,'16 / hor_speed')]: source('botthink.qc',n,s)
+source('defs.qc',771,'VEC_HULL_MIN'); source('defs.qc',772,'VEC_HULL_MAX')
+f=Figure(720,424,'The probe box at an edge, from the side','Two panels. Left: the bot is 16 units before the edge and the far probe, 32 units ahead, has just cleared it. Right: the bot is at the edge and the near probe, 16 units ahead, has just cleared it. Both probe boxes are lifted 18 units.',data=True)
+s=2.6; top=280
+def side(edge,left,before,ahead,title,note):
+    f.text((left+left+324)/2,20,title,16,'bold'); f.text((left+left+324)/2,40,note,15)
+    f.add(f'<path d="M{left},{top} H{edge} V402 H{left} z" fill="{GUIDE}"/>')
+    f.add(f'<path d="M{left},{top} H{edge} V402" fill="none" stroke="{INK}" stroke-width="2"/>')
+    bot=edge-before*s; probe=bot+ahead*s; base=top-18*s
+    f.add(f'<rect x="{bot-16*s:g}" y="{top-56*s:g}" width="{32*s:g}" height="{56*s:g}" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+    f.add(f'<rect x="{probe-16*s:g}" y="{base-56*s:g}" width="{32*s:g}" height="{56*s:g}" fill="none" stroke="{DATA}" stroke-width="2" stroke-dasharray="8 5"/>')
+    f.add(f'<circle cx="{bot:g}" cy="{top-24*s:g}" r="4.5" fill="{INK}"/>'); f.add(f'<circle cx="{probe:g}" cy="{base-24*s:g}" r="4.5" fill="{DATA}"/>')
+    f.add(f'<path d="M{bot:g},{top-24*s:g} V62 M{probe:g},{base-24*s:g} V62" stroke="{GRAY}" stroke-width="1" stroke-dasharray="4 3"/>')
+    f.arrow([(bot,66),(probe,66)]); f.text(probe+8,71,f'{ahead} units ahead',15,anchor='start')
+    x=probe+16*s+8
+    f.add(f'<path d="M{x-6:g},{base:g} h12 M{x:g},{base:g} V{top} M{x-6:g},{top} h12" stroke="{INK}" stroke-width="1" fill="none"/>')
+    f.text(x+8,(base+top)/2+5,'18 lift',15,anchor='start')
+    f.arrow([(probe,base+4),(probe,top+36*s+20)])
+    f.add(f'<path d="M{edge},{top+36*s:g} H{left+324}" stroke="{GRAY}" stroke-width="1.5" stroke-dasharray="6 4"/>')
+    f.text(probe+8,top+36*s-8,'36 below the floor',14,anchor='start')
+    f.text(bot-16*s-8,top-28*s,'bot',16,anchor='end'); f.text(left+10,top+24,'floor',15,anchor='start')
+side(170,20,16,32,'The far probe loses the floor','16 units before the edge')
+side(520,376,0,16,'The near probe loses the floor','when the bot’s origin is at the edge')
+f.write(P/'f46_probe_side_view.svg')

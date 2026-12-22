@@ -76,7 +76,7 @@
     "claim": "One skill number sets about ten per-bot parameters by linear formulas in SetAttribs; values above 100 enable cheat_aim.",
     "kind": "code reading",
     "basis": "L02, botimp.qc SetAttribs",
-    "limit": "Chapter 1 (C34) lists each field, its unit and consumer; above skill 100 .accuracy is not set. Chapter 6 traces the effect of each look, aim and fire setting (Table 6.4); .prediction_error acts only on goal timing (C84).",
+    "limit": "Chapter 1 (C34) lists each field, its unit and consumer; above skill 100 .accuracy is not set. Chapter 6 traces the effect of each look, aim and fire setting (Table 6.10); .prediction_error acts only on goal timing (C84).",
     "home": "workflow/research/boundary.md; content/docs/01-one-server-frame.md#sec-1-5; content/docs/06-looking-and-firing.md#sec-6-9",
     "status": "supported"
   },
@@ -784,7 +784,7 @@
   },
   {
     "id": "C88",
-    "claim": "DesiredWeapon's order is: under rl_pref a safe rocket launcher; the lightning gun within 600 units (W_FireLightning's reach) and, when looking at the enemy, passing the raw vectoangles pitch test (-15,15), without signed conversion; a safe rocket launcher; a lightning gun held back by the pitch test; within 600 units a safe grenade launcher, super nailgun, super shotgun, nailgun; else the shotgun. It never tests for water, and with no shells and nothing else qualifying it leaves the global desired_weapon unchanged. W_ChangeWeapon rejects insufficient ammo as well as missing weapons; stale valid choices can be applied.",
+    "claim": "DesiredWeapon's order is: under rl_pref a safe rocket launcher; the lightning gun within 600 units (W_FireLightning's reach) and, when looking at the enemy, passing the raw vectoangles pitch test (-15,15), without signed conversion, so with the 0-360 convention an enemy level or up to 15 degrees above passes and one below does not; a safe rocket launcher; a lightning gun held back by the pitch test; within 600 units a safe grenade launcher, super nailgun, super shotgun, nailgun; else the shotgun. It never tests for water, and with no shells and nothing else qualifying it leaves the global desired_weapon unchanged. W_ChangeWeapon rejects insufficient ammo as well as missing weapons; stale valid choices can be applied.",
     "kind": "code reading",
     "basis": "L02, botai.qc DesiredWeapon 1429-1534, CheckNewWeapon 1542-1563, SelectWeapon 1571-1592; weapons.qc W_FireLightning 491-547, W_ChangeWeapon 1299-1321; defs.qc 1213; weapons.qc 1239-1322; client.qc 1121-1149; doors.qc 66-77",
     "limit": "Whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units was not checked; the effect of a stale desired_weapon was not traced beyond W_ChangeWeapon's refusal. Door override (botai.qc 1220-1232, 1573-1574): no qualifying weapon leaves desired_weapon stale, and the impulse gate precedes the override. The firing test can fall through; client.qc 1121-1149 handles the switch before attack.",
@@ -1347,6 +1347,51 @@
     "basis": "L02, botai.qc 832-836, 901-906, 1917; marker.qc check_marker 44-60; botthink.qc 40-56; map_dm6.qc m57; box widening L23 as in section 2.3",
     "limit": "Hand derivation, not run. The shape of the rise is unknown (E7), so whether a bot is ever on the ground in that range is unknown.",
     "home": "content/docs/05-following-a-route.md#three-markers",
+    "status": "supported"
+  },
+  {
+    "id": "C151",
+    "claim": "In the model of C143 at skill 100, a 30-degree turn to the left with 0.02 s frames and thinks exactly 0.2 s apart has these states at successive thinks (angle left; mouse speed; error after look-ahead; acceleration): 30.0, 0, 30.0, 5700; 23.0, 60.0, 17.0, 5570; 7.5, 93.9, -1.9, -5419; 7.5, -3.4, 7.8, 5478; 6.1, 14.1, 4.7, 5447; 3.3, 23.5, 0.9, 5409. The brake at 0.4 s stops the mouse within one frame, 7.5 degrees short; the view comes within 5 degrees at 0.88 s and passes the target by 2.3 degrees by 1.2 s.",
+    "kind": "model result",
+    "basis": "workflow/models/src/turn.py think() and turn(), called with skill 100, target 30, dt 0.02 and a think every 10 frames; botai.qc 2152-2172, client.qc 1347-1379",
+    "limit": "One illustrative case with a fixed think phase, not a new trial set and not stored as a run; limits as C143.",
+    "home": "content/docs/06-looking-and-firing.md#turn-trace",
+    "status": "supported"
+  },
+  {
+    "id": "C152",
+    "claim": "At skill 100, 400 units and risk_factor 1 the fire tolerance is u^2 x 26.25 degrees: u = 0.3 gives 2.36 and u = 0.6 gives 9.45, so errors of 2 and 5 degrees are refused by the first draw and accepted by the second. With a largest error of 5 degrees a fire decision passes when u >= sqrt(5/26.25) = 0.44, about 56% of decisions; above 26.25 degrees it never passes.",
+    "kind": "derivation",
+    "basis": "L02, botai.qc SetFireButton 1252, 1353-1354, 1375-1385; botimp.qc SetAttribs .accuracy 22.5 at skill 100",
+    "limit": "Arithmetic on chosen draws and errors with the view held still; assumes random() is uniform on 0 to 1. Not a recorded shot.",
+    "home": "content/docs/06-looking-and-firing.md#worked-trigger",
+    "status": "supported"
+  },
+  {
+    "id": "C153",
+    "claim": "Ground flags of a bot at five moments (before the pre-think swap; given to the engine; at the floor hit; after thud_touch; after FrogbotPostPhysics). Walking, grounded in the previous frame too: ON+WAS; WAS; ON+WAS; ON+WAS; ON+WAS. Landing after at least one whole airborne frame: none; none; ON; THUD; ON. (ON = FL_ONGROUND, WAS = FL_WASONGROUND, THUD = FL_THUD.)",
+    "kind": "code derivation",
+    "basis": "C90; L02, botai.qc 2310-2326; botphys.qc 333-339, 354-355; L23, SV_FlyMove",
+    "limit": "Level ground, no train, no step retry; not run.",
+    "home": "content/docs/07-moving-like-a-player.md#flag-trace",
+    "status": "supported"
+  },
+  {
+    "id": "C154",
+    "claim": "Steering example: at 320 units/s with the marker 160 units ahead and 80 left, r.r = 32000, r.n = 80, the circle has radius 200 and the rate is 1.6 rad/s (91.7 degrees/s). In a 0.03 s frame that is 2.75 degrees and a requested change of 15.4 units/s, whose component along the wish direction ends at 7.7, below the air cap of 30 and the budget of 96, so the whole turn is made.",
+    "kind": "exact example",
+    "basis": "C96; L02, botphys.qc 91-131",
+    "limit": "Invented position; default sv_accelerate 10 and sv_maxspeed 320.",
+    "home": "content/docs/07-moving-like-a-player.md#steering-circle",
+    "status": "supported"
+  },
+  {
+    "id": "C155",
+    "claim": "At 320 units/s from the bot's origin the first three samples of CanJumpOver lie 33, 67 and 104 units (run-off) and 37, 72 and 104 units (jump) from the bot's box center, so the bot's own 84-unit clearance refuses the first two and not the third. A refusal returns at once; no later landing on the same arc is tried.",
+    "kind": "derivation",
+    "basis": "C105, C106; L02, botutil.qc 348-435",
+    "limit": "No initial vertical speed, collision or turning; box center 4 units above the origin; not run.",
+    "home": "content/docs/08-avoiding-hazards.md#self-rejection",
     "status": "supported"
   }
 ]

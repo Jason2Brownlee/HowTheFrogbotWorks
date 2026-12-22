@@ -3,7 +3,7 @@ title: "How to Read the Diagrams"
 weight: 9
 ---
 
-The figures in this book are of six kinds. Each kind has its own small set of shapes, and the shapes mean the same thing in every chapter. You do not need to learn them now. Come back when a figure puzzles you.
+The figures in this book are of seven kinds. Each kind has its own small set of shapes, and the shapes mean the same thing in every chapter. You do not need to learn them now. Come back when a figure puzzles you.
 
 The caption under each figure says what kind it is, and whether it shows the code exactly, simplifies it, or draws an invented example.
 
@@ -45,7 +45,15 @@ A direction diagram compares arrows that start from one point, such as the direc
 
 ![Key to direction diagrams. An ink arrow is a direction or a velocity, a dashed orange arrow is the direction the code is given and a thin gray dashed line is a construction line.](/figures/legend_direction_diagrams.svg)
 
-*[Figure 5.3](05-following-a-route.md#f32) and [Figure 6.2](06-looking-and-firing.md#f34) are direction diagrams.*
+*[Figure 5.3](05-following-a-route.md#f32), [Figure 6.2](06-looking-and-firing.md#f34) and [Figure 7.3](07-moving-like-a-player.md#f45) are direction diagrams. In Figure 7.3 the orange dot is a waypoint, as in a map view.*
+
+## Side views {#side-views}
+
+A side view shows the bot and the floor from the side, with the places where the code tests for a fall.
+
+![Key to side views. A solid ink box is the bot with a dot at its origin, a dashed orange box is a place the code tests, a gray ground with an ink edge is solid floor, an ink arrow is a drop or a measured distance and a gray dashed line is a level or a construction line.](/figures/legend_side_views.svg)
+
+*[Figure 8.2](08-avoiding-hazards.md#f46) is a side view.*
 
 ## Plots {#plots}
 

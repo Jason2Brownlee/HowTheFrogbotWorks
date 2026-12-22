@@ -1,21 +1,5 @@
 [
   {
-    "id": "rewrite_06",
-    "phase": "08_editorial",
-    "title": "Chapter 6: two parts, aim and fire",
-    "task": "Rework Chapter 6 in two marked parts, Looking and aiming (§§6.1–6.5) and Choosing a weapon and firing (§§6.6–6.10). Keep one chapter. Separate desired aim, actual view and firing test throughout. Explain the mouse as a feedback controller before its equations. Split the paragraphs beginning At the enemy (§6.4) and While a continuous weapon fires (§6.7). Give weapon selection as one ordered decision table. Work the trigger for a still target at skill 100 and 400 units with no blast adjustment, one shot that passes and one that fails, before the modifiers. Shorten or split the longest tables. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
-    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
-    "attach": []
-  },
-  {
-    "id": "rewrite_07_08",
-    "phase": "08_editorial",
-    "title": "Chapters 7 and 8: movement and hazards made visible",
-    "task": "Rework Chapters 7 and 8. Chapter 7: add a ground-flag table to §7.3 (before physics, collision, callback, post-physics) for walking and landing, move NetQuake and QuakeWorld comparisons in §§7.4 and 7.7 to their own subsections, draw the steering geometry of §7.6, split Table 7.11 and divide §7.12. Chapter 8: separate oldvelocity_, self.velocity and new_velocity at the start, draw a side view of the probe in §8.5, explain the temporary platform on its own, give pseudocode for the flight in §8.6 before its constants, and give the 84-unit landing test and the bot's rejection by its own presence a subsection. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
-    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
-    "attach": []
-  },
-  {
     "id": "references",
     "phase": "08_editorial",
     "title": "Audit citations and supporting material",
