@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" width="720" height="216" font-family="Arial, Helvetica, sans-serif">
+<title>Key to plots</title>
+<desc>Small axes with a gray grid, a solid and a dashed ink curve and one marked value.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="216" fill="#FFFFFF"/>
+<line x1="58" y1="26" x2="58" y2="176" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="176" x2="228" y2="176" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="100.5" y1="26" x2="100.5" y2="176" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="138.5" x2="228" y2="138.5" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="143" y1="26" x2="143" y2="176" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="101" x2="228" y2="101" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="185.5" y1="26" x2="185.5" y2="176" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="63.5" x2="228" y2="63.5" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="228" y1="26" x2="228" y2="176" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="26" x2="228" y2="26" stroke="#E4E9ED" stroke-width="1"/>
+<line x1="58" y1="176" x2="228" y2="176" stroke="#182532" stroke-width="1"/>
+<line x1="58" y1="176" x2="58" y2="26" stroke="#182532" stroke-width="1"/>
+<path d="M58,26 C88,126 138,152 228,168" fill="none" stroke="#182532" stroke-width="2.5"/>
+<path d="M58,82 C88,150 118,166 188,176" fill="none" stroke="#182532" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="58" cy="26" r="4.5" fill="#182532"/>
+<text x="70" y="32" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">6</text>
+<text x="143" y="200" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">seconds</text>
+<text x="290" y="50" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Axes: named, with units and numbered ticks</text>
+<text x="290" y="75" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Curves: ink, told apart by dash pattern and labeled</text>
+<text x="290" y="100" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Dot: an exact value, usually with its number</text>
+<text x="290" y="125" font-size="15" font-weight="normal" fill="#182532" text-anchor="start"></text>
+<text x="290" y="150" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">The caption says whether the curve is an exact</text>
+<text x="290" y="175" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">formula or a measurement.</text>
+</svg>

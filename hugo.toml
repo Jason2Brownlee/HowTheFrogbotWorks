@@ -3,6 +3,10 @@ title = 'How the Frogbot Works'
 locale = 'en-US'
 disableKinds = ['taxonomy', 'term', 'RSS']
 
+# Code excerpts in dark text on a light ground.
+[markup.highlight]
+  style = 'github'
+
 [markup.goldmark.parser.attribute]
   title = true
 

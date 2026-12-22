@@ -25,6 +25,7 @@ Standard library only.
 """
 import argparse
 import collections
+import itertools
 import json
 import pathlib
 import re
@@ -101,6 +102,44 @@ def home_link(home):
     raise SystemExit(f'unknown home {home!r}')
 
 
+def sections(text):
+    """(number, anchor, heading, body) for each numbered section of a page."""
+    out = []
+    for m in re.finditer(r'^## ([\dA-Z]+\.\d+) (.*?) \{#(sec-[\w-]+)\}\n(.*?)(?=^## |\Z)', text, re.M | re.S):
+        out.append((m[1], m[3], m[2], m[4]))
+    return out
+
+
+def best_section(name, parts):
+    """The section that explains a function, judged from the page itself.
+
+    In order: the section whose heading names it, the section link in its own table row,
+    the section that shows its code, then the section that mentions it most. Overview, dm6,
+    summary and 0.13 sections count only when nothing else names it.
+    """
+    word = re.compile(rf'(?<!\w){re.escape(name)}(?!\w)')
+    late = re.compile(r'dm6 duel|depends? on|Other implementation|What changed|0\.13')
+    for part in parts:
+        if word.search(part[2]):
+            return part
+    for part in parts:
+        for line in part[3].splitlines():
+            if line.startswith('|') and word.search(line.split('|')[1]):
+                link = re.search(r'\[(?:[^\]]*)§([\w.]+)\]\(#(sec-[\w-]+)\) *\|\s*$', line)
+                if link:
+                    return next(q for q in parts if q[1] == link[2])
+    for part in (q for q in parts if not late.search(q[2])):
+        if re.search(rf'^```c\n(?:(?!^```).)*?\) {re.escape(name)} =', part[3], re.M | re.S):
+            return part
+        if re.search(rf'`{re.escape(name)}\(\)`[^\n]*code\)', part[3]):
+            return part
+    counts = [(len(word.findall(q[3])), -i, q) for i, q in enumerate(parts)
+              if not late.search(q[2]) and not q[0].endswith('.1') and 'reads' not in q[2]]
+    counts = [c for c in counts if c[0]] or [(len(word.findall(q[3])), -i, q) for i, q in enumerate(parts)
+                                             if word.search(q[3])]
+    return max(counts, key=lambda c: c[:2])[2] if counts else None
+
+
 def lineage_of(value):
     return None if value == '-' else LABEL[value.split(' ')[0]]
 
@@ -145,7 +184,26 @@ def build():
             third=third, only='' if qw and nq else 'NetQuake' if nq else 'QuakeWorld' if qw else 'MANUAL',
             netquake=other if other and other != label else '',
             marked=('KasCam' if 'KasCam' in main['third_party'] else 'CTF') if key in marked else '')
+    parts = {stem: sections(path.read_text(encoding='utf-8')) for stem, path in pages().items()}
+    for r in out.values():
+        found = best_section(r['name'], parts[r['page']]) if r['page'] != PAGE.stem else None
+        if found:
+            r['link'] = f"[§{found[0]}]({r['page']}.md#{found[1]})"
     return out
+
+
+def alphabet(index):
+    """Every function by name, in letter tables that leave out the numbered families."""
+    rows = sorted((r for r in index.values() if not FAMILY.fullmatch(r['name'])),
+                  key=lambda r: (r['name'].lower(), r['name']))
+    out = ['## C.6 Functions by name {#sec-c-6}', '',
+           'If you know a function\'s name but not its file, start here. *Explained in* is the section'
+           ' that covers it. The numbered lookup functions of `marker.qc` are left out.', '']
+    for letter, group in itertools.groupby(rows, key=lambda r: r['name'][0].upper()):
+        out += [f'**{letter}**', '', '| Function | File | Explained in |', '|---|---|---|']
+        out += [f"| `{r['name']}` | `{r['file']}` | {r['link']} |" for r in group]
+        out.append('')
+    return '\n'.join(out)
 
 
 def join(names):
@@ -191,7 +249,7 @@ def notes(rows):
 
 def index_table(rows, number, title):
     body = [f'###### Table C.{number} — {title} {{#table-c-{number}}}', '',
-            '| Function | Lines | Stage | Home | Lineage |', '|---|---|---|---|---|']
+            '| Function | Lines | Stage | Explained in | Lineage |', '|---|---|---|---|---|']
     body += [f"| `{r['name']}` | {r['lines']} | {r['stage']} | {r['link']} | {r['label']}{r['third']} |"
              for r in rows]
     note = notes(rows)
@@ -200,6 +258,8 @@ def index_table(rows, number, title):
 
 def about(name, cls):
     kind, share, _, _ = cls
+    if kind == 'not compiled':
+        return 'The QuakeWorld build does not compile this file.'
     if kind == 'new':
         return 'The file is Field\'s own and has no id counterpart.'
     if kind == 'third-party':
@@ -251,7 +311,7 @@ def generate(index):
     out += ['', '*The id share is the part of a file\'s tokens, after the build\'s preprocessor branches are resolved, that survive in order from id\'s file of the same name. A dash means that id has no such file. `server.qc` is compared with QuakeWorld\'s file in both builds, because id\'s 1.06 has none.*', '',
             '## C.5 The index {#sec-c-5}', '',
             'The files are in alphabetical order, and the functions of a file are in line order.', '']
-    return '\n'.join(out) + '\n' + '\n\n'.join(tables) + '\n'
+    return '\n'.join(out) + '\n' + '\n\n'.join(tables) + '\n\n' + alphabet(index)
 
 
 def named(index, text):

@@ -3,19 +3,19 @@ title: "Appendix B — Waypoint file format"
 weight: 920
 ---
 
-*What exactly does a Frogbot map file say, and what would you have to write to support a new map?*
+*What exactly does a Frogbot waypoint file say, and what would you have to write to support a new map?*
 
 The Frogbot knows three maps, dm4, dm6 and ztndm3, and each one is a QuakeC source file: `map_dm4.qc`, `map_dm6.qc` and `map_ztndm3.qc`. Each file defines one function that adds waypoints to the map and then sets fields on them: links between waypoints, descriptions of those links, zones, goal numbers, a marker type, a height and, on dm6 only, the door. This appendix gives the grammar of those files as the loader reads them, what each field means, which code reads it and how many of each the three maps carry. It describes the format, not the routing. The chapters explain how the bot uses these tables to choose a route.
 
-The waypoint editor compiled into the `MANUAL` build writes this format with its `SaveMarkers` function, which prints a map file to the console; the editor is otherwise outside this book. Waypoint files that other people published for other maps are listed in [§B.9](#sec-b-9), with the release that can load each kind.
+The waypoint editor compiled into the `MANUAL` build writes this format with its `SaveMarkers` function, which prints a waypoint file to the console; the editor is otherwise outside this book. Waypoint files that other people published for other maps are listed in [§B.9](#sec-b-9), with the release that can load each kind.
 
-## B.1 A map file is a function {#sec-b-1}
+## B.1 A waypoint file is a function {#sec-b-1}
 
-A map file holds one QuakeC function with no arguments, named `map_` followed by the map's name. The three files are compiled into the game like any other source file (they are the last three entries in `preprogs.src`). When a level starts, `worldspawn` schedules `InitFrogbots` 0.2 seconds later, and `InitFrogbots` calls `LoadMarkers` (`marker.qc`), which compares `mapname` with the three names and calls the matching function. Any other map sets `invalid_map`, and the bots refuse to join. By the time a map function runs, the engine has spawned all of the map's own entities.
+A waypoint file holds one QuakeC function with no arguments, named `map_` followed by the map's name. The three files are compiled into the game like any other source file (they are the last three entries in `preprogs.src`). When a level starts, `worldspawn` schedules `InitFrogbots` 0.2 seconds later, and `InitFrogbots` calls `LoadMarkers` (`marker.qc`), which compares `mapname` with the three names and calls the matching function. Any other map sets `invalid_map`, and the bots refuse to join. By the time a map function runs, the engine has spawned all of the map's own entities.
 
 Inside the function there are only statements of the nine forms in [Table B.1](#table-b-1). Each is an ordinary QuakeC statement ending in a semicolon. The files put many statements on one line, ten waypoints' worth at a time, because `SaveMarkers` printed them that way; line breaks carry no meaning.
 
-###### Table B.1 — The statements of a map file {#table-b-1}
+###### Table B.1 — The statements of a waypoint file {#table-b-1}
 
 | Form | Example from `map_dm6.qc` | What it does |
 |---|---|---|
@@ -33,13 +33,21 @@ Inside the function there are only statements of the nine forms in [Table B.1](#
 
 Here are the last waypoint line of `map_dm6.qc`, the closing of the numbering, and the record of one waypoint from line 24 of the same file.
 
-*From `map_dm6.qc` (lines 10 and 11, then part of line 24).*
+*Reformatted from `map_dm6.qc`, lines 10, 11 and 24. The file puts many statements on one line; here each has its own.*
 
-```c
-N('554 -1089 113');N('410 -1676 40');N('248 -843 168');
+```text
+N('554 -1089 113');
+N('410 -1676 40');
+N('248 -843 168');
 LSQ();
-// [lines omitted]
-Z9(m121);m121.P0=m57;m121.P1=m41;m121.P2=m23;m121.P3=m112;m121.D0=3204;m121.D3=256;
+...
+Z9(m121);
+m121.P0 = m57;
+m121.P1 = m41;
+m121.P2 = m23;
+m121.P3 = m112;
+m121.D0 = 3204;
+m121.D3 = 256;
 ```
 
 The three `N` calls create markers m122, m123 and m124, the last of dm6's 124. Marker m121 lies in zone 9 and has four links, to m57, m41, m23 and m112. Two of the links carry a description: the first is 3204, which is `DIFFICULT` + `WAIT_GROUND` + `JUMP_LEDGE` + `LOOKAHEAD`, and the fourth is 256, `DM6_DOOR`. The names `m1` to `m300` are 300 global entity variables declared in `defs.qc`, which is why a map can have at most 300 numbered entities.
@@ -167,22 +175,22 @@ The three shipped maps are not the only ones with waypoints. Other people wrote 
 
 | Package | What it holds | Author and date given | What can load it |
 |---|---|---|---|
-| `frogbotmaps.zip` | 133 map files, covering 125 maps besides dm4, dm6 and ztndm3 | No readme. One file, for fbdm1, names Algirdas "ZeCyber" Kepezinskas and says "For FrogBot v0.12c". File dates October 1998 to September 2003. | Once compiled in: the Frogbot for 107 of the 125 maps, 0.13 for all 125 |
+| `frogbotmaps.zip` | 133 waypoint files, covering 125 maps besides dm4, dm6 and ztndm3 | No readme. One file, for fbdm1, names Algirdas "ZeCyber" Kepezinskas and says "For FrogBot v0.12c". File dates October 1998 to September 2003. | Once compiled in: the Frogbot for 107 of the 125 maps, 0.13 for all 125 |
 | Thirteen `map_*.zip` | One file each: dm1, dm3, e1m1, e1m2, e1m3, e1m7, e2m2, efdm5, efdm6, efdm8, efdm10, start and ztndm6 | None. File dates November 1998 to May 1999. | Same as above: each is a byte-for-byte copy of a file in `frogbotmaps.zip` that fits both releases |
 | `frogbot.lha`, with the maps in `frogmaps.lha` | A NetQuake build of 0.12c, optimized for the Amiga, that adds ztndm1, ztndm2, ztndm4, ztndm5, ztndm6, bless, rapture1, fribdev1, fribdev1_2 and fribdev1_3 | Christian Michael, 18 April 1999; waypoints credited to Brian Mathiasen, Hylke Beck, Jonathan Slark and Matt McChesney | Ready built; no waypoint source included |
-| `src101.zip` | Source of Frogbot Clan Arena (FBCA) 1.01kt with 12 map files | File dates to January 2004 | FBCA |
-| `qwprogs1.rar` | An FBCA build and map files for 15 maps | Unsigned change note, 12 July 2004 | FBCA |
-| `src372.rar`, `src375.rar` and their builds | FBCA 1.01kt source that registers 372 and 375 maps, with their map files | The 375-map version is credited to Trinca by a later readme. Newest files January and April 2006. | FBCA |
-| `waypoint.zip` | A NetQuake build of FBCA 0.85 with the in-game waypoint editor | Unsigned. File dates 2013 and 2014. | Writes map files; the bots of FBCA read them |
+| `src101.zip` | Source of Frogbot Clan Arena (FBCA) 1.01kt with 12 waypoint files | File dates to January 2004 | FBCA |
+| `qwprogs1.rar` | An FBCA build and waypoint files for 15 maps | Unsigned change note, 12 July 2004 | FBCA |
+| `src372.rar`, `src375.rar` and their builds | FBCA 1.01kt source that registers 372 and 375 maps, with their waypoint files | The 375-map version is credited to Trinca by a later readme. Newest files January and April 2006. | FBCA |
+| `waypoint.zip` | A NetQuake build of FBCA 0.85 with the in-game waypoint editor | Unsigned. File dates 2013 and 2014. | Writes waypoint files; the bots of FBCA read them |
 
-*From the archive at commit 8113130: Frogbot map files (1998–2003), Michael (1999), Trinca (2006) and Frogbot waypoint editor (2014). `frogbot.lha` and `frogmaps.lha` are in the archive's `bin/` folder and the rest in `bin/frogbot/`. File dates are those stored in the packages and may be dates of copying. The archive's `src252.rar` is an earlier state of the Trinca source without its map files. FBEdit (`fbedit12` to `fbedit18`), in the same folder, edits the `.bot` files that name and color the bots, not waypoints. The list says what survives in one archive, not how much any of it was used.*
+*From the Quake Bot Archive (Brownlee, 2026): Frogbot map files (1998–2003), Michael (1999), Trinca (2006) and Frogbot waypoint editor (2014). `frogbot.lha` and `frogmaps.lha` are in the archive's `bin/` folder and the rest in `bin/frogbot/`. File dates are those stored in the packages and may be dates of copying. The archive's `src252.rar` is an earlier state of the Trinca source without its waypoint files. The *Frogbot Editor* (1998), `fbedit12.zip` to `fbedit18.zip` in the same folder, edits the `.bot` files that name and color the bots, not waypoints. The list says what survives in one archive, not how much any of it was used.*
 
 What decides whether a file fits is how many links and zones it uses. The Frogbot declares six link slots, `.P0` to `.P5`, and zones `Z1` to `Z16`. In 0.13 there are eight slots, `.P0` to `.P7`, and zones up to `Z24`, and FBCA keeps those limits. A file that uses `.P6` or `Z17` names something the Frogbot's source does not define, and the compiler stops. Eighteen of the 125 maps in `frogbotmaps.zip` have only files of that kind: aerowalk, airar, amphi2, argonaut, blizz2, condemn, ctf1, ctf2, ctf5, ctf8, e1m5duel, marena2, pkeg1, povdmm4, q1arena, ravage, ravage2 and spinev2. The collection's own versions of dm4, dm6 and ztndm3 are also of that kind.
 
 To add a file that fits, follow step 7 of [§B.8](#sec-b-8) and look at two more things.
 
 - **The guard lines.** 56 of the 133 files are wrapped in `#include "maps.h"` and `#ifdef MAP_` lines, which select maps in 0.13. The Frogbot has no `maps.h`. Delete the preprocessor lines and keep the function.
-- **The descriptions.** 0.13 lists only `DM6_DOOR` and `JUMP_LEDGE` as values that a map file sets, and its editor saves no others, so a file saved with it leaves out hints such as `WAIT_GROUND` and `LOOKAHEAD` that the Frogbot could use. FBCA gives bit 512 a new meaning, a rocket jump. The Frogbot tests no such bit, so it would treat that link as an ordinary one.
+- **The descriptions.** 0.13 lists only `DM6_DOOR` and `JUMP_LEDGE` as values that a waypoint file sets, and its editor saves no others, so a file saved with it leaves out hints such as `WAIT_GROUND` and `LOOKAHEAD` that the Frogbot could use. FBCA gives bit 512 a new meaning, a rocket jump. The Frogbot tests no such bit, so it would treat that link as an ordinary one.
 
 For 0.13, name the file in `progs.src`, define `MAP_` plus the map's name in `maps.h`, and add a branch to `LoadMap`. Field left branches there for eight maps he did not ship: dm1, dm2, dm3, e1m2, aerowalk, ukooldm2, ztndm1 and ztndm5.
 

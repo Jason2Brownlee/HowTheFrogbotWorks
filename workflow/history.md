@@ -4310,3 +4310,39 @@ Rewrote content/docs/00-introduction.md as an invitation and a reading guide. It
 
 Removed or revised issues from previous receipt (one-based) — 18
 
+## 65. [Resolve my end-to-end reading notes](prompts/08_editorial/author_book.md)
+
+Gave every end-to-end reading note a disposition (workflow/research/author_notes.md) and made the changes that did not need a chapter rewrite. New pages: copyright, QuakeC primer, diagram key, glossary, about the author. The Introduction was rewritten with an architecture figure, one definition of the versions compared, and the limits of the method. Chapter 1 was reworked. All chapters got linked references, snippets at the margin, a standard ending and waypoint-file wording. Figures 5.1 and 6.3 were redrawn. The bibliography and Appendix A link directly to the archive, without commit numbers, and list the missing 0.11 and 0.12a. Appendix C gained an alphabetical index and section links. Six chapter rewrites are queued before the final audit.
+
+**Decisions**
+
+- Larger restructurings of Chapters 2 to 8 became six tasks ahead of references, as Jason's notes allow.
+- The 0.13 sections stay at the end of each chapter. An appendix would separate each change from the code it changes, and conflicts with the chapter order in the same notes.
+- Chapter 6 stays one chapter with two marked parts, to keep numbering and the index stable.
+- FBEdit edits .bot files, not waypoints; the book says so and describes the in-game editor instead.
+- The author's email address is not printed. The page points to the website.
+- Print edition set to A4 in the plan and style guide.
+- Quake Bot Archive links use its main branch, on Jason's word that files there are not replaced.
+
+**Checks**
+
+- make check passes.
+- check_excerpts.py: every c block in the primer and Chapters 1 to 9 matches the stored source. The Appendix B listing is now labeled as reformatted text.
+- partition.py totals are unchanged; function_index.py --check passes.
+- All pages were rendered with Hugo 0.172.1 and the live repository's layouts. A scan at 1280 and 390 pixels found no missing image, math error or page overflow. About 17 views were looked at. The math stylesheet's host was blocked, so math styling was not seen.
+- All figures were inspected on contact sheets; new and changed ones after redrawing.
+- The short path was reread for claims changed by the edits.
+- Not done: PDF, EPUB, print pagination, engine runs, and an independent reading of the book.
+
+**New or revised issues**
+
+- Licensing for a later task: A11 is decided (public licence stated up front). The copyright page is written; still to do in the metadata task: choose the repository's licence and confirm the rights wording; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+- Lineage: the QuakeWorld progs version Field used is unidentified; qwqc150.zip (QuakeWorld QuakeC 1.50, April 1997) in the Quake Official Archive is a lead and could be diffed with workflow/tools/lineage.py.
+- Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. The origin of progs106.zip is settled (L34).
+- Not located: releases 0.11 (announced 14 July 1998) and 0.12a (announced 17 October 1998, L32), and frogbot_demo.zip. Appendix A marks the first two as missing and asks readers for them. The announcement of 0.13 is not checked.
+- Print: no PDF was built (no LaTeX here). Wide tables (A.1, B.4, Chapters 5 to 7, Appendix C), tall Figures 6.1 and 7.1, repeated table headers and A4 margins are for the pdf task. print_pdf.py and paperback.yaml still assume 6 × 9.
+- Chapters 2 to 8 still hold 58 paragraphs of 150 words or more, and the other notes queued as rewrite_02 to rewrite_07_08. The final audit of references should follow them. Dispositions: workflow/research/author_notes.md.
+- The notes promise five first changes and list four. If Jason remembers the fifth, add it to a rewrite task.
+
+Removed or revised issues from previous receipt (one-based) — 1, 2, 3, 4, 8, 10, 11, 12, 14, 18, 19, 21, 22, 26, 30, 31, 34, 42, 46, 49, 70, 73, 77, 78, 79, 80, 84, 85, 87, 88
+

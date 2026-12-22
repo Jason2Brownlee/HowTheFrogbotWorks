@@ -1,33 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" font-family="Arial, Helvetica, sans-serif">
 <title>One path step</title>
-<desc>Four states with transitions for new touches, deferred choices, committing a link, key selection and recovery.</desc>
+<desc>State diagram with four states: following a link, at a new waypoint, link chosen and lost. Touching a new waypoint starts a step. A WAIT_GROUND link in the air, or a waypoint on the way, defers it. Otherwise a link is scored, chosen and committed. An expired timer leads through lost and LocateMarker back to following.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
-<rect x="0" y="0" width="720" height="620" fill="#FFFFFF"/>
-<rect x="210" y="30" width="300" height="64" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
-<text x="360" y="67.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Following a link</text>
-<rect x="210" y="176" width="300" height="64" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
-<text x="360" y="213.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">At a new marker</text>
-<rect x="210" y="340" width="300" height="64" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
-<text x="360" y="377.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Link chosen</text>
-<rect x="35" y="480" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
-<text x="125" y="517.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Lost</text>
-<polyline points="360,94 360,174" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="375" y="119" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">Think finds a</text>
-<text x="375" y="140" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">new touch marker</text>
-<polyline points="210,208 80,208 80,62 208,62" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="91" y="126" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">WAIT_GROUND</text>
-<text x="91" y="147" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">in air, or</text>
-<text x="91" y="168" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">intermediate touch</text>
-<polyline points="360,240 360,338" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="375" y="263" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">frogbot_marker_touch():</text>
-<text x="375" y="284" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">EvalPath() on stay, P0–P5</text>
-<polyline points="510,372 686,372 686,62 512,62" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="672" y="421" font-size="16" font-weight="normal" fill="#182532" text-anchor="end">Commit .linked_marker, .path_state</text>
-<text x="672" y="442" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">5 s or 0.3 s; door task; look target</text>
-<polyline points="210,46 32,46 32,512 33,512" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="44" y="455" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">Timer expires</text>
-<polyline points="125,544 125,583 706,583 706,78 512,78" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="360" y="572" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">LocateMarker(); clear path state</text>
-<text x="360" y="462" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Each think while following: SetArrows, dodge,</text>
-<text x="360" y="483" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">BestArrowForDirection() → .arrow</text>
+<rect x="0" y="0" width="720" height="350" fill="#FFFFFF"/>
+<rect x="40" y="36" width="200" height="88" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="140" y="85.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Following a link</text>
+<rect x="480" y="36" width="200" height="88" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="580" y="85.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">At a new waypoint</text>
+<rect x="480" y="248" width="200" height="64" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="580" y="285.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Link chosen</text>
+<rect x="40" y="248" width="200" height="64" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="140" y="285.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Lost</text>
+<polyline points="240,54 478,54" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="360" y="46" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">touches a new waypoint</text>
+<polyline points="480,80 242,80" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="360" y="97" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">in the air (WAIT_GROUND),</text>
+<text x="360" y="117" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">or only passing by</text>
+<polyline points="580,124 580,246" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="572" y="166" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">frogbot_marker_touch():</text>
+<text x="572" y="186" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">EvalPath() scores the links</text>
+<polyline points="480,280 296,280 296,110 242,110" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="306" y="232" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">.linked_marker, .path_state</text>
+<text x="306" y="252" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">and a timer are set</text>
+<polyline points="66,124 66,246" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="74" y="190" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">timer expires</text>
+<polyline points="180,248 180,126" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="188" y="190" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">LocateMarker()</text>
 </svg>

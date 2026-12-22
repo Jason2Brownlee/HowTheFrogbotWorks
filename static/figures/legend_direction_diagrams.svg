@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" font-family="Arial, Helvetica, sans-serif">
+<title>Key to direction diagrams</title>
+<desc>Two ink arrows from one origin and a dashed orange arrow for a given direction, with a named label.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="200" fill="#FFFFFF"/>
+<polyline points="110,150 110,40" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="110,150 230,150" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="110,150 178,62" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="110" y="30" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">forward</text>
+<text x="240" y="155" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">right</text>
+<text x="188" y="60" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">wanted</text>
+<text x="320" y="60" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Ink arrow: a direction or velocity, from a common origin</text>
+<text x="320" y="85" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Dashed orange arrow: the direction the code is given</text>
+<text x="320" y="110" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Thin gray dashed line: a construction line</text>
+<text x="320" y="135" font-size="15" font-weight="normal" fill="#182532" text-anchor="start"></text>
+<text x="320" y="160" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Angles are true. Lengths mean nothing unless labeled.</text>
+</svg>

@@ -5,7 +5,7 @@ weight: 80
 
 *How does the bot avoid falling, and when does it decide to jump?*
 
-It has two kinds of jump. To climb a ledge too high to step onto, it relies on a mark in the map file. With the mark, it jumps as soon as the ledge is within the height of a standing jump. Without it, the bot has no test of its own for climbing.
+It has two kinds of jump. To climb a ledge too high to step onto, it relies on a mark in the waypoint file. With the mark, it jumps as soon as the ledge is within the height of a standing jump. Without it, the bot has no test of its own for climbing.
 
 To cross a gap or lava it needs no mark. The bot keeps checking the floor just ahead. When it finds too deep a drop, or lava, it simulates its own flight, first running off the edge and then jumping. If either flight comes over ground as safe as where it stands, it goes. If neither does, it turns back or runs along the edge.
 
@@ -17,7 +17,7 @@ These checks can overrule the key the route asked for. They are the same at ever
 
 Around the whole pass `FrameAI` takes the players out of the world. Before the loop, the block Field's comment calls `Remove_Obstacles for AvoidHazards` saves every client's `.solid` in `.oldsolid` and makes it `SOLID_NOT` (lines 1673–1680); after the loop `Restore_Obstacles` puts it back (1780–1787). The box drops and traces of this chapter therefore meet the map, doors and other solid entities but no player: a bot neither stands on another player in its predictions nor takes one for a wall. The engine's `findradius` skips non-solid entities (QW `pr_cmds.c` `PF_findradius` 781–782), so `CanJumpOver` makes the clients solid again for each landing-clearance `findradius` call and then removes them again ([§8.6](#sec-8-6)).
 
-[Figure 8.1](#f39) follows the grounded branch. Rounded teal boxes are Field's code, diamonds are decisions and square orange boxes are state changes (see the [Introduction legend](00-introduction.md#reading-the-code)).
+[Figure 8.1](#f39) follows the grounded branch. Rounded teal boxes are Field's code, diamonds are decisions and square orange boxes are state changes (see the [diagram key](00-diagram-key.md)).
 
 ###### Figure 8.1 — Hazard decisions on the ground {#f39}
 
@@ -73,7 +73,7 @@ Around the whole pass `FrameAI` takes the players out of the world. Before the l
 |---|---|---|---|---|
 | `fall`, `fallheight`, `current_fallspot`, `testplace`, `new_origin`, `last_clear_point` | globals | the probe's answer and its parameters | `FallSpot`; `AvoidHazards`; `CanJumpOver` | `FallSpot`; `CanJumpOver` |
 | `dropper`, `platform` | entities | a helper with a player's box, and a 32 × 32 slab one unit thick | `InitParameters` (`botimp.qc` 124–134) | `FallSpot` |
-| `.T` | field | `UNREACHABLE` on every client and on some markers | `ClientConnect_apply` (`client.qc` 1553); the map file | `CanJumpOver` 418 |
+| `.T` | field | `UNREACHABLE` on every client and on some markers | `ClientConnect_apply` (`client.qc` 1553); the waypoint file | `CanJumpOver` 418 |
 | `.solid`, `.oldsolid` | fields | the clients' solidity, saved and restored | `FrameAI` 1677–1678, 1785; `CanJumpOver` 411, 430 | the engine's traces |
 | `game_lava_cheat` | global | the server's `lavacheat` option | `botimp.qc` 80 | `AvoidEdge` 222 |
 
@@ -132,7 +132,7 @@ One detail of control flow matters on these links. The ledge test is an `if` fol
 
 ## 8.4 Against a wall: a new key and a 0.15-second hold {#sec-8-4}
 
-When the link has no `JUMP_LEDGE` and Chapter 7's `obstruction` found a wall after the last move (`.obstruction_normal` non-zero), lines 63–96 run. While `.arrow_time` is in the future the key is left alone. Once it has passed, a bot in a water jump returns at once, and any other bot chooses a new direction if its speed before this frame's key, `oldvelocity_`, is at most 32 units per second, that is if the wall has nearly stopped it. The new direction is the velocity with its component into the wall removed, so that the bot slides along the wall. If nothing is left, it is straight away from the wall. If the bot was not moving horizontally at all ("maybe stuck in a corner", Field's comment), the slide is reversed with probability 0.5. Otherwise the slide direction and the current direction, each of unit length, are added. `BestArrowForDirection` turns the result into the nearest of the eight keys relative to the view ([§5.8](05-following-a-route.md#sec-5-8)), and `NewVelocityForArrow` applies it. The key change can also overwrite shared prediction scratch (including `turning_speed` and `dir_forward`). Line 95 removes the component into the wall from `new_velocity`, so the prediction that follows assumes the bot slides along the wall.
+When the link has no `JUMP_LEDGE` and [Chapter 7](07-moving-like-a-player.md)'s `obstruction` found a wall after the last move (`.obstruction_normal` non-zero), lines 63–96 run. While `.arrow_time` is in the future the key is left alone. Once it has passed, a bot in a water jump returns at once, and any other bot chooses a new direction if its speed before this frame's key, `oldvelocity_`, is at most 32 units per second, that is if the wall has nearly stopped it. The new direction is the velocity with its component into the wall removed, so that the bot slides along the wall. If nothing is left, it is straight away from the wall. If the bot was not moving horizontally at all ("maybe stuck in a corner", Field's comment), the slide is reversed with probability 0.5. Otherwise the slide direction and the current direction, each of unit length, are added. `BestArrowForDirection` turns the result into the nearest of the eight keys relative to the view ([§5.8](05-following-a-route.md#sec-5-8)), and `NewVelocityForArrow` applies it. The key change can also overwrite shared prediction scratch (including `turning_speed` and `dir_forward`). Line 95 removes the component into the wall from `new_velocity`, so the prediction that follows assumes the bot slides along the wall.
 
 *From `botthink.qc`, `NewVelocityForArrow()` (Field's code), complete.*
 
@@ -172,33 +172,33 @@ Out of water and in motion, the rest of `AvoidHazards` asks whether the bot is a
 *From `botthink.qc`, `AvoidHazards()` (Field's code), the start of the prediction.*
 
 ```c
-    if (self.waterlevel)
-        return;
+if (self.waterlevel)
+    return;
 
-    hor_velocity = new_velocity;
-    hor_velocity_z = 0;
-    hor_speed = vlen(hor_velocity);
-    if (!hor_speed)
-        return;
-    dir_forward = normalize(hor_velocity);
+hor_velocity = new_velocity;
+hor_velocity_z = 0;
+hor_speed = vlen(hor_velocity);
+if (!hor_speed)
+    return;
+dir_forward = normalize(hor_velocity);
 
-    fallheight = self.origin_z - 36;
+fallheight = self.origin_z - 36;
 
-    if (self.linked_marker)
-    {
-        min_second = self.linked_marker.absmin_z + self.linked_marker.view_ofs_z - 36;
-        if (fallheight > min_second)
-            fallheight = min_second;
-    }
+if (self.linked_marker)
+{
+    min_second = self.linked_marker.absmin_z + self.linked_marker.view_ofs_z - 36;
+    if (fallheight > min_second)
+        fallheight = min_second;
+}
 
-    if (self.flags & FL_ONGROUND)
-    {
-        if (new_velocity_z < 0)
-            new_velocity_z = 0;
+if (self.flags & FL_ONGROUND)
+{
+    if (new_velocity_z < 0)
+        new_velocity_z = 0;
 
-        last_clear_point = self.origin + '0 0 18';
-        testplace = last_clear_point + new_velocity * (16 / hor_speed);
-        FallSpot();
+    last_clear_point = self.origin + '0 0 18';
+    testplace = last_clear_point + new_velocity * (16 / hor_speed);
+    FallSpot();
 // [lines omitted]
 ```
 
@@ -224,31 +224,31 @@ If the probe ahead is blocked, `TestTopBlock` sweeps four lines, one from each c
 *From `botthink.qc`, `AvoidHazards()` (Field's code), a fall 16 units ahead on the ground.*
 
 ```c
-        if (fall >= FALL_LAND)
+if (fall >= FALL_LAND)
+{
+    new_fall = fall;
+    testplace = self.origin;
+    FallSpot();
+    if (new_fall > fall)
+    {
+        if (time > self.arrow_time2)
         {
-            new_fall = fall;
-            testplace = self.origin;
-            FallSpot();
-            if (new_fall > fall)
+            current_fallspot = fall;
+            new_origin = self.origin;
+            if (CanJumpOver())
+                return;
+            new_velocity_z = new_velocity_z + JUMPSPEED;
+            if (CanJumpOver())
             {
-                if (time > self.arrow_time2)
-                {
-                    current_fallspot = fall;
-                    new_origin = self.origin;
-                    if (CanJumpOver())
-                        return;
-                    new_velocity_z = new_velocity_z + JUMPSPEED;
-                    if (CanJumpOver())
-                    {
-                        self.button2 = TRUE;
-                        return;
-                    }
-                }
-
-                AvoidEdge();
+                self.button2 = TRUE;
+                return;
             }
-            return;
         }
+
+        AvoidEdge();
+    }
+    return;
+}
 // [lines omitted]
 ```
 
@@ -324,7 +324,7 @@ The flight is simulated in steps of 32 horizontal units, at most 20 of them, whi
 
 At each point `FallSpot` classifies the ground below. If the box does not fit there, the omitted lines slide the step along the wall found by `TestTopBlock` and `TestBottomBlock`, four corner lines at the top of the box and four at its bottom (the bottom ones also accept floors and slopes), and probe again. If the point is still blocked, the step is refined once to 8 units from the last clear point; a second block, or a block on the very first step, ends the simulation with *no*. A point over ground worse than the bot's present spot, `current_fallspot`, is accepted as part of the flight, and the simulation goes on. The first point over ground no worse than the present spot is the landing, and the answer is *yes*, subject to one more test. If `VelocityForArrow` is turning the bot in the air on a `DIFFICULT` link this frame, each iteration also rotates the predicted velocity by `turning_speed` × Δt degrees. `VelocityForArrow` can set that rate even on the ground; this is a prediction, not an exact replay of future air acceleration ([§7.6](07-moving-like-a-player.md#sec-7-6)).
 
-The extra test applies on the ground (lines 404–433). A landing is refused if an entity whose `.T` is `UNREACHABLE` has its centre within 84 units of the landing point. Every client gets that type when it connects ("don't jump onto/at other clients", `client.qc` 1553), and the map files give it to 20 markers on dm4 and 3 on dm6 ([§B.6](appendix-b-waypoint-format.md#sec-b-6)). Because the engine's `findradius` skips non-solid entities, the code makes the clients solid again for the call and non-solid afterwards. Field's comment says the test "includes clients and self", and it does: the bot is a client, so a landing within 84 units of its own centre is refused. The first two points of a simulation from the bot's origin lie within 84 units of it (about 37 and 72 units for a jump at 320 units per second, 33 and 67 for running off (distances to the box centre, 4 units above the origin)). Thus, in a straight, level, unobstructed near-probe simulation, if both attempts first find acceptable ground at one of those two points, both reject it and the bot turns back. A far edge within about 80 units of the origin can supply support at the second sample (64 + 16); this is not a universal gap-width limit or a measured player crossing result. Why the bot's own position counts cannot be recovered, and we have not looked for such gaps on the routes of the three maps.
+The extra test applies on the ground (lines 404–433). A landing is refused if an entity whose `.T` is `UNREACHABLE` has its centre within 84 units of the landing point. Every client gets that type when it connects ("don't jump onto/at other clients", `client.qc` 1553), and the waypoint files give it to 20 markers on dm4 and 3 on dm6 ([§B.6](appendix-b-waypoint-format.md#sec-b-6)). Because the engine's `findradius` skips non-solid entities, the code makes the clients solid again for the call and non-solid afterwards. Field's comment says the test "includes clients and self", and it does: the bot is a client, so a landing within 84 units of its own centre is refused. The first two points of a simulation from the bot's origin lie within 84 units of it (about 37 and 72 units for a jump at 320 units per second, 33 and 67 for running off (distances to the box centre, 4 units above the origin)). Thus, in a straight, level, unobstructed near-probe simulation, if both attempts first find acceptable ground at one of those two points, both reject it and the bot turns back. A far edge within about 80 units of the origin can supply support at the second sample (64 + 16); this is not a universal gap-width limit or a measured player crossing result. Why the bot's own position counts cannot be recovered, and we have not looked for such gaps on the routes of the three maps.
 
 [Figure 8.2](#f40) separates the continuous ideal arc from the discrete places at which the code actually asks about the floor. A dot is a candidate box origin, not a landing: the floor below it must still pass the classification and clearance tests.
 
@@ -402,9 +402,11 @@ On open floor the price is two box drops and two contents tests per bot per fram
 
 ## 8.9 The dm6 duel: the jump onto m57 {#sec-8-9}
 
-The running example is a hand trace under stated assumptions, not a recorded game. On the link from marker m121 to m57 the description is 3204, `DIFFICULT` + `WAIT_GROUND` + `JUMP_LEDGE` + `LOOKAHEAD`, and m57's point lies 96 units above m121's ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). On every frame of this link, `AvoidHazards` tests the ledge jump first. At m121, assuming zero vertical speed, the rise is 96 units, more than twice what a standing jump reaches, so nothing is pressed, the wall branch is skipped, and the fall prediction runs; under the example's assumption that the way up has no drop, it finds none. With zero vertical speed at the trigger, the bot must gain at least 50.4375 units before the ledge jump: by the step retry if the way up is stairs ([§7.8](07-moving-like-a-player.md#sec-7-8)), by its own motion if it is a slope. On the first frame on which the remaining rise is at most 45.5625 units, more if the floor is carrying the bot upward, the bot presses jump. [§7.10](07-moving-like-a-player.md#sec-7-10) follows the jump through the engine and the landing.
+In the order of the game, this is the earliest of the duel's movements. The bot is still at m121, before the run along m57 → m122 that [§7.10](07-moving-like-a-player.md#sec-7-10) describes and before the shot in [§6.10](06-looking-and-firing.md#sec-6-10). We now look at the check that made it jump.
 
-Does the jump need Chapter 7's step retry, which lifts a bot in the air onto any lip within 18 units of its feet? The test does not count on it: it checks only the ideal apex height, not actual clearance or landing, and a bot that meets the lip near its apex lands without help. But the jump starts on the first frame on which the apex suffices, with no test of horizontal distance, so at the apex the feet clear the lip by only $45.5625 - \Delta z$ units, little when the remaining rise is near the limit, and the bot may meet the face of the ledge before or after its apex. Then the step retry may lift it if its feet are within 18 units of the lip and the retry succeeds, which widens the window from 45.5625 to about 63.5 units of rise at the moment of contact. We infer that the retry is the margin that makes early and late ledge jumps land. Whether this jump meets the face at all depends on geometry the example does not know, so the code cannot settle whether m121 → m57 relies on it.
+On the link from marker m121 to m57 the description is 3204, `DIFFICULT` + `WAIT_GROUND` + `JUMP_LEDGE` + `LOOKAHEAD`, and m57's point lies 96 units above m121's ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). On every frame of this link, `AvoidHazards` tests the ledge jump first. At m121, assuming zero vertical speed, the rise is 96 units, more than twice what a standing jump reaches, so nothing is pressed, the wall branch is skipped, and the fall prediction runs; under the example's assumption that the way up has no drop, it finds none. With zero vertical speed at the trigger, the bot must gain at least 50.4375 units before the ledge jump: by the step retry if the way up is stairs ([§7.8](07-moving-like-a-player.md#sec-7-8)), by its own motion if it is a slope. On the first frame on which the remaining rise is at most 45.5625 units, more if the floor is carrying the bot upward, the bot presses jump. [§7.10](07-moving-like-a-player.md#sec-7-10) follows the jump through the engine and the landing.
+
+Does the jump need [Chapter 7](07-moving-like-a-player.md)'s step retry, which lifts a bot in the air onto any lip within 18 units of its feet? The test does not count on it: it checks only the ideal apex height, not actual clearance or landing, and a bot that meets the lip near its apex lands without help. But the jump starts on the first frame on which the apex suffices, with no test of horizontal distance, so at the apex the feet clear the lip by only $45.5625 - \Delta z$ units, little when the remaining rise is near the limit, and the bot may meet the face of the ledge before or after its apex. Then the step retry may lift it if its feet are within 18 units of the lip and the retry succeeds, which widens the window from 45.5625 to about 63.5 units of rise at the moment of contact. We infer that the retry is the margin that makes early and late ledge jumps land. Whether this jump meets the face at all depends on geometry the example does not know, so the code cannot settle whether m121 → m57 relies on it.
 
 ## 8.10 What hazard avoidance depends on {#sec-8-10}
 
@@ -429,15 +431,15 @@ Does the jump need Chapter 7's step retry, which lifts a bot in the air onto any
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
 | `AvoidHazards` 40 | `JUMP_LEDGE` on the link | map data | 4, 6, 3 links | the link's description |
-| `AvoidHazards` 45, 112 | the linked marker's point: the rise to jump; the lowered fall depth | map data | marker coordinates and `.view_ofs_z` | the map file |
-| `CanJumpOver` 418 | `UNREACHABLE` markers near a landing | map data | 20, 3, 0 markers | the map file; clients carry the type too |
+| `AvoidHazards` 45, 112 | the linked marker's point: the rise to jump; the lowered fall depth | map data | marker coordinates and `.view_ofs_z` | the waypoint file |
+| `CanJumpOver` 418 | `UNREACHABLE` markers near a landing | map data | 20, 3, 0 markers | the waypoint file; clients carry the type too |
 | `AvoidHazards` 55 | apex test | derived constant | 0.000625 = 0.5 / 800 | comment; gravity forced to 800 |
 | `AvoidHazards` 47, 122, 175 | rise needing a jump; the probe's lift | derived constant | 18 units | inferred: the engine's `STEPSIZE` |
 | `CanJumpOver` 352, 391, 397 | gravity per simulation step | derived constant | 12800 = 800 × 16, 9600 = 800 × 12, 800 | comments |
 | `FallSpot`; `TestTopBlock`; `TestBottomBlock`; `RunAlongEdge` 250 | box and offsets: corners ±16, top 32, feet 24, 24.1 | derived constant | units | the player's box `VEC_HULL_MIN`, `VEC_HULL_MAX` |
 | `FallSpot` 189 | second drop from 256 units lower | derived constant | 256 units | the reach of the engine's `droptofloor` |
 | all of [Table 8.8](#table-8-5) | the 9 rows | tuned constant | | |
-| `AvoidHazards` 53, 157; `RunAlongEdge` 245 | jump speed | derived constant | 270 units/s | *counted in Chapter 7* |
+| `AvoidHazards` 53, 157; `RunAlongEdge` 245 | jump speed | derived constant | 270 units/s | *counted in [Chapter 7](07-moving-like-a-player.md)* |
 | `FallSpot` 176–215 | floor, wall or lava below a point | general logic | | the map's geometry through the engine |
 | `AvoidHazards` 144–180, 187–205 | act only if the spot ahead is worse than here | general logic | | |
 | `AvoidHazards` 63–96 | slide along a wall or back away | general logic | | |
@@ -447,17 +449,9 @@ Does the jump need Chapter 7's step retry, which lifts a bot in the air onto any
 | `AvoidHazards` 67, 98, 104 | floor prediction skips water or zero horizontal speed; wall branch can return on a water jump | general logic | | |
 | `AvoidEdge` 222–223 | `lavacheat` | server option | off | Field's readme |
 
-*At default settings the table has 3 rows of map data, 9 tuned constants, 5 derived constants, no skill settings and 7 of general logic; 1 row is a server option, counted separately. The jump speed is counted in Chapter 7.*
+*At default settings the table has 3 rows of map data, 9 tuned constants, 5 derived constants, no skill settings and 7 of general logic; 1 row is a server option, counted separately. The jump speed is counted in [Chapter 7](07-moving-like-a-player.md).*
 
 No skill field is read directly here. Given identical inputs to the hazard check, the same branches apply at skill 0 and skill 200; earlier skill-dependent decisions may change those inputs. The map enters through one link bit, the marker positions and the unreachable markers; the jumps the bot works out rest on its general simulation and on nine numbers Field chose.
-
-## 8.11 Code named once {#sec-8-11}
-
-`SHORT_HAZARD` (512) is read by no code outside the editor, here or anywhere else, although its name suggests this chapter ([§B.4](appendix-b-waypoint-format.md#sec-b-4)). `HIGH_ENOUGH` is read only by `EvalPath` ([§5.5](05-following-a-route.md#sec-5-5)). `NOT_JUMP_LEDGE` (`defs.qc` 1589), every bit except `JUMP_LEDGE`, is defined and never used. The commented-out lines in `CanJumpOver` (358–363) would show each simulated point as a player model; they are a debugging aid. `BestArrowForDirection` belongs to [Chapter 5](05-following-a-route.md#sec-5-8), and `VelocityForArrow` and `obstruction` to [Chapter 7](07-moving-like-a-player.md).
-
-## 8.12 In 0.13 {#sec-8-12}
-
-In 0.13, Field's later test version, hazard avoidance moves into a new file, `bothazd.qc`, together with the explosion alerts, and `AvoidHazards` more than doubles, from 172 lines to 368 (0.13 `bothazd.qc` 137–504; 54% similar by the project's comparison). The ledge jump gains conditions: a bot moving at or below 100 units per second before the key jumps only within 80 horizontal units of the marker, a bot blocked by the ledge's face backs off after 0.15 seconds, and a jump adds `WAIT_GROUND` (142–199). `FallSpot` gives way in hazard prediction to `FallSpotGround` and `FallSpotAir`; `PredictSpot` instead serves enemy prediction (0.13 `botutil.qc` 141, 181, 224), and `RunAlongEdge` is gone as a function: its edge trace survives inline in `AvoidHazards` under a comment with its old name (415–441). `JUMP_LEDGE` now implies `NO_DODGE`: `TravelTime` adds it to every such link (0.13 `route_calc.qc` 186–187), a simulated crossing that succeeds sets it in `.path_state` (`bothazd.qc` 427, 436), and the dodge skips any link that has it (0.13 `botthink.qc` 169). `TestTopBlock` and `TestBottomBlock` are unchanged. Today's bots descend from 0.13 ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)); we have not traced how much of this they keep.
 
 ## What this means in practice {#practical-meaning}
 
@@ -475,3 +469,11 @@ If you write QuakeC and a Frogbot falls off a ledge, look in four places.
 If a bot refuses a crossing a player would make, look first at `CanJumpOver`'s 84-unit test, which counts the bot itself. If it will not climb a ledge, look for `JUMP_LEDGE` in the link's description and then at the height. From rest, the jump is pressed only when the remaining rise is greater than 18 and at most about 45.6 units.
 
 The cost is small on open floor, two box drops and two contents tests per bot per frame, and can grow to dozens of drops at an edge. A port that moves bots as engine clients can keep the idea of this chapter, a simulation of the next moment with the player's own box, but must recompute it with its own velocity and frame order.
+
+## 8.11 Other implementation details {#sec-8-11}
+
+`SHORT_HAZARD` (512) is read by no code outside the editor, here or anywhere else, although its name suggests this chapter ([§B.4](appendix-b-waypoint-format.md#sec-b-4)). `HIGH_ENOUGH` is read only by `EvalPath` ([§5.5](05-following-a-route.md#sec-5-5)). `NOT_JUMP_LEDGE` (`defs.qc` 1589), every bit except `JUMP_LEDGE`, is defined and never used. The commented-out lines in `CanJumpOver` (358–363) would show each simulated point as a player model; they are a debugging aid. `BestArrowForDirection` belongs to [Chapter 5](05-following-a-route.md#sec-5-8), and `VelocityForArrow` and `obstruction` to [Chapter 7](07-moving-like-a-player.md).
+
+## 8.12 What changed in Frogbot 0.13 {#sec-8-12}
+
+In 0.13, Field's later test version, hazard avoidance moves into a new file, `bothazd.qc`, together with the explosion alerts, and `AvoidHazards` more than doubles, from 172 lines to 368 (0.13 `bothazd.qc` 137–504; 54% similar by the project's comparison). The ledge jump gains conditions: a bot moving at or below 100 units per second before the key jumps only within 80 horizontal units of the marker, a bot blocked by the ledge's face backs off after 0.15 seconds, and a jump adds `WAIT_GROUND` (142–199). `FallSpot` gives way in hazard prediction to `FallSpotGround` and `FallSpotAir`; `PredictSpot` instead serves enemy prediction (0.13 `botutil.qc` 141, 181, 224), and `RunAlongEdge` is gone as a function: its edge trace survives inline in `AvoidHazards` under a comment with its old name (415–441). `JUMP_LEDGE` now implies `NO_DODGE`: `TravelTime` adds it to every such link (0.13 `route_calc.qc` 186–187), a simulated crossing that succeeds sets it in `.path_state` (`bothazd.qc` 427, 436), and the dodge skips any link that has it (0.13 `botthink.qc` 169). `TestTopBlock` and `TestBottomBlock` are unchanged. Today's bots descend from 0.13 ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)); we have not traced how much of this they keep.

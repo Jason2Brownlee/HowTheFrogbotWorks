@@ -20,10 +20,9 @@
 <text x="260" y="335.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">≤ risk?</text>
 <polyline points="145,320 62,320 62,382" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
 <polyline points="260,364 260,382" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="101" y="310" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">No</text>
-<text x="273" y="380" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Yes</text>
-<rect x="8" y="384" width="110" height="42" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
-<text x="63" y="410.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Return</text>
-<rect x="180" y="384" width="160" height="42" rx="10" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
-<text x="260" y="410.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">.button0_ = TRUE</text>
+<text x="101" y="310" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">no</text>
+<text x="273" y="380" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">yes</text>
+<text x="62" y="404" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">no shot now</text>
+<rect x="180" y="384" width="160" height="42" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="260" y="410.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.button0_ = TRUE</text>
 </svg>

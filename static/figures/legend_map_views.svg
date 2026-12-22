@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" width="720" height="232" font-family="Arial, Helvetica, sans-serif">
+<title>Key to map views</title>
+<desc>A sample of five waypoints in a zone and outside it, with a heavy chosen link, thin other links and a description bit.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="232" fill="#FFFFFF"/>
+<rect x="140" y="24" width="190" height="104" fill="#E4E9ED"/>
+<text x="320" y="44" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="end">zone 12</text>
+<polyline points="73.2011,153.972 169.126,91.1243" fill="none" stroke="#182532" stroke-width="4" marker-end="url(#ah)"/>
+<polyline points="191,84 289,84" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="74.7009,162.548 179.299,187.452" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="64" cy="160" r="7" fill="#B75A1B"/>
+<text x="58" y="186" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m121</text>
+<circle cx="180" cy="84" r="7" fill="#B75A1B"/>
+<text x="180" y="70" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m57</text>
+<circle cx="300" cy="84" r="7" fill="#B75A1B"/>
+<text x="300" y="110" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m122</text>
+<circle cx="190" cy="190" r="7" fill="#B75A1B"/>
+<text x="224" y="195" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">m112</text>
+<text x="74" y="108" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="middle">JUMP_LEDGE</text>
+<circle cx="384" cy="39" r="7" fill="#B75A1B"/>
+<text x="412" y="44" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Waypoint (marker), with its m number</text>
+<line x1="370" y1="69" x2="398" y2="69" stroke="#182532" stroke-width="4"/>
+<text x="412" y="74" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Link on the route the bot takes</text>
+<line x1="370" y1="99" x2="398" y2="99" stroke="#182532" stroke-width="1.5"/>
+<text x="412" y="104" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Any other link</text>
+<text x="384" y="134" font-size="14" font-weight="bold" fill="#B75A1B" text-anchor="middle">BIT</text>
+<text x="412" y="134" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Description bit, beside its link</text>
+<rect x="370" y="150" width="28" height="17" fill="#E4E9ED"/>
+<text x="412" y="164" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Zone, with its label</text>
+<rect x="370" y="180" width="28" height="17" fill="none" stroke="#182532" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="412" y="194" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Dotted outline: position unknown</text>
+</svg>

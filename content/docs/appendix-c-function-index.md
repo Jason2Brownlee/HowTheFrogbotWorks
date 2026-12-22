@@ -5,7 +5,7 @@ weight: 930
 
 *You have a function or a file name. Which chapter explains it, and whose code is it?*
 
-Find the file in [Table C.3](#table-c-3), follow its link, and read across the function's row. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one row, one home and one lineage label.
+If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
 
 ## C.1 How to read a row {#sec-c-1}
 
@@ -22,14 +22,16 @@ Find the file in [Table C.3](#table-c-3), follow its link, and read across the f
 | connect | When a player or a bot joins or leaves, and in the housekeeping the server does about once a second. |
 | load | While the map loads. |
 | human | For human clients only, such as commands and cameras. |
-| never called | Compiled, but no code or map file calls it. |
+| never called | Compiled, but no code or waypoint file calls it. |
 | editor | In the `MANUAL` build's waypoint editor only. |
 
 *The path is read from the calls in the source, not from a running game. It includes some functions that a bot may never reach on dm4, dm6 or ztndm3, such as those of traps the maps may not have.*
 
-**Home** links to the one chapter or appendix responsible for the function. For 273 of the functions that is the chapter whose subject they belong to. Fourteen that print messages or keep the score are explained in [§C.3](#sec-c-3). The other 77 are named along the way, as callers, item code or commands, and their home is the page that says most about them, sometimes in a single sentence. Six small functions belong to code that Chapter 1 covers without giving their names: `DeathBubbles`, part of dying under water, and the rune and hook code in `DropRune`, `Do_DropRune`, `RegenerationSound`, `HasteSound` and `player_chain1`.
+**Explained in** links to the section to read first. For 273 of the functions it lies in the chapter whose subject they belong to. Fourteen that print messages or keep the score are explained in [§C.3](#sec-c-3). The other 77 are named along the way, as callers, item code or commands, and the link leads to the section that says most about them, sometimes in a single sentence. A link to a whole chapter means that no one section covers the function.
 
-A few long functions are explained in parts. `FrameAI` has its home in Chapter 1, but its blocks are explained where their decisions belong: noticing an enemy in [§3.4](03-noticing-an-enemy.md#sec-3-4), the goal in [§4.1](04-choosing-a-goal.md#sec-4-1), the route and arrow in [§5.1](05-following-a-route.md#sec-5-1) and [§5.8](05-following-a-route.md#sec-5-8), aim and fire in [§6.4](06-looking-and-firing.md#sec-6-4) and [§6.7](06-looking-and-firing.md#sec-6-7), movement in [§7.1](07-moving-like-a-player.md#sec-7-1) and hazards in [§8.1](08-avoiding-hazards.md#sec-8-1). The turning in `PlayerPostThink_apply` is in [§6.5](06-looking-and-firing.md#sec-6-5), and the turn toward an attacker in `T_Damage` is in [§3.7](03-noticing-an-enemy.md#sec-3-7).
+Six small functions belong to code that [Chapter 1](01-one-server-frame.md) covers without giving their names: `DeathBubbles`, part of dying under water, and the rune and hook code in `DropRune`, `Do_DropRune`, `RegenerationSound`, `HasteSound` and `player_chain1`.
+
+A few long functions are explained in parts. `FrameAI` is introduced in [§1.4](01-one-server-frame.md#sec-1-4), but its blocks are explained where their decisions belong: noticing an enemy in [§3.4](03-noticing-an-enemy.md#sec-3-4), the goal in [§4.1](04-choosing-a-goal.md#sec-4-1), the route and arrow in [§5.1](05-following-a-route.md#sec-5-1) and [§5.8](05-following-a-route.md#sec-5-8), aim and fire in [§6.4](06-looking-and-firing.md#sec-6-4) and [§6.7](06-looking-and-firing.md#sec-6-7), movement in [§7.1](07-moving-like-a-player.md#sec-7-1) and hazards in [§8.1](08-avoiding-hazards.md#sec-8-1). The turning in `PlayerPostThink_apply` is in [§6.5](06-looking-and-firing.md#sec-6-5), and the turn toward an attacker in `T_Damage` is in [§3.7](03-noticing-an-enemy.md#sec-3-7).
 
 **Lineage** says whose code the function is, by the rules of [§C.2](#sec-c-2). Where the two builds differ, the row gives the QuakeWorld build's lines, stage and label, as the chapters do, and a note under the table gives the NetQuake label.
 
@@ -122,31 +124,31 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.4 — The functions of `botai.qc` {#table-c-4}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `EvalLook` | 30–57 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `check_sound` | 65–86 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
-| `sound` | 94–99 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
-| `BestEnemy` | 107–164 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
-| `EvalGoal` | 172–235 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `EvalGoal2` | 243–295 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `UpdateGoal` | 303–540 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `UpdateGoalEntity` | 548–557 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `UpdateTotalDamage` | 565–657 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `UpdateWeapons` | 665–804 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `EvalPath` | 812–893 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
-| `frogbot_marker_touch` | 901–1099 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
-| `BestLook` | 1107–1188 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `SetFireButton` | 1196–1389 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `RocketSafe` | 1397–1421 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `DesiredWeapon` | 1429–1534 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `CheckNewWeapon` | 1542–1563 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `SelectWeapon` | 1571–1592 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `ExplodeAlert` | 1600–1629 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `GrenadeAlert2` | 1631–1636 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `GrenadeAlert1` | 1638–1643 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `RocketAlert` | 1645–1654 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `FrameAI` | 1662–2347 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `EvalLook` | 30–57 | frame | [§6.3](06-looking-and-firing.md#sec-6-3) | Field's code |
+| `check_sound` | 65–86 | frame | [§3.6](03-noticing-an-enemy.md#sec-3-6) | Field's code |
+| `sound` | 94–99 | frame | [§3.6](03-noticing-an-enemy.md#sec-3-6) | Field's code |
+| `BestEnemy` | 107–164 | frame | [§3.3](03-noticing-an-enemy.md#sec-3-3) | Field's code |
+| `EvalGoal` | 172–235 | frame | [§4.6](04-choosing-a-goal.md#sec-4-6) | Field's code |
+| `EvalGoal2` | 243–295 | frame | [§4.7](04-choosing-a-goal.md#sec-4-7) | Field's code |
+| `UpdateGoal` | 303–540 | frame | [§4.7](04-choosing-a-goal.md#sec-4-7) | Field's code |
+| `UpdateGoalEntity` | 548–557 | callback | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
+| `UpdateTotalDamage` | 565–657 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `UpdateWeapons` | 665–804 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `EvalPath` | 812–893 | frame | [§5.5](05-following-a-route.md#sec-5-5) | Field's code |
+| `frogbot_marker_touch` | 901–1099 | frame | [§5.4](05-following-a-route.md#sec-5-4) | Field's code |
+| `BestLook` | 1107–1188 | frame | [§6.3](06-looking-and-firing.md#sec-6-3) | Field's code |
+| `SetFireButton` | 1196–1389 | frame | [§6.7](06-looking-and-firing.md#sec-6-7) | Field's code |
+| `RocketSafe` | 1397–1421 | frame | [§6.6](06-looking-and-firing.md#sec-6-6) | Field's code |
+| `DesiredWeapon` | 1429–1534 | frame | [§6.6](06-looking-and-firing.md#sec-6-6) | Field's code |
+| `CheckNewWeapon` | 1542–1563 | frame | [§6.6](06-looking-and-firing.md#sec-6-6) | Field's code |
+| `SelectWeapon` | 1571–1592 | frame | [§6.6](06-looking-and-firing.md#sec-6-6) | Field's code |
+| `ExplodeAlert` | 1600–1629 | callback | [§5.6](05-following-a-route.md#sec-5-6) | Field's code |
+| `GrenadeAlert2` | 1631–1636 | callback | [§5.6](05-following-a-route.md#sec-5-6) | Field's code |
+| `GrenadeAlert1` | 1638–1643 | callback | [§5.6](05-following-a-route.md#sec-5-6) | Field's code |
+| `RocketAlert` | 1645–1654 | callback | [§5.6](05-following-a-route.md#sec-5-6) | Field's code |
+| `FrameAI` | 1662–2347 | frame | [§1.4](01-one-server-frame.md#sec-1-4) | Field's code |
 
 ### C.5.2 `botimp.qc` {#sec-c-5-2}
 
@@ -154,25 +156,25 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.5 — The functions of `botimp.qc` {#table-c-5}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `SetAttribs` | 32–68 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `InitParameters` | 102–212 | load | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `SaveFrogbot` | 311–331 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `LoadFrogbot` | 339–413 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `CheckParameters` | 421–558 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `SpawnBot` | 696–712 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `AddRandomBot` | 720–742 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `AddBot` | 776–870 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `AddBots` | 878–889 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `RemoveBot` | 913–946 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `AutoRemoveBot` | 948–954 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `RemoveAllBots` | 956–961 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `BecomeBot` | 969–1024 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `ToggleFrogbot` | 1063–1069 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `SetImpulses1` | 1365–1415 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `SetImpulses2` | 1417–1457 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `ImpulseCommands` | 1465–1696 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `SetAttribs` | 32–68 | connect | [§1.5](01-one-server-frame.md#sec-1-5) | Field's code |
+| `InitParameters` | 102–212 | load | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `SaveFrogbot` | 311–331 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `LoadFrogbot` | 339–413 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `CheckParameters` | 421–558 | connect | [§1.9](01-one-server-frame.md#sec-1-9) | Field's code |
+| `SpawnBot` | 696–712 | connect | [§1.7](01-one-server-frame.md#sec-1-7) | Field's code |
+| `AddRandomBot` | 720–742 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `AddBot` | 776–870 | connect | [§1.7](01-one-server-frame.md#sec-1-7) | Field's code |
+| `AddBots` | 878–889 | human | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `RemoveBot` | 913–946 | connect | [§1.6](01-one-server-frame.md#sec-1-6) | Field's code |
+| `AutoRemoveBot` | 948–954 | human | [§1.9](01-one-server-frame.md#sec-1-9) | Field's code |
+| `RemoveAllBots` | 956–961 | human | [§1.9](01-one-server-frame.md#sec-1-9) | Field's code |
+| `BecomeBot` | 969–1024 | human | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `ToggleFrogbot` | 1063–1069 | human | [§1.9](01-one-server-frame.md#sec-1-9) | Field's code |
+| `SetImpulses1` | 1365–1415 | human | [§1.9](01-one-server-frame.md#sec-1-9) | Field's code |
+| `SetImpulses2` | 1417–1457 | human | [§1.9](01-one-server-frame.md#sec-1-9) | Field's code |
+| `ImpulseCommands` | 1465–1696 | human | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
 
 ### C.5.3 `botphys.qc` {#sec-c-5-3}
 
@@ -180,14 +182,14 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.6 — The functions of `botphys.qc` {#table-c-6}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `obstruction` | 9–66 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `VelocityForArrow` | 76–243 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `DoubleFriction` | 252–266 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `DoFriction` | 275–324 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `thud_touch` | 333–339 | callback | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `FrogbotPostPhysics` | 347–426 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `obstruction` | 9–66 | frame | [§7.8](07-moving-like-a-player.md#sec-7-8) | Field's code |
+| `VelocityForArrow` | 76–243 | frame | [§7.5](07-moving-like-a-player.md#sec-7-5) | Field's code |
+| `DoubleFriction` | 252–266 | frame | [§7.4](07-moving-like-a-player.md#sec-7-4) | Field's code |
+| `DoFriction` | 275–324 | frame | [§7.4](07-moving-like-a-player.md#sec-7-4) | Field's code |
+| `thud_touch` | 333–339 | callback | [§7.3](07-moving-like-a-player.md#sec-7-3) | Field's code |
+| `FrogbotPostPhysics` | 347–426 | frame | [§7.3](07-moving-like-a-player.md#sec-7-3) | Field's code |
 
 *Only the NetQuake build compiles `DoubleFriction`.*
 
@@ -197,12 +199,12 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.7 — The functions of `botthink.qc` {#table-c-7}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `NewVelocityForArrow` | 19–28 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
-| `AvoidHazards` | 36–207 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
-| `AvoidEdge` | 215–230 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
-| `RunAlongEdge` | 238–276 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `NewVelocityForArrow` | 19–28 | frame | [§8.4](08-avoiding-hazards.md#sec-8-4) | Field's code |
+| `AvoidHazards` | 36–207 | frame | [§8.1](08-avoiding-hazards.md#sec-8-1) | Field's code |
+| `AvoidEdge` | 215–230 | frame | [§8.7](08-avoiding-hazards.md#sec-8-7) | Field's code |
+| `RunAlongEdge` | 238–276 | frame | [§8.7](08-avoiding-hazards.md#sec-8-7) | Field's code |
 
 ### C.5.5 `botutil.qc` {#sec-c-5-5}
 
@@ -210,16 +212,16 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.8 — The functions of `botutil.qc` {#table-c-8}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `BestArrowForDirection` | 8–74 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
-| `NonTeleport` | 82–94 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
-| `Visible_360` | 102–126 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
-| `Visible_infront` | 135–168 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
-| `FallSpot` | 176–215 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
-| `TestTopBlock` | 223–276 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
-| `TestBottomBlock` | 284–337 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
-| `CanJumpOver` | 345–452 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `BestArrowForDirection` | 8–74 | frame | [§5.8](05-following-a-route.md#sec-5-8) | Field's code |
+| `NonTeleport` | 82–94 | frame | [§3.5](03-noticing-an-enemy.md#sec-3-5) | Field's code |
+| `Visible_360` | 102–126 | frame | [§3.5](03-noticing-an-enemy.md#sec-3-5) | Field's code |
+| `Visible_infront` | 135–168 | frame | [§3.5](03-noticing-an-enemy.md#sec-3-5) | Field's code |
+| `FallSpot` | 176–215 | frame | [§8.5](08-avoiding-hazards.md#sec-8-5) | Field's code |
+| `TestTopBlock` | 223–276 | frame | [§8.6](08-avoiding-hazards.md#sec-8-6) | Field's code |
+| `TestBottomBlock` | 284–337 | frame | [§8.6](08-avoiding-hazards.md#sec-8-6) | Field's code |
+| `CanJumpOver` | 345–452 | frame | [§8.6](08-avoiding-hazards.md#sec-8-6) | Field's code |
 
 ### C.5.6 `buttons.qc` {#sec-c-5-6}
 
@@ -227,11 +229,11 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.9 — The functions of `buttons.qc` {#table-c-9}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `button_fire` | 37–52 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `button_killed` | 66–72 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `func_button` | 90–163 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `button_fire` | 37–52 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `button_killed` | 66–72 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `func_button` | 90–163 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
 
 ### C.5.7 `client.qc` {#sec-c-5-7}
 
@@ -239,29 +241,29 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.10 — The functions of `client.qc` {#table-c-10}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `ResetItems` | 115–143 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `NewItems` | 145–210 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `trigger_changelevel` | 354–362 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
-| `respawn` | 376–382 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `ClientKill` | 392–405 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `ForceGib` | 413–428 | connect | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `SelectSpawnPoint` | 497–553 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `PutClientInServer` | 562–670 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `info_player_deathmatch` | 707–744 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `ResetItems` | 115–143 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | Field's code |
+| `NewItems` | 145–210 | frame | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `trigger_changelevel` | 354–362 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `respawn` | 376–382 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `ClientKill` | 392–405 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `ForceGib` | 413–428 | connect | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
+| `SelectSpawnPoint` | 497–553 | frame | [§1.2](01-one-server-frame.md#sec-1-2) | id's code as modified by Field |
+| `PutClientInServer` | 562–670 | frame | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `info_player_deathmatch` | 707–744 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
 | `NextLevel` | 763–773 | frame | [§C.3](#sec-c-3) | Field's code |
-| `PlayerDeathThink` | 777–806 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `PlayerPreThink_apply` | 815–1062 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `PlayerPreThink` | 1064–1096 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `PlayerPostThink_apply` | 1105–1413 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `PlayerPostThink` | 1415–1448 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `LoadPlayer_apply` | 1457–1499 | human | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `goal_client` | 1513–1523 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_client6` | 1525–1533 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `ClientConnect_apply` | 1535–1562 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `ClientConnect` | 1564–1643 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `ClientDisconnect` | 1652–1693 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `PlayerDeathThink` | 777–806 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `PlayerPreThink_apply` | 815–1062 | frame | [§7.7](07-moving-like-a-player.md#sec-7-7) | Field's code |
+| `PlayerPreThink` | 1064–1096 | human | [§1.4](01-one-server-frame.md#sec-1-4) | Field's code |
+| `PlayerPostThink_apply` | 1105–1413 | frame | [§7.8](07-moving-like-a-player.md#sec-7-8) | Field's code |
+| `PlayerPostThink` | 1415–1448 | human | [§1.4](01-one-server-frame.md#sec-1-4) | Field's code |
+| `LoadPlayer_apply` | 1457–1499 | human | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
+| `goal_client` | 1513–1523 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `goal_client6` | 1525–1533 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `ClientConnect_apply` | 1535–1562 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `ClientConnect` | 1564–1643 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `ClientDisconnect` | 1652–1693 | connect | [§1.6](01-one-server-frame.md#sec-1-6) | Field's code |
 | `ClientObituary` | 1702–1949 | frame | [§C.3](#sec-c-3) | id's code as modified by Field |
 
 *`ResetItems`, `NewItems`, `info_player_deathmatch` and `PlayerPreThink_apply` contain lines that Field marks as CTF code. `ClientConnect_apply` and `ClientDisconnect` contain lines that Field marks as KasCam code.*
@@ -272,12 +274,12 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.11 — The functions of `combat.qc` {#table-c-11}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `CanDamage` | 14–33 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `TeamArmorDam` | 43–51 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `T_Damage` | 61–239 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `T_RadiusDamage` | 247–300 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `CanDamage` | 14–33 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `TeamArmorDam` | 43–51 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
+| `T_Damage` | 61–239 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
+| `T_RadiusDamage` | 247–300 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
 
 ### C.5.9 `defs.qc` {#sec-c-5-9}
 
@@ -285,7 +287,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.12 — The functions of `defs.qc` {#table-c-12}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
 | `remove` | 1167–1170 | callback | [§C.3](#sec-c-3) | Field's code |
 | `stuffcmd` | 1183–1187 | frame | [§C.3](#sec-c-3) | Field's code |
@@ -299,15 +301,15 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.13 — The functions of `doors.qc` {#table-c-13}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `door_go_down` | 66–79 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `door_go_up` | 81–99 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `door_use` | 127–152 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `door_killed` | 174–180 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `func_door` | 323–451 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
-| `fd_secret_use` | 476–502 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `func_door_secret` | 635–727 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `door_go_down` | 66–79 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `door_go_up` | 81–99 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `door_use` | 127–152 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `door_killed` | 174–180 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `func_door` | 323–451 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `fd_secret_use` | 476–502 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `func_door_secret` | 635–727 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
 
 ### C.5.11 `items.qc` {#sec-c-5-11}
 
@@ -315,64 +317,64 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.14 — The functions of `items.qc` {#table-c-14}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `SUB_regen` | 42–48 | callback | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
-| `goal_NULL` | 50–53 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `PlaceItem` | 62–99 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `StartItem` | 108–115 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
-| `goal_health0` | 138–141 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_health2` | 143–146 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_health` | 148–189 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `health_touch` | 191–262 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_megahealth_rot` | 264–288 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `armor_touch` | 298–358 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_armor1` | 363–366 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_armor1` | 368–384 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_armor2` | 388–405 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_armorInv` | 427–443 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `weapon_touch` | 523–603 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_supershotgun1` | 609–612 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_supershotgun2` | 614–620 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `weapon_supershotgun` | 622–642 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_nailgun1` | 647–650 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `SUB_regen` | 42–48 | callback | [§2.8](02-the-waypoint-graph.md#sec-2-8) | id's code as modified by Field |
+| `goal_NULL` | 50–53 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `PlaceItem` | 62–99 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `StartItem` | 108–115 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `goal_health0` | 138–141 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `goal_health2` | 143–146 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_health` | 148–189 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `health_touch` | 191–262 | callback | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_megahealth_rot` | 264–288 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
+| `armor_touch` | 298–358 | callback | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `goal_armor1` | 363–366 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_armor1` | 368–384 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `goal_armor2` | 388–405 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `goal_armorInv` | 427–443 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `weapon_touch` | 523–603 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
+| `goal_supershotgun1` | 609–612 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `goal_supershotgun2` | 614–620 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `weapon_supershotgun` | 622–642 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
+| `goal_nailgun1` | 647–650 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_nailgun2` | 652–658 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `weapon_nailgun` | 660–680 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_supernailgun1` | 685–688 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `weapon_nailgun` | 660–680 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
+| `goal_supernailgun1` | 685–688 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_supernailgun2` | 690–696 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `weapon_supernailgun` | 698–718 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_grenadelauncher1` | 723–726 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `weapon_supernailgun` | 698–718 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
+| `goal_grenadelauncher1` | 723–726 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_grenadelauncher2` | 728–734 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_rocketlauncher1` | 759–762 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_rocketlauncher2` | 764–770 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `weapon_rocketlauncher` | 772–790 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_lightning1` | 796–799 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_rocketlauncher1` | 759–762 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `goal_rocketlauncher2` | 764–770 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `weapon_rocketlauncher` | 772–790 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `goal_lightning1` | 796–799 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_lightning2` | 801–807 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `ammo_touch` | 838–925 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_shells` | 932–938 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_shells` | 940–967 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_spikes` | 972–978 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_spikes` | 980–1007 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `goal_rockets` | 1012–1019 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_cells` | 1052–1058 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_cells` | 1060–1087 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `item_weapon` | 1098–1173 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `powerup_touch` | 1203–1309 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_artifact_invulnerability` | 1315–1333 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `lose_artifact_invulnerability` | 1335–1354 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `item_artifact_envirosuit` | 1359–1374 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `ammo_touch` | 838–925 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
+| `goal_shells` | 932–938 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_shells` | 940–967 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `goal_spikes` | 972–978 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_spikes` | 980–1007 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
+| `goal_rockets` | 1012–1019 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `goal_cells` | 1052–1058 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_cells` | 1060–1087 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
+| `item_weapon` | 1098–1173 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
+| `powerup_touch` | 1203–1309 | callback | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_artifact_invulnerability` | 1315–1333 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `lose_artifact_invulnerability` | 1335–1354 | frame | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
+| `item_artifact_envirosuit` | 1359–1374 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
 | `lose_artifact_envirosuit` | 1376–1381 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_artifact_invisibility` | 1387–1390 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_artifact_invisibility` | 1387–1390 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `lose_artifact_invisibility` | 1412–1442 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_artifact_super_damage` | 1448–1451 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_artifact_super_damage` | 1448–1451 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `lose_artifact_super_damage` | 1480–1499 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `LocateDynamicItem` | 1517–1549 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `InitDynamicItem` | 1568–1578 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_health_backpack` | 1580–1586 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `BackpackTouch` | 1588–1718 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
-| `DropBackpack` | 1726–1820 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `goal_rune` | 1838–1844 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `RuneTouch` | 1854–1894 | callback | [Chapter 5](05-following-a-route.md) | third-party code (CTF) |
+| `LocateDynamicItem` | 1517–1549 | callback | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
+| `InitDynamicItem` | 1568–1578 | frame | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
+| `goal_health_backpack` | 1580–1586 | frame | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
+| `BackpackTouch` | 1588–1718 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
+| `DropBackpack` | 1726–1820 | frame | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
+| `goal_rune` | 1838–1844 | frame | [§4.11](04-choosing-a-goal.md#sec-4-11) | Field's code |
+| `RuneTouch` | 1854–1894 | callback | [§5.3](05-following-a-route.md#sec-5-3) | third-party code (CTF) |
 | `Do_DropRune` | 1910–1962 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
 | `DropRune` | 1970–1981 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
 
@@ -384,15 +386,15 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.15 — The functions of `lists.qc` {#table-c-15}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `AddToList` | 15–26 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `Add_client` | 64–83 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `EntityAt` | 129–138 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `InitFrogbots` | 146–173 | load | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `AddToList` | 15–26 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `Add_client` | 64–83 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `EntityAt` | 129–138 | connect | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
+| `InitFrogbots` | 146–173 | load | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
 | `UpdateFrags` | 181–193 | frame | [§C.3](#sec-c-3) | Field's code |
 | `SetColorName` | 231–324 | connect | [§C.3](#sec-c-3) | Field's code |
-| `SetPlayerInfo` | 373–411 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `SetPlayerInfo` | 373–411 | frame | [§7.12](07-moving-like-a-player.md#sec-7-12) | Field's code |
 
 *Only the QuakeWorld build compiles `SetPlayerInfo`.*
 
@@ -402,9 +404,9 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.16 — The functions of `map_dm4.qc` {#table-c-16}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `map_dm4` | 1–22 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `map_dm4` | 1–22 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 
 ### C.5.14 `map_dm6.qc` {#sec-c-5-14}
 
@@ -412,9 +414,9 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.17 — The functions of `map_dm6.qc` {#table-c-17}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `map_dm6` | 1–26 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `map_dm6` | 1–26 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 
 ### C.5.15 `map_ztndm3.qc` {#sec-c-5-15}
 
@@ -422,9 +424,9 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.18 — The functions of `map_ztndm3.qc` {#table-c-18}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `map_ztndm3` | 1–27 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `map_ztndm3` | 1–27 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 
 ### C.5.16 `marker.qc` {#sec-c-5-16}
 
@@ -432,37 +434,37 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.19 — The functions of `marker.qc` {#table-c-19}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `spawn_marker` | 12–36 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `check_marker` | 44–60 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `marker_touch` | 68–73 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `LocateMarker` | 82–110 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
-| `N` | 119–125 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `LSQ` | 133–138 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `AddToQue_apply` | 146–207 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `AddToQue` | 209–214 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `ExistsPath` | 222–237 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `AssignVirtualGoal` | 245–289 | callback | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `set_view_ofs_z` | 297–301 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `InvalidMap` | 309–317 | connect | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `LoadMarkers` | 333–379 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `spawn_load` | 387–395 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `TravelTime` | 403–409 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Calc_G_time_1` | 417–576 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Calc_G_time_2_apply` | 584–666 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Calc_G_time_2` | 674–746 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Set_sub_arrival_time` | 815–972 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `FrogbotManual` | 1426–1440 | editor | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `SaveMarkers` | 1937–1956 | editor | [Appendix B](appendix-b-waypoint-format.md) | Field's code |
+| `spawn_marker` | 12–36 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `check_marker` | 44–60 | callback | [§5.3](05-following-a-route.md#sec-5-3) | Field's code |
+| `marker_touch` | 68–73 | callback | [§5.3](05-following-a-route.md#sec-5-3) | Field's code |
+| `LocateMarker` | 82–110 | frame | [§5.3](05-following-a-route.md#sec-5-3) | Field's code |
+| `N` | 119–125 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `LSQ` | 133–138 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `AddToQue_apply` | 146–207 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `AddToQue` | 209–214 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `ExistsPath` | 222–237 | frame | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
+| `AssignVirtualGoal` | 245–289 | callback | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
+| `set_view_ofs_z` | 297–301 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `InvalidMap` | 309–317 | connect | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
+| `LoadMarkers` | 333–379 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
+| `spawn_load` | 387–395 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
+| `TravelTime` | 403–409 | load | [§2.5](02-the-waypoint-graph.md#sec-2-5) | Field's code |
+| `Calc_G_time_1` | 417–576 | load | [§2.5](02-the-waypoint-graph.md#sec-2-5) | Field's code |
+| `Calc_G_time_2_apply` | 584–666 | load | [§2.6](02-the-waypoint-graph.md#sec-2-6) | Field's code |
+| `Calc_G_time_2` | 674–746 | load | [§2.6](02-the-waypoint-graph.md#sec-2-6) | Field's code |
+| `Set_sub_arrival_time` | 815–972 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `FrogbotManual` | 1426–1440 | editor | [§2.11](02-the-waypoint-graph.md#sec-2-11) | Field's code |
+| `SaveMarkers` | 1937–1956 | editor | [§B.4](appendix-b-waypoint-format.md#sec-b-4) | Field's code |
 
 *Only the `MANUAL` build compiles `FrogbotManual` and `SaveMarkers`, whose label rests on the file, not on a comparison.*
 
 ###### Table C.20 — The numbered functions of `marker.qc` {#table-c-20}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `G1` | 755 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G1` | 755 | load | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
 | `G2` | 756 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `G3` | 757 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `G4` | 758 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
@@ -480,20 +482,20 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `G16` | 770 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `G17` | 771 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `G18` | 772 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G19` | 773 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G19` | 773 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 | `G20` | 774 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `G21` | 775 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `G22` | 776 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `G23` | 777 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G24` | 778 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S1_time_` | 781 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S2_time_` | 782 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G24` | 778 | load | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
+| `S1_time_` | 781 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S2_time_` | 782 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `S3_time_` | 783 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S4_time_` | 784 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S5_time_` | 785 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S6_time_` | 786 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S7_time_` | 787 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S8_time_` | 788 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S8_time_` | 788 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `S9_time_` | 789 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S10_time_` | 790 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S11_time_` | 791 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
@@ -516,10 +518,10 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `S28_time_` | 808 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S29_time_` | 809 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `S30_time_` | 810 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S31_time_` | 811 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S32_time_` | 812 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z1_marker` | 976–980 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z1` | 982–1000 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S31_time_` | 811 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S32_time_` | 812 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z1_marker` | 976–980 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z1` | 982–1000 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z2_marker` | 1003–1007 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z2` | 1009–1027 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z3_marker` | 1030–1034 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
@@ -531,25 +533,25 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `Z6_marker` | 1111–1115 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z6` | 1117–1135 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z7_marker` | 1138–1142 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z7` | 1144–1162 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z7` | 1144–1162 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 | `Z8_marker` | 1165–1169 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z8` | 1171–1189 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z9_marker` | 1192–1196 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z9` | 1198–1216 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z9` | 1198–1216 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 | `Z10_marker` | 1219–1223 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z10` | 1225–1243 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z11_marker` | 1246–1250 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z11` | 1252–1270 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z12_marker` | 1273–1277 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z12` | 1279–1297 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z12_marker` | 1273–1277 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z12` | 1279–1297 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z13_marker` | 1300–1304 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z13` | 1306–1324 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z14_marker` | 1327–1331 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z14` | 1333–1351 | never called | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z14` | 1333–1351 | never called | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 | `Z15_marker` | 1354–1358 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
 | `Z15` | 1360–1378 | never called | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z16_marker` | 1381–1385 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z16` | 1387–1405 | never called | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z16_marker` | 1381–1385 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z16` | 1387–1405 | never called | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 
 ### C.5.17 `match.qc` {#sec-c-5-17}
 
@@ -557,19 +559,19 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.21 — The functions of `match.qc` {#table-c-21}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `MatchStartItem` | 144–149 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `MatchStartItem` | 144–149 | callback | [§4.11](04-choosing-a-goal.md#sec-4-11) | Field's code |
 
 ### C.5.18 `mathutil.qc` {#sec-c-5-18}
 
-[Table C.22](#table-c-22) lists 1 function. In the QuakeWorld build – of the file's tokens are id's surviving text.
+[Table C.22](#table-c-22) lists 1 function. The QuakeWorld build does not compile this file.
 
 ###### Table C.22 — The functions of `mathutil.qc` {#table-c-22}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `FixedAngle` | 10–18 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `FixedAngle` | 10–18 | frame | [§6.5](06-looking-and-firing.md#sec-6-5) | Field's code |
 
 *Only the NetQuake build compiles `FixedAngle`.*
 
@@ -579,10 +581,10 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.23 — The functions of `misc.qc` {#table-c-23}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `LaunchLaser` | 190–213 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `spikeshooter_use` | 215–232 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `LaunchLaser` | 190–213 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `spikeshooter_use` | 215–232 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
 
 ### C.5.20 `names.qc` {#sec-c-5-20}
 
@@ -590,7 +592,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.24 — The functions of `names.qc` {#table-c-24}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
 | `print_block` | 149–167 | frame | [§C.3](#sec-c-3) | Field's code |
 | `WriteName_apply` | 175–182 | frame | [§C.3](#sec-c-3) | Field's code |
@@ -604,9 +606,9 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.25 — The functions of `observ.qc` {#table-c-25}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `SpectatorConnect` | 97–123 | human | [Chapter 1](01-one-server-frame.md) | third-party code (observer modes) |
+| `SpectatorConnect` | 97–123 | human | [§1.9](01-one-server-frame.md#sec-1-9) | third-party code (observer modes) |
 
 *Only the QuakeWorld build compiles `SpectatorConnect`.*
 
@@ -616,13 +618,13 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.26 — The functions of `plats.qc` {#table-c-26}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `plat_center_touch` | 72–85 | callback | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `func_plat` | 117–181 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
-| `train_touch` | 227–237 | callback | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `func_train_find` | 239–281 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `func_train` | 294–327 | load | [Chapter 7](07-moving-like-a-player.md) | id's code as modified by Field |
+| `plat_center_touch` | 72–85 | callback | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `func_plat` | 117–181 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `train_touch` | 227–237 | callback | [§7.3](07-moving-like-a-player.md#sec-7-3) | Field's code |
+| `func_train_find` | 239–281 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `func_train` | 294–327 | load | [§7.3](07-moving-like-a-player.md#sec-7-3) | id's code as modified by Field |
 
 ### C.5.23 `player.qc` {#sec-c-5-23}
 
@@ -630,29 +632,29 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.27 — The functions of `player.qc` {#table-c-27}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `player_run_` | 91–121 | frame | [Chapter 7](07-moving-like-a-player.md) | id's code as modified by Field |
-| `player_run` | 123–129 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
-| `muzzleflash` | 134–139 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
-| `player_shot1` | 144–155 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
-| `player_axe1` | 162 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_run_` | 91–121 | frame | [§7.8](07-moving-like-a-player.md#sec-7-8) | id's code as modified by Field |
+| `player_run` | 123–129 | frame | [§7.8](07-moving-like-a-player.md#sec-7-8) | Field's code |
+| `muzzleflash` | 134–139 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
+| `player_shot1` | 144–155 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
+| `player_axe1` | 162 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
 | `player_axeb1` | 167 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
 | `player_axec1` | 172 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
-| `player_axed1` | 177 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_axed1` | 177 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
 | `player_chain1` | 183 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
-| `player_nail1` | 214–238 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `player_light1` | 268–291 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `player_rocket1` | 321–332 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
-| `PlayerPain` | 352–438 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `player_nail1` | 214–238 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `player_light1` | 268–291 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `player_rocket1` | 321–332 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
+| `PlayerPain` | 352–438 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
 | `DeathBubbles` | 467–475 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `DeathSound` | 478–504 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `PlayerDead` | 507–512 | callback | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `VelocityForDamage` | 514–526 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `ThrowGib` | 528–544 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `GibPlayer` | 546–590 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `PlayerDie` | 592–643 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `set_suicide_frame` | 645–650 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `DeathSound` | 478–504 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `PlayerDead` | 507–512 | callback | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `VelocityForDamage` | 514–526 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `ThrowGib` | 528–544 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `GibPlayer` | 546–590 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `PlayerDie` | 592–643 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
+| `set_suicide_frame` | 645–650 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
 | `player_diea1` | 653 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
 | `player_dieb1` | 665 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
 | `player_diec1` | 675 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
@@ -668,10 +670,10 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.28 — The functions of `subs.qc` {#table-c-28}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `SUB_CalcMove` | 46–78 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `SUB_UseTargets` | 118–153 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `SUB_CalcMove` | 46–78 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `SUB_UseTargets` | 118–153 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
 
 ### C.5.25 `triggers.qc` {#sec-c-5-25}
 
@@ -679,26 +681,26 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.29 — The functions of `triggers.qc` {#table-c-29}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `multi_trigger` | 20–41 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `multi_killed` | 43–47 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `multi_use` | 49–53 | frame | [Chapter 5](05-following-a-route.md) | id's code |
-| `trigger_multiple` | 131–137 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `trigger_once` | 152–158 | load | [Appendix B](appendix-b-waypoint-format.md) | id's code as modified by Field |
-| `trigger_secret` | 181–187 | load | [Appendix B](appendix-b-waypoint-format.md) | Field's code |
-| `trigger_counter` | 199–205 | load | [Appendix B](appendix-b-waypoint-format.md) | Field's code |
-| `play_teleport` | 218–237 | callback | [Chapter 3](03-noticing-an-enemy.md) | id's code as modified by Field |
-| `spawn_tfog` | 239–263 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `spawn_tdeath` | 304–320 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `teleport_touch` | 322–391 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `GetSource` | 396–415 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `info_teleport_destination` | 417–424 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `trigger_teleport` | 436–466 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
-| `trigger_setskill` | 480–486 | load | [Appendix B](appendix-b-waypoint-format.md) | id's code as modified by Field |
-| `trigger_onlyregistered` | 500–506 | load | [Appendix B](appendix-b-waypoint-format.md) | id's code as modified by Field |
-| `trigger_hurt` | 533–543 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
-| `trigger_push` | 572–587 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `multi_trigger` | 20–41 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `multi_killed` | 43–47 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
+| `multi_use` | 49–53 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code |
+| `trigger_multiple` | 131–137 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `trigger_once` | 152–158 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
+| `trigger_secret` | 181–187 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | Field's code |
+| `trigger_counter` | 199–205 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | Field's code |
+| `play_teleport` | 218–237 | callback | [§3.6](03-noticing-an-enemy.md#sec-3-6) | id's code as modified by Field |
+| `spawn_tfog` | 239–263 | frame | [§5.6](05-following-a-route.md#sec-5-6) | id's code as modified by Field |
+| `spawn_tdeath` | 304–320 | frame | [§5.6](05-following-a-route.md#sec-5-6) | id's code as modified by Field |
+| `teleport_touch` | 322–391 | callback | [§5.6](05-following-a-route.md#sec-5-6) | Field's code |
+| `GetSource` | 396–415 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `info_teleport_destination` | 417–424 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `trigger_teleport` | 436–466 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `trigger_setskill` | 480–486 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
+| `trigger_onlyregistered` | 500–506 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
+| `trigger_hurt` | 533–543 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `trigger_push` | 572–587 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
 
 ### C.5.26 `weapons.qc` {#sec-c-5-26}
 
@@ -706,29 +708,29 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.30 — The functions of `weapons.qc` {#table-c-30}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `crandom` | 39–42 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
-| `SpawnBlood` | 57–66; NetQuake 50–53 | callback | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `W_FireAxe` | 74–136 | callback | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `FireBullets` | 188–288 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `W_FireShotgun` | 295–321 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `Missile_Remove` | 352–356 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
-| `LightningHit` | 421–441 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `LightningDamage` | 449–478 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `W_FireLightning` | 481–578 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `GrenadeExplode` | 583–610 | callback | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `GrenadeTouch` | 612–628 | callback | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
-| `launch_spike` | 642–660 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `W_FireSpikes` | 662–744 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `W_SetCurrentAmmo` | 852–917 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `W_BestWeapon` | 919–940 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `W_Attack` | 961–1215 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `SetWeapon` | 1218–1230 | frame | [Chapter 6](06-looking-and-firing.md) | third-party code (CTF) |
-| `W_ChangeWeapon` | 1239–1322 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
-| `CycleWeaponCommand` | 1331–1408 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `CycleWeaponReverseCommand` | 1417–1490 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
-| `SuperDamageSound` | 1500–1532 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `crandom` | 39–42 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code |
+| `SpawnBlood` | 57–66; NetQuake 50–53 | callback | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `W_FireAxe` | 74–136 | callback | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `FireBullets` | 188–288 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
+| `W_FireShotgun` | 295–321 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `Missile_Remove` | 352–356 | callback | [§5.6](05-following-a-route.md#sec-5-6) | Field's code |
+| `LightningHit` | 421–441 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `LightningDamage` | 449–478 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `W_FireLightning` | 481–578 | frame | [§6.6](06-looking-and-firing.md#sec-6-6) | id's code as modified by Field |
+| `GrenadeExplode` | 583–610 | callback | [§5.6](05-following-a-route.md#sec-5-6) | id's code as modified by Field |
+| `GrenadeTouch` | 612–628 | callback | [§5.6](05-following-a-route.md#sec-5-6) | id's code as modified by Field |
+| `launch_spike` | 642–660 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `W_FireSpikes` | 662–744 | frame | [§6.4](06-looking-and-firing.md#sec-6-4) | Field's code |
+| `W_SetCurrentAmmo` | 852–917 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `W_BestWeapon` | 919–940 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `W_Attack` | 961–1215 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
+| `SetWeapon` | 1218–1230 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | third-party code (CTF) |
+| `W_ChangeWeapon` | 1239–1322 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | Field's code |
+| `CycleWeaponCommand` | 1331–1408 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `CycleWeaponReverseCommand` | 1417–1490 | frame | [§6.8](06-looking-and-firing.md#sec-6-8) | id's code as modified by Field |
+| `SuperDamageSound` | 1500–1532 | frame | [§6.7](06-looking-and-firing.md#sec-6-7) | id's code as modified by Field |
 | `RegenerationSound` | 1541–1553 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
 | `HasteSound` | 1562–1574 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
 
@@ -740,10 +742,390 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 ###### Table C.31 — The functions of `world.qc` {#table-c-31}
 
-| Function | Lines | Stage | Home | Lineage |
+| Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `worldspawn` | 32–226 | load | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
-| `StartFrame` | 234–290 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
-| `CopyToBodyQue` | 425–439; NetQuake 348–409 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `worldspawn` | 32–226 | load | [§1.2](01-one-server-frame.md#sec-1-2) | id's code as modified by Field |
+| `StartFrame` | 234–290 | frame | [§1.3](01-one-server-frame.md#sec-1-3) | Field's code |
+| `CopyToBodyQue` | 425–439; NetQuake 348–409 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
 
 *In the NetQuake build `CopyToBodyQue` is Field's code. `worldspawn` contains lines that Field marks as CTF code.*
+
+## C.6 Functions by name {#sec-c-6}
+
+If you know a function's name but not its file, start here. *Explained in* is the section that covers it. The numbered lookup functions of `marker.qc` are left out.
+
+**A**
+
+| Function | File | Explained in |
+|---|---|---|
+| `Add_client` | `lists.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `AddBot` | `botimp.qc` | [§1.7](01-one-server-frame.md#sec-1-7) |
+| `AddBots` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `AddRandomBot` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `AddToList` | `lists.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `AddToQue` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `AddToQue_apply` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `ammo_touch` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `armor_touch` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `AssignVirtualGoal` | `marker.qc` | [§2.8](02-the-waypoint-graph.md#sec-2-8) |
+| `AutoRemoveBot` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
+| `AvoidEdge` | `botthink.qc` | [§8.7](08-avoiding-hazards.md#sec-8-7) |
+| `AvoidHazards` | `botthink.qc` | [§8.1](08-avoiding-hazards.md#sec-8-1) |
+
+**B**
+
+| Function | File | Explained in |
+|---|---|---|
+| `BackpackTouch` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `BecomeBot` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `BestArrowForDirection` | `botutil.qc` | [§5.8](05-following-a-route.md#sec-5-8) |
+| `BestEnemy` | `botai.qc` | [§3.3](03-noticing-an-enemy.md#sec-3-3) |
+| `BestLook` | `botai.qc` | [§6.3](06-looking-and-firing.md#sec-6-3) |
+| `bprint` | `defs.qc` | [§C.3](#sec-c-3) |
+| `bprint_ftos` | `defs.qc` | [§C.3](#sec-c-3) |
+| `bprint_netname` | `names.qc` | [§C.3](#sec-c-3) |
+| `button_fire` | `buttons.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `button_killed` | `buttons.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+
+**C**
+
+| Function | File | Explained in |
+|---|---|---|
+| `Calc_G_time_1` | `marker.qc` | [§2.5](02-the-waypoint-graph.md#sec-2-5) |
+| `Calc_G_time_2` | `marker.qc` | [§2.6](02-the-waypoint-graph.md#sec-2-6) |
+| `Calc_G_time_2_apply` | `marker.qc` | [§2.6](02-the-waypoint-graph.md#sec-2-6) |
+| `CanDamage` | `combat.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `CanJumpOver` | `botutil.qc` | [§8.6](08-avoiding-hazards.md#sec-8-6) |
+| `check_marker` | `marker.qc` | [§5.3](05-following-a-route.md#sec-5-3) |
+| `check_sound` | `botai.qc` | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+| `CheckNewWeapon` | `botai.qc` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `CheckParameters` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
+| `ClientConnect` | `client.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `ClientConnect_apply` | `client.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `ClientDisconnect` | `client.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `ClientKill` | `client.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `ClientObituary` | `client.qc` | [§C.3](#sec-c-3) |
+| `CopyToBodyQue` | `world.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `crandom` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `CycleWeaponCommand` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `CycleWeaponReverseCommand` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+
+**D**
+
+| Function | File | Explained in |
+|---|---|---|
+| `DeathBubbles` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `DeathSound` | `player.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `DesiredWeapon` | `botai.qc` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `Do_DropRune` | `items.qc` | [Chapter 1](01-one-server-frame.md) |
+| `DoFriction` | `botphys.qc` | [§7.4](07-moving-like-a-player.md#sec-7-4) |
+| `door_go_down` | `doors.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `door_go_up` | `doors.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `door_killed` | `doors.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `door_use` | `doors.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `DoubleFriction` | `botphys.qc` | [§7.4](07-moving-like-a-player.md#sec-7-4) |
+| `DropBackpack` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `DropRune` | `items.qc` | [Chapter 1](01-one-server-frame.md) |
+
+**E**
+
+| Function | File | Explained in |
+|---|---|---|
+| `EntityAt` | `lists.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `EvalGoal` | `botai.qc` | [§4.6](04-choosing-a-goal.md#sec-4-6) |
+| `EvalGoal2` | `botai.qc` | [§4.7](04-choosing-a-goal.md#sec-4-7) |
+| `EvalLook` | `botai.qc` | [§6.3](06-looking-and-firing.md#sec-6-3) |
+| `EvalPath` | `botai.qc` | [§5.5](05-following-a-route.md#sec-5-5) |
+| `ExistsPath` | `marker.qc` | [§2.8](02-the-waypoint-graph.md#sec-2-8) |
+| `ExplodeAlert` | `botai.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+
+**F**
+
+| Function | File | Explained in |
+|---|---|---|
+| `FallSpot` | `botutil.qc` | [§8.5](08-avoiding-hazards.md#sec-8-5) |
+| `fd_secret_use` | `doors.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `FireBullets` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `FixedAngle` | `mathutil.qc` | [§6.5](06-looking-and-firing.md#sec-6-5) |
+| `ForceGib` | `client.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
+| `FrameAI` | `botai.qc` | [§1.4](01-one-server-frame.md#sec-1-4) |
+| `frogbot_marker_touch` | `botai.qc` | [§5.4](05-following-a-route.md#sec-5-4) |
+| `FrogbotManual` | `marker.qc` | [§2.11](02-the-waypoint-graph.md#sec-2-11) |
+| `FrogbotPostPhysics` | `botphys.qc` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
+| `func_button` | `buttons.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `func_door` | `doors.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `func_door_secret` | `doors.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `func_plat` | `plats.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `func_train` | `plats.qc` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
+| `func_train_find` | `plats.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+
+**G**
+
+| Function | File | Explained in |
+|---|---|---|
+| `GetSource` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `GibPlayer` | `player.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `goal_armor1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_armor2` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_armorInv` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_artifact_invisibility` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_artifact_super_damage` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_cells` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_client` | `client.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_client6` | `client.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_grenadelauncher1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_grenadelauncher2` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
+| `goal_health0` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_health2` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_health_backpack` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `goal_lightning1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_lightning2` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
+| `goal_nailgun1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_nailgun2` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
+| `goal_NULL` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_rocketlauncher1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_rocketlauncher2` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_rockets` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_rune` | `items.qc` | [§4.11](04-choosing-a-goal.md#sec-4-11) |
+| `goal_shells` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_spikes` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_supernailgun1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_supernailgun2` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
+| `goal_supershotgun1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `goal_supershotgun2` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `GrenadeAlert1` | `botai.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `GrenadeAlert2` | `botai.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `GrenadeExplode` | `weapons.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `GrenadeTouch` | `weapons.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+
+**H**
+
+| Function | File | Explained in |
+|---|---|---|
+| `HasteSound` | `weapons.qc` | [Chapter 1](01-one-server-frame.md) |
+| `health_touch` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+
+**I**
+
+| Function | File | Explained in |
+|---|---|---|
+| `ImpulseCommands` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `info_player_deathmatch` | `client.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `info_teleport_destination` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `InitDynamicItem` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `InitFrogbots` | `lists.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `InitParameters` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `InvalidMap` | `marker.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
+| `item_armor1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_artifact_envirosuit` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_artifact_invulnerability` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_cells` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `item_health` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_megahealth_rot` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `item_shells` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_spikes` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `item_weapon` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+
+**L**
+
+| Function | File | Explained in |
+|---|---|---|
+| `launch_spike` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `LaunchLaser` | `misc.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `LightningDamage` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `LightningHit` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `LoadFrogbot` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `LoadMarkers` | `marker.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
+| `LoadPlayer_apply` | `client.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
+| `LocateDynamicItem` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `LocateMarker` | `marker.qc` | [§5.3](05-following-a-route.md#sec-5-3) |
+| `lose_artifact_envirosuit` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
+| `lose_artifact_invisibility` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
+| `lose_artifact_invulnerability` | `items.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
+| `lose_artifact_super_damage` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
+| `LSQ` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+
+**M**
+
+| Function | File | Explained in |
+|---|---|---|
+| `map_dm4` | `map_dm4.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
+| `map_dm6` | `map_dm6.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
+| `map_ztndm3` | `map_ztndm3.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
+| `marker_touch` | `marker.qc` | [§5.3](05-following-a-route.md#sec-5-3) |
+| `MatchStartItem` | `match.qc` | [§4.11](04-choosing-a-goal.md#sec-4-11) |
+| `Missile_Remove` | `weapons.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `multi_killed` | `triggers.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `multi_trigger` | `triggers.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `multi_use` | `triggers.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `muzzleflash` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+
+**N**
+
+| Function | File | Explained in |
+|---|---|---|
+| `N` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `NewItems` | `client.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `NewVelocityForArrow` | `botthink.qc` | [§8.4](08-avoiding-hazards.md#sec-8-4) |
+| `NextLevel` | `client.qc` | [§C.3](#sec-c-3) |
+| `NonTeleport` | `botutil.qc` | [§3.5](03-noticing-an-enemy.md#sec-3-5) |
+
+**O**
+
+| Function | File | Explained in |
+|---|---|---|
+| `obstruction` | `botphys.qc` | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+
+**P**
+
+| Function | File | Explained in |
+|---|---|---|
+| `PlaceItem` | `items.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `plat_center_touch` | `plats.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `play_teleport` | `triggers.qc` | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+| `player_axe1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `player_axeb1` | `player.qc` | [Chapter 6](06-looking-and-firing.md) |
+| `player_axec1` | `player.qc` | [Chapter 6](06-looking-and-firing.md) |
+| `player_axed1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `player_chain1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `player_die_ax1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `player_diea1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `player_dieb1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `player_diec1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `player_died1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `player_diee1` | `player.qc` | [Chapter 1](01-one-server-frame.md) |
+| `player_light1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `player_nail1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `player_rocket1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `player_run` | `player.qc` | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+| `player_run_` | `player.qc` | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+| `player_shot1` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `PlayerDead` | `player.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `PlayerDeathThink` | `client.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `PlayerDie` | `player.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `PlayerPain` | `player.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `PlayerPostThink` | `client.qc` | [§1.4](01-one-server-frame.md#sec-1-4) |
+| `PlayerPostThink_apply` | `client.qc` | [§7.8](07-moving-like-a-player.md#sec-7-8) |
+| `PlayerPreThink` | `client.qc` | [§1.4](01-one-server-frame.md#sec-1-4) |
+| `PlayerPreThink_apply` | `client.qc` | [§7.7](07-moving-like-a-player.md#sec-7-7) |
+| `powerup_touch` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `print_block` | `names.qc` | [§C.3](#sec-c-3) |
+| `PutClientInServer` | `client.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+
+**R**
+
+| Function | File | Explained in |
+|---|---|---|
+| `RegenerationSound` | `weapons.qc` | [Chapter 1](01-one-server-frame.md) |
+| `remove` | `defs.qc` | [§C.3](#sec-c-3) |
+| `RemoveAllBots` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
+| `RemoveBot` | `botimp.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `ResetItems` | `client.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `respawn` | `client.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `RocketAlert` | `botai.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `RocketSafe` | `botai.qc` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `RunAlongEdge` | `botthink.qc` | [§8.7](08-avoiding-hazards.md#sec-8-7) |
+| `RuneTouch` | `items.qc` | [§5.3](05-following-a-route.md#sec-5-3) |
+
+**S**
+
+| Function | File | Explained in |
+|---|---|---|
+| `SaveFrogbot` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `SaveMarkers` | `marker.qc` | [§B.4](appendix-b-waypoint-format.md#sec-b-4) |
+| `SelectSpawnPoint` | `client.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `SelectWeapon` | `botai.qc` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `Set_sub_arrival_time` | `marker.qc` | [§2.7](02-the-waypoint-graph.md#sec-2-7) |
+| `set_suicide_frame` | `player.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `set_view_ofs_z` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `SetAttribs` | `botimp.qc` | [§1.5](01-one-server-frame.md#sec-1-5) |
+| `SetColorName` | `lists.qc` | [§C.3](#sec-c-3) |
+| `SetFireButton` | `botai.qc` | [§6.7](06-looking-and-firing.md#sec-6-7) |
+| `SetImpulses1` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
+| `SetImpulses2` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
+| `SetPlayerInfo` | `lists.qc` | [§7.12](07-moving-like-a-player.md#sec-7-12) |
+| `SetWeapon` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `sound` | `botai.qc` | [§3.6](03-noticing-an-enemy.md#sec-3-6) |
+| `spawn_load` | `marker.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
+| `spawn_marker` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `spawn_tdeath` | `triggers.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `spawn_tfog` | `triggers.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `SpawnBlood` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `SpawnBot` | `botimp.qc` | [§1.7](01-one-server-frame.md#sec-1-7) |
+| `SpectatorConnect` | `observ.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
+| `spikeshooter_use` | `misc.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `sprint` | `defs.qc` | [§C.3](#sec-c-3) |
+| `sprint_netname` | `names.qc` | [§C.3](#sec-c-3) |
+| `StartFrame` | `world.qc` | [§1.3](01-one-server-frame.md#sec-1-3) |
+| `StartItem` | `items.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `stuffcmd` | `defs.qc` | [§C.3](#sec-c-3) |
+| `SUB_CalcMove` | `subs.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `SUB_regen` | `items.qc` | [§2.8](02-the-waypoint-graph.md#sec-2-8) |
+| `SUB_UseTargets` | `subs.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
+| `SuperDamageSound` | `weapons.qc` | [§6.7](06-looking-and-firing.md#sec-6-7) |
+
+**T**
+
+| Function | File | Explained in |
+|---|---|---|
+| `T_Damage` | `combat.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `T_RadiusDamage` | `combat.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `TeamArmorDam` | `combat.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `teleport_touch` | `triggers.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
+| `TestBottomBlock` | `botutil.qc` | [§8.6](08-avoiding-hazards.md#sec-8-6) |
+| `TestTopBlock` | `botutil.qc` | [§8.6](08-avoiding-hazards.md#sec-8-6) |
+| `ThrowGib` | `player.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `thud_touch` | `botphys.qc` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
+| `ToggleFrogbot` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
+| `train_touch` | `plats.qc` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
+| `TravelTime` | `marker.qc` | [§2.5](02-the-waypoint-graph.md#sec-2-5) |
+| `trigger_changelevel` | `client.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `trigger_counter` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `trigger_hurt` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `trigger_multiple` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `trigger_once` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `trigger_onlyregistered` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `trigger_push` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `trigger_secret` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `trigger_setskill` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `trigger_teleport` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+
+**U**
+
+| Function | File | Explained in |
+|---|---|---|
+| `UpdateFrags` | `lists.qc` | [§C.3](#sec-c-3) |
+| `UpdateGoal` | `botai.qc` | [§4.7](04-choosing-a-goal.md#sec-4-7) |
+| `UpdateGoalEntity` | `botai.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
+| `UpdateTotalDamage` | `botai.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `UpdateWeapons` | `botai.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+
+**V**
+
+| Function | File | Explained in |
+|---|---|---|
+| `VelocityForArrow` | `botphys.qc` | [§7.5](07-moving-like-a-player.md#sec-7-5) |
+| `VelocityForDamage` | `player.qc` | [§1.6](01-one-server-frame.md#sec-1-6) |
+| `Visible_360` | `botutil.qc` | [§3.5](03-noticing-an-enemy.md#sec-3-5) |
+| `Visible_infront` | `botutil.qc` | [§3.5](03-noticing-an-enemy.md#sec-3-5) |
+
+**W**
+
+| Function | File | Explained in |
+|---|---|---|
+| `W_Attack` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `W_BestWeapon` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `W_ChangeWeapon` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `W_FireAxe` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `W_FireLightning` | `weapons.qc` | [§6.6](06-looking-and-firing.md#sec-6-6) |
+| `W_FireShotgun` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `W_FireSpikes` | `weapons.qc` | [§6.4](06-looking-and-firing.md#sec-6-4) |
+| `W_SetCurrentAmmo` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
+| `weapon_nailgun` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `weapon_rocketlauncher` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `weapon_supernailgun` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `weapon_supershotgun` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `weapon_touch` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `worldspawn` | `world.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
+| `WriteName` | `names.qc` | [§C.3](#sec-c-3) |
+| `WriteName_apply` | `names.qc` | [§C.3](#sec-c-3) |

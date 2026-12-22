@@ -13,9 +13,9 @@ The copy is close but not exact. It follows the original Quake even on a QuakeWo
 
 ## 7.1 Where movement happens {#sec-7-1}
 
-Movement is spread over four stages of the frame ([§1.4](01-one-server-frame.md#sec-1-4)). At the start of `FrameAI`, the pre-physics pass applies friction and turns the bot's `.arrow` into acceleration with `VelocityForArrow`; Chapter 8's `AvoidHazards` then may change the key or press jump. The think pass may choose a new `.arrow` for the next frame ([Chapter 5](05-following-a-route.md)). At the end of `FrameAI`, the pre-think pass measures the water around the bot, runs `PlayerPreThink_apply` (water damage, swimming, jumping), clears the ground flag and adds back gravity in water. The engine then runs entity physics (excluding human clients in QuakeWorld); a living bot has `MOVETYPE_STEP`, and its touch function `thud_touch` and its animation think `player_run_` run inside that move. Last, the `postphysics` entity's think, `FrogbotPostPhysics`, restores the ground flag and the water level, finds wall contact with `obstruction`, retries a blocked step with the `walkmove` builtin, and calls `PlayerPostThink_apply`.
+Movement is spread over four stages of the frame ([§1.4](01-one-server-frame.md#sec-1-4)). At the start of `FrameAI`, the pre-physics pass applies friction and turns the bot's `.arrow` into acceleration with `VelocityForArrow`; [Chapter 8](08-avoiding-hazards.md)'s `AvoidHazards` then may change the key or press jump. The think pass may choose a new `.arrow` for the next frame ([Chapter 5](05-following-a-route.md)). At the end of `FrameAI`, the pre-think pass measures the water around the bot, runs `PlayerPreThink_apply` (water damage, swimming, jumping), clears the ground flag and adds back gravity in water. The engine then runs entity physics (excluding human clients in QuakeWorld); a living bot has `MOVETYPE_STEP`, and its touch function `thud_touch` and its animation think `player_run_` run inside that move. Last, the `postphysics` entity's think, `FrogbotPostPhysics`, restores the ground flag and the water level, finds wall contact with `obstruction`, retries a blocked step with the `walkmove` builtin, and calls `PlayerPostThink_apply`.
 
-[Figure 7.1](#f36) follows the movement stages in order; teal rounded boxes are code written or replaced by Field, and the square gray box is the engine (see the [diagram key](00-introduction.md#reading-the-code)). Arrows show order, not unconditional calls. The intervening think pass chooses the next frame's key.
+[Figure 7.1](#f36) follows the movement stages in order; teal rounded boxes are code written or replaced by Field, and the square gray box is the engine (see the [diagram key](00-diagram-key.md)). Arrows show order, not unconditional calls. The intervening think pass chooses the next frame's key.
 
 ###### Figure 7.1 — Movement across the engine boundary {#f36}
 
@@ -32,7 +32,7 @@ Movement is spread over four stages of the frame ([§1.4](01-one-server-frame.md
 | `FrameAI`, the bot half of the pre-physics pass | `botai.qc` 1682–1740 | `StartFrame` | Field's code  | [§7.1](#sec-7-1) |
 | `DoFriction` | `botphys.qc` 275–324 | pre-physics pass, 1699 | Field's code  | [§7.4](#sec-7-4) |
 | `DoubleFriction` (NetQuake only) | `botphys.qc` 252–266 | pre-physics pass, 1695 | Field's code  | [§7.4](#sec-7-4) |
-| `VelocityForArrow` | `botphys.qc` 76–243 | pre-physics pass, 1737; `NewVelocityForArrow` (`botthink.qc` 26, Chapter 8) | Field's code  | [§7.5](#sec-7-5) |
+| `VelocityForArrow` | `botphys.qc` 76–243 | pre-physics pass, 1737; `NewVelocityForArrow` (`botthink.qc` 26, [Chapter 8](08-avoiding-hazards.md)) | Field's code  | [§7.5](#sec-7-5) |
 
 *Line numbers are those of the stored 0.12c source. The engine functions named in this chapter are from id Software's GPL release of the Quake source (id Software, 1999), the `WinQuake` tree for NetQuake and the `QW` tree for QuakeWorld, read for the contract only. `PlayerPostThink_apply`'s weapon and turning blocks are explained in [§6.5](06-looking-and-firing.md#sec-6-5) and [§6.7](06-looking-and-firing.md#sec-6-7).*
 
@@ -46,11 +46,11 @@ The tables below group the fields and globals by role. A field belongs to an ent
 
 | Name | Kind | Meaning | Written by |
 |---|---|---|---|
-| `.arrow` | field | the pressed movement key: `FORWARD`, `BACK`, `LEFT`, `RIGHT` and the four diagonals, or 0 | SetArrows ([§5.8](05-following-a-route.md#sec-5-8)); `AvoidHazards` (Chapter 8); the turning block on a fast turn |
+| `.arrow` | field | the pressed movement key: `FORWARD`, `BACK`, `LEFT`, `RIGHT` and the four diagonals, or 0 | SetArrows ([§5.8](05-following-a-route.md#sec-5-8)); `AvoidHazards` ([Chapter 8](08-avoiding-hazards.md)); the turning block on a fast turn |
 | `.button2` | field | the jump button | released every frame in the pre-physics pass; pressed by `AvoidHazards` |
 | `.v_angle` | field | the view; the keys are relative to its yaw | the turning block ([§6.5](06-looking-and-firing.md#sec-6-5)) |
 | `.path_state`, `.linked_marker` | field | the chosen link's description and the marker the bot walks to | `frogbot_marker_touch` ([§5.7](05-following-a-route.md#sec-5-7)) |
-| `.arrow_time2` | field | a time before which air turning is suspended | `AvoidEdge`, `RunAlongEdge` (Chapter 8) |
+| `.arrow_time2` | field | a time before which air turning is suspended | `AvoidEdge`, `RunAlongEdge` ([Chapter 8](08-avoiding-hazards.md)) |
 | `.swim_arrow` | field | a vertical swimming key | never written |
 
 [Table 7.3](#table-7-2b) groups the state that crosses the engine boundary.
@@ -97,34 +97,34 @@ The bot needs the opposite: a bot that the engine moves by its velocity whether 
 *From `botai.qc`, `FrameAI()` (Field's code), the end of the pre-think pass.*
 
 ```c
-            if (self.takedamage)
-            {
-                PlayerPreThink_apply();
+if (self.takedamage)
+{
+    PlayerPreThink_apply();
 
-                if (self.flags & FL_ONGROUND)
-                {
-                    if (self.velocity_z < 0)
-                        self.oldvelocity_z = self.velocity_z = 0;
+    if (self.flags & FL_ONGROUND)
+    {
+        if (self.velocity_z < 0)
+            self.oldvelocity_z = self.velocity_z = 0;
 
-                    if (self.flags & FL_ONTRAIN)
-                        self.flags = (self.flags | FL_WASONGROUND) - FL_ONTRAIN;
-                    else
-                        self.flags = (self.flags | FL_WASONGROUND) - FL_ONGROUND;
-                }
-                else
-                {
-                    if (self.velocity_z < -300)
-                        self.jump_flag = self.velocity_z;
+        if (self.flags & FL_ONTRAIN)
+            self.flags = (self.flags | FL_WASONGROUND) - FL_ONTRAIN;
+        else
+            self.flags = (self.flags | FL_WASONGROUND) - FL_ONGROUND;
+    }
+    else
+    {
+        if (self.velocity_z < -300)
+            self.jump_flag = self.velocity_z;
 
-                    self.flags = self.flags & FL_NOT_WASONGROUND_ONTRAIN;
-                }
+        self.flags = self.flags & FL_NOT_WASONGROUND_ONTRAIN;
+    }
 
-                if ((self.oldwaterlevel >= 2) || (self.flags & FL_WATERJUMP))
-                    self.velocity_z = self.velocity_z + (800 * real_frametime);    // 800 = sv_gravity
+    if ((self.oldwaterlevel >= 2) || (self.flags & FL_WATERJUMP))
+        self.velocity_z = self.velocity_z + (800 * real_frametime);    // 800 = sv_gravity
 
-                self.oldorigin = self.origin;
-                self.waterlevel = self.watertype = 0;
-            }
+    self.oldorigin = self.origin;
+    self.waterlevel = self.watertype = 0;
+}
 ```
 
 If the bot is on the ground, a downward velocity is cleared and `FL_ONGROUND` is swapped for `FL_WASONGROUND`, the bot's record that it stood on the ground before this move. In the air, `FL_WASONGROUND` and `FL_ONTRAIN` are cleared. Either way, except on a train (below), the engine finds no `FL_ONGROUND` and takes its falling branch every frame. On level ground that branch adds gravity, so the slide starts downward, meets the floor at once, sets `FL_ONGROUND` again and removes the downward part of the velocity. The engine re-detects the floor every frame; the bot never stands still in the engine's sense.
@@ -204,25 +204,25 @@ NetQuake raises friction when the ground ahead falls away: it multiplies it by t
 *From `botphys.qc`, `VelocityForArrow()` (Field's code), the keys.*
 
 ```c
-        makevectors(self.v_angle);
+makevectors(self.v_angle);
 
-        if (arrow_ & FORWARD)
-        {
-            if (arrow_ == FORWARD)
-                dir_forward = v_forward;
-            else if (arrow_ == FORWARD_LEFT)
-                dir_forward = (v_forward * 0.7525767) - (v_right * 0.6585046);
-            else    // (arrow_ == FORWARD_RIGHT)
-                dir_forward = (v_forward * 0.7525767) + (v_right * 0.6585046);
+if (arrow_ & FORWARD)
+{
+    if (arrow_ == FORWARD)
+        dir_forward = v_forward;
+    else if (arrow_ == FORWARD_LEFT)
+        dir_forward = (v_forward * 0.7525767) - (v_right * 0.6585046);
+    else    // (arrow_ == FORWARD_RIGHT)
+        dir_forward = (v_forward * 0.7525767) + (v_right * 0.6585046);
 
-            current_maxspeed = sv_maxspeed;
-        }
+    current_maxspeed = sv_maxspeed;
+}
 // [lines omitted]
-        if (self.waterlevel <= 1)
-        {
-            dir_forward_z = 0;
-            dir_forward = normalize(dir_forward);
-        }
+if (self.waterlevel <= 1)
+{
+    dir_forward_z = 0;
+    dir_forward = normalize(dir_forward);
+}
 ```
 
 The direction is relative to the bot's view, from `makevectors(self.v_angle)`. Forward and back use the sign of `v_forward`. A diagonal mixes forward and right in the fixed ratio 0.6585046/0.7525767 = 0.875, which puts it 41.2 degrees off the view; the same ratio is what `BestArrowForDirection` assumes ([§5.8](05-following-a-route.md#sec-5-8)). A player's diagonal depends on the client's settings: with id's defaults, `cl_forwardspeed` 200 and `cl_sidespeed` 350, the side component is the larger. The ratio 350/400 would come from a player who sets `cl_forwardspeed` to 400 and leaves the side speed at 350, but the code gives no reason, so we record the diagonal as tuned. Forward keys and diagonals may reach `sv_maxspeed`; a pure side key `sv_maxstrafespeed`, which `CheckParameters` sets to `sv_maxspeed` up to 346.666666 and to 346.666666 above that (`botimp.qc` 534–551). At the default 320 both are 320. Out of deep water the direction is made horizontal and normalized, as the engine does with a player's wish direction.
@@ -232,23 +232,23 @@ Then it applies the acceleration. In QuakeC, multiplying two vectors gives their
 *From `botphys.qc`, `VelocityForArrow()` (Field's code), the acceleration.*
 
 ```c
-    accel_forward = sv_accelerate_frametime * current_maxspeed;
+accel_forward = sv_accelerate_frametime * current_maxspeed;
 
-    velocity_forward = self.velocity * dir_forward;
+velocity_forward = self.velocity * dir_forward;
 
-    if (!(self.flags & FL_ONGROUND))
-        if (self.waterlevel <= 1)
-            if (current_maxspeed > 30)
-                current_maxspeed = 30;
+if (!(self.flags & FL_ONGROUND))
+    if (self.waterlevel <= 1)
+        if (current_maxspeed > 30)
+            current_maxspeed = 30;
 
-    if ((velocity_forward + accel_forward) > (current_maxspeed))
-    {
-        accel_forward = current_maxspeed - velocity_forward;
-        if (accel_forward < 0)
-            accel_forward = 0;
-    }
+if ((velocity_forward + accel_forward) > (current_maxspeed))
+{
+    accel_forward = current_maxspeed - velocity_forward;
+    if (accel_forward < 0)
+        accel_forward = 0;
+}
 
-    self.velocity = self.velocity + (accel_forward * dir_forward);
+self.velocity = self.velocity + (accel_forward * dir_forward);
 ```
 
 This is the engine's acceleration rule. The bot may add at most $\texttt{sv\_accelerate} \times \Delta t \times v_{\max}$ to its velocity along the wish direction, and adds nothing if the existing component already reaches the cap; otherwise it limits the addition to the remaining room below the cap (WinQuake `sv_user.c` `SV_Accelerate` 190–205; QW `pmove.c` `PM_Accelerate` 390–410). On the ground $v_{\max}$ is the key's speed limit. In the air the limit on the component drops to 30 units per second, while the step is still computed from the full limit, exactly as in the engine's air rule (`SV_AirAccelerate` 207–226, `PM_AirAccelerate` 412–434). So in the air a key cannot push the bot faster along the direction it already moves, but can add up to 30 units per second across it each frame. That one rule, copied as the literal 30, is all the air control a Quake player has.
@@ -271,7 +271,7 @@ In the NetQuake build two lines more follow the engine. Until `.teleport_time` a
 
 One branch of `VelocityForArrow` (lines 85–134) does not emulate a key. On a link whose description has `DIFFICULT` ([§5.9](05-following-a-route.md#sec-5-9)), out of water, in the air, and once `.arrow_time2` has passed, it ignores `.arrow` and steers the bot's horizontal velocity toward the linked marker. It computes the turning rate that would carry the bot along the circle that touches its current velocity and passes through the marker, $\omega = 2v\,(\mathbf{r}\cdot\mathbf{n})/(\mathbf{r}\cdot\mathbf{r})$ radians per second, where $v$ is the horizontal speed, $\mathbf{r}$ the horizontal offset to the marker and $\mathbf{n}$ the unit vector a quarter turn left of the velocity. Line 105 converts it to degrees with $57.29578 = 180/\pi$, as its comment says. It rotates the velocity by $\omega \Delta t$, and asks for the difference between the rotated and the current velocity, limited first by the ground step $\texttt{sv\_accelerate} \times \Delta t \times \texttt{sv\_maxspeed}$ and then by the air rule's 30.
 
-So the turn obeys the engine's air rule, but its wish direction is any horizontal direction, not one of eight keys relative to the view. A player would have to turn the view to press that direction; the bot does not. For a small turn the requested velocity change is nearly perpendicular to the motion. The 30-unit component cap then gives a rough angular scale of $30/v$ radians (5.4 degrees at 320 units per second), not a strict bound on the change of velocity or angle. The acceleration budget also shrinks with frame time, so the effect of changing frame time depends on which cap binds. The geometry of the circle is general logic; whether it runs is mostly map data: the link's `DIFFICULT` bit, set on 15, 10 and 4 links of dm4, dm6 and ztndm3, which SetArrows also sets on a link after an edge has held the key ([§5.8](05-following-a-route.md#sec-5-8)). `.arrow_time2`, set while Chapter 8's edge avoidance holds a key, suspends it.
+So the turn obeys the engine's air rule, but its wish direction is any horizontal direction, not one of eight keys relative to the view. A player would have to turn the view to press that direction; the bot does not. For a small turn the requested velocity change is nearly perpendicular to the motion. The 30-unit component cap then gives a rough angular scale of $30/v$ radians (5.4 degrees at 320 units per second), not a strict bound on the change of velocity or angle. The acceleration budget also shrinks with frame time, so the effect of changing frame time depends on which cap binds. The geometry of the circle is general logic; whether it runs is mostly map data: the link's `DIFFICULT` bit, set on 15, 10 and 4 links of dm4, dm6 and ztndm3, which SetArrows also sets on a link after an edge has held the key ([§5.8](05-following-a-route.md#sec-5-8)). `.arrow_time2`, set while [Chapter 8](08-avoiding-hazards.md)'s edge avoidance holds a key, suspends it.
 
 ## 7.7 Jumping, swimming and burning: `PlayerPreThink_apply` {#sec-7-7}
 
@@ -309,34 +309,34 @@ These rules are NetQuake's in both builds. QuakeWorld's player code, which a hum
 | `SetPlayerInfo` (QuakeWorld only) | `lists.qc` 373–411 | `FrogbotPostPhysics` 402, under the proxy option | Field's code  | [§7.12](#sec-7-12) |
 
 
-After the slide `FrogbotPostPhysics` asks whether a wall stopped the bot. `obstruction` compares the velocity with `.oldvelocity`, the velocity just before the move (`client.qc` 1058). If the horizontal velocity changed by 0.1 units per second or more while the vertical velocity changed only as gravity explains (not at all on the ground or in water, by $-800 \Delta t$ in the air), the code treats the change as an obstruction; this is a velocity heuristic, not a collision-normal measurement. The horizontal velocity lost to it becomes `.velocity_normal`, and its direction, which points into the wall, `.obstruction_normal` (`botphys.qc` 11–52). If horizontal motion stops entirely, the code instead subtracts the projection of the old velocity onto the previous `.obstruction_normal` before normalizing the remainder (`botphys.qc` 53–65). Chapter 5's SetArrows reads that normal to side-step ([§5.8](05-following-a-route.md#sec-5-8)).
+After the slide `FrogbotPostPhysics` asks whether a wall stopped the bot. `obstruction` compares the velocity with `.oldvelocity`, the velocity just before the move (`client.qc` 1058). If the horizontal velocity changed by 0.1 units per second or more while the vertical velocity changed only as gravity explains (not at all on the ground or in water, by $-800 \Delta t$ in the air), the code treats the change as an obstruction; this is a velocity heuristic, not a collision-normal measurement. The horizontal velocity lost to it becomes `.velocity_normal`, and its direction, which points into the wall, `.obstruction_normal` (`botphys.qc` 11–52). If horizontal motion stops entirely, the code instead subtracts the projection of the old velocity onto the previous `.obstruction_normal` before normalizing the remainder (`botphys.qc` 53–65). [Chapter 5](05-following-a-route.md)'s SetArrows reads that normal to side-step ([§5.8](05-following-a-route.md#sec-5-8)).
 
 A player in NetQuake who runs into a step up to 18 units high climbs it, because the engine retries the blocked move from 18 units higher and then drops the player back down (WinQuake `sv_phys.c` `SV_WalkMove` 958–1049); QuakeWorld's player code does the same on the ground and in water. The engine does not do that for a `MOVETYPE_STEP` slide. The Frogbot does it with the monster's own step.
 
 *From `botphys.qc`, `FrogbotPostPhysics()` (Field's code), the step retry.*
 
 ```c
-            if (self.obstruction_normal != '0 0 0')
-            {
-                if ((self.flags & FL_WASONGROUND) || (self.waterlevel <= 1))
-                {
-                    new_velocity = self.velocity + self.velocity_normal;
-                    yaw = vectoyaw(self.obstruction_normal);
-                    dist = ((new_velocity * real_frametime) - (self.origin - self.oldorigin)) * self.obstruction_normal;
-                    oldflags = self.flags;
-                    self.flags = self.flags | FL_ONGROUND_PARTIALGROUND;
-                    if (walkmove(yaw, dist))
-                    {
-                        self.velocity = new_velocity;
-                        self.velocity_z = 0;
-                        self.obstruction_normal = '0 0 0';
-                    }
-                    else
-                        self.flags = oldflags;
-                }
-            }
+if (self.obstruction_normal != '0 0 0')
+{
+    if ((self.flags & FL_WASONGROUND) || (self.waterlevel <= 1))
+    {
+        new_velocity = self.velocity + self.velocity_normal;
+        yaw = vectoyaw(self.obstruction_normal);
+        dist = ((new_velocity * real_frametime) - (self.origin - self.oldorigin)) * self.obstruction_normal;
+        oldflags = self.flags;
+        self.flags = self.flags | FL_ONGROUND_PARTIALGROUND;
+        if (walkmove(yaw, dist))
+        {
+            self.velocity = new_velocity;
+            self.velocity_z = 0;
+            self.obstruction_normal = '0 0 0';
+        }
+        else
+            self.flags = oldflags;
+    }
+}
 
-            PlayerPostThink_apply();
+PlayerPostThink_apply();
 ```
 
 `new_velocity` is the velocity before the wall took its share, and `dist` is how much farther into the wall the bot would have gone this frame than it did. With `FL_ONGROUND` and `FL_PARTIALGROUND` set, the `walkmove` builtin moves the bot `dist` units toward the wall from 18 units up, drops it back onto the floor within 36 units, and accepts a spot where the floor is only partly under the bot or missing (QW `pr_cmds.c` `PF_walkmove` 970–1004, `sv_move.c` `SV_movestep` 110–218; the 18 is the engine's `STEPSIZE`). If it succeeds the bot is on the step, gets back its lost velocity with no vertical part, and the wall is forgotten; if not, the flags are put back. A staircase is climbed one riser at a time this way.
@@ -389,11 +389,13 @@ The following tables distinguish configurable engine settings from the other mov
 
 ## 7.10 The dm6 duel: one link at running speed {#sec-7-10}
 
-The running example is a hand trace under stated assumptions, not a recorded game. Chapter 2 gives the link from m57 to m122 a travel time of 0.5190 seconds, its length of 166.09 units divided by 320 ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). That figure assumes the bot runs the whole link at full speed.
+In the order of the game, this section steps back. [Chapter 6](06-looking-and-firing.md#sec-6-10) ended with the bot firing its rocket on the way from m57 to m122. Here we return to the start of that link, and to the jump before it, to see how the bot's body moved while all that was decided. Nothing below happens after the shot.
 
-Suppose the bot arrives at m57 at full speed. Then the assumption holds on the flat: on every frame friction takes 12% of 320 and the forward key gives it back, so the bot runs at exactly 320 units per second and crosses the link in the time Chapter 2 computed. If instead it starts the link from rest, it reaches 320 after five frames of 0.03 seconds and arrives about 0.04 seconds late. The link rises 57 units, and how the floor rises is not known without the map; on stairs each riser of at most 18 units is a wall that `obstruction` detects and the step retry climbs, keeping the horizontal speed.
+[Chapter 2](02-the-waypoint-graph.md) gives the link from m57 to m122 a travel time of 0.5190 seconds, its length of 166.09 units divided by 320 ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). That figure assumes the bot runs the whole link at full speed.
 
-The arrival at m57 is the jump of Chapter 8. On the link from m121, whose description includes `DIFFICULT` and `JUMP_LEDGE`, `AvoidHazards` presses `.button2` on the frame when the jump's apex would reach m57; the same frame's `PlayerPreThink_apply` adds 270 units per second and clears `FL_ONGROUND`, the pre-think pass records the bot as airborne, and the engine moves it. In the air the `DIFFICULT` branch of `VelocityForArrow`, if enabled, requests a turn toward m57 subject to the acceleration budget and the 30-unit component cap, instead of applying the movement key. On the landing frame `thud_touch` hides the landing from the engine and `FrogbotPostPhysics` restores it, so on the next think `WAIT_GROUND` lets the touch of m57 count ([§5.7](05-following-a-route.md#sec-5-7)).
+Suppose the bot arrives at m57 at full speed. Then the assumption holds on the flat: on every frame friction takes 12% of 320 and the forward key gives it back, so the bot runs at exactly 320 units per second and crosses the link in the time [Chapter 2](02-the-waypoint-graph.md) computed. If instead it starts the link from rest, it reaches 320 after five frames of 0.03 seconds and arrives about 0.04 seconds late. The link rises 57 units, and how the floor rises is not known without the map; on stairs each riser of at most 18 units is a wall that `obstruction` detects and the step retry climbs, keeping the horizontal speed.
+
+The arrival at m57 is the jump of [Chapter 8](08-avoiding-hazards.md). On the link from m121, whose description includes `DIFFICULT` and `JUMP_LEDGE`, `AvoidHazards` presses `.button2` on the frame when the jump's apex would reach m57; the same frame's `PlayerPreThink_apply` adds 270 units per second and clears `FL_ONGROUND`, the pre-think pass records the bot as airborne, and the engine moves it. In the air the `DIFFICULT` branch of `VelocityForArrow`, if enabled, requests a turn toward m57 subject to the acceleration budget and the 30-unit component cap, instead of applying the movement key. On the landing frame `thud_touch` hides the landing from the engine and `FrogbotPostPhysics` restores it, so on the next think `WAIT_GROUND` lets the touch of m57 count ([§5.7](05-following-a-route.md#sec-5-7)).
 
 ## 7.11 What movement depends on {#sec-7-11}
 
@@ -415,9 +417,9 @@ The arrival at m57 is the jump of Chapter 8. On the link from m121, whose descri
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
 | `VelocityForArrow` 86 | `DIFFICULT` selects air turning | map data | 15, 10, 4 links | the link's description |
-| `VelocityForArrow` 96 | the linked marker's point | map data | marker coordinates | the map file |
+| `VelocityForArrow` 96 | the linked marker's point | map data | marker coordinates | the waypoint file |
 | pre-think pass 2315–2316 | `FL_ONTRAIN` keeps the engine from moving the bot | map data | maps with a `func_train`, unknown | `train_touch` |
-| `VelocityForArrow` 184, 195, 116 | `sv_maxspeed` | derived constant | 320 units/s | engine limit (counted in Chapter 2) |
+| `VelocityForArrow` 184, 195, 116 | `sv_maxspeed` | derived constant | 320 units/s | engine limit (counted in [Chapter 2](02-the-waypoint-graph.md)) |
 | `VelocityForArrow` 123–125, 232–233 | air limit | derived constant | 30 units/s | `SV_AirAccelerate`, `PM_AirAccelerate` |
 | `VelocityForArrow` 222, 167 | water factor; drift | derived constant | 0.7; 42 = 0.7 × 60 units/s | `SV_WaterMove`, `PM_WaterMove` |
 | `VelocityForArrow` 105 | radians to degrees | derived constant | 57.29578 | comment `180 / PI` |
@@ -428,9 +430,9 @@ The arrival at m57 is the jump of Chapter 8. On the link from m121, whose descri
 | `PlayerPreThink_apply` 887–919; 821–885 | lava, slime and drowning damage | derived constant | 10, 4 × `waterlevel`; 0.2, 1 s; 2 to 15; 12 s of air | id's `WaterMove` |
 | pre-think pass 2322; `PlayerPostThink_apply` 1160–1166 | hard landing | derived constant | −300, −650 units/s; 5 damage | id's `PlayerPreThink`, `PlayerPostThink` |
 | pre-think pass 2265–2304 | water probes | derived constant | 24 below, 4 and 22 above the origin | the hull's bottom, middle and eye height; the engine's lowest probe is 23 below |
-| `obstruction` 29 | gravity in the air test | derived constant | 800 units/s² | comment `800 = sv_gravity` (the water correction is counted in Chapter 1) |
+| `obstruction` 29 | gravity in the air test | derived constant | 800 units/s² | comment `800 = sv_gravity` (the water correction is counted in [Chapter 1](01-one-server-frame.md)) |
 | all of [Table 7.10](#table-7-4) | the 6 rows | tuned constant | | |
-| `DoFriction` 277–321 | friction only on the ground; proportional above 100, fixed below | general logic | | the engine's rule (products counted in Chapter 1) |
+| `DoFriction` 277–321 | friction only on the ground; proportional above 100, fixed below | general logic | | the engine's rule (products counted in [Chapter 1](01-one-server-frame.md)) |
 | `VelocityForArrow` 147–224 | key to wish direction relative to the view | general logic | | |
 | `VelocityForArrow` 226–242 | acceleration capped along the wish direction | general logic | | the engine's rule |
 | `VelocityForArrow` 89–131 | the circle through the marker | general logic | | |
@@ -441,21 +443,9 @@ The arrival at m57 is the jump of Chapter 8. On the link from m121, whose descri
 | pre-think pass 2271–2281 | stuck in a solid: push up, then suicide by impulse 11 | general logic | | |
 | `FrameAI` 1692–1695, 1716–1766 | `game_qwphysics` (NetQuake only) | server option | off | |
 
-*At default settings the table has 3 rows of map data, 6 tuned constants, 11 derived constants, no skill settings and 9 of general logic; 1 row is a server option, counted separately. Rows already counted elsewhere are marked and not counted again: the speed limit (Chapter 2), the acceleration and friction products, the stop speed and the water gravity correction (Chapter 1).*
+*At default settings the table has 3 rows of map data, 6 tuned constants, 11 derived constants, no skill settings and 9 of general logic; 1 row is a server option, counted separately. Rows already counted elsewhere are marked and not counted again: the speed limit ([Chapter 2](02-the-waypoint-graph.md)), the acceleration and friction products, the stop speed and the water gravity correction ([Chapter 1](01-one-server-frame.md)).*
 
-No skill field is read on this path. For identical movement inputs and state, the friction and acceleration formulas do not depend on skill; skill changes where it goes and how it turns its view, not how its feet obey a key. The map file enters through one bit and the marker positions. Everything else is a copy of the engine's or id's rules, with a few tuned choices where the copy had to fill a gap.
-
-## 7.12 Code named once {#sec-7-12}
-
-In NetQuake a bot’s `.aiment` points to the client-slot entity selected by its colormap (`botimp.qc` 817); a human’s points the other way, to the pool entity at the human’s scoreboard position (`client.qc` 1582). At spawn the bot is hidden and its shadow gets the player model, while the human gets the model and the shadow is hidden (`client.qc` 601–626). Gibbing reverses those model assignments (`player.qc` 546–575). `FrogbotPostPhysics` copies origin, angles and frame to a shadow whose model index is nonzero (388–396), and updates body-queue shadow origins when their model index exceeds 1 (409–417). The same function runs the KasCam cameras (third-party code). In the QuakeWorld build, when the server reports a proxy, it broadcasts a player-information message for each bot with `SetPlayerInfo` (`lists.qc` 373–411). The NetQuake option `game_qwphysics` switches off the bots' edge friction ([§7.4](#sec-7-4)) and corrects human edge friction when `DoubleFriction` succeeds: it subtracts the predicted double-friction velocity from the current velocity and adds the remainder to the predicted ordinary-friction velocity (`botai.qc` 1743–1766). The NetQuake human post-think also calls `obstruction` under the `FL_FROGBOT_QWPHYSICS` bit mask (`client.qc` 1443–1444); its `FL_PLAYER` branch projects the old velocity onto the surviving horizontal direction (`botphys.qc` 41–48), and `game_qwaim` shifts the view ([§6.12](06-looking-and-firing.md#sec-6-12)). The CTF rune regeneration and the grappling hook in `PlayerPreThink_apply` (1019–1056) are outside this book. The stuck test (`botai.qc` 2265–2281) is outside the `.takedamage` guard: a gibbed bot has its origin lowered by 24 and its box floor at its origin (`player.qc` 573–575), so a probe 24 below it can find solid even when the head is resting normally. The test assigns `JUMPSPEED` to vertical velocity until the shared allowance runs out, then sets impulse 11. A dead bouncing head does not run the post-think apply block; respawn does not clear the impulse (`client.qc` 562–670). If still pending when the weapon/impulse gates permit it, `ClientKill` can kill the newly respawned bot (1120–1136; [Chapter 1](01-one-server-frame.md)). This is a source-derived failure case, not an observed game.
-
-The movement code is the oldest part of the bot. Field released it alone in January 1998 as Frogbot Physics, whose readme describes a bot "controlled by arrow keys and jump and fire buttons just like a player uses" ([Appendix A](appendix-a-release-history.md#sec-a-3)); that release already had a `botphys.qc`. We have not compared its text with this one.
-
-## 7.13 In 0.13 {#sec-7-13}
-
-In 0.13, Field's later test version, `VelocityForArrow` is 90% similar to this one by the project's comparison of the two sources. Air turning is no longer tied to `DIFFICULT`: it runs out of water whenever the horizontal speed exceeds 100 or the link has the new `AIR_ACCELERATION` bit, with the factor written once as 114.59156 = 360/π. A turn faster than 270 degrees per second is capped at 270 under `AIR_ACCELERATION` and dropped otherwise, and the rotation uses `frametime` rather than `real_frametime` (0.13 `botphys.qc`). In the QuakeWorld build a global `double_botphysics`, set to 1 in the stored source, gives each bot a second entity and a second post-physics think and halves the frame time used for its movement (0.13 `defs.qc` 2388, `lists.qc` 280–318, `world.qc` 332–335); we have not traced what each half-step computes. We infer that both changes answer the frame-time dependence of [§7.6](#sec-7-6), but Field's readme does not say so.
-
-*Today's bots.* The Frogbots in today's QuakeWorld packages are not driven by this code. KTX, the maintained server mod that carries them, is written in C, makes its bots engine clients, and moves them by the server's own player physics through the command a client would send; nothing in it corresponds to `VelocityForArrow`, `DoFriction` or the ground-flag handshake ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)). This chapter's code is exactly what they dropped.
+No skill field is read on this path. For identical movement inputs and state, the friction and acceleration formulas do not depend on skill; skill changes where it goes and how it turns its view, not how its feet obey a key. The waypoint file enters through one bit and the marker positions. Everything else is a copy of the engine's or id's rules, with a few tuned choices where the copy had to fill a gap.
 
 ## What this means in practice {#practical-meaning}
 
@@ -468,3 +458,15 @@ If your engine can run a bot as a real player, use that and leave this code out,
 If you write QuakeC and want to change how a Frogbot moves, the places are few. The ground and air rule is `VelocityForArrow`'s last seventeen lines and `DoFriction`. The jump and water rules are id's code inside `PlayerPreThink_apply`. Walls and steps are `obstruction` and the step retry in `FrogbotPostPhysics`. The handshake that makes the engine move the bot is the pre-think pass with `thud_touch`.
 
 A mod that changes the engine's physics must change these copies too. `sv_stopspeed` and NetQuake's edge friction are literals, gravity is reset to 800 for everyone, and the acceleration copy has a floor of 10. The speed limits cap what a key can add along its own direction, not the bot's total speed.
+
+## 7.12 Other implementation details {#sec-7-12}
+
+In NetQuake a bot’s `.aiment` points to the client-slot entity selected by its colormap (`botimp.qc` 817); a human’s points the other way, to the pool entity at the human’s scoreboard position (`client.qc` 1582). At spawn the bot is hidden and its shadow gets the player model, while the human gets the model and the shadow is hidden (`client.qc` 601–626). Gibbing reverses those model assignments (`player.qc` 546–575). `FrogbotPostPhysics` copies origin, angles and frame to a shadow whose model index is nonzero (388–396), and updates body-queue shadow origins when their model index exceeds 1 (409–417). The same function runs the KasCam cameras (third-party code). In the QuakeWorld build, when the server reports a proxy, it broadcasts a player-information message for each bot with `SetPlayerInfo` (`lists.qc` 373–411). The NetQuake option `game_qwphysics` switches off the bots' edge friction ([§7.4](#sec-7-4)) and corrects human edge friction when `DoubleFriction` succeeds: it subtracts the predicted double-friction velocity from the current velocity and adds the remainder to the predicted ordinary-friction velocity (`botai.qc` 1743–1766). The NetQuake human post-think also calls `obstruction` under the `FL_FROGBOT_QWPHYSICS` bit mask (`client.qc` 1443–1444); its `FL_PLAYER` branch projects the old velocity onto the surviving horizontal direction (`botphys.qc` 41–48), and `game_qwaim` shifts the view ([§6.12](06-looking-and-firing.md#sec-6-12)). The CTF rune regeneration and the grappling hook in `PlayerPreThink_apply` (1019–1056) are outside this book. The stuck test (`botai.qc` 2265–2281) is outside the `.takedamage` guard: a gibbed bot has its origin lowered by 24 and its box floor at its origin (`player.qc` 573–575), so a probe 24 below it can find solid even when the head is resting normally. The test assigns `JUMPSPEED` to vertical velocity until the shared allowance runs out, then sets impulse 11. A dead bouncing head does not run the post-think apply block; respawn does not clear the impulse (`client.qc` 562–670). If still pending when the weapon/impulse gates permit it, `ClientKill` can kill the newly respawned bot (1120–1136; [Chapter 1](01-one-server-frame.md)). This is a source-derived failure case, not an observed game.
+
+The movement code is the oldest part of the bot. Field released it alone in January 1998 as Frogbot Physics, whose readme describes a bot "controlled by arrow keys and jump and fire buttons just like a player uses" ([Appendix A](appendix-a-release-history.md#sec-a-3)); that release already had a `botphys.qc`. We have not compared its text with this one.
+
+## 7.13 What changed in Frogbot 0.13 {#sec-7-13}
+
+In 0.13, Field's later test version, `VelocityForArrow` is 90% similar to this one by the project's comparison of the two sources. Air turning is no longer tied to `DIFFICULT`: it runs out of water whenever the horizontal speed exceeds 100 or the link has the new `AIR_ACCELERATION` bit, with the factor written once as 114.59156 = 360/π. A turn faster than 270 degrees per second is capped at 270 under `AIR_ACCELERATION` and dropped otherwise, and the rotation uses `frametime` rather than `real_frametime` (0.13 `botphys.qc`). In the QuakeWorld build a global `double_botphysics`, set to 1 in the stored source, gives each bot a second entity and a second post-physics think and halves the frame time used for its movement (0.13 `defs.qc` 2388, `lists.qc` 280–318, `world.qc` 332–335); we have not traced what each half-step computes. We infer that both changes answer the frame-time dependence of [§7.6](#sec-7-6), but Field's readme does not say so.
+
+*Today's bots.* The Frogbots in today's QuakeWorld packages are not driven by this code. KTX, the maintained server mod that carries them, is written in C, makes its bots engine clients, and moves them by the server's own player physics through the command a client would send; nothing in it corresponds to `VelocityForArrow`, `DoFriction` or the ground-flag handshake ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)). This chapter's code is exactly what they dropped.

@@ -17,7 +17,7 @@ The load in this chapter runs once, in the first moments of a level, before any 
 
 The entry point is `LoadMarkers` (`marker.qc`), the last statement of `InitFrogbots` ([§1.2](01-one-server-frame.md#sec-1-2)). `worldspawn` schedules `InitFrogbots` as a think 0.2 seconds ahead, by which time the engine has run every spawn function of the map. The rest of the load is spread over frames, because the QuakeC interpreter limits a single call, and Field's comments in `AddToQue_apply`, `Calc_G_time_1` and `Calc_G_time_2` all read "Max 100000 commands in a function call".
 
-[Figure 2.1](#f06-load-pipeline) draws the load as a call graph in five bands, one for each moment at which part of it runs. A teal rounded box is Field's code, a dashed white one is id's code as Field modified it, a gray square box with a heavy top rule is the engine, and an orange square box is a stored value, written along a dashed orange arrow. The [Introduction](00-introduction.md#reading-the-code) keys every shape. Notice that only band 2 reads the map file. Every band after it computes from what band 2 stored.
+[Figure 2.1](#f06-load-pipeline) draws the load as a call graph in five bands, one for each moment at which part of it runs. A teal rounded box is Field's code, a dashed white one is id's code as Field modified it, a gray square box with a heavy top rule is the engine, and an orange square box is a stored value, written along a dashed orange arrow. The [diagram key](00-diagram-key.md) explains every shape. Notice that only band 2 reads the waypoint file. Every band after it computes from what band 2 stored.
 
 ###### Figure 2.1 — The waypoint load across frames {#f06-load-pipeline}
 
@@ -31,17 +31,17 @@ One detail of the entry point differs between the builds, without changing the r
 
 ## 2.2 The data on a marker {#sec-2-2}
 
-A marker is an entity, and everything the loader knows about it is a field on that entity. QuakeC of this period has no arrays, so each table of times is a run of separately named fields, and the loader repeats one line per field. [Table 2.1](#table-2-1) groups them by who writes them. The first five rows are what the map file supplies; everything below them is built by the loader.
+A marker is an entity, and everything the loader knows about it is a field on that entity. QuakeC of this period has no arrays, so each table of times is a run of separately named fields, and the loader repeats one line per field. [Table 2.1](#table-2-1) groups them by who writes them. The first five rows are what the waypoint file supplies; everything below them is built by the loader.
 
 ###### Table 2.1 — Fields a marker carries {#table-2-1}
 
 | Fields | Holds | Written by | Class |
 |---|---|---|---|
-| `.P0` to `.P5` | up to six markers this one links to | map file `mK.Pn=mJ` | map data |
-| `.D0` to `.D5` | bits describing each link ([Table B.2](appendix-b-waypoint-format.md#table-b-2)) | map file `mK.Dn=V` | map data |
+| `.P0` to `.P5` | up to six markers this one links to | waypoint file `mK.Pn=mJ` | map data |
+| `.D0` to `.D5` | bits describing each link ([Table B.2](appendix-b-waypoint-format.md#table-b-2)) | waypoint file `mK.Dn=V` | map data |
 | `.Z_` (and `.Z_head`, `.Z_next`, `.S_`) | zone number; first and next member of the zone; index within the zone | `Zn(mK)` | map data (the zone), loader bookkeeping (the rest) |
 | `.G_` | goal number of a marker that is an item | `Gn(mK)`, or an item's spawn function | map data |
-| `.T`, `.view_ofs_z` | marker type; height of the marker's point | map file | map data |
+| `.T`, `.view_ofs_z` | marker type; height of the marker's point | waypoint file | map data |
 | `.P0_time` to `.P5_time` | seconds to walk each link | `Calc_G_time_1`, `TravelTime` | derived |
 | `.G1_` to `.G24_` and `.G1_time` to `.G24_time` | nearest member of each goal, and seconds to it | `Calc_G_time_1`, `Calc_G_time_2_apply` | derived |
 | `.Z1_` to `.Z16_` and `.Z1_time` to `.Z16_time` | nearest member of each zone, and seconds to it | same | derived |
@@ -52,7 +52,7 @@ A marker is an entity, and everything the loader knows about it is a field on th
 
 *Field names are from `defs.qc` (1544 to 1730). Each marker therefore carries 24 + 16 + 32 = 72 times to destinations, plus the 24 + 16 entities that say which member each time leads to.*
 
-The numbered markers themselves are 300 global entity variables, `m1` to `m300` (`defs.qc`), which the map file uses to name markers. [Appendix B](appendix-b-waypoint-format.md) gives the file's grammar and its per-map tables; this chapter explains only what the loader does with them.
+The numbered markers themselves are 300 global entity variables, `m1` to `m300` (`defs.qc`), which the waypoint file uses to name markers. [Appendix B](appendix-b-waypoint-format.md) gives the file's grammar and its per-map tables; this chapter explains only what the loader does with them.
 
 ## 2.3 How an entity becomes a marker {#sec-2-3}
 
@@ -94,7 +94,7 @@ entity(vector org) spawn_marker =
 };
 ```
 
-The first route is the `N('x y z')` statement of a map file, which calls `spawn_marker` and then `AddToQue`. The marker is a trigger (`SOLID_TRIGGER`) with a touch function, a box 160 units wide in x and y and 56 high, and `.view_ofs` of (81, 81, 25); its `.frame` of 12 is not read by anything in this chapter. The route code measures distances to `absmin + view_ofs`, not to the origin. The numbers are chosen so that this sum is the origin. The engine's `SV_LinkEdict` (id's `world.c`) widens the absolute box of an ordinary entity by one unit in every direction, so `absmin` is the origin plus (−81, −81, −25), and `.view_ofs` cancels it exactly. This reading is ours: the code never says it, and we took the engine's rule from id's NetQuake source rather than the QuakeWorld server's copy.
+The first route is the `N('x y z')` statement of a waypoint file, which calls `spawn_marker` and then `AddToQue`. The marker is a trigger (`SOLID_TRIGGER`) with a touch function, a box 160 units wide in x and y and 56 high, and `.view_ofs` of (81, 81, 25); its `.frame` of 12 is not read by anything in this chapter. The route code measures distances to `absmin + view_ofs`, not to the origin. The numbers are chosen so that this sum is the origin. The engine's `SV_LinkEdict` (id's `world.c`) widens the absolute box of an ordinary entity by one unit in every direction, so `absmin` is the origin plus (−81, −81, −25), and `.view_ofs` cancels it exactly. This reading is ours: the code never says it, and we took the engine's rule from id's NetQuake source rather than the QuakeWorld server's copy.
 
 The second route is the spawn point. `info_player_deathmatch` queues itself and gives itself the same trigger flag, touch function, box and `.view_ofs` as a placed marker, so a deathmatch spawn spot is a marker whose point is its origin.
 
@@ -175,13 +175,13 @@ Doors, buttons, platforms and trains take a fourth, smaller route: `set_view_ofs
 | spawn functions | which entity kinds queue and set `FL_MARKER` | general logic over the BSP | | |
 | `PlaceItem`, `info_player_deathmatch` | `FL_REMOVE` by `deathmatch` mode or the `powerup` option (value 1 of `samelevel`, off at an assumed default of 0); rune precaching | server option | | outside the count |
 
-Every route calls `AddToQue`, which numbers the entity in spawn order. The numbering is why the map file is valid for one build of one map: a map's own entities take `m1` upward in the engine's spawn order, and `N` waypoints take the numbers after them ([§B.2](appendix-b-waypoint-format.md#sec-b-2)). The queue holds 300 numbers, `m1` to `m300`; `AddToQue_apply` stores nothing past the 300th entity and, outside the `MANUAL` build, says nothing. No supported map comes near the limit: the largest, ztndm3, has 132 markers.
+Every route calls `AddToQue`, which numbers the entity in spawn order. The numbering is why the waypoint file is valid for one build of one map: a map's own entities take `m1` upward in the engine's spawn order, and `N` waypoints take the numbers after them ([§B.2](appendix-b-waypoint-format.md#sec-b-2)). The queue holds 300 numbers, `m1` to `m300`; `AddToQue_apply` stores nothing past the 300th entity and, outside the `MANUAL` build, says nothing. No supported map comes near the limit: the largest, ztndm3, has 132 markers.
 
-## 2.4 What the loader reads from a map file {#sec-2-4}
+## 2.4 What the loader reads from a waypoint file {#sec-2-4}
 
 `LoadMarkers` is a dispatch by map name and a launcher for the route computation. It runs inside `dropper`'s think, in band 2 of [Figure 2.1](#f06-load-pipeline), and [Table 2.4](#table-2-4) lists the functions it reaches while it reads a map.
 
-###### Table 2.4 — Functions that read a map file, in `dropper`'s think {#table-2-4}
+###### Table 2.4 — Functions that read a waypoint file, in `dropper`'s think {#table-2-4}
 
 | Function | File | Called by | Lineage | Explained in |
 |---|---|---|---|---|
@@ -249,7 +249,7 @@ Z12(m122);m122.P0=m57;m122.P1=m120;Z7(m123);m123.P0=m1;m123.P1=m38;m123.P2=m114;
 
 The first omitted block is six more lines of `N` calls, 73 waypoints in all. `LSQ()` pads the last, partly filled block of 50 with `world`, which shifts that block's entries down to its start, so that `mN` is the N-th entity queued (on dm6 that block holds m101 to m124) ([§B.2](appendix-b-waypoint-format.md#sec-b-2)). The line for m41 gives the door that dm6's code watches six links, five of them with `JUMP_LEDGE` set (1024, 1025 and 3076, [Table B.2](appendix-b-waypoint-format.md#table-b-2)) and one `DM6_DOOR` (265), and records it as `dm6_door`. The last lines place m122 in zone 12 with links to m57 and m120, and mark m124 `UNREACHABLE` (`.T=1`). Nothing in the file is a time. The three files differ in size and in how much Field annotated, as [Table 2.5](#table-2-5) shows, and [Table B.3](appendix-b-waypoint-format.md#table-b-3) gives the remaining counts.
 
-###### Table 2.5 — What each map file supplies {#table-2-5}
+###### Table 2.5 — What each waypoint file supplies {#table-2-5}
 
 | | dm4 | dm6 | ztndm3 |
 |---|---:|---:|---:|
@@ -260,21 +260,21 @@ The first omitted block is six more lines of `N` calls, 73 waypoints in all. `LS
 | Goal numbers written | 18 | 16 | 20 |
 | Markers with a zone | 113 | 123 | 131 |
 
-*Counted from the three map files with `grep` and again with `workflow/tools/waypoints.py`; the two agree. The split between map entities and waypoints is the reading of [§B.2](appendix-b-waypoint-format.md#sec-b-2), not a check against the map files.*
+*Counted from the three waypoint files with `grep` and again with `workflow/tools/waypoints.py`; the two agree. The split between map entities and waypoints is the reading of [§B.2](appendix-b-waypoint-format.md#sec-b-2), not a check against the waypoint files.*
 
 Every number in that table is typed in. [Table 2.6](#table-2-6) records the same inputs by class, together with the one input the files do not hold: the order in which the level's own entities spawn.
 
-###### Table 2.6 — Inputs a map file supplies {#table-2-6}
+###### Table 2.6 — Inputs a waypoint file supplies {#table-2-6}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
-| map files | positions of placed waypoints (`N`) | map data | 60, 73, 81 | typed or recorded with the editor; no comment |
-| map files | links `.P0` to `.P5` | map data | 331, 446, 467 | same |
-| map files | link descriptions `.D0` to `.D5` | map data | 26, 168, 10 | same |
-| map files | zone numbers `Zn` | map data | 12, 13, 11 zones | same |
-| map files | goal numbers `Gn` | map data | 18, 16, 20 numbers | same; items add 19 to 24 |
-| map files | marker type `.T` | map data | 20, 3, 0 | same |
-| map files | `.view_ofs_z` overrides | map data | 10, 5, 9 | same |
+| waypoint files | positions of placed waypoints (`N`) | map data | 60, 73, 81 | typed or recorded with the editor; no comment |
+| waypoint files | links `.P0` to `.P5` | map data | 331, 446, 467 | same |
+| waypoint files | link descriptions `.D0` to `.D5` | map data | 26, 168, 10 | same |
+| waypoint files | zone numbers `Zn` | map data | 12, 13, 11 zones | same |
+| waypoint files | goal numbers `Gn` | map data | 18, 16, 20 numbers | same; items add 19 to 24 |
+| waypoint files | marker type `.T` | map data | 20, 3, 0 | same |
+| waypoint files | `.view_ofs_z` overrides | map data | 10, 5, 9 | same |
 | `map_dm6` | `dm6_door` | map data | m41, dm6 only | same |
 | the map's BSP | which entities queue, and in what order | map data | 54, 51, 51 | the engine's spawn order, outside the files |
 
@@ -347,27 +347,27 @@ After the link times, the same visit writes the starting values.
 *Also from `Calc_G_time_1()`: the starting values and the end of the pass.*
 
 ```c
-            if (!m.G1_) {m.G1_time = 1000; m.G1_ = dropper;}
-            if (!m.G2_) {m.G2_time = 1000; m.G2_ = dropper;}
-            // [lines omitted]
-            if (!m.Z1_) {m.Z1_time = 1000; m.Z1_ = dropper;}
-            // [lines omitted]
-            if (m.S_ != 1) m.S1_time = 1000;
-            // [lines omitted]
-            m.touch_marker = m;
-        // [lines omitted]
-        m = nextent(m);
+    if (!m.G1_) {m.G1_time = 1000; m.G1_ = dropper;}
+    if (!m.G2_) {m.G2_time = 1000; m.G2_ = dropper;}
+// [lines omitted]
+    if (!m.Z1_) {m.Z1_time = 1000; m.Z1_ = dropper;}
+// [lines omitted]
+    if (m.S_ != 1) m.S1_time = 1000;
+// [lines omitted]
+    m.touch_marker = m;
+// [lines omitted]
+m = nextent(m);
 
-        if (!m)
-        {
-            m = first_ent;
-            no_change = TRUE;
-            load_position1.think = Calc_G_time_2;
+if (!m)
+{
+    m = first_ent;
+    no_change = TRUE;
+    load_position1.think = Calc_G_time_2;
 
-            dropper.flags = 0;
+    dropper.flags = 0;
 
-            return;
-        }
+    return;
+}
 ```
 
 A marker that is a member of goal *k* (it was passed to `Gk`) keeps the default `.Gk_time` of 0 and has `.Gk_` pointing at itself; every other marker gets 1000 and the sentinel entity `dropper`. Zones work the same way. Sub-zone times are 1000 for every sub-zone except the marker's own, `.S_`. The value 1000 stands for "no route"; it is a tuned constant, and a real route of 1000 seconds or more could not be stored. The statement `m.touch_marker = m` makes each marker its own touch marker, so an item or a door used as a goal needs no lookup to find the waypoint it sits at (`EvalGoal` reads `goal_entity.touch_marker`). The pass ends by pointing the first loader at `Calc_G_time_2`, resetting the cursor and clearing `dropper`'s flags. Earlier in the function the code sets `dropper.flags = FL_MARKER`, so the loop also initializes `dropper` itself; no comment says why, and we do not know what depends on it.
@@ -482,7 +482,7 @@ Given non-negative link times, which `TravelTime` always produces, this stops. W
 The guarantee has limits that follow from the code.
 
 - **The times are static.** The tables are computed once. Descriptions, items, doors, enemies and a later change of `sv_maxspeed` do not alter them, so a route through the shut dm6 door still counts as short. The readers refuse such a link at run time ([§B.4](appendix-b-waypoint-format.md#sec-b-4)).
-- **Only markers that are markers when the loop runs are initialized.** `Calc_G_time_1` skips any entity without `FL_MARKER`. A link to such an entity would read zero for every destination, and the code has no guard. Whether any link on the three maps does this cannot be checked without the map files.
+- **Only markers that are markers when the loop runs are initialized.** `Calc_G_time_1` skips any entity without `FL_MARKER`. A link to such an entity would read zero for every destination, and the code has no guard. Whether any link on the three maps does this cannot be checked without the waypoint files.
 - **A marker with links and no zone** keeps link times of zero, as [§2.5](#sec-2-5) noted.
 - **The order of the first thinks matters.** The first loader is the first of the twenty entities spawned, and we infer from the engine's order of thinks (not checked here) that it runs `Calc_G_time_1` before any other loader relaxes anything. Relaxation on uninitialized times would read zeros. The items share that frame: `StartItem` schedules `PlaceItem`, which makes an item a marker, for the same moment as `InitFrogbots`, so an item is initialized only if its entity slot comes before the first loader's. We infer that it does, because slots freed while the map loads are reused by the next entity spawned, and the bot entities and waypoints that `InitFrogbots` spawns take any that remain before the loaders are created; this was not run.
 
@@ -585,11 +585,11 @@ A lookup is two calls on the destination, with the start in a global.
 *From `botai.qc`, `EvalGoal()` (Field's code), the lookup; the other readers in [Table 2.10](#table-2-10) repeat it with other start and end markers.*
 
 ```c
-        from_marker = touch_marker_;
-        to_marker = goal_entity.touch_marker;
-        to_marker.zone_marker();
-        to_marker.sub_arrival_time();
-        goal_time = traveltime;
+from_marker = touch_marker_;
+to_marker = goal_entity.touch_marker;
+to_marker.zone_marker();
+to_marker.sub_arrival_time();
+goal_time = traveltime;
 ```
 
 The call chooses a function without using `self`. `Z12_marker`, for example, copies `from_marker.Z12_` into `middle_marker` and `from_marker.Z12_time` into `zone_time`, which is the nearest member of the destination's zone and how long it takes to reach it, and `S8_time_` then adds `middle_marker.S8_time`, the time inside that zone from the member to the destination. `Zk_marker` is declared as returning an entity, but its body returns nothing; the answers are the two globals.
@@ -598,7 +598,7 @@ The call chooses a function without using `self`. `Z12_marker`, for example, cop
 
 ###### Figure 2.5 — What `Z12` stores on m58, and how a lookup from m121 reads it {#f10-zone-lookup}
 
-![Code figure in two parts. At load, the map file's Z12(m58), the eighth Z12 call, runs Z12, which stores on m58 zone 12, itself as member and the lookup function Z12_marker, and calls Set_sub_arrival_time, which stores sub-zone 8 and S8_time_. In the think pass EvalGoal, from m121, calls m58's two function fields: Z12_marker reads m121's nearest zone-12 member, m57, and its time, at most 0.3643 seconds; S8_time_ adds m57's in-zone time to m58, 1.3223 seconds, for at most 1.6866 seconds.](/figures/f10_zone_lookup.svg)
+![Code figure in two parts. At load, the waypoint file's Z12(m58), the eighth Z12 call, runs Z12, which stores on m58 zone 12, itself as member and the lookup function Z12_marker, and calls Set_sub_arrival_time, which stores sub-zone 8 and S8_time_. In the think pass EvalGoal, from m121, calls m58's two function fields: Z12_marker reads m121's nearest zone-12 member, m57, and its time, at most 0.3643 seconds; S8_time_ adds m57's in-zone time to m58, 1.3223 seconds, for at most 1.6866 seconds.](/figures/f10_zone_lookup.svg)
 
 *Generated from and checked against `marker.qc`, `botai.qc` and `map_dm6.qc`; the times are those of [Table 2.7](#table-2-7). All four functions are Field's code. "At most" because the map's own entities, whose positions are unknown, might offer a shorter way to zone 12.*
 
@@ -698,21 +698,13 @@ On dm6 the loader runs 124 markers, 446 links and 168 described links through th
 
 *Map view generated from `map_dm6.qc`; the script checks every marker, zone, goal, link and description it draws, and the times use the formula of `TravelTime` at 320 ([Table 2.7](#table-2-7)). The six placed waypoints are at their x and height coordinates on one scale; their y coordinates differ by at most 5 units. The map's own entities (m41, m23, m44 to m47) have no stored position and are placed schematically, inside dotted outlines. Heavy links are the route the bot takes later in the duel ([Chapter 5](05-following-a-route.md)). Left out: the other links of m57, m122, m120 and m58 (m57 also links to m23, m121, m109 and m41, and m58 to six markers in other zones), and the links among zone 1's entities.*
 
-The bot's first decisions read these tables through `BestEnemy` and `UpdateGoal` (Chapters 3 and 4), but they were complete before it existed. At m121 the loader has stored, among 72 times, a time to the nearest zone-12 member (m57, at most 0.3643 s), a time to zone 1 of at most 0.8278 s whose `.Z1_task` includes `DM6_DOOR`, and the stored goal numbers of the items it can reach. Which of m1 to m51 is the rocket launcher, which the opponent's likely spawn spot, and what their positions are remain unknown without dm6's entity list.
+The bot's first decisions read these tables through `BestEnemy` and `UpdateGoal` ([Chapter 3](03-noticing-an-enemy.md) and [Chapter 4](04-choosing-a-goal.md)), but they were complete before it existed. At m121 the loader has stored, among 72 times, a time to the nearest zone-12 member (m57, at most 0.3643 s), a time to zone 1 of at most 0.8278 s whose `.Z1_task` includes `DM6_DOOR`, and the stored goal numbers of the items it can reach. Which of m1 to m51 is the rocket launcher, which the opponent's likely spawn spot, and what their positions are remain unknown without dm6's entity list.
 
 ## 2.10 What the load stage depends on {#sec-2-10}
 
-The decisive inputs of this chapter sit in four tables beside the code they feed: the marker's box and point in [Table 2.3](#table-2-3), the map file's data in [Table 2.6](#table-2-6), the route computation in [Table 2.9](#table-2-9) and the lookups in [Table 2.11](#table-2-11). The `LoadMarkers` dispatch on the map name is counted in [Chapter 1](01-one-server-frame.md#sec-1-8) and not again here. Together the tables hold 9 rows of map data, 7 tuned constants (one of them id's), 6 derived constants, no skill settings and 7 rows of general logic, and 1 server-option row, counted at default settings.
+The decisive inputs of this chapter sit in four tables beside the code they feed: the marker's box and point in [Table 2.3](#table-2-3), the waypoint file's data in [Table 2.6](#table-2-6), the route computation in [Table 2.9](#table-2-9) and the lookups in [Table 2.11](#table-2-11). The `LoadMarkers` dispatch on the map name is counted in [Chapter 1](01-one-server-frame.md#sec-1-8) and not again here. Together the tables hold 9 rows of map data, 7 tuned constants (one of them id's), 6 derived constants, no skill settings and 7 rows of general logic, and 1 server-option row, counted at default settings.
 
 The picture is clear. Everything the bot knows about where it can go is typed in: markers, links, descriptions, zones, goals and one door. Everything the bot knows about how long it takes is computed from those and from one engine setting, `sv_maxspeed`, by logic that does not look at the map's name. Most of the tuned numbers in the load stage are capacities and batch sizes. The two of Field's that bear on the routes themselves are 0.5 seconds for a teleporter and 1000 for "no route"; id's 27-unit lift moves a teleport destination's point.
-
-## 2.11 Code named once {#sec-2-11}
-
-The `MANUAL` build's editor (`FrogbotManual`, `SaveMarkers` and the rest of `marker.qc` from line 1411) writes the format and is outside this book. `check_marker`, `marker_touch` and `LocateMarker` in `marker.qc` decide which marker a bot is near, and [§5.3](05-following-a-route.md#sec-5-3) explains them. The `.T` marker type, which the loader leaves alone, is read by `CanJumpOver` (Chapter 8), by the dynamic-item code (Chapter 4) and by one pre-game branch of `T_Damage` (`combat.qc` 176), where a bot that is hit while invincible and whose touch marker is `UNREACHABLE` kills itself before the match starts. The editor's constants `NUMBER_GOALS`, `NUMBER_ZONES` and `NUMBER_SUBZONES` (`defs.qc` 1664, 1684 and 1711) record 24, 16 and 32 but only the editor reads them; the shipped loader's limits are the unrolled lists above. `info_player_deathmatch` also carries capture-the-flag precaching, inside lines Field marks `// CTF`.
-
-## 2.12 In 0.13 {#sec-2-12}
-
-In 0.13, Field's later test version, the loader is rewritten and the maps are the same three. `LoadMarkers` is replaced by `LoadMap` (`loadmap.qc`), which tries one `#ifdef MAP_...` branch per map name and finds only dm4, dm6 and ztndm3 enabled in the stored `maps.h`. `TravelTime` moves to `route_calc.qc` and changes in three ways: a link out of a teleporter takes 0 seconds, a link that starts or ends at a marker whose `.T` has `T_WATER` is marked `WATER_PATH` and divided by a separate `sv_maxwaterspeed`, and a `JUMP_LEDGE` link also gets `NO_DODGE` in its description. Link times are computed in 0.13's `Calc_G_time_2`, so the stage names no longer line up one for one. 0.13's `route_calc.qc` declares fifteen stages, `Calc_G_time_path` to `Calc_G_time_14`, where 0.12c has two. The first new one, `Calc_G_time_3_path`, relaxes sub-zone times as here and also records the next marker on each route (`.S1_next` and the like); we did not read the later stages. `route_lookup.qc` keeps the `S1_time_` to `S32_time_` lookups, adds an error function that returns 1,000,000, and adds functions such as `SightMarker` that trace lines between markers. The file format widens too: a marker can have eight links instead of six, and a map 24 zones instead of 16, so a map file that uses the extra ones does not compile into the Frogbot ([§B.9](appendix-b-waypoint-format.md#sec-b-9)). Waypoint files are still hand-made: today's KTX bots read one file per map ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)).
 
 ## What this means in practice {#practical-meaning}
 
@@ -725,3 +717,19 @@ To play on a new map, look for a published file before you write one. [§B.9](ap
 If you write QuakeC, a new map needs the pieces of [§B.8](appendix-b-waypoint-format.md#sec-b-8): a map function with waypoints, links, descriptions, zones and goals, its declaration and a branch in `LoadMarkers`, the name in `InvalidMap`'s message, and the file in `preprogs.src`. A port to another mod must carry the loader with the data. The loader needs a queue that the mod's spawn functions fill, the `FL_MARKER` and point conventions of [§2.3](#sec-2-3), and 72 named fields per marker for the route times. If you change the speed model, the place is `TravelTime`: one line sets the time for every ordinary link, and the relaxation, the zone scheme and every reader take it as given.
 
 Check the data with tools, because the code does not. A marker without a zone, a link to an entity that is not a marker, a zone of more than 32 markers, or a zone whose own links do not reach one of its members can load without an error and give wrong times. The script `workflow/tools/waypoints.py` reports a marker with links and no zone and a zone of more than 32 markers. `workflow/tools/zone_reach.py` reports each member that others in its zone cannot reach, and how many cannot. A link to a non-marker needs the level's entity list.
+
+## 2.11 Other implementation details {#sec-2-11}
+
+### How waypoint files are made {#waypoint-editor}
+
+The three shipped files were made inside the game. Field's source has a third build option, `MANUAL`, which compiles a waypoint editor into the NetQuake version (`FrogbotManual`, `SaveMarkers` and the rest of `marker.qc` from line 1411). The mapper walks through the level, places waypoints and links them with impulse commands, and `SaveMarkers` then prints the result to the console as QuakeC. The printout is pasted into a waypoint file and the mod is compiled again. Field's source notes (Field, 1998i) describe the steps, and [§B.8](appendix-b-waypoint-format.md#sec-b-8) gives the rules that a finished file has to keep. The editor's own code is outside this book.
+
+A separate Windows program of 1998, the *Frogbot Editor* or *FBEdit*, has a similar name and a different job. Its help file says that it "was designed to make bot files" (*Frogbot Editor*, 1998). Those are the `.bot` profiles that give a bot its name, colors and skill. It does not make waypoints.
+
+### Names that belong elsewhere
+
+`check_marker`, `marker_touch` and `LocateMarker` in `marker.qc` decide which marker a bot is near, and [§5.3](05-following-a-route.md#sec-5-3) explains them. The `.T` marker type, which the loader leaves alone, is read by `CanJumpOver` ([Chapter 8](08-avoiding-hazards.md)), by the dynamic-item code ([Chapter 4](04-choosing-a-goal.md)) and by one pre-game branch of `T_Damage` (`combat.qc` 176), where a bot that is hit while invincible and whose touch marker is `UNREACHABLE` kills itself before the match starts. The editor's constants `NUMBER_GOALS`, `NUMBER_ZONES` and `NUMBER_SUBZONES` (`defs.qc` 1664, 1684 and 1711) record 24, 16 and 32 but only the editor reads them; the shipped loader's limits are the unrolled lists above. `info_player_deathmatch` also carries capture-the-flag precaching, inside lines Field marks `// CTF`.
+
+## 2.12 What changed in Frogbot 0.13 {#sec-2-12}
+
+In 0.13, Field's later test version, the loader is rewritten and the maps are the same three. `LoadMarkers` is replaced by `LoadMap` (`loadmap.qc`), which tries one `#ifdef MAP_...` branch per map name and finds only dm4, dm6 and ztndm3 enabled in the stored `maps.h`. `TravelTime` moves to `route_calc.qc` and changes in three ways: a link out of a teleporter takes 0 seconds, a link that starts or ends at a marker whose `.T` has `T_WATER` is marked `WATER_PATH` and divided by a separate `sv_maxwaterspeed`, and a `JUMP_LEDGE` link also gets `NO_DODGE` in its description. Link times are computed in 0.13's `Calc_G_time_2`, so the stage names no longer line up one for one. 0.13's `route_calc.qc` declares fifteen stages, `Calc_G_time_path` to `Calc_G_time_14`, where 0.12c has two. The first new one, `Calc_G_time_3_path`, relaxes sub-zone times as here and also records the next marker on each route (`.S1_next` and the like); we did not read the later stages. `route_lookup.qc` keeps the `S1_time_` to `S32_time_` lookups, adds an error function that returns 1,000,000, and adds functions such as `SightMarker` that trace lines between markers. The file format widens too: a marker can have eight links instead of six, and a map 24 zones instead of 16, so a waypoint file that uses the extra ones does not compile into the Frogbot ([§B.9](appendix-b-waypoint-format.md#sec-b-9)). Waypoint files are still hand-made: today's KTX bots read one file per map ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)).

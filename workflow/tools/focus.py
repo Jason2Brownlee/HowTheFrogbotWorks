@@ -25,7 +25,9 @@ def short_path(chapters):
         ends = list(re.finditer(r'^## .*\{#practical-meaning\}\s*$', body, re.M))
         if not first or len(ends) != 1 or first.start() >= ends[0].start():
             raise ValueError(f'Check opening and practical heading in {path.name}')
-        yield f"# {ch['label']}\n\n{body[:first.start()].strip()}\n\n{body[ends[0].start():].strip()}"
+        after = re.search(r'^## ', body[ends[0].end():], re.M)
+        stop = ends[0].end() + after.start() if after else len(body)
+        yield f"# {ch['label']}\n\n{body[:first.start()].strip()}\n\n{body[ends[0].start():stop].strip()}"
     if closing.exists():
         yield closing.read_text()
 

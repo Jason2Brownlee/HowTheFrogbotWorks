@@ -1,6 +1,6 @@
 # Research record
 
-[Working agreement](../project.md) · [Brief](brief.json) · [Sources](sources.md) · [Claims](claims.md) · [Models](../models/README.md) · [History](../history.md)
+[Working agreement](../project.md) · [Brief](brief.json) · [Sources](sources.md) · [Claims](claims.md) · [Models](../models/README.md) · [End-to-end notes](author_notes.md) · [History](../history.md)
 
 ## Choose the primary question
 

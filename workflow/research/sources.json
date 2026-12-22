@@ -339,5 +339,38 @@
     "locators": "workflow/tools/engine_trial.py; workflow/research/transfer.md",
     "finding": "0.12c builds and runs on MVDSV with bots only; its loader does not finish on DarkPlaces (C144-C147).",
     "limit": "Tools, not cited as works in the book. Modern compiler and engines."
+  },
+  {
+    "id": "L32",
+    "work": "Blue's News, Quake FrogBot, news item of 17 October 1998, 11:48 AM EDT",
+    "edition": "page as served December 2026",
+    "file": "not stored",
+    "origin": "https://www.bluesnews.com/archives/oct98-3.html",
+    "access": "read by web fetch",
+    "locators": "item headed Quake FrogBot",
+    "finding": "Announces version 0.12 with its source included.",
+    "limit": "Gives the announcement date, not the file name. No copy of 0.12a is known."
+  },
+  {
+    "id": "L33",
+    "work": "Frogbot Editor (FBEdit) 1.8, fbedit18.zip",
+    "edition": "readme dated 5 August 1998",
+    "file": "not stored",
+    "origin": "https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot/fbedit18.zip",
+    "access": "readme read in full; program not run",
+    "locators": "About The Frogbot Editor",
+    "finding": "Edits .bot files and frogbot.cfg. Does not make waypoints.",
+    "limit": "Names no author."
+  },
+  {
+    "id": "L34",
+    "work": "id Software, QuakeC 1.06, progs106.zip",
+    "edition": "files dated 26-30 September 1996",
+    "file": "not stored (no license)",
+    "origin": "https://raw.githubusercontent.com/Jason2Brownlee/QuakeOfficialArchive/main/bin/progs106.zip",
+    "access": "downloaded December 2026; SHA-256 equals that recorded for L05",
+    "locators": "whole archive",
+    "finding": "Gives the origin of the QuakeC 1.06 base used in the lineage comparison.",
+    "limit": "Carries no license text."
   }
 ]

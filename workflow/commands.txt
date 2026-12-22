@@ -8,7 +8,7 @@ make apply         Install that update, checking the previous file hashes
 make check         Check the workflow, manuscript, links and figures
 make test          Exercise handoffs in a temporary project
 make test-site     Test Hugo math, title headings and chapter order
-make serve         Preview at http://localhost:8888/
+make serve         Preview at http://localhost:8889/
 make site          Render Hugo into build/site/
 make test-model    Check the current model against independent controls
 make reproduce     Regenerate evidence in build/reproduction/
@@ -16,7 +16,7 @@ make compare       Reproduce and check against the recorded evidence
 make record        Preserve a new, uniquely named run
 make figures       Regenerate only generator-owned figures
 make manuscript    Assemble build/manuscript.md
-make pdf           Build the linked 6 x 9 build/manuscript.pdf
+make pdf           Build the linked build/manuscript.pdf
 make epub          Build the reflowable build/ebook.epub
 make paperback     Produce a print-only build/paperback.pdf
 make books         Build both reader editions

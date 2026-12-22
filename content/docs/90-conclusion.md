@@ -7,7 +7,7 @@ weight: 900
 
 Watch a Frogbot make two jumps. It runs at a ledge and hops up onto it. Later it comes to a gap, leaps, and lands on the far side. On the screen they look like the same skill.
 
-For the ledge, somebody told it. A person marked that step in the map file, and the bot has no test of its own for climbing. For the gap, it worked out the answer itself, by simulating its own flight and finding safe ground at the other end ([Chapter 8](08-avoiding-hazards.md#practical-meaning)).
+For the ledge, somebody told it. A person marked that step in the waypoint file, and the bot has no test of its own for climbing. For the gap, it worked out the answer itself, by simulating its own flight and finding safe ground at the other end ([Chapter 8](08-avoiding-hazards.md#practical-meaning)).
 
 The whole bot is like that. I wanted to know how it works, and much of the answer is learning to tell those two jumps apart.
 
@@ -17,7 +17,7 @@ Somebody told the bot where it can go. The connections it follows come from a fi
 
 The bot works out the rest. It computes how long each trip takes, which opponent is quickest to reach, which goal is the best bargain and which step leads there soonest. It works out how a pressed key becomes motion. The skill setting is a smaller, separate dial, which mostly governs looking, aiming and firing.
 
-By our count, what was told and what is worked out or taken from the engine's rules decide about equally often ([Chapter 9](09-logic-data-and-constants.md#sec-9-2)). As for whose work it is, about three quarters of the code a bot runs each frame is Field's by our estimate, and so is all of the bot's own decision-making.
+By our count, what was told and what is worked out or taken from the engine's rules account for about equal shares of the recorded inputs ([Chapter 9](09-logic-data-and-constants.md#sec-9-2)). As for whose work it is, about three quarters of the code a bot runs each frame is Field's by our estimate, and so is all of the bot's own decision-making.
 
 ## Which approach suits which bot
 
@@ -37,7 +37,7 @@ Leave the big project until last. Moving the bot into another mod means moving i
 
 Start with the bot unchanged, on a map it already supports. Then change one price, say what you expect to happen, and record what the bots choose. We did this with [the megahealth](09-logic-data-and-constants.md#change-priority). When we doubled its value, bots on one map chose it in about 9 per cent of their decisions, up from 6.
 
-If you want to play somewhere new, look for a map file before you write one. Published files for [107 more maps](appendix-b-waypoint-format.md#sec-b-9) compile into this version. Then watch the bots play, because compiling does not show that a file is right.
+If you want to play somewhere new, look for a waypoint file before you write one. Published files for [107 more maps](appendix-b-waypoint-format.md#sec-b-9) compile into this version. Then watch the bots play, because compiling does not show that a file is right.
 
 ## How sure you can be
 
@@ -55,15 +55,15 @@ We also left out team play, other Quake bots and most of the engine. We did not 
 
 ## What could be studied next
 
-**Which part matters most?** This is the question I would most like to see answered. Take two copies of the bot that differ in one kind of input, such as its prices, and play them against each other many times. Then do the same for the map file and for the skill. Our counts show how often each kind of input decides something. Only games can show how much it matters.
+**Which part matters most?** This is the question I would most like to see answered. Take two copies of the bot that differ in one kind of input, such as its prices, and play them against each other many times. Then do the same for the waypoint file and for the skill. Our counts show how many of the recorded inputs belong to each kind. Only games can show how much it matters.
 
 **How does it do against people?** Record real games. They would show how strong the bot is, where it gets stuck and whether its mistakes look like a person's.
 
-**What changed in 0.13?** Its source survives, and today's bots descend from it. It already differs in how it finds routes and in [what the skill setting reaches](09-logic-data-and-constants.md#sec-9-8). It deserves the same reading, one frame at a time.
+**What changed in 0.13?** Its source survives, and today's bots descend from it. It already differs in how it finds routes and in [what the skill setting reaches](09-logic-data-and-constants.md#sec-9-9). It deserves the same reading, one frame at a time.
 
-**What did the descendants keep?** KTX still needs a map file made by hand, but it gave up Field's copy of the movement rules. Reading the two side by side would show what else changed once the engine moved the bot.
+**What did the descendants keep?** KTX still needs a waypoint file made by hand, but it gave up Field's copy of the movement rules. Reading the two side by side would show what else changed once the engine moved the bot.
 
-**Do the other map files work?** Of the 107 that compile, we ran two. The rest are waiting for someone to load them and watch.
+**Do the other waypoint files work?** Of the 107 that compile, we ran two. The rest are waiting for someone to load them and watch.
 
 ## Back to the question
 

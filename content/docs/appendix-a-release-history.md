@@ -15,24 +15,30 @@ Field released a physics patch in January 1998, the first playable Frogbot on 9 
 
 | Version | Archive | Date | Source | Headline changes in Field's readme |
 |---|---|---|---|---|
-| Physics 0.00 | `frogphys00.zip` | 7 Jan 1998 | Yes | Player movement rebuilt in QuakeC for a bot steered by hand with arrow keys, jump and fire. No AI. |
-| Physics 0.01 | `frogphys001.zip` | 9 Jan 1998 (newest files; no new readme) | Yes | Same readme. Adds a compiled `progs.dat`; `botphys.qc` changes by one line. |
-| 0.00 | `frogbot000.zip` | 9 Mar 1998 | No | First playable bot. One map, dm6. Skill 0 to 100. |
-| 0.03 | `frogbot003.zip` | 22 Mar 1998 | No | Adds dm4. Deathmatch modes 1 to 5 "same rules as in QuakeWorld". Readme explains the choice of static waypoints. |
-| 0.05 | `frogbot005.zip` | 29 Mar 1998 | No | Commands to remove bots. Kasuha's KasCam camera. Each bot keeps the skill it spawned with. |
-| 0.07 | `frogbot007.zip` | 8 May 1998 | No | Ships `progs.dat` instead of `Pak0.pak`. Deathmatch 6, teamplay 0 to 5, skills 101 and 102 that cheat. Runes, grappling hook and Zoid's CTF code (bots use neither hook nor CTF). |
-| 0.09 | `frogbot009.zip` | 18 May 1998 | No | Bots defined in `.bot` files. Skill 0 to 200, with cheating aim above 100. Commands for QuakeWorld-style wall sliding and for cheating around lava. |
-| 0.11 | not in the archive | 14 Jul 1998 (announcement) | — | Announced with bug fixes, enhancements and a QuakeWorld version. |
-| 0.11b | `frogbot011b.zip` | 14 Jul 1998 | No | A QuakeWorld build alongside NetQuake. QuakeWorld emulation in the NetQuake build, better weapon choice, faster spawning. Still dm4 and dm6. |
-| 0.12b | `frogbot012b.zip` | 19 Oct 1998 | Yes | Source included. ztndm3 support. Curved jump prediction. Support for the Qizmo proxy. A jump bug fixed. |
-| 0.12c | `frogbot012c.zip` | 23 Oct 1998 | Yes | Adds the `noflash` command. Otherwise the 0.12b readme. |
-| 0.13 test | `frogbot013.zip` | 26 Apr 1999 | Yes | "Does not replace older frogbot versions." Skill 0 to 20. Built to record demos; adds a maze game and other experiments. |
+| Physics 0.00 | [`frogphys00.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogphys00.zip) | 7 Jan 1998 | Yes | Player movement rebuilt in QuakeC for a bot steered by hand with arrow keys, jump and fire. No AI. |
+| Physics 0.01 | [`frogphys001.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogphys001.zip) | 9 Jan 1998 (newest files; no new readme) | Yes | Same readme. Adds a compiled `progs.dat`; `botphys.qc` changes by one line. |
+| 0.00 | [`frogbot000.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot000.zip) | 9 Mar 1998 | No | First playable bot. One map, dm6. Skill 0 to 100. |
+| 0.03 | [`frogbot003.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot003.zip) | 22 Mar 1998 | No | Adds dm4. Deathmatch modes 1 to 5 "same rules as in QuakeWorld". Readme explains the choice of static waypoints. |
+| 0.05 | [`frogbot005.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot005.zip) | 29 Mar 1998 | No | Commands to remove bots. Kasuha's KasCam camera. Each bot keeps the skill it spawned with. |
+| 0.07 | [`frogbot007.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot007.zip) | 8 May 1998 | No | Ships `progs.dat` instead of `Pak0.pak`. Deathmatch 6, teamplay 0 to 5, skills 101 and 102 that cheat. Runes, grappling hook and Zoid's CTF code (bots use neither hook nor CTF). |
+| 0.09 | [`frogbot009.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot009.zip) | 18 May 1998 | No | Bots defined in `.bot` files. Skill 0 to 200, with cheating aim above 100. Commands for QuakeWorld-style wall sliding and for cheating around lava. |
+| 0.11 | `frogbot011.zip`, **missing** | 14 Jul 1998 (announcement) | — | Announced with bug fixes, enhancements and a QuakeWorld version. |
+| 0.11b | [`frogbot011b.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot011b.zip) | 14 Jul 1998 | No | A QuakeWorld build alongside NetQuake. QuakeWorld emulation in the NetQuake build, better weapon choice, faster spawning. Still dm4 and dm6. |
+| 0.12 (0.12a) | `frogbot012a.zip`, **missing** | 17 Oct 1998 (announcement) | Yes, by the announcement | Announced as version 0.12, with its source. Replaced by 0.12b within two days. |
+| 0.12b | [`frogbot012b.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot012b.zip) | 19 Oct 1998 | Yes | Source included. ztndm3 support. Curved jump prediction. Support for the Qizmo proxy. A jump bug fixed. |
+| 0.12c | [`frogbot012c.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot012c.zip) | 23 Oct 1998 | Yes | Adds the `noflash` command. Otherwise the 0.12b readme. |
+| 0.13 test | [`frogbot013.zip`](https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot013.zip) | 26 Apr 1999 | Yes | "Does not replace older frogbot versions." Skill 0 to 20. Built to record demos; adds a maze game and other experiments. |
 
-*Archives are the copies in the Quake Bot Archive at commit 8113130 (bin/ folder). The 0.07 archive was repacked after 1998, so its file times cannot confirm its date. The 0.09 readme has no version line; the version is taken from the file name. The 0.11 row rests on a Blue's News item of 14 July 1998 (Blue's News, 1998); no copy of that release is known.*
+*Each file name links to the copy in the Quake Bot Archive (Brownlee, 2026). **Missing** means that no copy is known. The 0.07 archive was repacked after 1998, so its file times cannot confirm its date. The 0.09 readme has no version line; the version is taken from the file name. The rows for 0.11 and 0.12 rest on Blue's News items of 14 July and 17 October 1998 (Blue's News, 1998a, 1998b). The file name of 0.11 comes from the 0.11b readme, which still tells the reader to unzip `frogbot011.zip`. That of 0.12a is the one the archive lists as wanted.*
 
 Field's readmes are the sources for the rows: Field (1998a) for Physics 0.00 and 0.01, Field (1998b) to Field (1998g) for 0.00 through 0.11b, Field (1998h) and Field (1998i) for 0.12b and 0.12c, and Field (1999) for 0.13.
 
-Two gaps in the table are worth knowing about. The numbering skips versions (0.01, 0.02, 0.04 and so on), and no archive or readme in hand says whether those numbers were ever released. A plain 0.12 must have preceded 0.12b, since both 0.12 readmes describe "What's new in version 0.12", but no copy of it is known, so the table gives no date for it.
+Two releases are missing. If you have a copy of either, [please get in touch](99-about-the-author.md#feedback).
+
+- **Version 0.11** was announced on 14 July 1998. The surviving 0.11b carries the same date.
+- **Version 0.12** was announced on 17 October 1998, two days before the date of the 0.12b readme. The *a* sets it apart from the later 0.12b and 0.12c, and Field may not have used it: the readmes of 0.12b and 0.12c both speak of "What's new in version 0.12". It would be the first release of the Frogbot to include its source.
+
+The numbering also skips versions (0.01, 0.02, 0.04 and so on). No archive or readme in hand says whether those numbers were ever released.
 
 ## A.2 How the design changed {#sec-a-2}
 

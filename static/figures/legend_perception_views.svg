@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 252" width="720" height="252" font-family="Arial, Helvetica, sans-serif">
+<title>Key to perception views</title>
+<desc>The bot seen from above, with its field of view, hearing range, a wall and lines of sight to two places.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="252" fill="#FFFFFF"/>
+<polygon points="110,126 170,22 250,22 250,230 170,230" fill="#E4E9ED"/>
+<line x1="110" y1="126" x2="170" y2="22" stroke="#182532" stroke-width="1"/>
+<line x1="110" y1="126" x2="170" y2="230" stroke="#182532" stroke-width="1"/>
+<circle cx="110" cy="126" r="84" fill="none" stroke="#182532" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="178" y1="62" x2="178" y2="122" stroke="#182532" stroke-width="6"/>
+<line x1="119" y1="129" x2="206" y2="160" stroke="#182532" stroke-width="1.5"/>
+<line x1="119" y1="122" x2="222" y2="77" stroke="#9CA8B3" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M172,90 L184,102 M172,102 L184,90" stroke="#5F6B76" stroke-width="2"/>
+<circle cx="214" cy="163" r="9" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="214" y="168" font-size="13" font-weight="bold" fill="#182532" text-anchor="middle">A</text>
+<circle cx="231" cy="74" r="9" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="231" y="79" font-size="13" font-weight="bold" fill="#182532" text-anchor="middle">C</text>
+<circle cx="110" cy="126" r="9" fill="#182532"/>
+<polyline points="119,126 156,126" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="290" y="44" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Solid ink dot and arrow: the bot, and where it looks</text>
+<text x="290" y="71" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">White circle with a letter: a place another player stands</text>
+<text x="290" y="98" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Gray wedge: the field of view</text>
+<text x="290" y="125" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Thin dashed circle: the hearing range</text>
+<text x="290" y="152" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Heavy ink bar: a wall</text>
+<text x="290" y="179" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Thin ink line: a clear line of sight</text>
+<text x="290" y="206" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Gray dashed line with a cross: a blocked one</text>
+</svg>

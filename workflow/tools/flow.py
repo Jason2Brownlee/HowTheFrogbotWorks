@@ -147,7 +147,7 @@ From the root use python3 workflow/tools/focus.py with one of these arguments (r
 - issues 5 selects explicit chapter references. issues -q licensing searches all open items. Add --full for uncut text. Numbers are one-based status.json positions at task start. These searches can miss implicit dependencies.
 - brief 5 gives the original chapter focus. Treat planned visuals as suggestions. short extracts What We Know and A Final Word when present plus all nine openings and practical endings.
 
-Use workflow/research/chapter_map.md §§3–4 for shared functions, example.md for the trace, boundary.md for class definitions and lineage.md §10 for labels. Consult applicable style sections only. Link existing destinations with explicit anchors. Keep the italic question and direct answer, and end with What this means in practice (#practical-meaning). Keep both free of figures. Replace all ASCII diagrams and supply figures requested by notes. Add others only for a clear explanatory gain. Follow the visual vocabulary and rendering checks in style.md.
+Use workflow/research/chapter_map.md §§3–4 for shared functions, example.md for the trace, boundary.md for class definitions and lineage.md §10 for labels. Consult applicable style sections only. Link existing destinations with explicit anchors. Keep the italic question and direct answer, and close with the dm6 duel, dependencies, What this means in practice (#practical-meaning), other details, 0.13. Keep both free of figures. Replace all ASCII diagrams and supply figures requested by notes. Add others only for a clear explanatory gain. Follow the visual vocabulary and rendering checks in style.md.
 
 ## Finish
 

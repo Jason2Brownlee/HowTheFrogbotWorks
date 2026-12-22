@@ -1,160 +1,164 @@
-# Generates static/figures/legend_diagram_vocabulary.svg. Usage: python3 workflow/tools/legend_svg.py static/figures/legend_diagram_vocabulary.svg
+# Generates the six figures of the diagram key (content/docs/00-diagram-key.md),
+# one for each kind of figure in the book. Colors, shapes and line styles follow
+# workflow/style.md (Visual roles); change that section and this file together.
+# Usage: python3 workflow/tools/legend_svg.py static/figures
 import sys
-INK='#182532'; FIELD='#087F83'; FIELD_T='#E0F0F0'; ID='#52677A'; DATA='#B75A1B'; DATA_T='#F8EAE0'
-GRAY='#9CA8B3'; GUIDE='#E4E9ED'; FONT='Arial, Helvetica, sans-serif'
-W=720; L=28; SW=200; TX=252
-out=[]; a=out.append
-def text(x,y,s,size=16,weight='normal',fill=INK,anchor='start',style=''):
-    a(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}"{style}>{s}</text>')
-def desc(y,name,detail):
-    text(TX,y+18,name,16,'bold'); text(TX,y+39,detail,15)
-y=0
-def header(yy,s):
-    text(L,yy,s,17,'bold')
-    a(f'<line x1="{L}" y1="{yy+9}" x2="{W-L}" y2="{yy+9}" stroke="{GUIDE}" stroke-width="1"/>')
-rows=[]
-# --- Panel A
-y=40; header(y,'Code figures: call graphs, flows and timelines')
-y+=24; RH=62
-# Field's code
-a(f'<rect x="{L}" y="{y}" width="{SW}" height="44" rx="10" fill="{FIELD_T}" stroke="{FIELD}" stroke-width="2.5"/>')
-text(L+SW/2,y+28,'FrameAI()',16,anchor='middle'); desc(y,"Field's code","Rounded box, teal outline, tinted fill")
-y+=RH
-a(f'<rect x="{L}" y="{y}" width="{SW}" height="44" rx="10" fill="#FFFFFF" stroke="{ID}" stroke-width="2.5"/>')
-text(L+SW/2,y+28,'crandom()',16,anchor='middle'); desc(y,"id's code, unchanged","Rounded box, slate outline, white fill")
-y+=RH
-a(f'<rect x="{L}" y="{y}" width="{SW}" height="44" rx="10" fill="#FFFFFF" stroke="{ID}" stroke-width="2.5" stroke-dasharray="7 5"/>')
-text(L+SW/2,y+28,'door_killed()',16,anchor='middle'); desc(y,"id's code as modified by Field","Rounded box, slate dashed outline, white fill")
-y+=RH
-a(f'<rect x="{L}" y="{y}" width="{SW}" height="44" fill="{GUIDE}" stroke="{INK}" stroke-width="1"/>')
-a(f'<rect x="{L}" y="{y}" width="{SW}" height="6" fill="{INK}"/>')
-text(L+SW/2,y+31,'traceline (builtin)',16,anchor='middle'); desc(y,"Engine boundary","Square box, heavy top rule: builtin or engine step")
-y+=RH
-a(f'<rect x="{L}" y="{y}" width="{SW}" height="44" fill="{DATA_T}" stroke="{DATA}" stroke-width="2.5"/>')
-text(L+SW/2,y+28,'.path_state',16,anchor='middle'); desc(y,"Data or state","Square box, orange: field, global or waypoint record")
-y+=RH
-cx=L+SW/2; cy=y+26
-a(f'<polygon points="{cx},{cy-26} {cx+86},{cy} {cx},{cy+26} {cx-86},{cy}" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
-text(cx,cy+6,'on ground?',16,anchor='middle'); desc(y,"Decision","Diamond; branches leave labeled yes and no")
-y+=RH
-a(f'<rect x="{L}" y="{y}" width="{SW}" height="44" rx="10" fill="#FFFFFF" stroke="{GRAY}" stroke-width="2" stroke-dasharray="3 4"/>')
-text(L+SW/2,y+28,'BestLook() · 0.13: gone',16,fill='#5F6B76',anchor='middle'); desc(y,"Not used, removed or 0.13 only","Gray dotted outline, always with a text label")
-y+=RH
-a(f'<line x1="{L}" y1="{y+22}" x2="{L+SW-4}" y2="{y+22}" stroke="{INK}" stroke-width="2" marker-end="url(#ah-ink)"/>')
-desc(y,"Call or control flow","Solid ink arrow, from caller to callee")
-y+=RH
-a(f'<line x1="{L}" y1="{y+22}" x2="{L+SW-4}" y2="{y+22}" stroke="{DATA}" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ah-data)"/>')
-desc(y,"Data read or write","Dashed orange arrow, toward the reader of the value")
-y+=RH+10
-# --- Panel B and C
-header(y,'Map views')
-text(392,y,'State diagrams',17,'bold')
-y+=34; top=y
-# zone background
-a(f'<rect x="{L+105}" y="{y}" width="231" height="110" rx="0" fill="{GUIDE}"/>')
-text(L+326,y+22,'zone 12',15,fill='#3B4C5C',anchor='end')
-# markers
-pts={'m121':(L+40,y+140),'m57':(L+150,y+70),'m122':(L+300,y+70),'m112':(L+130,y+160)}
-def mk(n,lx,ly,anchor='middle'):
-    x,yy=pts[n]; a(f'<circle cx="{x}" cy="{yy}" r="7" fill="{DATA}"/>'); text(x+lx,yy+ly,n,15,anchor=anchor)
-# chosen link m121->m57
-x1,y1=pts['m121']; x2,y2=pts['m57']
-a(f'<line x1="{x1+6}" y1="{y1-6}" x2="{x2-9}" y2="{y2+8}" stroke="{INK}" stroke-width="4" marker-end="url(#ah-ink)"/>')
-# ordinary link m57->m122
-x1,y1=pts['m57']; x2,y2=pts['m122']
-a(f'<line x1="{x1+9}" y1="{y1}" x2="{x2-12}" y2="{y2}" stroke="{INK}" stroke-width="1.5" marker-end="url(#ah-ink)"/>')
-# rejected link m121->m112
-x1,y1=pts['m121']; x2,y2=pts['m112']
-a(f'<line x1="{x1+8}" y1="{y1+3}" x2="{x2-12}" y2="{y2-2}" stroke="{GRAY}" stroke-width="2" stroke-dasharray="6 4"/>')
-mx,my=(x1+x2)/2+2,(y1+y2)/2+2
-a(f'<path d="M{mx-6},{my-6} L{mx+6},{my+6} M{mx-6},{my+6} L{mx+6},{my-6}" stroke="#5F6B76" stroke-width="2"/>')
-for n,lx,ly,an in [('m121',-4,-14,'end'),('m57',0,-14,'middle'),('m122',0,-14,'middle'),('m112',14,5,'start')]:
-    mk(n,lx,ly,an)
-# tag on chosen link
-text(L+60,y+92,'JUMP_LEDGE',14,fill=DATA,weight='bold',anchor='middle')
-text(L+228,y+95,'HIGH_ENOUGH',14,fill=DATA,weight='bold',anchor='middle')
-# map key below
-y2k=top+190
-items=[('circle','Marker (waypoint): orange dot, m number'),('heavy','Link the bot chose: heavy ink arrow'),('thin','Other link: thin ink arrow'),('rej','Link refused this time: gray dashed, crossed'),('tag','Description bit: orange caps beside its link'),('zone','Zone: light gray ground with its label')]
-for i,(k,s) in enumerate(items):
-    yy=y2k+i*26
-    if k=='circle': a(f'<circle cx="{L+14}" cy="{yy}" r="6" fill="{DATA}"/>')
-    elif k=='heavy': a(f'<line x1="{L}" y1="{yy}" x2="{L+28}" y2="{yy}" stroke="{INK}" stroke-width="4"/>')
-    elif k=='thin': a(f'<line x1="{L}" y1="{yy}" x2="{L+28}" y2="{yy}" stroke="{INK}" stroke-width="1.5"/>')
-    elif k=='rej': a(f'<line x1="{L}" y1="{yy}" x2="{L+28}" y2="{yy}" stroke="{GRAY}" stroke-width="2" stroke-dasharray="6 4"/>')
-    elif k=='tag': text(L+14,yy+5,'BIT',13,fill=DATA,weight='bold',anchor='middle')
-    elif k=='zone': a(f'<rect x="{L}" y="{yy-8}" width="28" height="16" fill="{GUIDE}"/>')
-    text(L+40,yy+5,s,15)
-# state diagram panel C (right column)
-X0=392
-a(f'<rect x="{X0}" y="{top+10}" width="120" height="44" rx="10" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
-text(X0+60,top+38,'alive',16,anchor='middle')
-a(f'<rect x="{X0+180}" y="{top+10}" width="120" height="44" rx="10" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
-text(X0+240,top+38,'dead',16,anchor='middle')
-a(f'<line x1="{X0+122}" y1="{top+24}" x2="{X0+174}" y2="{top+24}" stroke="{INK}" stroke-width="2" marker-end="url(#ah-ink)"/>')
-text(X0+150,top+4,'killed',15,anchor='middle')
-a(f'<path d="M{X0+180},{top+44} C{X0+160},{top+80} {X0+140},{top+80} {X0+124},{top+48}" fill="none" stroke="{INK}" stroke-width="2" marker-end="url(#ah-ink)"/>')
-text(X0+150,top+92,'respawn()',15,anchor='middle')
-text(X0,top+130,'State: rounded box, ink outline,',15)
-text(X0,top+150,'white fill. Transition: ink arrow',15)
-text(X0,top+170,'labeled with its event or function.',15)
-text(X0,top+196,'Group of states: light gray ground',15)
-text(X0,top+216,'with its label.',15)
-text(X0,top+252,'Lineage colors appear only in',15)
-text(X0,top+272,'code figures; map views, perception',15)
-text(X0,top+292,'views and state diagrams use ink,',15)
-text(X0,top+312,'orange and gray.',15)
-# --- Panel D: perception views (added by reader_03, 20 December 2026)
-y=int(y2k+5*26+34)
-header(y,'Perception views')
-y+=30; ptop=y
-bx,by=L+62,ptop+96
-a(f'<clipPath id="pv"><rect x="{L}" y="{ptop}" width="200" height="192"/></clipPath>')
-a(f'<polygon clip-path="url(#pv)" points="{bx},{by} {bx+120},{by-208} {bx+120},{by+208}" fill="{GUIDE}"/>')
-for ry in (-208,208): a(f'<line clip-path="url(#pv)" x1="{bx}" y1="{by}" x2="{bx+120}" y2="{by+ry}" stroke="{INK}" stroke-width="1"/>')
-a(f'<path d="M{bx-17.1},{by+47} A50 50 0 0 1 {bx-17.1},{by-47}" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="5 4"/>')
-a(f'<line x1="{bx+75}" y1="{by-62}" x2="{bx+75}" y2="{by-8}" stroke="{INK}" stroke-width="6"/>')
-a(f'<line x1="{bx+12}" y1="{by+4}" x2="{bx+101}" y2="{by+36}" stroke="{INK}" stroke-width="1.5"/>')
-a(f'<line x1="{bx+11}" y1="{by-4}" x2="{bx+109}" y2="{by-41}" stroke="{GRAY}" stroke-width="2" stroke-dasharray="6 4"/>')
-cxx,cyy=bx+75,by-28
-a(f'<path d="M{cxx-6},{cyy-6} L{cxx+6},{cyy+6} M{cxx-6},{cyy+6} L{cxx+6},{cyy-6}" stroke="#5F6B76" stroke-width="2"/>')
-a(f'<circle cx="{bx+110}" cy="{by+40}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
-text(bx+110,by+45,'A',13,'bold',anchor='middle')
-a(f'<circle cx="{bx+120}" cy="{by-45}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
-text(bx+120,by-40,'C',13,'bold',anchor='middle')
-a(f'<circle cx="{bx}" cy="{by}" r="9" fill="{INK}"/>')
-a(f'<line x1="{bx+10}" y1="{by}" x2="{bx+46}" y2="{by}" stroke="{INK}" stroke-width="2" marker-end="url(#ah-ink)"/>')
-pitems=['The bot: ink dot, its view direction an ink arrow','Another player: white circle with a letter',
-'Field of view: light gray wedge between ink rays','Hearing range: thin dashed ink circle',
-'Wall: heavy ink bar','Clear line of sight: thin ink line',
-'Blocked line of sight: gray dashed, crossed','Drawn to one scale, with a scale bar']
-for i,s2 in enumerate(pitems):
-    text(TX,ptop+22+i*21,s2,15)
-# --- Panel E: plots (added by reader_04, 21 December 2026, for Figure 4.7)
-y=int(ptop+226)
-header(y,'Plots')
-y+=30; qtop=y
-gx0,gy0,gx1,gy1=L+30,qtop+150,L+190,qtop+10
-for i in range(5):
-    xx=gx0+(gx1-gx0)*i/4; a(f'<line x1="{xx}" y1="{gy1}" x2="{xx}" y2="{gy0}" stroke="{GUIDE}" stroke-width="1"/>')
-    yy=gy0-(gy0-gy1)*i/4; a(f'<line x1="{gx0}" y1="{yy}" x2="{gx1}" y2="{yy}" stroke="{GUIDE}" stroke-width="1"/>')
-a(f'<polyline points="{gx0},{gy1} {gx0},{gy0} {gx1},{gy0}" fill="none" stroke="{INK}" stroke-width="1"/>')
-a(f'<path d="M{gx0},{gy1+8} Q{gx0+30},{gy0-30} {gx1},{gy0-6}" fill="none" stroke="{INK}" stroke-width="2.5"/>')
-a(f'<path d="M{gx0},{gy1+60} Q{gx0+30},{gy0-10} {gx0+110},{gy0}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-dasharray="9 6"/>')
-a(f'<circle cx="{gx0+46}" cy="{gy0-62}" r="4.5" fill="{INK}"/>')
-qitems=['Axes: thin ink lines with numbered ticks and units','Grid: light gray rules',
-'Curves: ink, told apart by dash pattern, named in a key','Exact values: ink dots with their numbers',
-'Exact formula or measurement: the caption says which']
-for i,s2 in enumerate(qitems):
-    text(TX,qtop+22+i*21,s2,15)
-H=int(qtop+176)
-svg=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
-'<title>Diagram vocabulary used in every figure of the book</title>',
-"<desc>Legend. Code figures: Field's code is a teal rounded box with tinted fill; id's unchanged code a slate rounded box; id's code as modified by Field a slate dashed rounded box; the engine boundary a square gray box with a heavy top rule; data a square orange box; a decision a diamond; code that is unused or only in 0.13 a gray dotted box with a label; calls are solid ink arrows and data reads or writes dashed orange arrows. Map views: markers are orange dots, the chosen link a heavy ink arrow, other links thin ink arrows, a refused link gray, dashed and crossed, description bits orange capitals, zones light gray ground. State diagrams: states are white rounded boxes with ink outlines, transitions labeled ink arrows, and a group of states a light gray ground with its label. Perception views: the bot is an ink dot with an arrow for its view direction, another player a white circle with a letter, the field of view a light gray wedge between ink rays, the hearing range a thin dashed ink circle, a wall a heavy ink bar, a clear line of sight a thin ink line and a blocked one a gray dashed line with a cross; they are drawn to one scale. Plots: thin ink axes with numbered ticks and units, a light gray grid, ink curves told apart by dash pattern and named in a key, and exact values as ink dots with their numbers.</desc>",
-'<defs>',
-f'<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker>',
-f'<marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{DATA}"/></marker>',
-'</defs>',
-f'<rect x="0" y="0" width="{W}" height="{H}" fill="#FFFFFF"/>']+out+['</svg>']
-open(sys.argv[1],'w').write('\n'.join(svg)+'\n')
-print(H)
+from pathlib import Path
+import figkit as k
+
+OUT = Path(sys.argv[1])
+L, SW, TX = 28, 200, 252      # sample column and text column
+INK, DATA, GUIDE, GRAY = k.INK, k.DATA, k.GUIDE, k.GRAY
+
+
+def entry(f, y, name, detail):
+    f.text(TX, y + 18, name, 16, 'bold', 'start')
+    f.text(TX, y + 39, detail, 15, 'normal', 'start')
+
+
+def line(f, x1, y1, x2, y2, width=1.5, color=INK, dash=''):
+    d = f' stroke-dasharray="{dash}"' if dash else ''
+    f.add(f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
+          f'stroke="{color}" stroke-width="{width:g}"{d}/>')
+
+
+def key(f, x, y, rows, step=24):
+    for i, row in enumerate(rows):
+        f.text(x, y + i * step, row, 15, 'normal', 'start')
+
+
+def code():
+    rows = [('field', ['FrameAI()'], "Field's code", 'Rounded box, teal outline, tinted fill'),
+            ('id', ['crandom()'], "id's code, unchanged", 'Rounded box, slate outline, white fill'),
+            ('idmod', ['door_killed()'], "id's code as modified by Field",
+             'Rounded box, slate dashed outline, white fill'),
+            ('engine', ['traceline (builtin)'], 'Engine boundary',
+             'Square box, heavy top rule: a builtin or an engine step'),
+            ('data', ['.path_state'], 'Data or state',
+             'Square box, orange: a field, a global or a waypoint record')]
+    f = k.Figure(720, 548, 'Key to code figures', 'Samples of the five kinds of box, the decision '
+                 'diamond and the two kinds of arrow used in call graphs, flows and timelines.',
+                 data=True)
+    y = 24
+    for kind, label, name, detail in rows:
+        f.box(L, y, SW, 44, kind, label, bold_first=False)
+        entry(f, y, name, detail)
+        y += 64
+    f.diamond(L + SW / 2, y + 24, 172, 56, ['on ground?'])
+    entry(f, y, 'Decision', 'Diamond; its exits are labeled yes and no')
+    y += 72
+    f.arrow([(L, y + 22), (L + SW, y + 22)])
+    entry(f, y, 'Call or control flow', 'Solid ink arrow, from caller to callee or step to step')
+    y += 64
+    f.data_arrow([(L, y + 22), (L + SW, y + 22)])
+    entry(f, y, 'Data read or write', 'Dashed orange arrow, toward the reader of the value')
+    f.write(OUT / 'legend_diagram_vocabulary.svg')
+
+
+def map_view():
+    f = k.Figure(720, 232, 'Key to map views', 'A sample of five waypoints in a zone and outside '
+                 'it, with a heavy chosen link, thin other links and a description bit.')
+    f.ground(140, 24, 190, 104)
+    f.text(320, 44, 'zone 12', 15, 'normal', 'end', k.SOFT)
+    f.link([(64, 160), (180, 84)], 4); f.link([(180, 84), (300, 84)]); f.link([(64, 160), (190, 190)])
+    for x, y, n, dx, dy in [(64, 160, 'm121', -6, 26), (180, 84, 'm57', 0, -14),
+                            (300, 84, 'm122', 0, 26), (190, 190, 'm112', 34, 5)]:
+        f.dot(x, y); f.text(x + dx, y + dy, n, 15)
+    f.tag(74, 108, 'JUMP_LEDGE')
+    y = 44
+    for sample, words in [('dot', 'Waypoint (marker), with its m number'),
+                          ('heavy', 'Link on the route the bot takes'), ('thin', 'Any other link'),
+                          ('tag', 'Description bit, beside its link'),
+                          ('zone', 'Zone, with its label'),
+                          ('dotted', 'Dotted outline: position unknown')]:
+        if sample == 'dot': f.dot(384, y - 5)
+        elif sample == 'heavy': line(f, 370, y - 5, 398, y - 5, 4)
+        elif sample == 'thin': line(f, 370, y - 5, 398, y - 5)
+        elif sample == 'tag': f.tag(384, y, 'BIT')
+        elif sample == 'zone': f.ground(370, y - 14, 28, 17)
+        else: f.add(f'<rect x="370" y="{y - 14}" width="28" height="17" fill="none" '
+                    f'stroke="{INK}" stroke-width="1" stroke-dasharray="2 4"/>')
+        f.text(412, y, words, 15, 'normal', 'start')
+        y += 30
+    f.write(OUT / 'legend_map_views.svg')
+
+
+def states():
+    f = k.Figure(720, 190, 'Key to state diagrams', 'Two states on a gray ground that groups '
+                 'them, joined by two labeled transitions.')
+    f.ground(L, 24, 330, 142)
+    f.text(L + 10, 46, 'a group of states', 15, 'normal', 'start', k.SOFT)
+    f.box(44, 84, 96, 48, 'state', ['alive'], bold_first=False)
+    f.box(246, 84, 96, 48, 'state', ['dead'], bold_first=False)
+    f.arrow([(140, 98), (244, 98)]); f.arrow([(246, 120), (142, 120)])
+    f.text(192, 90, 'killed', 15); f.text(192, 142, 'respawn()', 15)
+    key(f, 384, 56, ['State: white rounded box, ink outline.',
+                     'It is a condition, not a piece of code.', '',
+                     'Transition: ink arrow, labeled with the',
+                     'event or function that causes it.'])
+    f.write(OUT / 'legend_state_diagrams.svg')
+
+
+def perception():
+    f = k.Figure(720, 252, 'Key to perception views', 'The bot seen from above, with its field of '
+                 'view, hearing range, a wall and lines of sight to two places.')
+    x, y = 110, 126
+    f.add(f'<polygon points="{x},{y} 170,22 250,22 250,230 170,230" fill="{GUIDE}"/>')
+    line(f, x, y, 170, 22, 1); line(f, x, y, 170, 230, 1)
+    f.add(f'<circle cx="{x}" cy="{y}" r="84" fill="none" stroke="{INK}" stroke-width="1" '
+          'stroke-dasharray="5 4"/>')
+    line(f, 178, 62, 178, 122, 6)
+    line(f, x + 9, y + 3, 206, 160); line(f, x + 9, y - 4, 222, 77, 2, GRAY, '6 4')
+    f.add('<path d="M172,90 L184,102 M172,102 L184,90" stroke="#5F6B76" stroke-width="2"/>')
+    for cx, cy, s in [(214, 163, 'A'), (231, 74, 'C')]:
+        f.add(f'<circle cx="{cx}" cy="{cy}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+        f.text(cx, cy + 5, s, 13, 'bold')
+    f.add(f'<circle cx="{x}" cy="{y}" r="9" fill="{INK}"/>')
+    f.arrow([(x + 9, y), (x + 46, y)])
+    key(f, 290, 44, ['Solid ink dot and arrow: the bot, and where it looks',
+                     'White circle with a letter: a place another player stands',
+                     'Gray wedge: the field of view', 'Thin dashed circle: the hearing range',
+                     'Heavy ink bar: a wall', 'Thin ink line: a clear line of sight',
+                     'Gray dashed line with a cross: a blocked one'], 27)
+    f.write(OUT / 'legend_perception_views.svg')
+
+
+def direction():
+    f = k.Figure(720, 200, 'Key to direction diagrams', 'Two ink arrows from one origin and a '
+                 'dashed orange arrow for a given direction, with a named label.', data=True)
+    x, y = 110, 150
+    f.arrow([(x, y), (x, 40)]); f.arrow([(x, y), (230, y)])
+    f.data_arrow([(x, y), (178, 62)])
+    f.text(x, 30, 'forward', 15); f.text(240, y + 5, 'right', 15, 'normal', 'start')
+    f.text(188, 60, 'wanted', 15, 'normal', 'start')
+    key(f, 320, 60, ['Ink arrow: a direction or velocity, from a common origin',
+                     'Dashed orange arrow: the direction the code is given',
+                     'Thin gray dashed line: a construction line', '',
+                     'Angles are true. Lengths mean nothing unless labeled.'], 25)
+    f.write(OUT / 'legend_direction_diagrams.svg')
+
+
+def plot():
+    f = k.Figure(720, 216, 'Key to plots', 'Small axes with a gray grid, a solid and a dashed ink '
+                 'curve and one marked value.')
+    x0, y0, x1, y1 = 58, 176, 228, 26
+    for i in range(5):
+        x = x0 + (x1 - x0) * i / 4; y = y0 - (y0 - y1) * i / 4
+        line(f, x, y1, x, y0, 1, GUIDE); line(f, x0, y, x1, y, 1, GUIDE)
+    line(f, x0, y0, x1, y0, 1); line(f, x0, y0, x0, y1, 1)
+    f.add(f'<path d="M{x0},{y1} C{x0+30},{y0-50} {x0+80},{y0-24} {x1},{y0-8}" fill="none" '
+          f'stroke="{INK}" stroke-width="2.5"/>')
+    f.add(f'<path d="M{x0},{y1+56} C{x0+30},{y0-26} {x0+60},{y0-10} {x1-40},{y0}" fill="none" '
+          f'stroke="{INK}" stroke-width="2.5" stroke-dasharray="9 6"/>')
+    f.add(f'<circle cx="{x0}" cy="{y1}" r="4.5" fill="{INK}"/>')
+    f.text(x0 + 12, y1 + 6, '6', 15, 'normal', 'start'); f.text((x0 + x1) / 2, 200, 'seconds', 15)
+    key(f, 290, 50, ['Axes: named, with units and numbered ticks',
+                     'Curves: ink, told apart by dash pattern and labeled',
+                     'Dot: an exact value, usually with its number', '',
+                     'The caption says whether the curve is an exact',
+                     'formula or a measurement.'], 25)
+    f.write(OUT / 'legend_plots.svg')
+
+
+for draw in (code, map_view, states, perception, direction, plot):
+    draw()

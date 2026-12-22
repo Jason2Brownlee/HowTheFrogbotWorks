@@ -1,13 +1,51 @@
 [
   {
-    "id": "author_book",
+    "id": "rewrite_02",
     "phase": "08_editorial",
-    "title": "Resolve my end-to-end reading notes",
-    "task": "Assess each note against the finished argument. Incorporate straightforward changes. Give each consequential disagreement a reason and resolve material questions against the relevant source passages. Recheck the short path for affected claims and preserve useful author phrasing.",
-    "done": "each concern has a disposition and the book is ready for a final editorial audit",
-    "attach": [
-      "Read the whole book. Paste or attach your notes, even if rough. If there are none, say so and use the ZIP alone."
-    ]
+    "title": "Chapter 2: explain the graph before the code",
+    "task": "Rework Chapter 2. Open with a directed, weighted graph with at most six outgoing edges per vertex, then map markers, links, descriptions and travel times onto it. Define zone, sub-zone (an index within a zone) and goal number before Table 2.1. State the three questions the route tables answer. Shorten §2.3 to one worked box-and-point calculation and move other entity rules to a table or Appendix B. In §2.4 show m121 one statement per line, labeled as reformatted. In §2.6 start with relaxation (Bellman-Ford) on a tiny graph over two or three passes. Announce that shortest times (§2.6) and the approximate lookup (§2.7) differ. In §2.7 do the m121-to-m58 arithmetic first. In §2.8 separate goal number from goal. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
+    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
+    "attach": []
+  },
+  {
+    "id": "rewrite_03",
+    "phase": "08_editorial",
+    "title": "Chapter 3: a worked choice of enemy",
+    "task": "Rework Chapter 3. Open §3.2 with .enemy, .look_object, .goalentity and .linked_marker in one example where all four differ. Add a numerical example to §3.3 with two or three possible enemies, including a visible one three seconds away that beats a hidden one two seconds away. Move the invalid-spawn failure out of the first account of BestEnemy and join it to the case in §4.3. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
+    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
+    "attach": []
+  },
+  {
+    "id": "rewrite_04",
+    "phase": "08_editorial",
+    "title": "Chapter 4: the whole goal algorithm first",
+    "task": "Rework Chapter 4. Give the complete algorithm at the start of §4.1 (candidates, desire, tests, score, chaining, commitment). Bring the scoring idea of §4.5 ahead of the detailed prices. Use desire, travel time and score consistently, with price introduced once as an informal synonym. Separate the two meanings of .firepower with an ordered calculation. Turn the UpdateWeapons rating paragraph into a table. Give §4.7 a numerical example with a health box and a rocket launcher (launcher alone, health first, launcher first). Give the enemy-with-itself case its own subheading. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
+    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
+    "attach": []
+  },
+  {
+    "id": "rewrite_05",
+    "phase": "08_editorial",
+    "title": "Chapter 5: marker traces and link scoring",
+    "task": "Rework Chapter 5. Add a trace of .touch_marker, .old_linked_marker and .linked_marker before m57, touching its box in the air, after landing and after choosing m122. Give a simple flag table near the start and leave bit values to Appendix B. Divide §5.5 into Generate the candidates, Reject unusable links, Choose the marker to score, Calculate the score and Consequences. Show LOOKAHEAD with m121, m57 and m122 and the missing 0.5190 seconds where it first appears. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
+    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
+    "attach": []
+  },
+  {
+    "id": "rewrite_06",
+    "phase": "08_editorial",
+    "title": "Chapter 6: two parts, aim and fire",
+    "task": "Rework Chapter 6 in two marked parts, Looking and aiming (§§6.1–6.5) and Choosing a weapon and firing (§§6.6–6.10). Keep one chapter. Separate desired aim, actual view and firing test throughout. Explain the mouse as a feedback controller before its equations. Split the paragraphs beginning At the enemy (§6.4) and While a continuous weapon fires (§6.7). Give weapon selection as one ordered decision table. Work the trigger for a still target at skill 100 and 400 units with no blast adjustment, one shot that passes and one that fails, before the modifiers. Shorten or split the longest tables. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
+    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
+    "attach": []
+  },
+  {
+    "id": "rewrite_07_08",
+    "phase": "08_editorial",
+    "title": "Chapters 7 and 8: movement and hazards made visible",
+    "task": "Rework Chapters 7 and 8. Chapter 7: add a ground-flag table to §7.3 (before physics, collision, callback, post-physics) for walking and landing, move NetQuake and QuakeWorld comparisons in §§7.4 and 7.7 to their own subsections, draw the steering geometry of §7.6, split Table 7.11 and divide §7.12. Chapter 8: separate oldvelocity_, self.velocity and new_velocity at the start, draw a side view of the probe in §8.5, explain the temporary platform on its own, give pseudocode for the flight in §8.6 before its constants, and give the 84-unit landing test and the bot's rejection by its own presence a subsection. Follow the section After the end-to-end notes in workflow/style.md and the reader's request in workflow/research/author_notes.md. Put the algorithm in plain words or short pseudocode before each hard excerpt. Tell the ordinary case first and give exceptions their own short headings. Split every prose paragraph of 150 words or more. Move function inventories to Appendix C, state a uniform lineage once in the caption, give state tables the columns name, storage, meaning, writer and reader, and remove repeated remarks that a number has no stated reason. Keep every verified claim, qualification, count and anchor. Rerun check_excerpts.py, partition.py and function_index.py.",
+    "done": "a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason",
+    "attach": []
   },
   {
     "id": "references",
@@ -49,7 +87,7 @@
     "id": "metadata",
     "phase": "09_publication",
     "title": "Set the edition metadata",
-    "task": "Confirm exact title, subtitle, author, ISO date, rights wording, identifier, website, repository, release version and optional cover. Use workflow/publication/book.json as the edition record. Reconcile front matter, byline, copyright, author biography, citations, URLs, Hugo and both landings. Use a confirmed stable website as identifier if appropriate. Never invent a date, DOI, ISBN, permission or biography. Keep ready false for missing items and obtain missing confirmations in this chat where possible.",
+    "task": "Confirm exact title, subtitle, author, ISO date, rights wording, identifier, website, repository, release version and optional cover. Use workflow/publication/book.json as the edition record. Reconcile front matter, byline, copyright, author biography, citations, URLs, Hugo and both landings. Use a confirmed stable website as identifier if appropriate. Never invent a date, DOI, ISBN, permission or biography. Keep ready false for missing items and obtain missing confirmations in this chat where possible. The copyright page (00-copyright.md) and author page exist; settle the final rights wording for the text and the repository's licence there.",
     "done": "the edition is internally consistent and ready is true only with confirmed values",
     "attach": [
       "Confirm the publication date, rights wording, release tag and any changed byline or URLs. A short note is enough.",
@@ -70,8 +108,8 @@
     "id": "pdf",
     "phase": "09_publication",
     "title": "Proof the linked PDF",
-    "task": "Run make pdf. Check title and copyright, contents, reading order, headings, running heads, footnotes, printed URLs, internal links, table breaks, glyphs, math, vector labels, grayscale and margins on the rendered pages. Resolve warnings in source. If a print interior is wanted, include a make paperback proof here where feasible. Recheck EPUB only where the shared source changed.",
-    "done": "a readable 6 × 9 linked PDF has been inspected and residual print risks recorded",
+    "task": "Set the print edition to A4 (8.27 × 11.69 in), which KDP accepts. Update paperback.yaml, print_pdf.py (which still tests for 6 × 9) and any preview text, with KDP's gutter for the page count. Run make pdf. Check title and copyright, contents, reading order, headings, running heads, footnotes, printed URLs, internal links, table breaks, glyphs, math, vector labels, grayscale and margins on the rendered pages. Resolve warnings in source. If a print interior is wanted, include a make paperback proof here where feasible. Recheck EPUB only where the shared source changed. Long tables must continue on the next page with their header row repeated. Figures must stay beside the text that introduces them. Test the widest tables (A.1, B.4 and Chapters 5 to 7) and Appendix C first.",
+    "done": "a readable A4 linked PDF has been inspected and residual print risks recorded",
     "attach": [
       "If the build is local, attach build/manuscript.pdf and relevant typesetting warnings. Mention whether a separate print interior is wanted."
     ]

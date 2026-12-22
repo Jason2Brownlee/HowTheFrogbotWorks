@@ -1,9 +1,11 @@
 ---
 title: "What We Know"
-weight: 8
+weight: 7
 ---
 
 *How does the Frogbot decide what a player would press and where to aim, how much of its skill is general logic, and whose code is it?*
+
+This page gives the findings of the whole book in a few minutes. It is optional: if you would rather discover them, go on to the [primer](00-quakec-primer.md) or [Chapter 1](01-one-server-frame.md).
 
 The Frogbot is Robert Field's 1998 deathmatch bot for Quake, written in QuakeC, the language of Quake's game rules. This book reads version 0.12c. Every two or three seconds a bot picks something to fetch or fight by weighing what it is worth against how long it takes to reach. About five times a second it reconsiders where to look and which direction key to press. Separate checks work the trigger and watch for edges. Field's code then works out the bot's motion from a close copy of the player's own movement rules.
 
@@ -37,20 +39,20 @@ Because the bot moves mostly through a direction key and a jump button, it can o
 
 The bot does work out some jumps for itself. It [simulates its own flight](08-avoiding-hazards.md#sec-8-6) over a gap or lava and jumps if it expects safe ground, with no mark on the map. That test can refuse a crossing a player would make. It can also accept a long drop when the next waypoint is low. A jump up to a ledge is different: [someone must mark it](08-avoiding-hazards.md#sec-8-3), because the bot has no test of its own for climbing.
 
-## You can take it to more maps, if the map file is right
+## You can take it to more maps, if the waypoint file is right
 
 Field supplied three maps. Other people wrote many more files, and those for [107 further maps](appendix-b-waypoint-format.md#sec-b-9) compile into this version without any change to the bot's logic.
 
-Compiling is not the same as playing well. We ran only [two of those maps](09-logic-data-and-constants.md#change-map), with bots alone and for about a minute at a time. The code cannot tell a good map file from a bad one. A file made for another build of the level can stop the server, and a missing mark can leave a bot trying [the same impossible step](05-following-a-route.md#sec-5-9) again and again.
+Compiling is not the same as playing well. We ran only [two of those maps](09-logic-data-and-constants.md#change-map), with bots alone and for about a minute at a time. The code cannot tell a good waypoint file from a bad one. A file made for another build of the level can stop the server, and a missing mark can leave a bot trying [the same impossible step](05-following-a-route.md#sec-5-9) again and again.
 
 ## You can change one habit at a time
 
-The kind of input tells you where to work. Edit the map file to change where the bot goes, the prices to change what it wants, and the skill to change how it shoots. When we [doubled the value of the megahealth](09-logic-data-and-constants.md#change-priority), bots on one map chose it in about 9 per cent of their decisions instead of 6.
+The kind of input tells you where to work. Edit the waypoint file to change where the bot goes, the prices to change what it wants, and the skill to change how it shoots. When we [doubled the value of the megahealth](09-logic-data-and-constants.md#change-priority), bots on one map chose it in about 9 per cent of their decisions instead of 6.
 
 That shows a changed preference, not a better player. We did not test whether those bots win more. Moving the bot into another mod is a larger job, because [its data, prices, movement and message code](09-logic-data-and-constants.md#sec-9-7) have to travel together.
 
 ## What the counts cannot tell you
 
-*About half* describes how often each kind of input decides something. It does not say how much each contributes to good play. Whether a map has a waypoint file is [a single entry in the count](09-logic-data-and-constants.md#sec-9-3), yet without that file there is no bot. To learn which inputs matter most, you would have to change one kind of input at a time and play the results against each other.
+*About half* is a share of the inputs we recorded in the source. It does not say how often a rule runs in a game, or how much each input contributes to good play. Whether a map has a waypoint file is [a single entry in the count](09-logic-data-and-constants.md#sec-9-3), yet without that file there is no bot. To learn which inputs matter most, you would have to change one kind of input at a time and play the results against each other.
 
-These findings come mainly from reading the code, helped by a small model and short trials with bots alone. We did not measure the bot against people. They also describe one version. The Frogbots that QuakeWorld players meet today [descend from a later one](appendix-a-release-history.md#sec-a-4). They still need hand-made map files, but the server now moves them as it moves any player.
+These findings come mainly from reading the code, helped by a small model and short trials with bots alone. We did not measure the bot against people. They also describe one version. The Frogbots that QuakeWorld players meet today [descend from a later one](appendix-a-release-history.md#sec-a-4). They still need hand-made waypoint files, but the server now moves them as it moves any player.

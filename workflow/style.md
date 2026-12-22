@@ -28,8 +28,10 @@ Use reader rounds to explain the problem, mechanism and worked examples and to r
 |---|---|---|
 | Copyright | `00-copyright.md`, 2 | Confirmed title, authorship, date, rights, visible companion links and any actual terms. |
 | Preface | `00-preface.md`, 5 | The real question, a known personal motivation, what the author hopes to understand. Never fabricate recollections. |
-| What We Know | `00-summary.md`, 8 | Direct whole-book answer in ordinary language. Organize by findings and opportunities. Give limits and precise onward links. |
-| Introduction | `00-introduction.md`, 9 | Motivate the problem. Give prerequisites and routes for the practical reader, the full reader and the verifier. |
+| What We Know | `00-summary.md`, 7 | Optional, and says so. Direct whole-book answer in ordinary language. Organize by findings and opportunities. Give limits and precise onward links. |
+| Introduction | `00-introduction.md`, 6 | Motivate the problem. Define the subject and the code it is compared with once, draw the parts of the bot, state the method and its limits. Give prerequisites and routes for the practical reader, the full reader and the verifier. |
+| QuakeC primer | `00-quakec-primer.md`, 8 | Everything about QuakeC and Field's naming that the chapters assume. |
+| Diagram key | `00-diagram-key.md`, 9 | The only place where the shapes are explained in full. |
 | Numbered chapters | `01-useful-slug.md`, `02-…`, weights 10, 20, … | One question, one canonical treatment and a practical consequence per chapter. |
 | A Final Word on … | `90-conclusion.md`, 900 | Return to the preface, explain what remains exciting and give the reader a first discriminating test. |
 | Supporting appendices | `appendix-a-foundations.md`, weights 910, 920, … | Full reasoning, reproducible methods, thematic evidence or detailed case work as needed. Use consecutive letters. |
@@ -43,7 +45,7 @@ Use distinct integer weights. The table gives a compact default, not a chapter q
 
 Give every numbered chapter an italic opening question in its own paragraph. Follow immediately with a short answer in ordinary language. State the principal finding and the condition that makes it useful. Avoid announcing what the chapter will cover. The opening already performs the job of “What we will learn.” Use no redundant heading there.
 
-End every numbered chapter with exactly this heading.
+Close every numbered chapter in this order (decided from Jason's end-to-end notes, December 2026): the dm6 duel, what the behavior depends on, *What this means in practice*, *Other implementation details*, *What changed in Frogbot 0.13*. The last two are optional reference and come after the practical section. Use exactly this heading for it.
 
 ```markdown
 ## What this means in practice {#practical-meaning}
@@ -65,7 +67,7 @@ A catalog needs a stable inclusion rule, comparison axes and ambiguous cases. A 
 
 Use the smallest model that exposes the mechanism. Define each symbol before use. Explain units, domains, input access, sampling law, conditioning, independence, duplicates and boundary cases when applicable. Declare what is fixed and what varies. Distinguish average over samples from conditional performance on one realized sample. Identify numerator and denominator in ordinary words. For inequalities say when a condition is necessary, sufficient or both. Keep exact values before approximations and state rounding.
 
-The website renders math at build time with Hugo’s KaTeX engine. Keep the same source portable to Pandoc. Use `$...$` inline and `$$` on separate lines for display math, with blank lines outside. Prefer standard LaTeX such as `\Pr`, `\mathbb{E}`, `\operatorname{Var}`, `\mathbf{1}`, `\subseteq`, `\setminus` and `\ell`. Avoid custom macros, screenshots of equations and renderer-specific tags. Keep displays narrow enough for 6 × 9 print. Give only referenced equations a durable visible label and explicit heading anchor. Translate central equations into words and apply them to the example immediately.
+The website renders math at build time with Hugo’s KaTeX engine. Keep the same source portable to Pandoc. Use `$...$` inline and `$$` on separate lines for display math, with blank lines outside. Prefer standard LaTeX such as `\Pr`, `\mathbb{E}`, `\operatorname{Var}`, `\mathbf{1}`, `\subseteq`, `\setminus` and `\ell`. Avoid custom macros, screenshots of equations and renderer-specific tags. Keep displays narrow enough for A4 print. Give only referenced equations a durable visible label and explicit heading anchor. Translate central equations into words and apply them to the example immediately.
 
 **Worked treatment**
 
@@ -173,7 +175,7 @@ Use editable SVGs under `static/figures/` with stable lowercase IDs in filenames
 
 Declare project-specific roles once. Hold an example’s layout fixed across panels. Separate the underlying state from what an algorithm observes. Never imply that distance, area, overlap or color has a quantitative meaning unless the model defines it. Prefer discrete points for counts. Identify changed assumptions, hidden data and nonuniform weights. Captions identify conceptual schematic, exact example, analytical prediction or measurement. Give assumptions and provenance. A measurement requires its result, configuration and generator. Do not edit generator-owned output alone.
 
-Inspect actual rendering, label fit, clipping, arrow direction, contrast, grayscale and legibility at the final 6 × 9 text width, about 118 mm with the supplied margins. Check mobile and reflowable layouts. XML validity alone cannot establish visual correctness.
+Inspect actual rendering, label fit, clipping, arrow direction, contrast, grayscale and legibility at the final print text width (A4; the pdf task sets the margins, and 118 mm remains a safe test width). Check mobile and reflowable layouts. XML validity alone cannot establish visual correctness.
 
 ## Entry pages and housekeeping
 
@@ -185,11 +187,11 @@ Use a single restrained draft notice on the home and README while developing. Us
 
 **Subject and reader.** The book explains the QuakeC source of Frogbot 0.12c by Robert Field. Assume a reader who reads C-like code and has played Quake, but has not written QuakeC. Introduce QuakeC conventions (entities, `self`, fields, `think` functions, builtins) locally where first needed. A QuakeC programmer should also find exact function names and files.
 
-**Names and spellings.** Write *Frogbot* in prose, *QuakeC*, *QuakeWorld*, *NetQuake* only where the distinction from QuakeWorld matters, and *id Software* (lowercase id). Refer to Robert Field as *Field* after first mention. Write release names as 0.12c, 0.13, Frogbot Physics 0.00. Use the code's own identifiers in code font, exactly as spelled in the source, for files (`botphys.qc`), functions (`FunctionName()`) and fields (`.fieldname`). Do not invent friendlier names for code identifiers. A descriptive English phrase may accompany the identifier on first use. The book studies one release, Frogbot 0.12c. The introduction defines it once (What We Know, which comes before it, names the version once so that the page stands alone); everywhere else write *the Frogbot* (or *a Frogbot* for one bot) without a version, and give a version only for another release or a comparison.
+**Names and spellings.** Write *Frogbot* in prose, *QuakeC*, *QuakeWorld*, *NetQuake* only where the distinction from QuakeWorld matters, and *id Software* (lowercase id). Refer to Robert Field as *Field* after first mention. Write release names as 0.12c, 0.13, Frogbot Physics 0.00. Use the code's own identifiers in code font, exactly as spelled in the source, for files (`botphys.qc`), functions (`FunctionName()`) and fields (`.fieldname`). Do not invent friendlier names for code identifiers. A descriptive English phrase may accompany the identifier on first use. The book studies one release, Frogbot 0.12c. The introduction defines it once (What We Know names the version once so that the page stands alone); everywhere else write *the Frogbot* (or *a Frogbot* for one bot) without a version, and give a version only for another release or a comparison.
 
 **Field and the Frogbot.** Decided from Jason's Chapter 1 reading notes (20 December 2026). Write *Field* only where authorship matters: the lineage labels (*Field's code*, *id's code as modified by Field*), his comments and readmes, and a design choice the text attributes to him. For the program's own structures and behavior write *the Frogbot's* or *the bot's* (the Frogbot's client list, the bot's movement code), not *Field's*. Chapter 1 follows this rule; each later chapter adopts it in its reader round.
 
-**Code excerpts.** Use fenced blocks with the language tag `c` for QuakeC, so both Hugo and Pandoc highlight them. Name the file in the paragraph immediately before the block, as in *From `botphys.qc`.* or at the end of a sentence ("... From `botai.qc`:"), with a capital F so that `workflow/tools/check_excerpts.py` finds it; a following block from the same file may say *Also from `FunctionName()`* instead. Add the release only for code from another version, directly after the file name, as in *From `botgoals.qc` in 0.13.* Every `c` block must carry such a label; listings that are not source use `text`. Keep an excerpt to one function or the lines that make one decision, usually under 25 lines and never more than about 40. Mark omitted lines inside the block with a comment on its own line, `// [lines omitted]`. Leading tabs in the source are shown as four spaces each and the source's CRLF line ends are dropped; nothing else changes (decided by the Chapter 1 core, 19 December 2026). Never edit code silently. Explain what to notice after the excerpt rather than before.
+**Code excerpts.** Use fenced blocks with the language tag `c` for QuakeC, so both Hugo and Pandoc highlight them. Name the file in the paragraph immediately before the block, as in *From `botphys.qc`.* or at the end of a sentence ("... From `botai.qc`:"), with a capital F so that `workflow/tools/check_excerpts.py` finds it; a following block from the same file may say *Also from `FunctionName()`* instead. Add the release only for code from another version, directly after the file name, as in *From `botgoals.qc` in 0.13.* Every `c` block must carry such a label; listings that are not source use `text`. Keep an excerpt to one function or the lines that make one decision, usually under 25 lines and never more than about 40. Mark omitted lines inside the block with a comment on its own line, `// [lines omitted]`. Leading tabs in the source are shown as four spaces each, an excerpt that is indented as a whole is moved left to the margin with its relative indentation kept (`check_excerpts.py` accepts one uniform shift), and the source's CRLF line ends are dropped; nothing else changes (decided by the Chapter 1 core, 19 December 2026). Never edit code silently. Explain what to notice after the excerpt rather than before.
 
 **Evidence wording.** Say "the code does…" only for behavior traced in the source. Say "Field's readme says…" for documentation, and "we infer…" for interpretation. Brownlee's Quake Bot Archive essay is Jason's notes, not a source: never cite it. Cite the release archive, readme, announcement or code it points to, or leave the fact out.
 
@@ -199,7 +201,7 @@ Use a single restrained draft notice on the home and README while developing. Us
 
 **Visual roles.** Fixed on 19 December 2026 by the running-example task and drawn in the legend figure `static/figures/legend_diagram_vocabulary.svg` (generator `workflow/tools/legend_svg.py`). They override the general color table above wherever the two differ, and no figure adds a role, color or line style without first changing this table and the legend together.
 
-There are five kinds of figure. Lineage colors appear only in code figures.
+There are six kinds of figure, each with its own legend SVG on the diagram key page. Lineage colors appear only in code figures.
 
 *Code figures* (call graphs, flows, timelines):
 
@@ -211,13 +213,12 @@ There are five kinds of figure. Lineage colors appear only in code figures.
 | Engine boundary (a builtin such as `traceline`, or an engine step such as the `MOVETYPE_STEP` move or a think dispatch) | Square rectangle with a 6-unit top rule | `#182532`, 1 | `#E4E9ED` |
 | Data or state (field, global, waypoint record) | Square rectangle | `#B75A1B`, 2.5 | `#F8EAE0` |
 | Decision | Diamond, test in words inside, exits labeled *yes* and *no* | `#182532`, 2 | white |
-| Not used, removed, or 0.13 only | Rounded rectangle with a text label such as "0.13 only" | `#9CA8B3`, 2, dotted 3 4 | white, text `#5F6B76` |
 | Call or control flow | Arrow, caller to callee | `#182532`, 2, solid | filled triangular head |
 | Data read or write | Arrow, toward the reader of the value | `#B75A1B`, 2, dashed 8 5 | filled triangular head in `#B75A1B` |
 
 A box takes the lineage label of its function from research/lineage.json (mapping in research/lineage.md §10). A function that only contains lines Field marks as CTF or KasCam code keeps its own label; say so in the caption if it matters. No planned figure draws a wholly third-party function, so there is no third-party role; a task that needs one adds it here and to the legend first. Name functions with parentheses (`FrameAI()`), fields with a leading dot (`.arrow`) and markers by number (`m121`). Draw call graphs and timelines left to right.
 
-*Map views* (waypoint graphs): a marker is a filled `#B75A1B` dot of radius 7 labeled with its m number; an ordinary link is a 1.5-unit `#182532` arrow; the link the bot chose is a 4-unit `#182532` arrow; a link refused this time is a 2-unit `#9CA8B3` dashed line with a cross; a description bit is its `defs.qc` name in bold `#B75A1B` capitals beside its link; a zone is a `#E4E9ED` ground with its label. Positions follow the waypoint coordinates (x to the right, y up the page) unless the caption says the layout is schematic; distance on the page has no other meaning.
+*Map views* (waypoint graphs): a marker is a filled `#B75A1B` dot of radius 7 labeled with its m number; an ordinary link is a 1.5-unit `#182532` arrow; the link the bot chose is a 4-unit `#182532` arrow; a description bit is its `defs.qc` name in bold `#B75A1B` capitals beside its link; a zone is a `#E4E9ED` ground with its label. Positions follow the waypoint coordinates (x to the right, y up the page) unless the caption says the layout is schematic; distance on the page has no other meaning.
 
 *Perception views* (added by reader_03, 20 December 2026, for Figure 3.6): a top-down schematic of what a bot can see and hear. The bot is a filled `#182532` dot of radius 9 with a 2-unit `#182532` arrow for its view direction; another player is a white circle of radius 9 with a 2-unit `#182532` outline and a letter; the field of view is a `#E4E9ED` wedge between 1-unit `#182532` rays; the hearing range is a 1-unit `#182532` circle dashed 5 4; a wall is a 6-unit `#182532` bar; a clear line of sight is a 1.5-unit `#182532` line; a blocked one is a 2-unit `#9CA8B3` line dashed 6 4 with a cross where it is blocked. Angles and distances are to one scale with a scale bar; the players' places are illustrative unless the caption says otherwise.
 
@@ -225,8 +226,22 @@ A box takes the lineage label of its function from research/lineage.json (mappin
 
 *State diagrams*: a state is a white rounded rectangle with a 2-unit `#182532` outline; a transition is a solid `#182532` arrow labeled with its event or function; a group of states that a transition leaves or enters as a whole is a `#E4E9ED` ground with its label (added by reader_01, 20 December 2026, for Figure 1.4).
 
-*Where the key lives.* The legend figure is shown once, unnumbered, in the Introduction's section on how the book reads the code (`00-introduction.md#reading-the-code`), moved there from Chapter 1 at Jason's request (20 December 2026). A chapter's first code figure is preceded by a one-sentence key to the shapes it uses and a link to the Introduction.
+*Direction diagrams* (Figures 5.3 and 6.2): a direction or velocity is a solid ink arrow, the direction the code is given a dashed orange arrow, a construction line thin, gray and dashed.
+
+*Where the key lives.* `00-diagram-key.md` shows one legend SVG for each kind, unnumbered (moved from the Introduction at Jason's request, December 2026). `workflow/tools/legend_svg.py` writes all six. A chapter's first code figure links to that page.
 
 *Figures and tables in the reader round* (Jason's Chapter 1 reading notes, 20 December 2026). Every function the book excerpts gets prose on why, what and how, then the excerpt. As revised on 22 December 2026, replace every ASCII diagram, draw diagrams requested in the notes and fix figures flagged as unclear. Add other figures only when they clarify a specific difficulty. Branch or call counts alone never require a diagram. Split a long function table by stage or pass and place each part beside the prose it serves; link each "explained in" cell to the chapter or section. Keep the opening answer and *What this means in practice* free of figures; a summary figure goes in the last numbered section that fits, such as the running example. Figures are editable SVGs written by small generators under `workflow/tools/` (shared helpers in `figkit.py`) that check every box and edge against the stored source or `code_inventory.json` before writing; no Mermaid or other renderer that needs scripts in the page, because the book must build the same in Hugo and Pandoc.
 
 Use 16-unit Arial, Helvetica, sans-serif labels (15 for secondary text, never below 14). A flow diagram should usually show no more than about eight nodes. Abstract rather than wrap; split a larger one into an overview and a detail figure. Check every figure in color, in grayscale and at 118 mm wide: lineage must stay legible from fill and dash alone.
+
+**After the end-to-end notes** (December 2026).
+
+- *Algorithm before code.* Before a complicated excerpt, say in plain English or a few lines of pseudocode what problem it solves and how. Then show Field's implementation. Describe the ordinary case first and put unusual settings, missing data and defects under their own short heading.
+- *Paragraphs.* One idea each. Split any prose paragraph of 150 words or more.
+- *Tables.* A table in a chapter must teach something. Function inventories belong in Appendix C. When every row is Field's code, say so in the caption and drop the lineage column. State tables use the columns name, storage, meaning, writer and reader. Do not introduce a table by repeating its title.
+- *Unexplained numbers.* The Introduction says that a tuned constant has no stated reason. Do not repeat it. Give a reason only when there is evidence or a useful inference.
+- *Named blocks.* Write `FrameAI` → SetMouse for a block that Field only names in a comment, and `SetFireButton()` for a function.
+- *Files.* A *level file* is the `.bsp`. A *waypoint file* is `map_dm6.qc` or its like. Do not write *map file* for either.
+- *Words.* Desire is the raw value, score is what is maximized, price is an informal synonym for desire. A goal number is a group of items and a goal is one entity. Choosing a look target is not turning the view. The fire check runs every frame and the fire decision when it is due.
+- *Links and versions.* Link to files in the Quake Bot Archive on its main branch. Give no commit numbers in the book.
+- *Page size.* The print edition is A4 (8.27 × 11.69 in), not 6 × 9. Tables that cross a page repeat their header.

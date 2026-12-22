@@ -25,7 +25,8 @@ sketches and other listings must use another fence language (`text`), which is i
 Segments. Inside a block, a line that is only `// [lines omitted` and the rest of the
 bracket (any indentation, optional text after the bracket) separates segments. Each segment
 must appear, in order, as consecutive source lines after tabs become four spaces and CR is
-dropped. Exit status 1 if any segment fails or any block is unlabeled.
+dropped. A block may be shifted left as a whole: every line must then lack the same number of
+leading spaces, so relative indentation is still checked. Exit status 1 if any segment fails or any block is unlabeled.
 
 Output: one line per failure as path:line: message, then per chapter
 `path: B blocks checked, S segments match, F do not, U blocks unlabeled`.
@@ -64,6 +65,18 @@ def find_label(para, previous):
         return previous
     return None
 
+def match(segs, src, shift):
+    """Return the segments not found, in order, when the whole block is shifted left."""
+    pad, missing, pos = ' ' * shift, [], 0
+    for s in segs:
+        want = [pad + l if l.strip() else '' for l in s]
+        for st in range(pos, len(src) - len(s) + 1):
+            if all((g if g.strip() else '') == w for g, w in zip(src[st:st+len(s)], want)):
+                pos = st + len(s); break
+        else:
+            missing.append(s)
+    return missing
+
 def check(path):
     text = pathlib.Path(path).read_text(encoding='utf-8').split('\n')
     blocks = ok = bad = unlabeled = 0
@@ -94,17 +107,12 @@ def check(path):
                     else:
                         cur.append(l)
                 if cur: segs.append(cur)
-                pos = 0
-                for s in segs:
-                    found = None
-                    for st in range(pos, len(src) - len(s) + 1):
-                        if src[st:st+len(s)] == s:
-                            found = st; break
-                    if found is None:
-                        bad += 1
-                        print(f'{path}:{i+1}: segment not found in {ver} {name}, in order: {s[0][:70]!r}')
-                    else:
-                        ok += 1; pos = found + len(s)
+                shifts = [0] + sorted({len(l) - len(l.lstrip()) for l in src if l.strip()} - {0})
+                best = min((match(segs, src, k) for k in shifts), key=lambda r: len(r))
+                for s in best:
+                    bad += 1
+                    print(f'{path}:{i+1}: segment not found in {ver} {name}, in order: {s[0][:70]!r}')
+                ok += len(segs) - len(best)
             i = j
         i += 1
     return blocks, ok, bad, unlabeled

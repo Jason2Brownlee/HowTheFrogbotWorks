@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" font-family="Arial, Helvetica, sans-serif">
+<title>The parts of the Frogbot and the state they pass on</title>
+<desc>Data-flow figure. The waypoint graph supplies travel times to three jobs: choosing an enemy, choosing a goal and following a route. The enemy informs the choice of goal and what the bot looks at. The goal informs the route. The route gives the direction key to movement and the next waypoint to looking and aiming. The skill settings feed looking and aiming. The view angle goes to the trigger and to movement. Movement gives a velocity to hazard avoidance, which may change it or press jump. The engine then moves the bot and id's weapon code fires.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="640" fill="#FFFFFF"/>
+<rect x="28" y="40" width="138" height="270" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="97" y="149" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Waypoint graph</text>
+<text x="97" y="170" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">places, links,</text>
+<text x="97" y="191" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">travel times</text>
+<text x="97" y="212" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">(Chapter 2)</text>
+<rect x="236" y="40" width="200" height="58" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="336" y="64" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Choose an enemy</text>
+<text x="336" y="85" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapter 3</text>
+<rect x="236" y="146" width="200" height="58" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="336" y="170" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Choose a goal</text>
+<text x="336" y="191" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapter 4</text>
+<rect x="236" y="252" width="200" height="58" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="336" y="276" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Follow a route</text>
+<text x="336" y="297" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapter 5</text>
+<rect x="236" y="372" width="200" height="58" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="336" y="396" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Move like a player</text>
+<text x="336" y="417" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapter 7</text>
+<rect x="236" y="478" width="200" height="58" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="336" y="502" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Avoid hazards</text>
+<text x="336" y="523" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapter 8</text>
+<rect x="496" y="40" width="196" height="58" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="594" y="64" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Skill settings</text>
+<text x="594" y="85" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapters 1 and 6</text>
+<rect x="496" y="188" width="196" height="58" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="594" y="212" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Look and aim</text>
+<text x="594" y="233" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapter 6</text>
+<rect x="496" y="372" width="196" height="58" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="594" y="396" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Pick weapon, fire</text>
+<text x="594" y="417" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Chapter 6</text>
+<rect x="236" y="580" width="456" height="48" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
+<rect x="236" y="580" width="456" height="6" fill="#182532"/>
+<text x="464" y="612.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Engine physics, id's weapon code</text>
+<polyline points="166,69 234,69" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="166,175 234,175" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="166,281 234,281" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="336,98 336,144" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="328" y="127" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.enemy</text>
+<polyline points="336,204 336,250" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="328" y="233" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.goalentity</text>
+<polyline points="336,310 336,370" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="328" y="346" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.arrow</text>
+<polyline points="336,430 336,476" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="328" y="459" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.velocity</text>
+<polyline points="336,536 336,578" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="328" y="562" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.velocity, jump</text>
+<polyline points="436,86 466,86 466,204 494,204" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="458" y="128" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.look_object</text>
+<polyline points="436,272 466,272 466,230 494,230" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="494" y="276" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">.linked_marker</text>
+<polyline points="594,98 594,186" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="634,246 634,370" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="626" y="340" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.v_angle</text>
+<polyline points="496,238 480,238 480,392 438,392" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="472" y="346" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.v_angle</text>
+<polyline points="594,430 594,578" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="586" y="510" font-size="15" font-weight="normal" fill="#182532" text-anchor="end">.button0</text>
+</svg>

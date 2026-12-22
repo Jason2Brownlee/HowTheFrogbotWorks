@@ -33,4 +33,4 @@ f=k.Figure(520,440,'Trigger tolerance','Illustrative values for a clear ordinary
 f.box(135,18,250,58,'field',['Measure angular errors','pitch and yaw']); f.arrow([(260,76),(260,102)])
 f.box(135,104,250,58,'field',['For a projectile','keep smaller yaw error']); f.arrow([(260,162),(260,188)])
 f.box(135,190,250,58,'field',['Compute risk','u² × ceiling × risk factor']); f.arrow([(260,248),(260,274)])
-f.diamond(260,320,230,88,['Both errors','≤ risk?']); f.arrow([(145,320),(62,320),(62,382)]); f.arrow([(260,364),(260,382)]); f.text(101,310,'No',15); f.text(273,380,'Yes',15,anchor='start'); f.box(8,384,110,42,'state',['Return']); f.box(180,384,160,42,'state',['.button0_ = TRUE']); f.write(k.ROOT/'static/figures/f35_fire_gate.svg')
+f.diamond(260,320,230,88,['Both errors','≤ risk?']); f.arrow([(145,320),(62,320),(62,382)]); f.arrow([(260,364),(260,382)]); f.text(101,310,'no',15); f.text(273,380,'yes',15,anchor='start'); f.text(62,404,'no shot now',15); f.box(180,384,160,42,'data',['.button0_ = TRUE'],bold_first=False); f.write(k.ROOT/'static/figures/f35_fire_gate.svg')

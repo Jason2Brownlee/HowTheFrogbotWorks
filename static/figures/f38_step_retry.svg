@@ -8,7 +8,7 @@
 <text x="170" y="69.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">(was grounded or</text>
 <text x="170" y="89.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">water level ≤ 1)?</text>
 <polyline points="170,116 170,142" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="180" y="134" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">Yes</text>
+<text x="180" y="134" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">yes</text>
 <rect x="35" y="144" width="270" height="68" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
 <text x="170" y="173" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Compute retry distance</text>
 <text x="170" y="194" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Set ground / partial-ground flags</text>
@@ -20,16 +20,16 @@
 <polygon points="170,308 258,341 170,374 82,341" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
 <text x="170" y="346.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Success?</text>
 <polyline points="82,341 60,341 60,389" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="63" y="330" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">No</text>
+<text x="63" y="330" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">no</text>
 <polyline points="258,341 330,341 330,389" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="291" y="330" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">Yes</text>
+<text x="291" y="330" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">yes</text>
 <rect x="5" y="391" width="145" height="57" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
 <text x="77.5" y="425" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Restore flags</text>
 <rect x="197" y="391" width="224" height="57" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
 <text x="309" y="414.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Restore velocity; z = 0</text>
 <text x="309" y="435.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Clear obstruction normal</text>
 <polyline points="325,64 435,64 435,475 336,475" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
-<text x="365" y="54" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">No</text>
+<text x="365" y="54" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">no</text>
 <polyline points="77,448 77,475 106,475" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
 <polyline points="318,448 318,456" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="108" y="458" width="226" height="39" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>

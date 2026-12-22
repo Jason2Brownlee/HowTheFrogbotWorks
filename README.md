@@ -25,7 +25,7 @@ Use Python 3.11 or later and Make. The reading site uses Hugo with the included 
 | Command | Purpose |
 |---|---|
 | `make setup` | Show the local Hugo and Git setup instructions. |
-| `make serve` | Read the book at <http://localhost:8888/>. |
+| `make serve` | Read the book at <http://localhost:8889/>. |
 | `make check` | Check the manuscript and research records. |
 | `make zip` | Create the next chat’s snapshot in `build/project.zip`. |
 | `make zip-full` | Include all Hugo layouts in `build/project_full.zip`. |
