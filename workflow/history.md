@@ -4243,3 +4243,24 @@ Wrote content/docs/00-summary.md (What We Know, weight 8): the whole-book questi
 
 - What We Know (00-summary.md) is not rendered in Hugo (layouts absent); check its place before the Introduction with make serve.
 
+## 62. [Write the preface and A Final Word](prompts/07_plain_language/preface.md)
+
+Wrote the preface (00-preface.md) and A Final Word on the Frogbot (90-conclusion.md). Both open on one question: when the bot does something clever, did it work that out, or did somebody tell it? The closing answers with the marked ledge jump and the simulated gap jump, then gives the findings, which approach suits which conditions, a first experiment, the confidence justified, what was not covered and five next studies. No new result or claim.
+
+**Decisions**
+
+- No personal recollection was supplied, so the preface opens with a question and uses only preface_seed.md and the archive note in dev/notes.txt.
+- The bot's popularity is stated as Jason's impression, untested by the book.
+- Both pages are new and go in the update as bulk files; no manual edits.
+
+**Checks**
+
+- make check passed with both new pages staged, including links and anchors.
+- Statements in both pages compared with What We Know, Chapter 9, the chapter practical sections, Appendix A section A.4, Appendix B section B.9 and transfer.md.
+- make manuscript assembled the book; the preface comes before What We Know and the closing after Chapter 9 and before Appendix A.
+
+**New or revised issues**
+
+- Preface: Jason may add a personal recollection of the Frogbot; the place is after the second paragraph (workflow/research/preface_seed.md).
+- The preface and A Final Word are not rendered in Hugo (layouts absent); check their order, first before What We Know and last before Appendix A, with make serve.
+
