@@ -409,3 +409,101 @@ At most one sentence each, in the chapter named:
 - The F labels over-include (for example door and trap functions reached through damage). Chapters 5 and 6 confirm which id movers and traps a bot reaches on dm4, dm6 and ztndm3 before naming them. Chapter 5 confirmed only the dm6 door chain (C76); the rest need the maps' entity lists.
 - Resolved by the Chapter 2 core: item spawn functions are goal markers (`StartItem` queues, `PlaceItem` sets `FL_MARKER`; C47).
 - ~~The server-option rule (decision 5) is new; if the ledger shows option-gated branches are numerous, Chapter 9 reports both partitions.~~ Closed by the Chapter 9 core: 22 of 296 rows, one partition.
+
+## 9. Homes of the other functions the book names
+
+Added by the appendix_index task, 22 December 2026, so that every function the book names has one row and one home in Appendix C. The 80 rows below are read by [function_index.py](../tools/function_index.py) together with [§4](#4-function-homes). They stay out of §4 because `partition.py` counts §4's rows for Tables 9.3 and 9.4, and none of these functions belongs to the walkthrough.
+
+Rules: the home is the chapter that says most about the function; the item spawn and touch functions go to Chapter 4, which gives their labels; the rune, hook and scoreboard functions follow [§6](#6-cut-by-the-stopping-rule). The seven rows cut in §4 get the home of the sentence that covers them, and keep *cut* there. Chapter 9 owns no function (decision 4), so `remove`, which it packs with the other wrappers, joins them in Appendix C. A new function name in a chapter needs a row here or in §4; `python3 workflow/tools/function_index.py --check` reports a missing one.
+
+| Home | File | Function | Path Q/QW | Lineage (QW build, else QUAKE) |
+|---|---|---|---|---|
+| Ch. 1 | `botimp.qc` | `InitParameters` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `SaveFrogbot` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `LoadFrogbot` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `CheckParameters` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `SpawnBot` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `AddRandomBot` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `AddBots` | H/H | Field's code |
+| Ch. 1 | `botimp.qc` | `RemoveBot` | C/C | Field's code |
+| Ch. 1 | `botimp.qc` | `AutoRemoveBot` | H/H | Field's code |
+| Ch. 1 | `botimp.qc` | `RemoveAllBots` | H/H | Field's code |
+| Ch. 1 | `botimp.qc` | `BecomeBot` | H/H | Field's code |
+| Ch. 1 | `botimp.qc` | `ToggleFrogbot` | H/H | Field's code |
+| Ch. 1 | `botimp.qc` | `SetImpulses1` | H/H | Field's code |
+| Ch. 1 | `botimp.qc` | `SetImpulses2` | H/H | Field's code |
+| Ch. 1 | `botimp.qc` | `ImpulseCommands` | H/H | Field's code |
+| Ch. 1 | `client.qc` | `PlayerPreThink` | H/H | Field's code |
+| Ch. 1 | `client.qc` | `PlayerPostThink` | H/H | Field's code |
+| Ch. 1 | `client.qc` | `ClientConnect` | C/C | Field's code |
+| Ch. 1 | `client.qc` | `ClientDisconnect` | C/C | Field's code |
+| Ch. 1 | `items.qc` | `Do_DropRune` | F/F | third-party code |
+| Ch. 1 | `items.qc` | `DropRune` | F/F | third-party code |
+| Ch. 1 | `observ.qc` | `SpectatorConnect` | -/H | third-party code |
+| Ch. 1 | `player.qc` | `player_chain1` | F/F | third-party code |
+| Ch. 1 | `player.qc` | `PlayerDead` | E/E | id's code as modified by Field |
+| Ch. 1 | `weapons.qc` | `RegenerationSound` | F/F | third-party code |
+| Ch. 1 | `weapons.qc` | `HasteSound` | F/F | third-party code |
+| Ch. 1 | `world.qc` | `worldspawn` | L/L | id's code as modified by Field |
+| Ch. 2 | `buttons.qc` | `func_button` | L/L | id's code as modified by Field |
+| Ch. 2 | `client.qc` | `trigger_changelevel` | L/L | id's code as modified by Field |
+| Ch. 2 | `client.qc` | `LoadPlayer_apply` | H/H | Field's code |
+| Ch. 2 | `doors.qc` | `func_door` | L/L | id's code as modified by Field |
+| Ch. 2 | `doors.qc` | `func_door_secret` | L/L | id's code as modified by Field |
+| Ch. 2 | `items.qc` | `SUB_regen` | E/E | id's code as modified by Field |
+| Ch. 2 | `marker.qc` | `FrogbotManual` | -/- | Field's code (`MANUAL` only, by file) |
+| Ch. 2 | `plats.qc` | `func_plat` | L/L | id's code as modified by Field |
+| Ch. 2 | `plats.qc` | `func_train_find` | L/L | Field's code |
+| Ch. 2 | `triggers.qc` | `trigger_multiple` | L/L | Field's code |
+| Ch. 2 | `triggers.qc` | `trigger_hurt` | L/L | id's code as modified by Field |
+| Ch. 2 | `triggers.qc` | `trigger_push` | L/L | id's code as modified by Field |
+| Ch. 3 | `triggers.qc` | `play_teleport` | E/E | id's code as modified by Field |
+| Ch. 4 | `client.qc` | `ForceGib` | C/C | Field's code |
+| Ch. 4 | `items.qc` | `item_health` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `health_touch` | E/E | Field's code |
+| Ch. 4 | `items.qc` | `item_megahealth_rot` | E/E | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `armor_touch` | E/E | Field's code |
+| Ch. 4 | `items.qc` | `item_armor1` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `weapon_touch` | E/E | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `weapon_supershotgun` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `weapon_nailgun` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `weapon_supernailgun` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `weapon_rocketlauncher` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `ammo_touch` | E/E | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `item_shells` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `item_spikes` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `item_cells` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `item_weapon` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `powerup_touch` | E/E | Field's code |
+| Ch. 4 | `items.qc` | `item_artifact_invulnerability` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `item_artifact_envirosuit` | L/L | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `BackpackTouch` | E/E | id's code as modified by Field |
+| Ch. 4 | `items.qc` | `goal_rune` | F/F | Field's code |
+| Ch. 4 | `match.qc` | `MatchStartItem` | L/L | Field's code |
+| Ch. 5 | `items.qc` | `RuneTouch` | E/E | third-party code |
+| Ch. 5 | `plats.qc` | `plat_center_touch` | E/E | id's code as modified by Field |
+| Ch. 5 | `weapons.qc` | `Missile_Remove` | E/E | Field's code |
+| Ch. 5 | `weapons.qc` | `GrenadeExplode` | E/E | id's code as modified by Field |
+| Ch. 5 | `weapons.qc` | `GrenadeTouch` | E/E | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `W_FireAxe` | E/E | id's code as modified by Field |
+| Ch. 6 | `weapons.qc` | `SetWeapon` | F/F | third-party code |
+| Ch. 7 | `plats.qc` | `train_touch` | E/E | Field's code |
+| Ch. 7 | `plats.qc` | `func_train` | L/L | id's code as modified by Field |
+| Appendix B | `marker.qc` | `SaveMarkers` | -/- | Field's code (`MANUAL` only, by file) |
+| Appendix B | `triggers.qc` | `trigger_once` | L/L | id's code as modified by Field |
+| Appendix B | `triggers.qc` | `trigger_secret` | L/L | Field's code |
+| Appendix B | `triggers.qc` | `trigger_counter` | L/L | Field's code |
+| Appendix B | `triggers.qc` | `trigger_setskill` | L/L | id's code as modified by Field |
+| Appendix B | `triggers.qc` | `trigger_onlyregistered` | L/L | id's code as modified by Field |
+| Appendix C | `defs.qc` | `remove` | E/E | Field's code |
+| Appendix C | `defs.qc` | `bprint_ftos` | C/C | Field's code |
+| Appendix C | `lists.qc` | `SetColorName` | C/C | Field's code |
+
+Stages the path label gets wrong, by the chapters' own tables or a reading of the caller:
+
+| Correction | File | Function | Path Q/QW | Reason |
+|---|---|---|---|---|
+| Stage: connect | `lists.qc` | `AddToList` | F/F | Its F label comes only from a dropped rune (`Do_DropRune`); Table 1.2 gives *connect*. |
+| Stage: load | `botimp.qc` | `InitParameters` | C/C | It runs once, before the map's entities spawn (§1.9). |
+| Stage: load | `triggers.qc` | `GetSource` | E/E | Table 2.2 gives *at map load*; it is a think 0.1 s after the destination spawns. |
+| Stage: callback | `match.qc` | `MatchStartItem` | L/L | `PlaceItem` installs it as a think at load; it runs at a match start (`match.qc`). |

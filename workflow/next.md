@@ -1,4 +1,4 @@
-# Generate the file and function index appendix
+# Retrace the bot from the code
 
 ## Attach or paste
 
@@ -8,12 +8,14 @@
 ## Copy this entire block
 
 ```text
-Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names appendix_index. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
+Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names foundation_review. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
 
-Work just this task — Generate the file and function index appendix.
-Write content/docs/appendix-c-function-index.md, titled 'Appendix C — File and function index', weight 930. Generate it with a small standard-library script under workflow/tools from workflow/research/code_inventory.json and the final homes in workflow/research/chapter_map.md §4: one row per function, grouped by file, with lines, frame stage, home chapter as a working link, and the lineage label in the style guide's words (mapping in lineage.md §10). Add a short section on how the labels were measured and their limits (lineage.md §4), and the file classes table (lineage.md §7). Link each chapter's first mention of the index only after the file exists. Check that every function named in a chapter appears with the same home.
+Work just this task — Retrace the bot from the code.
+Start from the stored 0.12c code before reading chapters or earlier findings. Independently reconstruct one frame, its stages, branches and decisive inputs. Compare against all nine chapters and the supporting appendices. Test omissions, counterexamples, attribution, build differences, comments mistaken for behavior and 0.13 leakage. Check the partition programmatically and trace disputed rows and claims to source.
 
-Finish when every function the book names has one row, one home and one lineage label that agree with the chapters.
+Finish when the technical answer has been independently tested and remaining limits stated.
+
+Review independently before consulting previous verdicts. Use workflow/instructions.md § Independent reviews. Record material findings before fixing feasible defects and verifying changes. Only for unresolved material failures use repair and insert one consolidated correction. Only repair triggers an automatic focused recheck.
 
 Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip for all housekeeping and bulk files. Give small reader edits inline, with exact paths, anchors and replacement text. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

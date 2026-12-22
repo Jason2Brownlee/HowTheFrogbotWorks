@@ -1,10 +1,10 @@
 # How the Frogbot Works
 
-**[Next chat — Generate the file and function index appendix](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
+**[Next chat — Retrace the bot from the code](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
 
 How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?
 
-**57 finished** · 19 scheduled · synthesis
+**58 finished** · 18 scheduled · synthesis
 
 ## Route to publication
 
@@ -15,7 +15,6 @@ How does the Frogbot decide, on each server frame, which movement keys, jump, fi
 
 ### 05 Stability
 
-- [Generate the file and function index appendix](prompts/05_stability/appendix_index.md)
 - Review · [Retrace the bot from the code](prompts/05_stability/foundation_review.md)
 
 ### 06 Explanation

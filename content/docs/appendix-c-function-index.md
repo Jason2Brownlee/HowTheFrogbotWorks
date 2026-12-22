@@ -1,0 +1,749 @@
+---
+title: "Appendix C — File and function index"
+weight: 930
+---
+
+*You have a function or a file name. Which chapter explains it, and whose code is it?*
+
+Find the file in [Table C.3](#table-c-3), follow its link, and read across the function's row. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one row, one home and one lineage label.
+
+## C.1 How to read a row {#sec-c-1}
+
+**Lines** are line numbers in the 0.12c source files, from the first line of the definition to its closing brace.
+
+**Stage** says when the function runs, in the words of [Table C.1](#table-c-1). It comes from the source's call graph, so it is coarser than the stage columns in the chapters, which name the pass or the event.
+
+###### Table C.1 — The stages {#table-c-1}
+
+| Stage | When the function runs |
+|---|---|
+| frame | During play, on a path that `StartFrame` or `FrogbotPostPhysics` can reach for a bot. This includes a hit, a death and a respawn. |
+| callback | When the engine calls it, as a touch, a think, a blocked move or an animation frame that a bot's actions can set off. |
+| connect | When a player or a bot joins or leaves, and in the housekeeping the server does about once a second. |
+| load | While the map loads. |
+| human | For human clients only, such as commands and cameras. |
+| never called | Compiled, but no code or map file calls it. |
+| editor | In the `MANUAL` build's waypoint editor only. |
+
+*The path is read from the calls in the source, not from a running game. It includes some functions that a bot may never reach on dm4, dm6 or ztndm3, such as those of traps the maps may not have.*
+
+**Home** links to the one chapter or appendix responsible for the function. For 273 of the functions that is the chapter whose subject they belong to. Fourteen that print messages or keep the score are explained in [§C.3](#sec-c-3). The other 77 are named along the way, as callers, item code or commands, and their home is the page that says most about them, sometimes in a single sentence. Six small functions belong to code that Chapter 1 covers without giving their names: `DeathBubbles`, part of dying under water, and the rune and hook code in `DropRune`, `Do_DropRune`, `RegenerationSound`, `HasteSound` and `player_chain1`.
+
+A few long functions are explained in parts. `FrameAI` has its home in Chapter 1, but its blocks are explained where their decisions belong: noticing an enemy in [§3.4](03-noticing-an-enemy.md#sec-3-4), the goal in [§4.1](04-choosing-a-goal.md#sec-4-1), the route and arrow in [§5.1](05-following-a-route.md#sec-5-1) and [§5.8](05-following-a-route.md#sec-5-8), aim and fire in [§6.4](06-looking-and-firing.md#sec-6-4) and [§6.7](06-looking-and-firing.md#sec-6-7), movement in [§7.1](07-moving-like-a-player.md#sec-7-1) and hazards in [§8.1](08-avoiding-hazards.md#sec-8-1). The turning in `PlayerPostThink_apply` is in [§6.5](06-looking-and-firing.md#sec-6-5), and the turn toward an attacker in `T_Damage` is in [§3.7](03-noticing-an-enemy.md#sec-3-7).
+
+**Lineage** says whose code the function is, by the rules of [§C.2](#sec-c-2). Where the two builds differ, the row gives the QuakeWorld build's lines, stage and label, as the chapters do, and a note under the table gives the NetQuake label.
+
+The index leaves out engine builtins such as `traceline`, functions that exist only in 0.13, and functions of id's that the Frogbot does not define, such as `WaterMove`.
+
+## C.2 How the labels were measured {#sec-c-2}
+
+A program compared each function with id's QuakeC. It resolved the preprocessor branches for one build at a time, removed comments and white space, and cut each function into tokens: names, numbers, strings and operators. It then matched the function to id's function of the same name, ignoring the endings such as `_apply` that Field added, in two sources, id's QuakeC 1.06 and the QuakeWorld QuakeC that id released under the GPL in December 1999, and kept the closer match. Similarity is twice the number of tokens that match in order, divided by the length of both versions together. It is 1 for identical code and 0 for nothing in common. [Table C.2](#table-c-2) turns that number into a label.
+
+###### Table C.2 — From similarity to label {#table-c-2}
+
+| Label | Class | Rule |
+|---|---|---|
+| id's code | unchanged | Every token is the same. |
+| id's code as modified by Field | modified | Similarity of at least 0.5. Also a body of id's that Field renamed or moved, found by a similarity of at least 0.7 when both versions have 40 tokens or more. |
+| Field's code | replaced | id has a function of that name, but similarity is below 0.5. |
+| Field's code | new | id has no counterpart. |
+| third-party code | third-party | The function belongs to a third-party file or sits inside lines that Field marks as someone else's, and matches no function of id's at 0.5 or more. |
+
+The same words describe whole files in [Table C.3](#table-c-3). There, *modified* means that at least half of the file's tokens are id's surviving text, and *replaced* means fewer than half. What the labels add up to over a bot's frame is in [§9.5](09-logic-data-and-constants.md#sec-9-5).
+
+The labels have limits.
+
+- **Similarity measures shared text, not authorship.** Short runs such as `self.x =` match by chance, so in a function labeled *Field's code* some of the matching tokens are coincidence, and the matching share is an upper estimate of what survives of id's.
+- **The thresholds are conventions.** `FireBullets` scores 0.51 in the NetQuake build and 0.47 in the QuakeWorld build, and so changes label between them. Read a label near the line as "about half".
+- **A name can mislead.** `door_use` matches id's `door_use` at only 0.24, but it matches id's `door_fire` at 0.75, because Field moved that body into it. The comparison catches such a move only when most of the text survived.
+- **Third-party labels rest on Field's own marks.** The original capture-the-flag, camera and hook sources were not available to compare, so the line between their authors' text and Field's inside those marks is untested.
+- **One of the two bases is a stand-in.** Which QuakeWorld QuakeC Field worked from is not known. The comparison uses the only release available.
+
+## C.3 Messages and scores {#sec-c-3}
+
+Fourteen functions print messages, announce names or keep the score. None of them changes a decision a bot makes, so no chapter walks through them.
+
+**Wrappers.** Field put his own functions in front of several builtins. `remove` takes no argument and removes `self`. `stuffcmd` sends a console command to the player in `msg_entity`, and `sprint` prints a line to that player if the player's message level allows it. Both first test `FL_PLAYER`, which a bot does not have, so nothing is sent to a bot. `bprint` finds every human player and calls `sprint` for each, and `bprint_ftos` does the same for a number. [§9.7](09-logic-data-and-constants.md#sec-9-7) says what a port to another mod must do about them.
+
+**Names.** A human's name is a string, but a bot's is packed into numbers, up to three characters in each of five fields. `print_block` writes the characters of one such number, `WriteName_apply` writes the five in turn, and `WriteName` chooses between the packed name and the string. `sprint_netname` and `bprint_netname` print a name to one player or to all. `SetColorName` sends a bot's name and colors to the clients' scoreboards.
+
+**Scores.** `ClientObituary` prints the death message and adjusts the frag counts. `UpdateFrags` ends the level if the frag limit is reached, and sends a bot's new score to every client. `NextLevel` ends the level by scheduling the map change.
+
+## C.4 The files {#sec-c-4}
+
+[Table C.3](#table-c-3) lists the 32 source files that `preprogs.src` compiles, in alphabetical order, with the table that indexes each. A file with no table holds no function that the book names. The classes are those of [§C.2](#sec-c-2), applied to a whole file. A class describes a file, not each function in it: `items.qc` counts as replaced, yet its spawn functions are id's code as modified by Field.
+
+###### Table C.3 — The source files and how much of each is id's {#table-c-3}
+
+| File | Functions | QuakeWorld class | id share | NetQuake class | id share |
+|---|---|---|---:|---|---:|
+| `botai.qc` | 23, [Table C.4](#table-c-4) | new | – | new | – |
+| `botimp.qc` | 17, [Table C.5](#table-c-5) | new | – | new | – |
+| `botphys.qc` | 6, [Table C.6](#table-c-6) | new | – | new | – |
+| `botthink.qc` | 4, [Table C.7](#table-c-7) | new | – | new | – |
+| `botutil.qc` | 8, [Table C.8](#table-c-8) | new | – | new | – |
+| `buttons.qc` | 3, [Table C.9](#table-c-9) | modified | 70% | modified | 70% |
+| `client.qc` | 22, [Table C.10](#table-c-10) | replaced | 38% | replaced | 31% |
+| `combat.qc` | 4, [Table C.11](#table-c-11) | modified | 51% | replaced | 48% |
+| `defs.qc` | 5, [Table C.12](#table-c-12) | replaced | 28% | replaced | 27% |
+| `doors.qc` | 7, [Table C.13](#table-c-13) | modified | 65% | modified | 65% |
+| `hook.qc` | none | third-party | – | third-party | – |
+| `items.qc` | 58, [Table C.14](#table-c-14) | replaced | 48% | replaced | 44% |
+| `kascam.qc` | none | not compiled | – | third-party | – |
+| `lists.qc` | 7, [Table C.15](#table-c-15) | new | – | new | – |
+| `map_dm4.qc` | 1, [Table C.16](#table-c-16) | new | – | new | – |
+| `map_dm6.qc` | 1, [Table C.17](#table-c-17) | new | – | new | – |
+| `map_ztndm3.qc` | 1, [Table C.18](#table-c-18) | new | – | new | – |
+| `marker.qc` | 109, [Table C.19](#table-c-19) | new | – | new | – |
+| `match.qc` | 1, [Table C.21](#table-c-21) | new | – | new | – |
+| `mathutil.qc` | 1, [Table C.22](#table-c-22) | not compiled | – | new | – |
+| `misc.qc` | 2, [Table C.23](#table-c-23) | modified | 90% | modified | 75% |
+| `names.qc` | 5, [Table C.24](#table-c-24) | new | – | new | – |
+| `observ.qc` | 1, [Table C.25](#table-c-25) | third-party | – | third-party | – |
+| `plats.qc` | 5, [Table C.26](#table-c-26) | modified | 75% | modified | 74% |
+| `player.qc` | 27, [Table C.27](#table-c-27) | modified | 82% | modified | 79% |
+| `server.qc` | none | modified | 94% | modified | 94% |
+| `subs.qc` | 2, [Table C.28](#table-c-28) | modified | 83% | modified | 87% |
+| `teamplay.qc` | none | third-party | – | third-party | – |
+| `triggers.qc` | 18, [Table C.29](#table-c-29) | modified | 69% | modified | 69% |
+| `version.qc` | none | new | – | new | – |
+| `weapons.qc` | 23, [Table C.30](#table-c-30) | replaced | 42% | modified | 52% |
+| `world.qc` | 3, [Table C.31](#table-c-31) | modified | 72% | modified | 51% |
+
+*The id share is the part of a file's tokens, after the build's preprocessor branches are resolved, that survive in order from id's file of the same name. A dash means that id has no such file. `server.qc` is compared with QuakeWorld's file in both builds, because id's 1.06 has none.*
+
+## C.5 The index {#sec-c-5}
+
+The files are in alphabetical order, and the functions of a file are in line order.
+
+### C.5.1 `botai.qc` {#sec-c-5-1}
+
+[Table C.4](#table-c-4) lists 23 functions. The file is Field's own and has no id counterpart.
+
+###### Table C.4 — The functions of `botai.qc` {#table-c-4}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `EvalLook` | 30–57 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `check_sound` | 65–86 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
+| `sound` | 94–99 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
+| `BestEnemy` | 107–164 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
+| `EvalGoal` | 172–235 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `EvalGoal2` | 243–295 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `UpdateGoal` | 303–540 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `UpdateGoalEntity` | 548–557 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `UpdateTotalDamage` | 565–657 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `UpdateWeapons` | 665–804 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `EvalPath` | 812–893 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
+| `frogbot_marker_touch` | 901–1099 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
+| `BestLook` | 1107–1188 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `SetFireButton` | 1196–1389 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `RocketSafe` | 1397–1421 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `DesiredWeapon` | 1429–1534 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `CheckNewWeapon` | 1542–1563 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `SelectWeapon` | 1571–1592 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `ExplodeAlert` | 1600–1629 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `GrenadeAlert2` | 1631–1636 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `GrenadeAlert1` | 1638–1643 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `RocketAlert` | 1645–1654 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `FrameAI` | 1662–2347 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
+
+### C.5.2 `botimp.qc` {#sec-c-5-2}
+
+[Table C.5](#table-c-5) lists 17 functions. The file is Field's own and has no id counterpart.
+
+###### Table C.5 — The functions of `botimp.qc` {#table-c-5}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `SetAttribs` | 32–68 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `InitParameters` | 102–212 | load | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `SaveFrogbot` | 311–331 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `LoadFrogbot` | 339–413 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `CheckParameters` | 421–558 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `SpawnBot` | 696–712 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `AddRandomBot` | 720–742 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `AddBot` | 776–870 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `AddBots` | 878–889 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `RemoveBot` | 913–946 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `AutoRemoveBot` | 948–954 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `RemoveAllBots` | 956–961 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `BecomeBot` | 969–1024 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `ToggleFrogbot` | 1063–1069 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `SetImpulses1` | 1365–1415 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `SetImpulses2` | 1417–1457 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `ImpulseCommands` | 1465–1696 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+
+### C.5.3 `botphys.qc` {#sec-c-5-3}
+
+[Table C.6](#table-c-6) lists 6 functions. The file is Field's own and has no id counterpart.
+
+###### Table C.6 — The functions of `botphys.qc` {#table-c-6}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `obstruction` | 9–66 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `VelocityForArrow` | 76–243 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `DoubleFriction` | 252–266 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `DoFriction` | 275–324 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `thud_touch` | 333–339 | callback | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `FrogbotPostPhysics` | 347–426 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+
+*Only the NetQuake build compiles `DoubleFriction`.*
+
+### C.5.4 `botthink.qc` {#sec-c-5-4}
+
+[Table C.7](#table-c-7) lists 4 functions. The file is Field's own and has no id counterpart.
+
+###### Table C.7 — The functions of `botthink.qc` {#table-c-7}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `NewVelocityForArrow` | 19–28 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `AvoidHazards` | 36–207 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `AvoidEdge` | 215–230 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `RunAlongEdge` | 238–276 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+
+### C.5.5 `botutil.qc` {#sec-c-5-5}
+
+[Table C.8](#table-c-8) lists 8 functions. The file is Field's own and has no id counterpart.
+
+###### Table C.8 — The functions of `botutil.qc` {#table-c-8}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `BestArrowForDirection` | 8–74 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
+| `NonTeleport` | 82–94 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
+| `Visible_360` | 102–126 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
+| `Visible_infront` | 135–168 | frame | [Chapter 3](03-noticing-an-enemy.md) | Field's code |
+| `FallSpot` | 176–215 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `TestTopBlock` | 223–276 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `TestBottomBlock` | 284–337 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+| `CanJumpOver` | 345–452 | frame | [Chapter 8](08-avoiding-hazards.md) | Field's code |
+
+### C.5.6 `buttons.qc` {#sec-c-5-6}
+
+[Table C.9](#table-c-9) lists 3 functions. In the QuakeWorld build 70% of the file's tokens are id's surviving text.
+
+###### Table C.9 — The functions of `buttons.qc` {#table-c-9}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `button_fire` | 37–52 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `button_killed` | 66–72 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `func_button` | 90–163 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+
+### C.5.7 `client.qc` {#sec-c-5-7}
+
+[Table C.10](#table-c-10) lists 22 functions. In the QuakeWorld build 38% of the file's tokens are id's surviving text.
+
+###### Table C.10 — The functions of `client.qc` {#table-c-10}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `ResetItems` | 115–143 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `NewItems` | 145–210 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `trigger_changelevel` | 354–362 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `respawn` | 376–382 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `ClientKill` | 392–405 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `ForceGib` | 413–428 | connect | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `SelectSpawnPoint` | 497–553 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `PutClientInServer` | 562–670 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `info_player_deathmatch` | 707–744 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `NextLevel` | 763–773 | frame | [§C.3](#sec-c-3) | Field's code |
+| `PlayerDeathThink` | 777–806 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `PlayerPreThink_apply` | 815–1062 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `PlayerPreThink` | 1064–1096 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `PlayerPostThink_apply` | 1105–1413 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `PlayerPostThink` | 1415–1448 | human | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `LoadPlayer_apply` | 1457–1499 | human | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `goal_client` | 1513–1523 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_client6` | 1525–1533 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `ClientConnect_apply` | 1535–1562 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `ClientConnect` | 1564–1643 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `ClientDisconnect` | 1652–1693 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `ClientObituary` | 1702–1949 | frame | [§C.3](#sec-c-3) | id's code as modified by Field |
+
+*`ResetItems`, `NewItems`, `info_player_deathmatch` and `PlayerPreThink_apply` contain lines that Field marks as CTF code. `ClientConnect_apply` and `ClientDisconnect` contain lines that Field marks as KasCam code.*
+
+### C.5.8 `combat.qc` {#sec-c-5-8}
+
+[Table C.11](#table-c-11) lists 4 functions. In the QuakeWorld build 51% of the file's tokens are id's surviving text.
+
+###### Table C.11 — The functions of `combat.qc` {#table-c-11}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `CanDamage` | 14–33 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `TeamArmorDam` | 43–51 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `T_Damage` | 61–239 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `T_RadiusDamage` | 247–300 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+
+### C.5.9 `defs.qc` {#sec-c-5-9}
+
+[Table C.12](#table-c-12) lists 5 functions. In the QuakeWorld build 28% of the file's tokens are id's surviving text.
+
+###### Table C.12 — The functions of `defs.qc` {#table-c-12}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `remove` | 1167–1170 | callback | [§C.3](#sec-c-3) | Field's code |
+| `stuffcmd` | 1183–1187 | frame | [§C.3](#sec-c-3) | Field's code |
+| `sprint` | 1297–1316 | frame | [§C.3](#sec-c-3) | Field's code |
+| `bprint` | 1318–1328 | frame | [§C.3](#sec-c-3) | Field's code |
+| `bprint_ftos` | 1331–1335 | connect | [§C.3](#sec-c-3) | Field's code |
+
+### C.5.10 `doors.qc` {#sec-c-5-10}
+
+[Table C.13](#table-c-13) lists 7 functions. In the QuakeWorld build 65% of the file's tokens are id's surviving text.
+
+###### Table C.13 — The functions of `doors.qc` {#table-c-13}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `door_go_down` | 66–79 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `door_go_up` | 81–99 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `door_use` | 127–152 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `door_killed` | 174–180 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `func_door` | 323–451 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `fd_secret_use` | 476–502 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `func_door_secret` | 635–727 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+
+### C.5.11 `items.qc` {#sec-c-5-11}
+
+[Table C.14](#table-c-14) lists 58 functions. In the QuakeWorld build 48% of the file's tokens are id's surviving text.
+
+###### Table C.14 — The functions of `items.qc` {#table-c-14}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `SUB_regen` | 42–48 | callback | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `goal_NULL` | 50–53 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `PlaceItem` | 62–99 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `StartItem` | 108–115 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `goal_health0` | 138–141 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_health2` | 143–146 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_health` | 148–189 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `health_touch` | 191–262 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_megahealth_rot` | 264–288 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `armor_touch` | 298–358 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_armor1` | 363–366 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_armor1` | 368–384 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_armor2` | 388–405 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_armorInv` | 427–443 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `weapon_touch` | 523–603 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_supershotgun1` | 609–612 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_supershotgun2` | 614–620 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `weapon_supershotgun` | 622–642 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_nailgun1` | 647–650 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_nailgun2` | 652–658 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `weapon_nailgun` | 660–680 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_supernailgun1` | 685–688 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_supernailgun2` | 690–696 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `weapon_supernailgun` | 698–718 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_grenadelauncher1` | 723–726 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_grenadelauncher2` | 728–734 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_rocketlauncher1` | 759–762 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_rocketlauncher2` | 764–770 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `weapon_rocketlauncher` | 772–790 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_lightning1` | 796–799 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_lightning2` | 801–807 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `ammo_touch` | 838–925 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_shells` | 932–938 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_shells` | 940–967 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_spikes` | 972–978 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_spikes` | 980–1007 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `goal_rockets` | 1012–1019 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_cells` | 1052–1058 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_cells` | 1060–1087 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `item_weapon` | 1098–1173 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `powerup_touch` | 1203–1309 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_artifact_invulnerability` | 1315–1333 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `lose_artifact_invulnerability` | 1335–1354 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `item_artifact_envirosuit` | 1359–1374 | load | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `lose_artifact_envirosuit` | 1376–1381 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_artifact_invisibility` | 1387–1390 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `lose_artifact_invisibility` | 1412–1442 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_artifact_super_damage` | 1448–1451 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `lose_artifact_super_damage` | 1480–1499 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `LocateDynamicItem` | 1517–1549 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `InitDynamicItem` | 1568–1578 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_health_backpack` | 1580–1586 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `BackpackTouch` | 1588–1718 | callback | [Chapter 4](04-choosing-a-goal.md) | id's code as modified by Field |
+| `DropBackpack` | 1726–1820 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `goal_rune` | 1838–1844 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+| `RuneTouch` | 1854–1894 | callback | [Chapter 5](05-following-a-route.md) | third-party code (CTF) |
+| `Do_DropRune` | 1910–1962 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
+| `DropRune` | 1970–1981 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
+
+*`item_megahealth_rot` contains lines that Field marks as CTF code.*
+
+### C.5.12 `lists.qc` {#sec-c-5-12}
+
+[Table C.15](#table-c-15) lists 7 functions. The file is Field's own and has no id counterpart.
+
+###### Table C.15 — The functions of `lists.qc` {#table-c-15}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `AddToList` | 15–26 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `Add_client` | 64–83 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `EntityAt` | 129–138 | connect | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `InitFrogbots` | 146–173 | load | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `UpdateFrags` | 181–193 | frame | [§C.3](#sec-c-3) | Field's code |
+| `SetColorName` | 231–324 | connect | [§C.3](#sec-c-3) | Field's code |
+| `SetPlayerInfo` | 373–411 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+
+*Only the QuakeWorld build compiles `SetPlayerInfo`.*
+
+### C.5.13 `map_dm4.qc` {#sec-c-5-13}
+
+[Table C.16](#table-c-16) lists 1 function. The file is Field's own and has no id counterpart.
+
+###### Table C.16 — The functions of `map_dm4.qc` {#table-c-16}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `map_dm4` | 1–22 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+
+### C.5.14 `map_dm6.qc` {#sec-c-5-14}
+
+[Table C.17](#table-c-17) lists 1 function. The file is Field's own and has no id counterpart.
+
+###### Table C.17 — The functions of `map_dm6.qc` {#table-c-17}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `map_dm6` | 1–26 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+
+### C.5.15 `map_ztndm3.qc` {#sec-c-5-15}
+
+[Table C.18](#table-c-18) lists 1 function. The file is Field's own and has no id counterpart.
+
+###### Table C.18 — The functions of `map_ztndm3.qc` {#table-c-18}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `map_ztndm3` | 1–27 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+
+### C.5.16 `marker.qc` {#sec-c-5-16}
+
+[Table C.19](#table-c-19) lists 21 functions. The file is Field's own and has no id counterpart. [Table C.20](#table-c-20) lists the 88 numbered functions of the zone, goal and sub-zone tables, which are copies of four short functions with other numbers ([§2.7](02-the-waypoint-graph.md#sec-2-7)).
+
+###### Table C.19 — The functions of `marker.qc` {#table-c-19}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `spawn_marker` | 12–36 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `check_marker` | 44–60 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `marker_touch` | 68–73 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `LocateMarker` | 82–110 | frame | [Chapter 5](05-following-a-route.md) | Field's code |
+| `N` | 119–125 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `LSQ` | 133–138 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `AddToQue_apply` | 146–207 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `AddToQue` | 209–214 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `ExistsPath` | 222–237 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `AssignVirtualGoal` | 245–289 | callback | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `set_view_ofs_z` | 297–301 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `InvalidMap` | 309–317 | connect | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `LoadMarkers` | 333–379 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `spawn_load` | 387–395 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `TravelTime` | 403–409 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Calc_G_time_1` | 417–576 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Calc_G_time_2_apply` | 584–666 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Calc_G_time_2` | 674–746 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Set_sub_arrival_time` | 815–972 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `FrogbotManual` | 1426–1440 | editor | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `SaveMarkers` | 1937–1956 | editor | [Appendix B](appendix-b-waypoint-format.md) | Field's code |
+
+*Only the `MANUAL` build compiles `FrogbotManual` and `SaveMarkers`, whose label rests on the file, not on a comparison.*
+
+###### Table C.20 — The numbered functions of `marker.qc` {#table-c-20}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `G1` | 755 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G2` | 756 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G3` | 757 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G4` | 758 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G5` | 759 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G6` | 760 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G7` | 761 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G8` | 762 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G9` | 763 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G10` | 764 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G11` | 765 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G12` | 766 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G13` | 767 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G14` | 768 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G15` | 769 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G16` | 770 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G17` | 771 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G18` | 772 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G19` | 773 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G20` | 774 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G21` | 775 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G22` | 776 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G23` | 777 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `G24` | 778 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S1_time_` | 781 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S2_time_` | 782 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S3_time_` | 783 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S4_time_` | 784 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S5_time_` | 785 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S6_time_` | 786 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S7_time_` | 787 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S8_time_` | 788 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S9_time_` | 789 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S10_time_` | 790 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S11_time_` | 791 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S12_time_` | 792 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S13_time_` | 793 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S14_time_` | 794 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S15_time_` | 795 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S16_time_` | 796 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S17_time_` | 797 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S18_time_` | 798 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S19_time_` | 799 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S20_time_` | 800 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S21_time_` | 801 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S22_time_` | 802 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S23_time_` | 803 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S24_time_` | 804 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S25_time_` | 805 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S26_time_` | 806 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S27_time_` | 807 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S28_time_` | 808 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S29_time_` | 809 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S30_time_` | 810 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S31_time_` | 811 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S32_time_` | 812 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z1_marker` | 976–980 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z1` | 982–1000 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z2_marker` | 1003–1007 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z2` | 1009–1027 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z3_marker` | 1030–1034 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z3` | 1036–1054 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z4_marker` | 1057–1061 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z4` | 1063–1081 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z5_marker` | 1084–1088 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z5` | 1090–1108 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z6_marker` | 1111–1115 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z6` | 1117–1135 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z7_marker` | 1138–1142 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z7` | 1144–1162 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z8_marker` | 1165–1169 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z8` | 1171–1189 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z9_marker` | 1192–1196 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z9` | 1198–1216 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z10_marker` | 1219–1223 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z10` | 1225–1243 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z11_marker` | 1246–1250 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z11` | 1252–1270 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z12_marker` | 1273–1277 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z12` | 1279–1297 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z13_marker` | 1300–1304 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z13` | 1306–1324 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z14_marker` | 1327–1331 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z14` | 1333–1351 | never called | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z15_marker` | 1354–1358 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z15` | 1360–1378 | never called | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z16_marker` | 1381–1385 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z16` | 1387–1405 | never called | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+
+### C.5.17 `match.qc` {#sec-c-5-17}
+
+[Table C.21](#table-c-21) lists 1 function. The file is Field's own and has no id counterpart.
+
+###### Table C.21 — The functions of `match.qc` {#table-c-21}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `MatchStartItem` | 144–149 | callback | [Chapter 4](04-choosing-a-goal.md) | Field's code |
+
+### C.5.18 `mathutil.qc` {#sec-c-5-18}
+
+[Table C.22](#table-c-22) lists 1 function. In the QuakeWorld build – of the file's tokens are id's surviving text.
+
+###### Table C.22 — The functions of `mathutil.qc` {#table-c-22}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `FixedAngle` | 10–18 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+
+*Only the NetQuake build compiles `FixedAngle`.*
+
+### C.5.19 `misc.qc` {#sec-c-5-19}
+
+[Table C.23](#table-c-23) lists 2 functions. In the QuakeWorld build 90% of the file's tokens are id's surviving text.
+
+###### Table C.23 — The functions of `misc.qc` {#table-c-23}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `LaunchLaser` | 190–213 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `spikeshooter_use` | 215–232 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+
+### C.5.20 `names.qc` {#sec-c-5-20}
+
+[Table C.24](#table-c-24) lists 5 functions. The file is Field's own and has no id counterpart.
+
+###### Table C.24 — The functions of `names.qc` {#table-c-24}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `print_block` | 149–167 | frame | [§C.3](#sec-c-3) | Field's code |
+| `WriteName_apply` | 175–182 | frame | [§C.3](#sec-c-3) | Field's code |
+| `WriteName` | 205–214 | frame | [§C.3](#sec-c-3) | Field's code |
+| `sprint_netname` | 222–241 | frame | [§C.3](#sec-c-3) | Field's code |
+| `bprint_netname` | 249–259 | frame | [§C.3](#sec-c-3) | Field's code |
+
+### C.5.21 `observ.qc` {#sec-c-5-21}
+
+[Table C.25](#table-c-25) lists 1 function. The file is third-party code.
+
+###### Table C.25 — The functions of `observ.qc` {#table-c-25}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `SpectatorConnect` | 97–123 | human | [Chapter 1](01-one-server-frame.md) | third-party code (observer modes) |
+
+*Only the QuakeWorld build compiles `SpectatorConnect`.*
+
+### C.5.22 `plats.qc` {#sec-c-5-22}
+
+[Table C.26](#table-c-26) lists 5 functions. In the QuakeWorld build 75% of the file's tokens are id's surviving text.
+
+###### Table C.26 — The functions of `plats.qc` {#table-c-26}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `plat_center_touch` | 72–85 | callback | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `func_plat` | 117–181 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `train_touch` | 227–237 | callback | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `func_train_find` | 239–281 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `func_train` | 294–327 | load | [Chapter 7](07-moving-like-a-player.md) | id's code as modified by Field |
+
+### C.5.23 `player.qc` {#sec-c-5-23}
+
+[Table C.27](#table-c-27) lists 27 functions. In the QuakeWorld build 82% of the file's tokens are id's surviving text.
+
+###### Table C.27 — The functions of `player.qc` {#table-c-27}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `player_run_` | 91–121 | frame | [Chapter 7](07-moving-like-a-player.md) | id's code as modified by Field |
+| `player_run` | 123–129 | frame | [Chapter 7](07-moving-like-a-player.md) | Field's code |
+| `muzzleflash` | 134–139 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_shot1` | 144–155 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_axe1` | 162 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_axeb1` | 167 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_axec1` | 172 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_axed1` | 177 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `player_chain1` | 183 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
+| `player_nail1` | 214–238 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `player_light1` | 268–291 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `player_rocket1` | 321–332 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `PlayerPain` | 352–438 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `DeathBubbles` | 467–475 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `DeathSound` | 478–504 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `PlayerDead` | 507–512 | callback | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `VelocityForDamage` | 514–526 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `ThrowGib` | 528–544 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `GibPlayer` | 546–590 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `PlayerDie` | 592–643 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `set_suicide_frame` | 645–650 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `player_diea1` | 653 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
+| `player_dieb1` | 665 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
+| `player_diec1` | 675 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
+| `player_died1` | 691 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
+| `player_diee1` | 701 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
+| `player_die_ax1` | 711 | frame | [Chapter 1](01-one-server-frame.md) | id's code |
+
+*Only the QuakeWorld build compiles `muzzleflash`. In the NetQuake build `player_shot1` and `player_rocket1` are id's code as modified by Field. In the NetQuake build `GibPlayer` is Field's code.*
+
+### C.5.24 `subs.qc` {#sec-c-5-24}
+
+[Table C.28](#table-c-28) lists 2 functions. In the QuakeWorld build 83% of the file's tokens are id's surviving text.
+
+###### Table C.28 — The functions of `subs.qc` {#table-c-28}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `SUB_CalcMove` | 46–78 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `SUB_UseTargets` | 118–153 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+
+### C.5.25 `triggers.qc` {#sec-c-5-25}
+
+[Table C.29](#table-c-29) lists 18 functions. In the QuakeWorld build 69% of the file's tokens are id's surviving text.
+
+###### Table C.29 — The functions of `triggers.qc` {#table-c-29}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `multi_trigger` | 20–41 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `multi_killed` | 43–47 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `multi_use` | 49–53 | frame | [Chapter 5](05-following-a-route.md) | id's code |
+| `trigger_multiple` | 131–137 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `trigger_once` | 152–158 | load | [Appendix B](appendix-b-waypoint-format.md) | id's code as modified by Field |
+| `trigger_secret` | 181–187 | load | [Appendix B](appendix-b-waypoint-format.md) | Field's code |
+| `trigger_counter` | 199–205 | load | [Appendix B](appendix-b-waypoint-format.md) | Field's code |
+| `play_teleport` | 218–237 | callback | [Chapter 3](03-noticing-an-enemy.md) | id's code as modified by Field |
+| `spawn_tfog` | 239–263 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `spawn_tdeath` | 304–320 | frame | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `teleport_touch` | 322–391 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `GetSource` | 396–415 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `info_teleport_destination` | 417–424 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `trigger_teleport` | 436–466 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `trigger_setskill` | 480–486 | load | [Appendix B](appendix-b-waypoint-format.md) | id's code as modified by Field |
+| `trigger_onlyregistered` | 500–506 | load | [Appendix B](appendix-b-waypoint-format.md) | id's code as modified by Field |
+| `trigger_hurt` | 533–543 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+| `trigger_push` | 572–587 | load | [Chapter 2](02-the-waypoint-graph.md) | id's code as modified by Field |
+
+### C.5.26 `weapons.qc` {#sec-c-5-26}
+
+[Table C.30](#table-c-30) lists 23 functions. In the QuakeWorld build 42% of the file's tokens are id's surviving text.
+
+###### Table C.30 — The functions of `weapons.qc` {#table-c-30}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `crandom` | 39–42 | frame | [Chapter 6](06-looking-and-firing.md) | id's code |
+| `SpawnBlood` | 57–66; NetQuake 50–53 | callback | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `W_FireAxe` | 74–136 | callback | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `FireBullets` | 188–288 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `W_FireShotgun` | 295–321 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `Missile_Remove` | 352–356 | callback | [Chapter 5](05-following-a-route.md) | Field's code |
+| `LightningHit` | 421–441 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `LightningDamage` | 449–478 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `W_FireLightning` | 481–578 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `GrenadeExplode` | 583–610 | callback | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `GrenadeTouch` | 612–628 | callback | [Chapter 5](05-following-a-route.md) | id's code as modified by Field |
+| `launch_spike` | 642–660 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `W_FireSpikes` | 662–744 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `W_SetCurrentAmmo` | 852–917 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `W_BestWeapon` | 919–940 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `W_Attack` | 961–1215 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `SetWeapon` | 1218–1230 | frame | [Chapter 6](06-looking-and-firing.md) | third-party code (CTF) |
+| `W_ChangeWeapon` | 1239–1322 | frame | [Chapter 6](06-looking-and-firing.md) | Field's code |
+| `CycleWeaponCommand` | 1331–1408 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `CycleWeaponReverseCommand` | 1417–1490 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `SuperDamageSound` | 1500–1532 | frame | [Chapter 6](06-looking-and-firing.md) | id's code as modified by Field |
+| `RegenerationSound` | 1541–1553 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
+| `HasteSound` | 1562–1574 | frame | [Chapter 1](01-one-server-frame.md) | third-party code (CTF) |
+
+*In the NetQuake build `FireBullets` is id's code as modified by Field. In the NetQuake build `LightningHit` is Field's code. `W_FireSpikes`, `W_SetCurrentAmmo`, `W_Attack`, `W_ChangeWeapon` and `SuperDamageSound` contain lines that Field marks as CTF code.*
+
+### C.5.27 `world.qc` {#sec-c-5-27}
+
+[Table C.31](#table-c-31) lists 3 functions. In the QuakeWorld build 72% of the file's tokens are id's surviving text.
+
+###### Table C.31 — The functions of `world.qc` {#table-c-31}
+
+| Function | Lines | Stage | Home | Lineage |
+|---|---|---|---|---|
+| `worldspawn` | 32–226 | load | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+| `StartFrame` | 234–290 | frame | [Chapter 1](01-one-server-frame.md) | Field's code |
+| `CopyToBodyQue` | 425–439; NetQuake 348–409 | frame | [Chapter 1](01-one-server-frame.md) | id's code as modified by Field |
+
+*In the NetQuake build `CopyToBodyQue` is Field's code. `worldspawn` contains lines that Field marks as CTF code.*

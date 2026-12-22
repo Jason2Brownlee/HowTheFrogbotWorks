@@ -1,13 +1,5 @@
 [
   {
-    "id": "appendix_index",
-    "phase": "05_stability",
-    "title": "Generate the file and function index appendix",
-    "task": "Write content/docs/appendix-c-function-index.md, titled 'Appendix C — File and function index', weight 930. Generate it with a small standard-library script under workflow/tools from workflow/research/code_inventory.json and the final homes in workflow/research/chapter_map.md §4: one row per function, grouped by file, with lines, frame stage, home chapter as a working link, and the lineage label in the style guide's words (mapping in lineage.md §10). Add a short section on how the labels were measured and their limits (lineage.md §4), and the file classes table (lineage.md §7). Link each chapter's first mention of the index only after the file exists. Check that every function named in a chapter appears with the same home.",
-    "done": "every function the book names has one row, one home and one lineage label that agree with the chapters",
-    "attach": []
-  },
-  {
     "id": "foundation_review",
     "phase": "05_stability",
     "title": "Retrace the bot from the code",

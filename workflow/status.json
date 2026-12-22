@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 57,
-  "last": "integrate",
-  "next": "appendix_index",
-  "remaining": 19,
+  "completed": 58,
+  "last": "appendix_index",
+  "next": "foundation_review",
+  "remaining": 18,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -86,6 +86,7 @@
     "Waypoint libraries (C140): fit was tested by compiling with fteqcc, not by running a map; 1998 compiler limits are unknown, and qwprogs350.rar did not unpack completely.",
     "Appendix B Table B.4 (four wide columns) is unchecked in Hugo and in print; run make serve locally.",
     "Chapter 6 §6.5 (integrate): the new unnumbered table of model settling times and the seven repaired function tables of Chapter 5 are not rendered in Hugo; run make serve locally.",
-    "README.md, workflow/setup.md and the make help give port 8888 for make serve, but the Makefile sets PORT 8889; make them agree in a later template pass."
+    "README.md, workflow/setup.md and the make help give port 8888 for make serve, but the Makefile sets PORT 8889; make them agree in a later template pass.",
+    "Appendix C rendering (Tables C.1-C.31, 88 rows in Table C.20) is unchecked in Hugo and in the 6 x 9 PDF; run make serve locally."
   ]
 }

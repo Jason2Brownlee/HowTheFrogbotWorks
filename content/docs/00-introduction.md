@@ -40,7 +40,7 @@ You do not need to have written QuakeC. If you can read a C-like language and ha
 There are two ways to use the book.
 
 - **To understand the bot.** Read from start to finish. You should come away able to explain, in your own words, how the Frogbot moves, chooses and fights.
-- **To change the bot.** If you already write QuakeC, use the book as a map of the code. It should tell you which functions to change to alter a behavior, and what you would have to carry with you to adapt the bot to a different mod.
+- **To change the bot.** If you already write QuakeC, use the book as a map of the code. It should tell you which functions to change to alter a behavior, and what you would have to carry with you to adapt the bot to a different mod. If you start from a file or a function name, [Appendix C](appendix-c-function-index.md) gives the chapter that covers it.
 
 ## What this book leaves out
 
