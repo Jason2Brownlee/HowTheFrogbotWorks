@@ -1,12 +1,5 @@
 [
   {
-    "id": "short_path",
-    "phase": "07_plain_language",
-    "title": "Review all nine openings and practical endings",
-    "task": "First read only python3 workflow/tools/focus.py short. State the implied answer privately, then check each claim against its owning passage and evidence. Revise all openings and practical endings that need it in one pass. Preserve italic questions, direct answers, actionable examples, failure conditions and the practical-meaning anchors. Reconcile What We Know and A Final Word. Rerun the extract and check continuity, accessibility and qualifications. Chapter 9's ending also carries three worked changes for QuakeC programmers (#three-changes, placed there at Jason's request); the short path there is the two paragraphs before them.",
-    "done": "all nine pairs and both bookends work in sequence without overclaiming"
-  },
-  {
     "id": "introduction",
     "phase": "07_plain_language",
     "title": "Build the reading guide",

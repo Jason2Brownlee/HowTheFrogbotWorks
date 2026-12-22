@@ -15,19 +15,19 @@ The whole bot is like that. I wanted to know how it works, and much of the answe
 
 Somebody told the bot where it can go. The connections it follows come from a file made for that one map, and so do the warnings that a step is hard. Somebody also told it what most things are worth and how long to wait before changing its mind, in numbers that the code almost never explains.
 
-The bot works out the rest. It computes how long each trip takes, which opponent is quickest to reach, which goal is the best bargain and which step leads there soonest. It works out how a pressed key becomes motion. The skill setting is a smaller, separate dial, which mostly governs aiming and firing.
+The bot works out the rest. It computes how long each trip takes, which opponent is quickest to reach, which goal is the best bargain and which step leads there soonest. It works out how a pressed key becomes motion. The skill setting is a smaller, separate dial, which mostly governs looking, aiming and firing.
 
-By our count, what was told and what is worked out decide about equally often ([Chapter 9](09-logic-data-and-constants.md#sec-9-2)). As for whose work it is, about three quarters of the code a bot runs each frame is Field's by our estimate, and so is all of the bot's own decision-making.
+By our count, what was told and what is worked out or taken from the engine's rules decide about equally often ([Chapter 9](09-logic-data-and-constants.md#sec-9-2)). As for whose work it is, about three quarters of the code a bot runs each frame is Field's by our estimate, and so is all of the bot's own decision-making.
 
-## Which approach wins, and when
+## Which approach suits which bot
 
-If you are building a bot, the Frogbot is most useful as a set of choices, each of which suits some conditions and not others.
+If you are building a bot, the Frogbot is most useful as a set of choices. We did not test them against each other in play, so take these as advice drawn from how the code works.
 
 **Moving the bot.** If your engine can treat the bot as a real player, let it. The bot then follows the same movement rules as everyone else, and nobody has to write them twice. KTX, whose bots descend from the Frogbot, does this. Field's copy of the rules makes sense when you must work inside the game's scripting language and the engine will not move the bot for you. It also lets you [make exceptions at difficult spots](07-moving-like-a-player.md#practical-meaning).
 
 **Marking or simulating.** Let the bot test a move for itself when the test is simple and the answer depends only on what lies just ahead. That works in places nobody has marked, though a cautious test will refuse some jumps a player would make. Mark the move by hand when the bot has no such test. The cost is that somebody has to do it for every map, and the code cannot tell when a mark is wrong.
 
-**Pricing what the bot wants.** When the game's rules already say what something is worth, use them. The Frogbot prices health and armor this way, by the extra damage it could survive. When no rule exists, a number chosen by hand will do, but write down why you chose it. The Frogbot's code gives almost no reasons for its own.
+**Pricing what the bot wants.** When the game's rules already say what something is worth, use them. The Frogbot prices health and armor mostly this way, by the extra damage it could survive. When no rule exists, a number chosen by hand will do, but write down why you chose it. The Frogbot's code gives almost no reasons for its own.
 
 **Finding the way.** Working out travel times once, when the map loads, and then choosing one step at a time suits a map that stays the same. It suits a changing map less well. A route that was quick on paper may run through a door that is shut.
 

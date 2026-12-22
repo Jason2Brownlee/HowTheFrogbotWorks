@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 62,
-  "last": "preface",
-  "next": "short_path",
-  "remaining": 14,
+  "completed": 63,
+  "last": "short_path",
+  "next": "introduction",
+  "remaining": 13,
   "open": [
     "Site base https://jasonbrownlee.me/HowTheFrogbotWorks/ is unverified; the repository's live status rests on the rename chat's check of 18 Dec 2026.",
     "Licensing for a later task: A11 is decided (public licence stated up front). Still to do: choose the repository's licence and write the copyright page; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -93,6 +93,7 @@
     "Chapter 9: Table 9.5 and the third- and fourth-level headings under the practical section are unchecked in Hugo and print; run make serve locally.",
     "What We Know (00-summary.md) is not rendered in Hugo (layouts absent); check its place before the Introduction with make serve.",
     "Preface: Jason may add a personal recollection of the Frogbot; the place is after the second paragraph (workflow/research/preface_seed.md).",
-    "The preface and A Final Word are not rendered in Hugo (layouts absent); check their order, first before What We Know and last before Appendix A, with make serve."
+    "The preface and A Final Word are not rendered in Hugo (layouts absent); check their order, first before What We Know and last before Appendix A, with make serve.",
+    "Short path: the revised endings of Chapters 1, 4 and 8 now contain lists and are not rendered in Hugo (layouts absent); check them with make serve."
   ]
 }

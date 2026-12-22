@@ -5,7 +5,11 @@ weight: 70
 
 *How does the Frogbot's QuakeC turn a chosen direction key and jump button into the motion the engine would give a player?*
 
-It rewrites the player's movement rules in QuakeC and then lets the engine do only the one thing QuakeC cannot: slide a box through the map without passing through walls. Every frame, before the engine moves anything, the bot's friction and its acceleration from the pressed key are computed with the engine's own formulas and numbers, and the jump button adds the jump speed. Then the code takes away the bot's "on the ground" flag, so the engine, which treats a Frogbot as a walking monster, believes it is falling and moves it by its velocity. After the move the code puts the flag back, measures whether a wall stopped the bot, and if it did, tries to lift it up a step. The emulation follows NetQuake's player rules closely, in both builds. It costs a copy of each rule, written as literals that the server's settings do not always reach, and a handful of places where the copy is not quite the engine's.
+It keeps its own copy of the player's movement rules. On every frame the bot's code applies friction, adds the push from the pressed key and starts any jump, using the numbers a player would get. Then it hands the resulting speed to the engine, which adds gravity, moves the bot through the level and stops it at walls.
+
+There is a trick to that last part. The engine treats a Frogbot as a walking monster, and it moves such a monster by its speed only while it is falling. So the code tells the engine, on every frame, that the bot is in the air. Afterwards it sets the record straight and, if a wall seems to have stopped the bot, tries to lift it up a step.
+
+The copy is close but not exact. It follows the original Quake even on a QuakeWorld server, it ignores some server settings, and in a few cases the bot can do what a player could not.
 
 ## 7.1 Where movement happens {#sec-7-1}
 
@@ -455,8 +459,12 @@ In 0.13, Field's later test version, `VelocityForArrow` is 90% similar to this o
 
 ## What this means in practice {#practical-meaning}
 
-The founding idea of the Frogbot is visible here: a bot driven mostly through player-like controls. It chooses a key and a jump button; the movement copy approximates player physics, with exceptions such as direct air steering and the step retry. The speed caps restrict acceleration components, not total speed. Its movement can have familiar player-like failures: overshooting a turn in the air, losing speed to a wall, falling off an edge it walked toward. The cost is that the rules had to be written twice, once in the engine for humans and once in QuakeC for bots, and the QuakeC copy follows NetQuake's player even on a QuakeWorld server.
+Because the bot moves mostly through a direction key and a jump button, it can fail as a player does. It can overshoot a turn, lose speed against a wall or run off an edge it was heading for. The exceptions are the places where its code goes beyond the keys. On connections marked as difficult, for example, it can steer through the air without turning its view.
 
-If you write QuakeC and want to change how a Frogbot moves, the places are few. The ground and air rule is `VelocityForArrow`'s last seventeen lines and `DoFriction`; the jump and water rules are id's code inside `PlayerPreThink_apply`; walls and steps are `obstruction` and the step retry in `FrogbotPostPhysics`; and the handshake that makes the engine move the bot is the pre-think pass with `thud_touch`. A mod that changes the engine's physics must change these copies too: `sv_stopspeed` and edge friction are literals, gravity is fixed at 800 by force, and the acceleration copy has a floor of 10.
+The price is that the rules exist twice. Some server settings reach both copies. Others, such as the stopping-speed setting, change how people move and leave the bots as they were. After any change to the movement settings, run a person and a bot across the same flat floor and compare how they start and stop.
 
-A port to an engine that moves bots as clients deletes all of this chapter's code, as KTX did. What it keeps are the decisions of Chapters 3 to 6 and 8, which only need a key, a button and a view to hand to the engine. What it loses is the control the Frogbot had over the details, such as the air turning on `DIFFICULT` links and the step retry, which an engine client must achieve through its keys and view alone.
+If your engine can run a bot as a real player, use that and leave this code out, as KTX did. The bot's decisions can still drive it, because they end in a key, a button and a view. Climbing steps then comes from the server's own player code. What you lose is the freedom to break the rules, such as that steering in the air. If the engine cannot move the bot as a player, a copy like this one is the price of player-like movement.
+
+If you write QuakeC and want to change how a Frogbot moves, the places are few. The ground and air rule is `VelocityForArrow`'s last seventeen lines and `DoFriction`. The jump and water rules are id's code inside `PlayerPreThink_apply`. Walls and steps are `obstruction` and the step retry in `FrogbotPostPhysics`. The handshake that makes the engine move the bot is the pre-think pass with `thud_touch`.
+
+A mod that changes the engine's physics must change these copies too. `sv_stopspeed` and NetQuake's edge friction are literals, gravity is reset to 800 for everyone, and the acceleration copy has a floor of 10. The speed limits cap what a key can add along its own direction, not the bot's total speed.

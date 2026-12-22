@@ -4264,3 +4264,24 @@ Wrote the preface (00-preface.md) and A Final Word on the Frogbot (90-conclusion
 - Preface: Jason may add a personal recollection of the Frogbot; the place is after the second paragraph (workflow/research/preface_seed.md).
 - The preface and A Final Word are not rendered in Hugo (layouts absent); check their order, first before What We Know and last before Appendix A, with make serve.
 
+## 63. [Review all nine openings and practical endings](prompts/07_plain_language/short_path.md)
+
+Reviewed the short path as one sequence and revised all nine openings and practical endings, with smaller corrections to What We Know and A Final Word. Openings now answer in plain language without code identifiers; endings give the practical meaning first and keep the QuakeC directions after it. Overclaims and errors were corrected against the owning sections and source, among them six (not seven) aim settings between skill 0 and 100, the enemy choice that does use line of sight, gap jumps that need no mark, and step climbing under a client engine. Findings and evidence: workflow/research/short_path.md. No new claim. Also fixed focus.py issues -q, which failed without a chapter number.
+
+**Decisions**
+
+- All eleven manuscript files are delivered in the package, because the edits are numerous and depend on one another.
+
+**Checks**
+
+- make check passed on the staged files.
+- focus.py short was rerun; it returns both bookends and nine opening and ending pairs, with every opening question unchanged, no code identifier in any opening and each practical-meaning anchor in place. The extract was checked for sequence and against the owning sections.
+- check_excerpts.py: all blocks in Chapters 1 to 9 match the source.
+- partition.py and function_index.py --check ran without a mismatch; no counts or homes changed.
+- Chapter 9's three worked changes (#three-changes) are unchanged.
+- Not done: no Hugo render and no engine run.
+
+**New or revised issues**
+
+- Short path: the revised endings of Chapters 1, 4 and 8 now contain lists and are not rendered in Hugo (layouts absent); check them with make serve.
+

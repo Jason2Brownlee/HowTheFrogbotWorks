@@ -5,7 +5,11 @@ weight: 90
 
 *How much of the Frogbot's skill is general logic rather than map data, tuned numbers and the skill setting, and how much of its code is Field's own?*
 
-Map data and tuned constants supply just under half of the decisive inputs this book counts, and they appear in every chapter. Of the 274 decisive inputs that Chapters 1 to 8 classify at default settings, 32 are map data and 92 are tuned constants, 45 per cent together; 129 (47 per cent) are general logic or constants derived from the engine's rules; and 21 (8 per cent) are the skill setting. The map's waypoints decide where a bot can go, which links are hard and how to take them, and on dm6 how to deal with one door. Tuned numbers are the largest single class: they set what the bot wants and almost every timer and threshold it uses, and the code explains almost none of them. The skill number reaches only looking, aiming and firing, the horizon and timing of goal choice, and dodging. Route times, perception, the choice among goals and links, and the emulated physics are computed. By the static token comparison, an estimated 73 to 79 per cent of the code on the bot’s frame path is Field's, and so is all of the bot's own decision-making; id Software's surviving text is the game's own machinery of death, doors, weapons and damage. These are counts of kinds of dependence, not a measure of how much each part contributes to play, which the classification cannot give.
+By count, about half of what decides its behavior is general logic or the engine's own rules. Of the 274 inputs that this book counts at default settings, 45 per cent are map data or numbers chosen by hand. Another 47 per cent are computed from the game or follow from those rules, and 8 per cent are the skill setting. The count says how often each kind decides something. It does not say how much each adds to the bot's play.
+
+The map data says where the bot can go and which connections are hard. The hand-chosen numbers set what it wants and most of its timing, and the code explains almost none of them. Skill mostly affects looking, aiming and firing, along with how far away a goal can be and how much the bot dodges. The logic works out travel times, checks what is in sight, compares goals and steps, and turns keys into motion.
+
+By our estimate, about three quarters of the code the bot runs each frame is Field's, and so is all of the bot's own decision-making. Most of the rest is id Software's code for what every player shares, such as doors, weapons, damage and death.
 
 ## 9.1 What is counted {#sec-9-1}
 
@@ -168,9 +172,9 @@ In 0.13, Field's later test version, the partition moves further from the skill 
 
 ## What this means in practice {#practical-meaning}
 
-The bot's skill is not hidden in one place. Where it may go is written into the map by hand, and without that annotation it does not play at all. What it wants, and nearly every timer and distance it acts on, are numbers Field chose and did not explain. How well it aims and how quickly it fires is one dial. Everything between, how long a route takes, whom it notices, which goal and link score best and how a key press becomes motion, is computed, much of it by copying the engine's own rules.
+The bot's skill is not hidden in one place, so the kind of input tells you where to work. To change where it goes or how it takes a hard connection, edit the map file. To change what it goes for, edit the prices. To change how well it aims and how quickly it fires, start with the skill setting, though more is not better in every respect. To change how it moves, you have to change a copy of the engine's rules, and in an engine that can run bots as players you would drop that copy, as KTX did.
 
-If you want a different bot, the class of the input tells you where to work. To change where it goes or how it takes a hard link, edit the map file. To change what it fights for, edit the desire table. To make it a better or worse shot, move the skill. To change how it moves, you are changing an emulation of the engine, and in a modern engine you would drop it, as KTX did. The counts above tell you how often each kind of input decides something; they do not tell you which matters most in a game. That would take play, measured by changing one class at a time.
+Do not read the counts as a ranking. Whether a map has a waypoint file is one entry out of 274, yet without that file there is no bot. To find out which kind of input matters most in a game, change one kind at a time and play the versions against each other. We have not done that.
 
 ### Three changes, worked through {#three-changes}
 

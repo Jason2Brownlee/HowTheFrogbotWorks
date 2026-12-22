@@ -5,7 +5,11 @@ weight: 10
 
 *What does the server run for a Frogbot on one frame, and in what order?*
 
-Once per server frame the engine calls one QuakeC function, `StartFrame`. Field's version of it sets a few per-frame numbers and then calls his own driver, `FrameAI`, which walks the Frogbot's own list of players three times: once to set each bot's velocity from the arrow key it chose earlier, once to let any player whose think is due decide again (every 0.19 to 0.21 seconds), and once to run the bookkeeping the engine would run for a player before physics. The engine then moves every non-player entity, a Frogbot included, and once every bot has moved, a think that Field scheduled for the same frame, `FrogbotPostPhysics`, finishes each bot's turn as the engine would finish a player's. A Frogbot is not an engine client. It is an ordinary entity that the Frogbot adds to its own list of players, and every later chapter of this book sits inside one of these steps.
+It moves the bot on its last decision, then lets it make a new one. Once per frame the server calls the mod's frame code, which goes through the list of players three times. The first time, it turns the direction key each bot is already holding into motion and checks for edges ahead. The second time, any bot whose turn has come thinks again, about five times a second, and on a separate clock each bot decides whether to press fire. The third time does the work a player needs just before moving, such as starting a jump.
+
+The engine then moves the bot. One last piece of the bot's code finishes the frame: it deals with walls and steps, turns the view and fires the weapon.
+
+All this is needed because the server does not treat a Frogbot as a connected player. To the engine it is an ordinary object in the level, moved by the rules for monsters, so the mod must do for it what the engine does for a person.
 
 ## 1.1 One frame at a glance {#sec-1-1}
 
@@ -408,6 +412,14 @@ In 0.13, Field's later test version and the ancestor of today's bots, the frame 
 
 ## What this means in practice {#practical-meaning}
 
-You can now narrate one frame: numbers, velocity from the last decision, new decisions every fifth of a second, pre-think, the engine's physics, post-think. Each later chapter explains one block of that frame. Chapter 2 explains the waypoint data loaded before any bot's first frame, Chapters 3 to 6 the second pass, Chapter 7 the first and third passes and `FrogbotPostPhysics`, and Chapter 8 the hazard check in the first pass.
+You can now follow a bot through one frame: move on the old key, think if it is time, prepare, let the engine move it, finish. A new direction key has no effect until the next frame. A press of the fire button acts on the same one.
 
-If you write QuakeC, the entry points are `StartFrame` and the `postphysics` think, and a bot is an entity on `first_client`'s list with `FL_FROGBOT` set and `MOVETYPE_STEP`. A new per-frame behavior that needs the bot's position after the engine has moved it belongs in `FrogbotPostPhysics` or `PlayerPostThink_apply`. One that changes what the bot decides belongs in the second pass, inside the `FL_FROGBOT` block, where it runs five times a second and sees the global copies (`enemy_`, `goalentity_`, `origin_`) that the blocks share. One that steers the bot every frame belongs in the first pass, which acts on the previous decision. A port to another mod has to carry the pool, the client list and the three passes together, because the bot has no engine client to fall back on.
+The order also tells you where to look when something goes wrong. For a poor choice of goal or enemy, start with the thinking. For a bot that runs off an edge, start with the check at the beginning of the frame, which ran before that frame's thinking. For a bot that catches on a step, start with what happens after the engine moves it. The chapters follow the argument rather than the clock: first the map data, loaded before any bot joins ([Chapter 2](02-the-waypoint-graph.md)), then the thinking, the view and the trigger ([Chapter 3](03-noticing-an-enemy.md) to [Chapter 6](06-looking-and-firing.md)), then the motion ([Chapter 7](07-moving-like-a-player.md)) and the check for edges ([Chapter 8](08-avoiding-hazards.md)).
+
+If you write QuakeC, the entry points are `StartFrame` and `FrogbotPostPhysics`, the think of the `postphysics` entity. A living bot is an entity on `first_client`'s list with `FL_FROGBOT` set and `MOVETYPE_STEP`. Put new behavior where its timing fits.
+
+- To change what the bot decides, use the second pass, inside the `FL_FROGBOT` block. It runs about five times a second and sees the global copies (`enemy_`, `goalentity_`, `origin_`) that the blocks share.
+- To steer the bot on every frame, use the first pass, which acts on the previous decision.
+- To use the bot's position after the engine has moved it, use `FrogbotPostPhysics`, or `PlayerPostThink_apply` if human players should get the behavior too.
+
+A port to another mod has to carry the pool, the client list, the three passes and the post-physics think together. Only an engine that runs its bots as clients can take over part of that work ([Chapter 7](07-moving-like-a-player.md#practical-meaning)).

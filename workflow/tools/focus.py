@@ -57,7 +57,7 @@ def main():
             print(part, end='\n\n')
         return
     if a.kind == 'issues':
-        pattern = rf'\b(?:chapters?|ch\.)\s*0?{n}\b|§{n}\.|(?:reader|code_check)_0?{n}\b|docs/{n:02d}-'
+        pattern = n and rf'\b(?:chapters?|ch\.)\s*0?{n}\b|§{n}\.|(?:reader|code_check)_0?{n}\b|docs/{n:02d}-'
         for i, issue in enumerate(read(W/'status.json')['open'], 1):
             if n and not re.search(pattern, issue, re.I):
                 continue

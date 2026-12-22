@@ -7,15 +7,15 @@ weight: 8
 
 The Frogbot is Robert Field's 1998 deathmatch bot for Quake, written in QuakeC, the language of Quake's game rules. This book reads version 0.12c. Every two or three seconds a bot picks something to fetch or fight by weighing what it is worth against how long it takes to reach. About five times a second it reconsiders where to look and which direction key to press. Separate checks work the trigger and watch for edges. Field's code then works out the bot's motion from a close copy of the player's own movement rules.
 
-About half of that is general logic. Of the inputs that decide what the bot does at default settings, just under half are map annotations or numbers chosen by hand. About as many are computed from the game or follow from the engine's rules, and the rest, about one in thirteen, come from the skill setting ([Chapter 9](09-logic-data-and-constants.md#sec-9-2)). By our estimate, about three quarters of the code a bot runs each frame is Field's, and [all of the bot's own decision-making is](09-logic-data-and-constants.md#sec-9-5).
+About half of that is general logic or the engine's own rules. Of the inputs that decide what the bot does at default settings, just under half are map annotations or numbers chosen by hand. About as many are computed from the game or follow from the engine's rules, and the rest, about one in thirteen, come from the skill setting ([Chapter 9](09-logic-data-and-constants.md#sec-9-2)). By our estimate, about three quarters of the code a bot runs each frame is Field's, and [all of the bot's own decision-making is](09-logic-data-and-constants.md#sec-9-5).
 
 The most important condition is the map. A Frogbot plays only where someone has already marked the places it can go and how they connect. Without that file, called a waypoint file, no bot loads. With a poor one, sound logic follows bad directions.
 
 ## You can predict what it will go for
 
-Look at what the bot lacks and what is close, and you can work out its likely next goal. It prefers valuable things nearby, stops for a quick pickup on the way, and hunts its enemy only when it reckons itself the stronger. [Health and armor are priced](04-choosing-a-goal.md#health-and-armor) by how much more damage the bot could survive, which follows from the game's own rules.
+Look at what the bot lacks and what is close, and you can work out its likely next goal. It prefers valuable things nearby, stops for a quick pickup on the way, and hunts its enemy mainly when it rates itself the stronger. [Health and armor are priced](04-choosing-a-goal.md#health-and-armor) mostly by how much more damage the bot could survive, which follows from the game's own rules.
 
-The other prices are less principled. Those for [weapons and ammunition](04-choosing-a-goal.md#weapons-and-ammunition) and for [the enemy](04-choosing-a-goal.md#the-enemy) rest on hand-picked numbers that the code never explains. An item that has not been given a goal number is never wanted, however useful it would be.
+The other prices are less principled. Those for [weapons and ammunition](04-choosing-a-goal.md#weapons-and-ammunition) and for [the enemy](04-choosing-a-goal.md#the-enemy) rest on hand-picked numbers that the code almost never explains. An item placed on the map without a goal number is never wanted, however useful it would be.
 
 You can predict its path in the same way. The bot plans no route. At each waypoint it takes the connection that promises the quickest trip, and [its momentum and chance settle the close calls](05-following-a-route.md#sec-5-5). It cannot consider a path that nobody marked.
 
@@ -27,15 +27,15 @@ Knowing is not aiming. To turn its aim on you, the bot normally needs [a clear l
 
 ## You can buy a better shot with skill, within limits
 
-Up to its default of 100, a higher skill makes the bot follow a moving target more closely, check the trigger more often and wait for a smaller error before it fires. It also [considers goals farther away](04-choosing-a-goal.md#sec-4-5) and dodges more. The bot turns its view as if with a mouse, and no random error is added to its aim. Its misses come from lag, imperfect tracking, weapon spread and [a trigger that can fire early](06-looking-and-firing.md#sec-6-7).
+Up to its default of 100, a higher skill makes the bot follow a moving target more closely, check the trigger more often and wait for a smaller error before it fires. It also [considers goals farther away](04-choosing-a-goal.md#sec-4-5) and dodges more. The bot turns its view as if with a mouse, and no random error is added to its aim. Its misses can come from lag, imperfect tracking, weapon spread and [a trigger that can fire early](06-looking-and-firing.md#sec-6-7).
 
-More skill is not better in every respect. In our model of the turning code, a bot at skill 100 took longer to settle on a still target [than one at skill 50](06-looking-and-firing.md#sec-6-5). Above 100 the bot cheats by bending its shots toward the target, yet a bot just past 100 can also [fire less readily](01-one-server-frame.md#sec-1-5) than one at 100.
+More skill is not better in every respect. In our model of the turning code, a bot at skill 100 took longer to settle on a still target [than one at skill 50](06-looking-and-firing.md#sec-6-5). Above 100 the bot cheats by bending its shots toward the target, yet a bot just past 100 can also [fire less readily](06-looking-and-firing.md#sec-6-7) than one at 100.
 
 ## You can expect a player's mistakes from its movement
 
 Because the bot moves mostly through a direction key and a jump button, it can overshoot a turn, lose speed against a wall or run off an edge, much as a person does. The price is [a second copy of the movement rules](07-moving-like-a-player.md#sec-7-9), which ignores some server settings and follows the original Quake even on a QuakeWorld server. It also has exceptions, such as [steering directly in the air](07-moving-like-a-player.md#sec-7-6) on connections marked as difficult.
 
-The bot does work out some jumps for itself. It [simulates its own flight](08-avoiding-hazards.md#sec-8-6) over a gap or lava and jumps if it expects safe ground, with no mark on the map. That test can refuse a crossing a player would make. A jump up to a ledge is different: [someone must mark it](08-avoiding-hazards.md#sec-8-3), because the bot has no test of its own for climbing.
+The bot does work out some jumps for itself. It [simulates its own flight](08-avoiding-hazards.md#sec-8-6) over a gap or lava and jumps if it expects safe ground, with no mark on the map. That test can refuse a crossing a player would make. It can also accept a long drop when the next waypoint is low. A jump up to a ledge is different: [someone must mark it](08-avoiding-hazards.md#sec-8-3), because the bot has no test of its own for climbing.
 
 ## You can take it to more maps, if the map file is right
 

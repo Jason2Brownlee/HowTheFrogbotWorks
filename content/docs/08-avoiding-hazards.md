@@ -5,7 +5,11 @@ weight: 80
 
 *How does the bot avoid falling, and when does it decide to jump?*
 
-It decides in two different ways. A jump up onto a ledge is written into the map: a link whose description carries `JUMP_LEDGE` makes the bot press jump on the first frame on which a standing jump would lift it to the next waypoint's height, and without that bit there is no dedicated ledge-jump test. A jump across a gap or over lava is worked out every frame by general logic. The bot drops a player-sized box onto the floor 16 and 32 units ahead of it; if the floor there lies below its fall threshold, or is lava, it simulates its own flight in 32-unit steps, first running off and then jumping, and presses jump only if the simulated arc comes over ground as safe as the ground it stands on. If neither works, it reverses its key or turns along the edge, and holds a changed key for 0.15 seconds. All of this runs just before the engine moves the bot, so it has the last word on the key and the jump button each frame. No skill setting is read directly. Some thresholds are tuned, others derived from physics; the normal clear-floor path uses two box drops, and an edge can require many more.
+It has two kinds of jump. To climb a ledge too high to step onto, it relies on a mark in the map file. With the mark, it jumps as soon as the ledge is within the height of a standing jump. Without it, the bot has no test of its own for climbing.
+
+To cross a gap or lava it needs no mark. The bot keeps checking the floor just ahead. When it finds too deep a drop, or lava, it simulates its own flight, first running off the edge and then jumping. If either flight comes over ground as safe as where it stands, it goes. If neither does, it turns back or runs along the edge.
+
+These checks can overrule the key the route asked for. They are the same at every skill.
 
 ## 8.1 Where the hazard check runs {#sec-8-1}
 
@@ -457,8 +461,17 @@ In 0.13, Field's later test version, hazard avoidance moves into a new file, `bo
 
 ## What this means in practice {#practical-meaning}
 
-Two kinds of jump look alike in play and come from different places. The dedicated ledge-height jump is triggered where Field marked the link `JUMP_LEDGE` in the map file, and, at zero vertical speed, only when the remaining rise is greater than 18 and at most about 45.6 units. A jump across a gap or over lava is found by the bot itself, every frame, by simulating its own flight with the engine's gravity and asking whether it would come over ground as safe as where it stands. So a bot on a new map, given waypoints but no `JUMP_LEDGE` bits, can still predict crossings and avoid lava, but has no map-directed ledge jump.
+When a Frogbot jumps, ask which kind of jump it was. Up to a ledge, somebody marked the spot. Across a gap, the bot worked it out. So on a new map with waypoints but no ledge marks, it can still avoid lava and jump some gaps, but it will not climb a ledge that needs a jump.
 
-If you write QuakeC and a Frogbot falls off a ledge, look in four places. The probe is a player's box 16 and 32 units ahead, so the bot notices a straight edge only when its origin is at it or 16 units before; the fall depth is 36 units below the bot or 36 units below its next marker if lower, so a marker placed low makes a deep drop acceptable; only lava is a hazard by contents, so slime is crossed if it is shallow; and the turn-back is a key, limited by friction and, in the air, by the air rule, unless `lavacheat` resets horizontal speed when the key changes. If a bot refuses a crossing a player would make, look first at `CanJumpOver`'s 84-unit test, which counts the bot itself. If it will not climb a ledge, look at the link's description and the ledge's height.
+The bot's own test has limits in both directions. It can refuse a gap that a player would cross, because it rejects any landing too close to where it already is. It can also accept a long drop, because it allows for one whenever the next waypoint is low. It checks for lava but not for slime. If a bot falls or refuses to jump, check the waypoints around the spot before you change the code.
 
-The cost is small on open floor, two box drops and two contents tests per bot per frame, and can grow to dozens of drops or more at an edge. A port that moves bots as engine clients can keep the idea of this chapter, a simulation of the next moment with the player's own box, but must recompute it with its own velocity and frame order.
+If you write QuakeC and a Frogbot falls off a ledge, look in four places.
+
+- *The probe.* It is a player's box 16 and 32 units ahead, so on a head-on approach the bot notices a straight edge only when its origin is at it or 16 units before.
+- *The fall depth.* It is 36 units below the bot, or 36 units below its next marker if that is lower, so a marker placed low makes a deep drop acceptable.
+- *The contents.* Only lava is a hazard by contents, so slime is crossed if it is shallow.
+- *The turn-back.* It is a key, limited by friction and, in the air, by the air rule, unless `lavacheat` resets horizontal speed when the key changes.
+
+If a bot refuses a crossing a player would make, look first at `CanJumpOver`'s 84-unit test, which counts the bot itself. If it will not climb a ledge, look for `JUMP_LEDGE` in the link's description and then at the height. From rest, the jump is pressed only when the remaining rise is greater than 18 and at most about 45.6 units.
+
+The cost is small on open floor, two box drops and two contents tests per bot per frame, and can grow to dozens of drops at an edge. A port that moves bots as engine clients can keep the idea of this chapter, a simulation of the next moment with the player's own box, but must recompute it with its own velocity and frame order.

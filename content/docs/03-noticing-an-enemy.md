@@ -5,7 +5,9 @@ weight: 30
 
 *How does a Frogbot notice another player, and how does it pick whom to fight?*
 
-A Frogbot picks its enemy without seeing or hearing anyone. `BestEnemy` reads the waypoint each other player last touched, looks up the route time to it in Chapter 2's tables, and takes the player with the lowest score, where a player out of the line of sight also pays the route time back. Seeing and hearing decide something smaller: whether the bot *looks at* that enemy, which is what aiming and firing need. Seeing is a clear line from eye to eye, within a 120-degree cone in front unless the enemy is the bot's goal or was seen in the last 3 seconds. Hearing is the mod's QuakeC function `sound`, which replaces the engine's builtin and checks, for every sound a player makes, whether a player within 1000 units already has that player as its enemy and can see it. A bot sees through walls only when the server's `lookcheat` option is on, but it always knows which waypoint each enemy last touched. Skill plays no part in any of this.
+It picks mostly by travel time. The bot always knows the last waypoint each player touched, even behind walls, and it prefers the enemy it could reach soonest. An enemy out of its line of sight counts as farther away. Among enemies more than five seconds away, chance plays a large part. A better-armed player who hits the bot, or an enemy who steps into its aim, can also take over as its target.
+
+Seeing and hearing do a smaller job. They turn the bot toward an enemy it has already picked, so that it can aim. Seeing needs a clear line from eye to eye and usually an enemy somewhere in front. Hearing works in every direction within a fixed range, but not through walls. The skill setting changes none of this, and only a server option, off by default, lets the bot see through walls.
 
 ## 3.1 Three ways in, one way to choose {#sec-3-1}
 
@@ -518,6 +520,12 @@ In 0.13, Field's later test version, the text of `sound` and `check_sound` is un
 
 ## What this means in practice {#practical-meaning}
 
-You can now say what a Frogbot knows about other players. It always knows the waypoint each one last touched, and picks as its enemy the one with the shortest route time in Chapter 2's tables, counting the route twice for anyone out of sight and treating every time over 5 seconds as 5 plus a random fraction. It looks at that enemy only when it has a clear line to it: in any direction if it is hunting the enemy, has just heard it within 1000 units or saw it in the last 3 seconds, and otherwise only within 120 degrees of its view. It sees through walls only with `lookcheat`. Once it can see its enemy it does not reconsider, unless someone else hurts it or walks into its aim.
+Hiding does not make the bot forget you, but it helps in two ways. The bot cannot turn its aim on you without a clear line, and a rival it could see becomes the likelier target.
 
-If you write QuakeC, the place to change whom a bot fights is `BestEnemy`, and the place to change what it perceives is `Visible_360`, `Visible_infront` and `check_sound`, none of which reads skill, so a skill-dependent perception would be new code. Porting the bot means porting the `sound` wrapper with it. In the Frogbot every sound call sets `msg_entity` and omits the entity argument, so a port either converts every sound call in the target mod the same way, or loses hearing; the three places that credit a button, trigger or teleport sound to a player need the same two lines. A port that keeps `BestEnemy` also keeps its quiet advantage, the knowledge of every enemy's last waypoint, which a human player does not have.
+Coming up behind it works only some of the time. The bot normally notices an enemy within a 120-degree view in front. It can turn on one in any direction, as long as the line is clear, if it is hunting that enemy, saw a player in the last three seconds or hears the enemy within 1000 units.
+
+Once the bot can see its enemy, it stops looking for another. Standing closer will not draw it away from a friend. Hurting it can, if your weapons rate higher than those of the player it is looking at, and so can walking into its aim. On connections marked as difficult it goes further and ignores its enemies until the next waypoint, unless one hurts it or blocks its way.
+
+If you write QuakeC, the place to change whom a bot fights is `BestEnemy`, with the switches in `T_Damage` and SetMouse beside it. The place to change what it perceives is `Visible_360`, `Visible_infront` and `check_sound`. None of these reads skill, so perception that depends on skill would be new code.
+
+Porting the bot means porting the `sound` wrapper with it. In the Frogbot every sound call sets `msg_entity` and omits the entity argument, so a port either converts every sound call in the target mod the same way or loses hearing. The three places that credit a button, trigger or teleport sound to a player need the same two lines. A port that keeps `BestEnemy` also keeps its quiet advantage, the knowledge of every enemy's last waypoint, which a human player does not have.
