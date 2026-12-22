@@ -17,5 +17,3 @@ There is a less flattering possibility to test as well. The bot plays only on ma
 Each answer is grounded in the code itself. Short functions and excerpts, call graphs, state diagrams and plain explanation take the place of page-long listings.
 
 If you are a programmer with an interest in Quake, you can read it cover to cover and come away able to explain how the bot works. If you write QuakeC, you should finish knowing where to change the bot and what you would have to adapt to move it into a mod of your own.
-
-[Read the introduction](00-introduction.md)
