@@ -12,12 +12,14 @@ research/chapter_map.md section 4 (homes on the walkthrough) and section 9
 stages the path label gets wrong), research/lineage.json (marked lines) and
 the file table of research/lineage.md section 7.
 
-Everything from the heading "## C.4" to the end of the appendix is generated.
-The prose above it is edited by hand, and a run leaves it alone.
+Everything from the heading "## C.4" to the heading "## C.7" is generated. The
+prose above it and the caller tables from C.7 on are edited by hand, and a run
+leaves them alone. A chapter's function inventory with its callers goes to C.7
+or a section after it.
 
 The check reads every manuscript page and figure and fails when
 - a function named in code font, in a c excerpt or in a figure has no row;
-- a chapter's function table or excerpt label gives another file, line range or
+- a chapter's or C.7's function table or an excerpt label gives another file, line range or
   lineage label than the row;
 - a row's home does not name the function, itself or in a range such as
   `G1` to `G24`, and the function is not in NOT_NAMED below.
@@ -36,6 +38,7 @@ RESEARCH = ROOT / 'workflow' / 'research'
 DOCS = ROOT / 'content' / 'docs'
 PAGE = DOCS / 'appendix-c-function-index.md'
 CUT = '## C.4 '
+HAND = '## C.7 '
 
 LABEL = {'unchanged': "id's code", 'modified': "id's code as modified by Field",
          'replaced': "Field's code", 'new': "Field's code",
@@ -117,7 +120,7 @@ def best_section(name, parts):
     the section that shows its code, then the section that mentions it most. Overview, dm6,
     summary and 0.13 sections count only when nothing else names it.
     """
-    word = re.compile(rf'(?<!\w){re.escape(name)}(?!\w)')
+    word = re.compile(rf'(?<!\w){re.escape(name)}(?!\w|\.qc)')    # a function, not its file
     late = re.compile(r'dm6 duel|depends? on|Other implementation|What changed|0\.13')
     for part in parts:
         if word.search(part[2]):
@@ -189,6 +192,9 @@ def build():
         found = best_section(r['name'], parts[r['page']]) if r['page'] != PAGE.stem else None
         if found:
             r['link'] = f"[§{found[0]}]({r['page']}.md#{found[1]})"
+    for r in out.values():      # G2, Z7 or S9_time_ is explained where the first of its kind is
+        if FAMILY.fullmatch(r['name']):
+            r['link'] = out[re.sub(r'\d+', '1', r['name'])]['link']
     return out
 
 
@@ -349,11 +355,12 @@ def check(index):
     inventory = {r['function'] for r in json.loads((RESEARCH / 'code_inventory.json').read_text())['functions']}
     errors, seen, compared = [], {}, collections.Counter()
     for stem, path in sorted(pages().items()):
-        if stem == PAGE.stem:
-            continue
         text = path.read_text(encoding='utf-8')
-        seen[stem] = named(index, text)
-        for name in sorted((seen[stem] & inventory) - set(index)):
+        if stem == PAGE.stem:
+            text = HAND + text.split('\n' + HAND)[1]
+        else:
+            seen[stem] = named(index, text)
+        for name in sorted((named(index, text) & inventory) - set(index)):
             errors.append(f'{stem}: `{name}` has no row')
         header = None
         for i, line in enumerate(text.splitlines(), 1):
@@ -407,9 +414,11 @@ def main():
     args = ap.parse_args()
     index = build()
     text = PAGE.read_text(encoding='utf-8')
-    if text.count('\n' + CUT) > 1:
-        raise SystemExit(f'{PAGE.name}: more than one heading {CUT!r}')
-    fresh = text.split('\n' + CUT)[0].rstrip('\n') + '\n\n' + generate(index)
+    for mark in (CUT, HAND):
+        if text.count('\n' + mark) != 1:
+            raise SystemExit(f'{PAGE.name}: needs one heading {mark!r}')
+    fresh = (text.split('\n' + CUT)[0].rstrip('\n') + '\n\n' + generate(index).rstrip('\n')
+             + '\n\n' + HAND + text.split('\n' + HAND)[1])
     if not args.check:
         PAGE.write_text(fresh, encoding='utf-8')
     errors, compared = check(index)

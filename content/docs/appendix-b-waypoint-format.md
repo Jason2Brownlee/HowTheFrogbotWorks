@@ -56,7 +56,7 @@ The three `N` calls create markers m122, m123 and m124, the last of dm6's 124. M
 
 A marker number is not stored in the file next to its waypoint. It is a position in a queue that the code fills while the level loads, and the file is only correct if it numbers the entities the same way.
 
-`AddToQue` (`marker.qc`) appends the entity in `self` to the queue. The queue is kept in blocks of 50: `AddToQue_apply` shifts the variables of the current block down by one (`m1=m2; m2=m3;` … `m50=self`) and counts the entry in `que_size`. A block that is not full therefore holds its entries at its top end. `LSQ` ("left shift queue") pads the last block with `world` until `que_size` is a multiple of 50, which shifts its entries down to the start of the block. After `LSQ`, `mN` is the N-th entity queued. Past 300 entries the shipped builds silently stop storing, and only the `MANUAL` build prints an error.
+`AddToQue` (`marker.qc`) appends the entity in `self` to the queue. The queue is kept in blocks of 50: `AddToQue_apply` shifts the variables of the current block down by one (`m1=m2; m2=m3;` … `m50=self`) and counts the entry in `que_size`. A block that is not full therefore holds its entries at its top end. `LSQ` ("left shift queue") pads the last block with `world` until `que_size` is a multiple of 50, which shifts its entries down to the start of the block (on dm6 the last block holds m101 to m124). After `LSQ`, `mN` is the N-th entity queued. Past 300 entries the shipped builds silently stop storing, and only the `MANUAL` build prints an error.
 
 Two kinds of entity join the queue.
 
@@ -70,6 +70,81 @@ A queued entity is a *marker*, an entity that the routing code treats as a waypo
 `spawn_marker` gives a placed waypoint a box from (−80, −80, −24) to (80, 80, 32) around its rounded origin, so that a player touches it from up to about 80 units away, and a `.view_ofs` of (81, 81, 25). The code measures every distance to a marker from its *point*, `absmin + view_ofs`, which for a placed waypoint is its origin.
 
 The consequence for a new map: the numbers in its file are valid only for one BSP file. Before writing the file you must know how many entities of the queued kinds the map has and in what order they spawn, because every reference to `m1` and above depends on it. Recompiling the map with one more item renumbers every marker after it.
+
+### How each kind of entity gets its point {#entity-points}
+
+[§2.3](02-the-waypoint-graph.md#sec-2-3) works the calculation once, for a placed waypoint. The other kinds of entity reach the same two results, a box and a `.view_ofs`, through their own spawn functions. [Figure B.1](#f07-marker-routes) puts the three main routes side by side. Notice that the item is the only one that can fail: an item that does not find the floor is removed.
+
+###### Figure B.1 — Three routes by which an entity becomes a marker {#f07-marker-routes}
+
+![Call graph and flow. N calls spawn_marker and AddToQue, and info_player_deathmatch calls AddToQue and sets its own fields; both give the entity FL_MARKER and a .view_ofs of 81, 81, 25, so its point is its origin. StartItem calls AddToQue and schedules PlaceItem 0.2 seconds later; if droptofloor finds the floor, PlaceItem sets FL_MARKER and a .view_ofs of 31, 31, 25, a point 25 units above the floor, then calls AssignVirtualGoal; otherwise it removes the item.](/figures/f07_marker_routes.svg)
+
+*Generated from the project's function inventory and checked against `marker.qc`, `client.qc` and `items.qc`. `StartItem` is id's code as modified by Field; the rest is Field's code. Teleporters, their destinations and doors take smaller routes of their own, described below.*
+
+**Placed waypoints.** `spawn_marker` also sets `.frame` to 12, which no part of the route code reads.
+
+**Deathmatch spawn points.** The entity queues itself and gives itself the flag, touch function, box and `.view_ofs` of a placed waypoint, so its point is its origin.
+
+*From `client.qc`, `info_player_deathmatch()` (Field's code), with the CTF block left out.*
+
+```c
+void() info_player_deathmatch =
+{
+// put on save que
+    AddToQue();
+
+    self.solid = SOLID_TRIGGER;
+    self.touch = marker_touch;
+    setsize (self, '-80 -80 -24', '80 80 32');
+
+    self.view_ofs = '81 81 25';
+    self.flags = FL_MARKER;
+
+// [lines omitted]
+};
+```
+
+**Items.** `StartItem` queues the item, sets a provisional `.view_ofs` and schedules `PlaceItem` 0.2 seconds ahead. `PlaceItem` drops the item to the floor and makes it a marker.
+
+*From `items.qc`, `PlaceItem()` (Field's code, replacing id's), with the respawn lines left out.*
+
+```c
+void() PlaceItem =
+{
+    self.flags = self.flags | FL_ITEM;        // make extra wide
+    self.mdl = self.model;        // so it can be restored on respawn
+    self.solid = SOLID_TRIGGER;
+    self.movetype = MOVETYPE_TOSS;    
+//    self.velocity = '0 0 0';
+    self.origin_z = self.origin_z + 6;
+    if (droptofloor())
+    {
+        self.view_ofs = '31 31 25';
+
+        self.flags = self.flags | FL_MARKER;
+        // [lines omitted]
+        AssignVirtualGoal();
+    }
+    else
+    {
+        remove();
+    }
+};
+```
+
+`AssignVirtualGoal` runs once here ([§2.8](02-the-waypoint-graph.md#sec-2-8)). `FL_ITEM` makes the engine widen an item's box by 15 units in x and y, not one in every direction. Every item's box is 32 units wide, so 15 + 16 = 31 puts the point at the middle of the box in x and y, and 25 puts it 25 units above the box's bottom, which `droptofloor` has set on the floor. That is why item boxes need no per-item override.
+
+This puts an item's point one unit higher than any other marker's, which sits 24 units above its box's bottom. We infer that 25 is the convention of the other markers, 24 plus the engine's one-unit widening, kept for an item whose `FL_ITEM` widening adds nothing in z. `StartItem`'s provisional (17, 17, 25) follows the same convention for a box widened by one unit everywhere.
+
+**Items a server setting removes.** The spawn function sets `FL_REMOVE` for health and armor above `deathmatch` 5, weapons above `deathmatch` 3, ammunition in `deathmatch` 4 and 6, and the invulnerability, invisibility and quad powerups when the server's `powerup` option is off. The option is the bit of value 1 in the `samelevel` setting. The archive sets no value, so we take the engine's default of 0, which leaves it off. `PlaceItem` then clears the item's model and sets its `nextthink` to −1, so it never comes back. It still gets `FL_MARKER` and its number, so links through it keep working.
+
+**Teleporters.** `trigger_teleport` queues itself first. A teleporter with a `targetname`, one that teleports only when something fires it, then removes itself, so it keeps its number but never becomes a marker. Any other teleporter sets `FL_MARKER` and a `.view_ofs` of half its widened extent in x and y and 25 in z, which puts its point at the middle of its box in x and y and 24 units above its bottom. These triggers are the teleporters that `TravelTime` tests for ([§2.5](02-the-waypoint-graph.md#sec-2-5)).
+
+**Teleport destinations.** `info_teleport_destination` queues itself and schedules Field's `GetSource` 0.1 seconds later. If some entity names the destination as its `target`, `GetSource` raises its origin 27 units, as id's version of the destination does, and gives it the spawn spot's trigger flag, touch function, box and `.view_ofs`, so its point is the raised origin. Otherwise `GetSource` removes it, and it too keeps only its number.
+
+**Doors, buttons, platforms and trains.** The spawn functions `func_door`, `func_door_secret`, `func_button`, `func_plat` and `func_train_find` call `set_view_ofs_z` (`marker.qc`). It sets `.view_ofs` to half the box's extent in x and y, which centers the point, and the box's height plus 23 in z, which puts it 24 units above the entity's top (23 plus the engine's one-unit widening). We infer that 24 is the height of a standing player's origin above the surface, since Quake's player hull starts 24 below the origin. These entities become markers only when the spawn function decides they are one: `func_door` sets `FL_MARKER` only for a door that is shot or triggered open (`doors.qc`).
+
+**Other triggers.** `trigger_multiple`, `trigger_push`, `trigger_hurt`, `trigger_changelevel` and the rest queue themselves but never become markers, so the numbering does not depend on which entities are markers.
 
 ## B.3 Links {#sec-b-3}
 

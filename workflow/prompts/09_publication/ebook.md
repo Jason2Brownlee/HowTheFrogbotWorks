@@ -15,5 +15,5 @@ Build make epub and run make epubcheck when available. Inspect the package and r
 
 Finish when the EPUB has been built and checked, with untested reader behavior explicitly recorded.
 
-Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip for all housekeeping and bulk files. Give small reader edits inline, with exact paths, anchors and replacement text. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
+Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip with every edit in it, small reader edits included. Ask for a manual change only when make apply cannot make it, and say why. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

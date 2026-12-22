@@ -15,5 +15,5 @@ Set the print edition to A4 (8.27 × 11.69 in), which KDP accepts. Update paperb
 
 Finish when a readable A4 linked PDF has been inspected and residual print risks recorded.
 
-Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip for all housekeeping and bulk files. Give small reader edits inline, with exact paths, anchors and replacement text. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
+Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip with every edit in it, small reader edits included. Ask for a manual change only when make apply cannot make it, and say why. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

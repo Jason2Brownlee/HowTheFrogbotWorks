@@ -150,7 +150,7 @@ The search covers markers within 1000 units, skips teleporter triggers, whose on
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
 |---|---|---|---|---|---|
 | `frogbot_marker_touch` | `botai.qc` 901–1099 | the SetPath block | think pass | Field's code | [§5.4](#sec-5-4) |
-| `ExistsPath` | `marker.qc` 222–237 | `frogbot_marker_touch` | think pass | Field's code ([§2.1](02-the-waypoint-graph.md#sec-2-1)) | [§5.4](#sec-5-4) |
+| `ExistsPath` | `marker.qc` 222–237 | `frogbot_marker_touch` | think pass | Field's code ([§2.7](02-the-waypoint-graph.md#sec-2-7)) | [§5.4](#sec-5-4) |
 
 `frogbot_marker_touch` first decides whether the waypoint it has reached calls for a new choice at all.
 

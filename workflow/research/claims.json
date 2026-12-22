@@ -104,7 +104,7 @@
     "kind": "code reading",
     "basis": "L02, map_dm4.qc content; marker.qc function list",
     "limit": "Traced by Chapter 2.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-5 (Figures 2.1, 2.3)",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-5 (Figures 2.2, 2.3)",
     "status": "supported"
   },
   {
@@ -347,7 +347,7 @@
     "kind": "code reading",
     "basis": "L02, marker.qc 12-36, client.qc 707-744, items.qc 62-99; L22 SV_LinkEdict",
     "limit": "Engine source read is the NetQuake copy, summarised by a fetch tool; the QuakeWorld server copy was not read.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3; content/docs/appendix-b-waypoint-format.md#sec-b-2",
     "status": "supported"
   },
   {
@@ -419,7 +419,7 @@
     "kind": "code reading",
     "basis": "L02, items.qc 62-115",
     "limit": "Which items each map has is unknown without the BSP.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3; content/docs/appendix-b-waypoint-format.md#sec-b-2",
     "status": "supported"
   },
   {
@@ -1103,7 +1103,7 @@
     "kind": "code reading",
     "basis": "L02, triggers.qc 396-466 (GetSource 396-415, info_teleport_destination 417-424, trigger_teleport 436-466), AddToQue calls at triggers.qc 134-575 and client.qc 357; id_qw/triggers.qc 464-473 for id's + 27; marker.qc 403-409 (TravelTime's classname test); review 004 F2",
     "limit": "The point positions use the engine's one-unit widening (C39, NetQuake source). Whether dm4, dm6 or ztndm3 has a teleporter with a targetname, or a destination nothing targets, needs the BSP entity lists; a removed entity's slot is reused by the next entity spawned (review 004 §8).",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3; content/docs/appendix-b-waypoint-format.md#sec-b-2",
     "status": "supported"
   },
   {
@@ -1112,7 +1112,7 @@
     "kind": "inference",
     "basis": "L02, items.qc 72 and 112; marker.qc 34, 297-301; client.qc 716; triggers.qc 410, 460; engine widening from C39; review 004 F6",
     "limit": "No comment, readme or neighbouring code states the convention; the reading is ours.",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3; content/docs/appendix-b-waypoint-format.md#sec-b-2",
     "status": "supported"
   },
   {
@@ -1121,7 +1121,7 @@
     "kind": "code reading",
     "basis": "L02, items.qc 76-80, 108-115, 150, 370, 409, 447, 626 (and the other weapons' else branches), 943 (and the other ammunition), 1317-1318, 1394-1395, 1455-1456; botimp.qc 72, 141; defs.qc 1098; marker.qc 245-285; readme.txt command list ('powerup - toggles powerups on and off'); review 004 F4",
     "limit": "'Off by default' assumes the engine's default samelevel of 0; neither frogbot.cfg nor quake.rc in the archive sets it. What goal scoring does with a removed powerup at default settings is traced in C132 (review 007) and stated in Chapter 4 §4.3 and §4.4 (follow_0041_01).",
-    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3",
+    "home": "content/docs/02-the-waypoint-graph.md#sec-2-3; content/docs/appendix-b-waypoint-format.md#sec-b-2",
     "status": "supported"
   },
   {

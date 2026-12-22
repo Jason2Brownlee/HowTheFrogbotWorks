@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="720" height="236" font-family="Arial, Helvetica, sans-serif">
+<title>A small directed, weighted graph as the Frogbot stores it</title>
+<desc>Four markers in a row, C, A, B and D. One-way links run from C to A, from A to B and from B to D, each taking 1 second, and a fourth runs from A over B to D and takes 3 seconds. Below, the same links are written as a waypoint file would: A.P0=B, A.P1=D, B.P0=D and C.P0=A.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="236" fill="#FFFFFF"/>
+<polyline points="101,128 259,128" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="180" y="118" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">1 s</text>
+<polyline points="281,128 439,128" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="360" y="118" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">1 s</text>
+<polyline points="461,128 619,128" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="540" y="118" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">1 s</text>
+<polyline points="277.399,119.861 330,62 570,62 622.601,119.861" fill="none" stroke="#182532" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="450" y="52" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">3 s</text>
+<circle cx="90" cy="128" r="7" fill="#B75A1B"/>
+<text x="90" y="158" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">C</text>
+<circle cx="270" cy="128" r="7" fill="#B75A1B"/>
+<text x="270" y="158" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">A</text>
+<circle cx="450" cy="128" r="7" fill="#B75A1B"/>
+<text x="450" y="158" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">B</text>
+<circle cx="630" cy="128" r="7" fill="#B75A1B"/>
+<text x="630" y="158" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">D</text>
+<text x="630" y="178" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="middle">the destination</text>
+<text x="28" y="214" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">As links: A.P0=B, A.P1=D, B.P0=D, C.P0=A</text>
+</svg>

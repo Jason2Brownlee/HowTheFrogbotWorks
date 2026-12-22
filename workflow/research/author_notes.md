@@ -38,9 +38,9 @@ Source: Jason's notes file end-to-end-notes.txt, two parts (his own notes, then 
 |---|---|
 | QuakeC primer | done: 00-quakec-primer.md. |
 | Architecture before the trace | done: 00-introduction.md#architecture and f43. |
-| Algorithm before implementation | part: §1.4 done. Chapters 2 to 8 queued: rewrite_02 to rewrite_07_08. |
-| Fewer reference tables | queued in the same tasks. |
-| Break up long paragraphs | part: Chapters 1 and 9 have none of 150 words or more left. Chapters 2 to 8 have 58, queued. |
+| Algorithm before implementation | part: §1.4 done. Chapter 2 done: rewrite_02. Chapters 3 to 8 queued: rewrite_03 to rewrite_07_08. |
+| Fewer reference tables | part: Chapter 2's four function inventories are now §C.7. The others are queued in the same tasks. |
+| Break up long paragraphs | part: Chapters 1, 2 and 9 have none of 150 words or more left. Chapters 3 to 8 are queued. |
 | Exceptional cases out of the normal account | part: §1.2 done. Others queued. |
 
 ## Introduction and terminology
@@ -60,7 +60,7 @@ All done: two collections and pool (§1.2), 24-player limit in its own subsectio
 
 | Note | Disposition |
 |---|---|
-| Ch. 2: all nine notes | queued: rewrite_02. |
+| Ch. 2: all nine notes | done: rewrite_02. §2.1 opens with the graph (Figure 2.1), §2.2 defines zone, sub-zone and goal number and states the three questions, §2.3 works one box and point (the other entity rules are in §B.2), §2.4 shows m121 one statement per line, §2.6 opens with relaxation on four vertices (Table 2.8), §§2.6 and 2.7 separate exact times from the lookup, §2.7 opens with the m121-to-m58 sum (Table 2.10), §2.8 separates goal number from goal. |
 | Ch. 3: four pieces of state together | part: in 00-introduction.md#architecture. A worked version is queued: rewrite_03. |
 | Ch. 3: numerical enemy choice; invalid spawn moved | queued: rewrite_03. |
 | Ch. 3: look target against turning; Figure 3.6 setup | done. |

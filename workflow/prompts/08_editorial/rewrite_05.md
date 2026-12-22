@@ -15,5 +15,5 @@ Rework Chapter 5. Add a trace of .touch_marker, .old_linked_marker and .linked_m
 
 Finish when a programmer new to QuakeC meets the idea before the code, the listed notes are met, and no claim or count has changed without a reason.
 
-Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip for all housekeeping and bulk files. Give small reader edits inline, with exact paths, anchors and replacement text. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
+Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip with every edit in it, small reader edits included. Ask for a manual change only when make apply cannot make it, and say why. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

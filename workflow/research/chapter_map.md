@@ -445,18 +445,18 @@ Rules: the home is the chapter that says most about the function; the item spawn
 | Ch. 1 | `weapons.qc` | `RegenerationSound` | F/F | third-party code |
 | Ch. 1 | `weapons.qc` | `HasteSound` | F/F | third-party code |
 | Ch. 1 | `world.qc` | `worldspawn` | L/L | id's code as modified by Field |
-| Ch. 2 | `buttons.qc` | `func_button` | L/L | id's code as modified by Field |
-| Ch. 2 | `client.qc` | `trigger_changelevel` | L/L | id's code as modified by Field |
+| Appendix B | `buttons.qc` | `func_button` | L/L | id's code as modified by Field |
+| Appendix B | `client.qc` | `trigger_changelevel` | L/L | id's code as modified by Field |
 | Ch. 2 | `client.qc` | `LoadPlayer_apply` | H/H | Field's code |
-| Ch. 2 | `doors.qc` | `func_door` | L/L | id's code as modified by Field |
-| Ch. 2 | `doors.qc` | `func_door_secret` | L/L | id's code as modified by Field |
+| Appendix B | `doors.qc` | `func_door` | L/L | id's code as modified by Field |
+| Appendix B | `doors.qc` | `func_door_secret` | L/L | id's code as modified by Field |
 | Ch. 2 | `items.qc` | `SUB_regen` | E/E | id's code as modified by Field |
 | Ch. 2 | `marker.qc` | `FrogbotManual` | -/- | Field's code (`MANUAL` only, by file) |
-| Ch. 2 | `plats.qc` | `func_plat` | L/L | id's code as modified by Field |
-| Ch. 2 | `plats.qc` | `func_train_find` | L/L | Field's code |
-| Ch. 2 | `triggers.qc` | `trigger_multiple` | L/L | Field's code |
-| Ch. 2 | `triggers.qc` | `trigger_hurt` | L/L | id's code as modified by Field |
-| Ch. 2 | `triggers.qc` | `trigger_push` | L/L | id's code as modified by Field |
+| Appendix B | `plats.qc` | `func_plat` | L/L | id's code as modified by Field |
+| Appendix B | `plats.qc` | `func_train_find` | L/L | Field's code |
+| Appendix B | `triggers.qc` | `trigger_multiple` | L/L | Field's code |
+| Appendix B | `triggers.qc` | `trigger_hurt` | L/L | id's code as modified by Field |
+| Appendix B | `triggers.qc` | `trigger_push` | L/L | id's code as modified by Field |
 | Ch. 3 | `triggers.qc` | `play_teleport` | E/E | id's code as modified by Field |
 | Ch. 4 | `client.qc` | `ForceGib` | C/C | Field's code |
 | Ch. 4 | `items.qc` | `item_health` | L/L | id's code as modified by Field |
@@ -505,5 +505,5 @@ Stages the path label gets wrong, by the chapters' own tables or a reading of th
 |---|---|---|---|---|
 | Stage: connect | `lists.qc` | `AddToList` | F/F | Its F label comes only from a dropped rune (`Do_DropRune`); Table 1.2 gives *connect*. |
 | Stage: load | `botimp.qc` | `InitParameters` | C/C | It runs once, before the map's entities spawn (§1.9). |
-| Stage: load | `triggers.qc` | `GetSource` | E/E | Table 2.2 gives *at map load*; it is a think 0.1 s after the destination spawns. |
+| Stage: load | `triggers.qc` | `GetSource` | E/E | Table C.32 gives *at map load*; it is a think 0.1 s after the destination spawns. |
 | Stage: callback | `match.qc` | `MatchStartItem` | L/L | `PlaceItem` installs it as a think at load; it runs at a match start (`match.qc`). |

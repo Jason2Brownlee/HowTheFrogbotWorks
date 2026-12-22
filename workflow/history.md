@@ -4346,3 +4346,34 @@ Gave every end-to-end reading note a disposition (workflow/research/author_notes
 
 Removed or revised issues from previous receipt (one-based) — 1, 2, 3, 4, 8, 10, 11, 12, 14, 18, 19, 21, 22, 26, 30, 31, 34, 42, 46, 49, 70, 73, 77, 78, 79, 80, 84, 85, 87, 88
 
+## 66. [Chapter 2: explain the graph before the code](prompts/08_editorial/rewrite_02.md)
+
+Chapter 2 now meets the idea before the code. It opens with a directed, weighted graph and maps markers, links, descriptions and travel times onto it (new Figure 2.1), defines zone, sub-zone and goal number before Table 2.1, and states the three questions the tables answer. §2.3 works one box and point, §2.4 reads m121 one statement per line, §2.6 opens with relaxation on four vertices, §2.7 with the m121-to-m58 sum, and §2.8 separates goal number from goal. Exact times and the approximate lookup are announced as different results. The other entity rules moved to §B.2 and the four function inventories to the new §C.7. No verified claim, count or anchor was dropped.
+
+**Decisions**
+
+- Delivery: every edit goes in update.zip, small manuscript edits included, following Jason's end-to-end notes ('DO NOT have me make the changes, unless there is no other way'). operator.md, instructions.md, project_instructions.txt and the generator in flow.py (context, next prompt, ad hoc and queued prompts) now say so. Executed prompts are unchanged.
+- Figure 2.2 (three routes) became Figure B.1, so the new Figure 2.1 shifts only the load pipeline, to Figure 2.2. Figures 2.3 to 2.8 and Tables 2.3, 2.5 to 2.7, 2.9 and 2.11 keep their numbers. The freed Tables 2.2, 2.4, 2.8 and 2.10 now hold the computed fields, the links of m121, the relaxation passes and the worked lookup.
+- function_index.py keeps §C.7 and later as hand-edited text and checks its files, lets a file name such as map_dm6.qc no longer count as a mention of the function, and links each numbered function to the section of the first of its kind. Nine door, plat, train, button and trigger functions moved home from Chapter 2 to Appendix B; they are outside partition.py's counts.
+- Corrections of wording: the text said the code clears no_change at a new pass, but it sets it true; two sentences named waypoint files where the maps' entity lists (level files) were meant; Chapter 5's Table 5.4 row for ExistsPath linked to §2.1 and now links to §2.7.
+
+**Checks**
+
+- check_excerpts.py on every page: all blocks match (Chapter 2 has 11 blocks and 36 segments, Appendix B 2 and 4)
+- partition.py output identical to the output before the edits
+- function_index.py --check passes: 364 functions
+- book.py check passes
+- tiny_graph_svg.py reruns the relaxation of Table 2.8 and compares it with all simple paths
+- Script comparison with the old chapter: no anchor lost; the only numbers lost are coordinates of the dropped map_dm6 excerpt
+- No prose paragraph of 150 words or more in Chapter 2
+- flow regression tests (make test) pass
+- Chapter 2 rendered with Pandoc and Chrome; pages 1-4 and 16-19 of 33 inspected. Not built with Hugo, which is not installed here, or as the A4 PDF.
+
+**New or revised issues**
+
+- Chapter 2 (review 005 F7): the powerups-off default rests on the engine's samelevel default of 0; neither frogbot.cfg nor quake.rc in the archive sets it. §B.2, Table 2.3, C125 and the ledger now state it as an assumption.
+- Chapter 2 figures abstract by design, as their captions say: Figure 2.2 is an overview (detail in Table C.32 and Figures 2.3-2.5, 2.7); Figure 2.8 leaves out the other links of m57, m122, m120, m58 and zone 1's internal links, and places the map entities schematically until the dm6 entity list is read.
+- Chapters 3 to 8 still hold 54 paragraphs of 150 words or more, and the other notes queued as rewrite_03 to rewrite_07_08. The final audit of references should follow them. Dispositions: workflow/research/author_notes.md.
+
+Removed or revised issues from previous receipt (one-based) — 37, 42, 44, 64
+

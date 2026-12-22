@@ -48,8 +48,8 @@ Chapter code checks are ordinary tasks. Verify and repair in one chat. Reader ro
 Start with the answer or discovery. Then include only useful items from the following list.
 
 - **Decision needed** with the consequence and a recommended choice. Omit if none.
-- **Edits** with each path, unique heading or quoted anchor, operation and exact replacement text. For a bulk change, give the changed files and the reason for each group.
-- **Download** with the generated ZIP. Say which files it installs and which manual edits it excludes.
+- **Edits** as the changed files and the reason for each group. They are all in the ZIP. Give replacement text only for a change the installer cannot make ([handoff procedure](operator.md#staging-and-editing)).
+- **Download** with the generated ZIP. Say which files it installs. Name any manual step and why it cannot be installed.
 - **Run** with only the commands Jason must execute, what successful execution leaves behind and what to attach. Routine success is silent.
 - Give the next task and required attachments briefly. Prefer low effort for mechanical work, medium for ordinary chapters and higher effort for independent reviews or difficult inferences.
 

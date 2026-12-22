@@ -5,7 +5,7 @@ weight: 930
 
 *You have a function or a file name. Which chapter explains it, and whose code is it?*
 
-If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
+If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
 
 ## C.1 How to read a row {#sec-c-1}
 
@@ -233,7 +233,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 |---|---|---|---|---|
 | `button_fire` | 37–52 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
 | `button_killed` | 66–72 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
-| `func_button` | 90–163 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `func_button` | 90–163 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 
 ### C.5.7 `client.qc` {#sec-c-5-7}
 
@@ -245,7 +245,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 |---|---|---|---|---|
 | `ResetItems` | 115–143 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | Field's code |
 | `NewItems` | 145–210 | frame | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
-| `trigger_changelevel` | 354–362 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `trigger_changelevel` | 354–362 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 | `respawn` | 376–382 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
 | `ClientKill` | 392–405 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
 | `ForceGib` | 413–428 | connect | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
@@ -307,9 +307,9 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `door_go_up` | 81–99 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
 | `door_use` | 127–152 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
 | `door_killed` | 174–180 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
-| `func_door` | 323–451 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `func_door` | 323–451 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 | `fd_secret_use` | 476–502 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
-| `func_door_secret` | 635–727 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `func_door_secret` | 635–727 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 
 ### C.5.11 `items.qc` {#sec-c-5-11}
 
@@ -441,10 +441,10 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `marker_touch` | 68–73 | callback | [§5.3](05-following-a-route.md#sec-5-3) | Field's code |
 | `LocateMarker` | 82–110 | frame | [§5.3](05-following-a-route.md#sec-5-3) | Field's code |
 | `N` | 119–125 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
-| `LSQ` | 133–138 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `LSQ` | 133–138 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
 | `AddToQue_apply` | 146–207 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
 | `AddToQue` | 209–214 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
-| `ExistsPath` | 222–237 | frame | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
+| `ExistsPath` | 222–237 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `AssignVirtualGoal` | 245–289 | callback | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
 | `set_view_ofs_z` | 297–301 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
 | `InvalidMap` | 309–317 | connect | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
@@ -464,92 +464,92 @@ The files are in alphabetical order, and the functions of a file are in line ord
 
 | Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
-| `G1` | 755 | load | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
-| `G2` | 756 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G3` | 757 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G4` | 758 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G5` | 759 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G6` | 760 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G7` | 761 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G8` | 762 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G9` | 763 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G10` | 764 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G11` | 765 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G12` | 766 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G13` | 767 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G14` | 768 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G15` | 769 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G16` | 770 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G17` | 771 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G18` | 772 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G19` | 773 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
-| `G20` | 774 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G21` | 775 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G22` | 776 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G23` | 777 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `G24` | 778 | load | [§2.8](02-the-waypoint-graph.md#sec-2-8) | Field's code |
+| `G1` | 755 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G2` | 756 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G3` | 757 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G4` | 758 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G5` | 759 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G6` | 760 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G7` | 761 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G8` | 762 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G9` | 763 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G10` | 764 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G11` | 765 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G12` | 766 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G13` | 767 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G14` | 768 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G15` | 769 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G16` | 770 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G17` | 771 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G18` | 772 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G19` | 773 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G20` | 774 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G21` | 775 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G22` | 776 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G23` | 777 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `G24` | 778 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `S1_time_` | 781 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `S2_time_` | 782 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
-| `S3_time_` | 783 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S4_time_` | 784 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S5_time_` | 785 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S6_time_` | 786 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S7_time_` | 787 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S3_time_` | 783 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S4_time_` | 784 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S5_time_` | 785 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S6_time_` | 786 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S7_time_` | 787 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `S8_time_` | 788 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
-| `S9_time_` | 789 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S10_time_` | 790 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S11_time_` | 791 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S12_time_` | 792 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S13_time_` | 793 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S14_time_` | 794 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S15_time_` | 795 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S16_time_` | 796 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S17_time_` | 797 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S18_time_` | 798 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S19_time_` | 799 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S20_time_` | 800 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S21_time_` | 801 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S22_time_` | 802 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S23_time_` | 803 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S24_time_` | 804 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S25_time_` | 805 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S26_time_` | 806 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S27_time_` | 807 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S28_time_` | 808 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S29_time_` | 809 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `S30_time_` | 810 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `S9_time_` | 789 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S10_time_` | 790 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S11_time_` | 791 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S12_time_` | 792 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S13_time_` | 793 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S14_time_` | 794 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S15_time_` | 795 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S16_time_` | 796 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S17_time_` | 797 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S18_time_` | 798 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S19_time_` | 799 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S20_time_` | 800 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S21_time_` | 801 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S22_time_` | 802 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S23_time_` | 803 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S24_time_` | 804 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S25_time_` | 805 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S26_time_` | 806 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S27_time_` | 807 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S28_time_` | 808 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S29_time_` | 809 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `S30_time_` | 810 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `S31_time_` | 811 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `S32_time_` | 812 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z1_marker` | 976–980 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z1` | 982–1000 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
-| `Z2_marker` | 1003–1007 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z2` | 1009–1027 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z3_marker` | 1030–1034 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z3` | 1036–1054 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z4_marker` | 1057–1061 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z4` | 1063–1081 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z5_marker` | 1084–1088 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z5` | 1090–1108 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z6_marker` | 1111–1115 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z6` | 1117–1135 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z7_marker` | 1138–1142 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z7` | 1144–1162 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
-| `Z8_marker` | 1165–1169 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z8` | 1171–1189 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z9_marker` | 1192–1196 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z9` | 1198–1216 | load | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
-| `Z10_marker` | 1219–1223 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z10` | 1225–1243 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z11_marker` | 1246–1250 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z11` | 1252–1270 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z2_marker` | 1003–1007 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z2` | 1009–1027 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z3_marker` | 1030–1034 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z3` | 1036–1054 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z4_marker` | 1057–1061 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z4` | 1063–1081 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z5_marker` | 1084–1088 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z5` | 1090–1108 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z6_marker` | 1111–1115 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z6` | 1117–1135 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z7_marker` | 1138–1142 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z7` | 1144–1162 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z8_marker` | 1165–1169 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z8` | 1171–1189 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z9_marker` | 1192–1196 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z9` | 1198–1216 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z10_marker` | 1219–1223 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z10` | 1225–1243 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z11_marker` | 1246–1250 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z11` | 1252–1270 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z12_marker` | 1273–1277 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z12` | 1279–1297 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
-| `Z13_marker` | 1300–1304 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z13` | 1306–1324 | load | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z14_marker` | 1327–1331 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z14` | 1333–1351 | never called | [§2.4](02-the-waypoint-graph.md#sec-2-4) | Field's code |
-| `Z15_marker` | 1354–1358 | frame | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
-| `Z15` | 1360–1378 | never called | [Chapter 2](02-the-waypoint-graph.md) | Field's code |
+| `Z13_marker` | 1300–1304 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z13` | 1306–1324 | load | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z14_marker` | 1327–1331 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z14` | 1333–1351 | never called | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z15_marker` | 1354–1358 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
+| `Z15` | 1360–1378 | never called | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z16_marker` | 1381–1385 | frame | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 | `Z16` | 1387–1405 | never called | [§2.7](02-the-waypoint-graph.md#sec-2-7) | Field's code |
 
@@ -621,9 +621,9 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | Function | Lines | Stage | Explained in | Lineage |
 |---|---|---|---|---|
 | `plat_center_touch` | 72–85 | callback | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
-| `func_plat` | 117–181 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `func_plat` | 117–181 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 | `train_touch` | 227–237 | callback | [§7.3](07-moving-like-a-player.md#sec-7-3) | Field's code |
-| `func_train_find` | 239–281 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `func_train_find` | 239–281 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | Field's code |
 | `func_train` | 294–327 | load | [§7.3](07-moving-like-a-player.md#sec-7-3) | id's code as modified by Field |
 
 ### C.5.23 `player.qc` {#sec-c-5-23}
@@ -686,7 +686,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `multi_trigger` | 20–41 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
 | `multi_killed` | 43–47 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code as modified by Field |
 | `multi_use` | 49–53 | frame | [§5.10](05-following-a-route.md#sec-5-10) | id's code |
-| `trigger_multiple` | 131–137 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
+| `trigger_multiple` | 131–137 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | Field's code |
 | `trigger_once` | 152–158 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 | `trigger_secret` | 181–187 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | Field's code |
 | `trigger_counter` | 199–205 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | Field's code |
@@ -699,8 +699,8 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `trigger_teleport` | 436–466 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
 | `trigger_setskill` | 480–486 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 | `trigger_onlyregistered` | 500–506 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
-| `trigger_hurt` | 533–543 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
-| `trigger_push` | 572–587 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
+| `trigger_hurt` | 533–543 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
+| `trigger_push` | 572–587 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 
 ### C.5.26 `weapons.qc` {#sec-c-5-26}
 
@@ -836,7 +836,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `EvalGoal2` | `botai.qc` | [§4.7](04-choosing-a-goal.md#sec-4-7) |
 | `EvalLook` | `botai.qc` | [§6.3](06-looking-and-firing.md#sec-6-3) |
 | `EvalPath` | `botai.qc` | [§5.5](05-following-a-route.md#sec-5-5) |
-| `ExistsPath` | `marker.qc` | [§2.8](02-the-waypoint-graph.md#sec-2-8) |
+| `ExistsPath` | `marker.qc` | [§2.7](02-the-waypoint-graph.md#sec-2-7) |
 | `ExplodeAlert` | `botai.qc` | [§5.6](05-following-a-route.md#sec-5-6) |
 
 **F**
@@ -852,12 +852,12 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `frogbot_marker_touch` | `botai.qc` | [§5.4](05-following-a-route.md#sec-5-4) |
 | `FrogbotManual` | `marker.qc` | [§2.11](02-the-waypoint-graph.md#sec-2-11) |
 | `FrogbotPostPhysics` | `botphys.qc` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
-| `func_button` | `buttons.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
-| `func_door` | `doors.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
-| `func_door_secret` | `doors.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
-| `func_plat` | `plats.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `func_button` | `buttons.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `func_door` | `doors.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `func_door_secret` | `doors.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `func_plat` | `plats.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 | `func_train` | `plats.qc` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
-| `func_train_find` | `plats.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `func_train_find` | `plats.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 
 **G**
 
@@ -943,7 +943,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `lose_artifact_invisibility` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
 | `lose_artifact_invulnerability` | `items.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
 | `lose_artifact_super_damage` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
-| `LSQ` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `LSQ` | `marker.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
 
 **M**
 
@@ -1079,13 +1079,13 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `ToggleFrogbot` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
 | `train_touch` | `plats.qc` | [§7.3](07-moving-like-a-player.md#sec-7-3) |
 | `TravelTime` | `marker.qc` | [§2.5](02-the-waypoint-graph.md#sec-2-5) |
-| `trigger_changelevel` | `client.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `trigger_changelevel` | `client.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 | `trigger_counter` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
-| `trigger_hurt` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
-| `trigger_multiple` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `trigger_hurt` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
+| `trigger_multiple` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 | `trigger_once` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 | `trigger_onlyregistered` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
-| `trigger_push` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
+| `trigger_push` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 | `trigger_secret` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 | `trigger_setskill` | `triggers.qc` | [§B.2](appendix-b-waypoint-format.md#sec-b-2) |
 | `trigger_teleport` | `triggers.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
@@ -1129,3 +1129,38 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `worldspawn` | `world.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
 | `WriteName` | `names.qc` | [§C.3](#sec-c-3) |
 | `WriteName_apply` | `names.qc` | [§C.3](#sec-c-3) |
+
+## C.7 Who calls the waypoint code {#sec-c-7}
+
+[Chapter 2](02-the-waypoint-graph.md) explains how the waypoint graph is built and read. [Table C.32](#table-c-32) lists its functions by the moment at which they run.
+
+###### Table C.32 — The functions of the waypoint load and lookups, with their callers {#table-c-32}
+
+| Function | File | When | Called by |
+|---|---|---|---|
+| `spawn_marker` | `marker.qc` | map load | `N` |
+| `AddToQue`, `AddToQue_apply` | `marker.qc` | map load | `N`, the spawn functions of queued entities; `LSQ` (the second only) |
+| `info_player_deathmatch` | `client.qc` | map load | the engine, at spawn |
+| `StartItem` | `items.qc` | map load | the item spawn functions |
+| `PlaceItem` | `items.qc` | map load | the engine, as `StartItem`'s think 0.2 s after the item spawns |
+| `trigger_teleport` | `triggers.qc` | map load | the engine, at spawn |
+| `info_teleport_destination` | `triggers.qc` | map load | the engine, at spawn |
+| `GetSource` | `triggers.qc` | map load | the engine, as `info_teleport_destination`'s think 0.1 s after it spawns |
+| `set_view_ofs_z` | `marker.qc` | map load | `func_door`, `func_door_secret`, `func_button`, `func_plat`, `func_train_find` |
+| `LoadMarkers` | `marker.qc` | `dropper`'s think | `InitFrogbots` |
+| `map_dm6`, `map_dm4`, `map_ztndm3` | `map_dm6.qc`, `map_dm4.qc`, `map_ztndm3.qc` | `dropper`'s think | `LoadMarkers` |
+| `N`, `LSQ` | `marker.qc` | `dropper`'s think | the map function |
+| `G1` to `G24` | `marker.qc` | `dropper`'s think | the map function; for `G19` to `G24` also the item spawn functions `item_cells`, `item_shells`, `item_spikes`, `item_weapon`, `weapon_nailgun`, `weapon_supernailgun` and `weapon_supershotgun` |
+| `Z1` to `Z16` | `marker.qc` | `dropper`'s think | the map function (`Z14` to `Z16` are compiled but no map calls them) |
+| `Set_sub_arrival_time` | `marker.qc` | `dropper`'s think | `Z1` to `Z16` |
+| `spawn_load` | `marker.qc` | `dropper`'s think | `LoadMarkers` |
+| `InvalidMap` | `marker.qc` | when a bot is asked for | `AddBot`, `BecomeBot`, `LoadPlayer_apply` |
+| `Calc_G_time_1` | `marker.qc` | loader's think | the engine, as the first loader's first think |
+| `TravelTime` | `marker.qc` | loader's think | `Calc_G_time_1` |
+| `Calc_G_time_2` | `marker.qc` | loader's think | the engine, as each loader's think on every later frame |
+| `Calc_G_time_2_apply` | `marker.qc` | loader's think | `Calc_G_time_2` |
+| `Z1_marker` to `Z16_marker`, `S1_time_` to `S32_time_` | `marker.qc` | play | `BestEnemy`, `EvalGoal`, `EvalGoal2`, `UpdateGoal`, `EvalPath`, `frogbot_marker_touch`, through `.zone_marker` and `.sub_arrival_time`; `NonTeleport` calls only `.zone_marker` |
+| `ExistsPath` | `marker.qc` | play | `frogbot_marker_touch` |
+| `AssignVirtualGoal` | `marker.qc` | play and map load | `PlaceItem`, `SUB_regen`, `MatchStartItem` and the item touch functions (`health_touch`, `item_megahealth_rot`, `armor_touch`, `weapon_touch`, `ammo_touch`, `powerup_touch`) |
+
+*All of it is Field's code except `StartItem` and `trigger_teleport`, which are id's code as modified by Field. Both builds give the same label for every function in the table. Three of Field's functions replace one of id's and keep some of its text: `info_player_deathmatch` 7 tokens, `PlaceItem` 60 of its 145 and `info_teleport_destination` 16 of its 25. `info_player_deathmatch` contains lines that Field marks as CTF code.*

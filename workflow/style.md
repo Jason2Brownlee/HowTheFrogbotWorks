@@ -238,7 +238,7 @@ Use 16-unit Arial, Helvetica, sans-serif labels (15 for secondary text, never be
 
 - *Algorithm before code.* Before a complicated excerpt, say in plain English or a few lines of pseudocode what problem it solves and how. Then show Field's implementation. Describe the ordinary case first and put unusual settings, missing data and defects under their own short heading.
 - *Paragraphs.* One idea each. Split any prose paragraph of 150 words or more.
-- *Tables.* A table in a chapter must teach something. Function inventories belong in Appendix C. When every row is Field's code, say so in the caption and drop the lineage column. State tables use the columns name, storage, meaning, writer and reader. Do not introduce a table by repeating its title.
+- *Tables.* A table in a chapter must teach something. Function inventories belong in Appendix C: a table of callers goes in §C.7 or a section after it, which `function_index.py` leaves alone and checks. When every row is Field's code, say so in the caption and drop the lineage column. State tables use the columns name, storage, meaning, writer and reader. Do not introduce a table by repeating its title.
 - *Unexplained numbers.* The Introduction says that a tuned constant has no stated reason. Do not repeat it. Give a reason only when there is evidence or a useful inference.
 - *Named blocks.* Write `FrameAI` → SetMouse for a block that Field only names in a comment, and `SetFireButton()` for a function.
 - *Files.* A *level file* is the `.bsp`. A *waypoint file* is `map_dm6.qc` or its like. Do not write *map file* for either.

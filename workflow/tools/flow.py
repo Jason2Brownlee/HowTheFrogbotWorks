@@ -155,7 +155,7 @@ Use scripts to edit affected records and build/report.json in place. Keep inheri
 
 Fix and verify within the task. Only insert a follow-up for a material defect or blocking check that cannot reasonably be resolved here. Give the reason and acceptance test (operator.md). For independent gates record sound, limited or repair. Only unresolved material failures require repair. Preserve prior receipts and prompts.
 
-Stage all edits. List small manual public edits in manual and return exact anchored replacements inline. Package bulk and workflow edits automatically. Run make finish once successfully, inspect build/update.zip and return it with decisive findings, omissions and next attachments. Never publish from a ZIP.
+Stage all edits. The update ZIP carries every one, small manuscript edits included, and Jason installs it with make apply. Leave manual empty unless the installer cannot make the change (operator.md). Run make finish once successfully, inspect build/update.zip and return it with decisive findings, omissions and next attachments. Never publish from a ZIP.
 """
     need(len(text.split()) <= 1500, 'Shorten shared context to 1500 words')
     return text
@@ -190,7 +190,7 @@ def prompt(t):
     if t.get('repeat'):
         lines.append('Planning preview only. The preceding task will supply the named subject before this prompt becomes active.')
     delivery = ('Return build/project.zip as the complete initialized project, including layouts/, workflow/setup.md, tailored instructions and the next prompt.' if t['id']=='seed' else
-                'Return build/update.zip for all housekeeping and bulk files. Give small reader edits inline, with exact paths, anchors and replacement text.')
+                'Return build/update.zip with every edit in it, small reader edits included. Ask for a manual change only when make apply cannot make it, and say why.')
     lines.append('Maintain the records yourself. Fill build/report.json and run make finish. '+delivery+' Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.\n```')
     return '\n\n'.join(lines)+'\n'
 
