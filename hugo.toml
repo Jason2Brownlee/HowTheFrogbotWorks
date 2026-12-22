@@ -16,5 +16,10 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   startLevel = 2
   endLevel = 3
 
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
+
 [params]
   BookSection = 'docs'
+
