@@ -2,7 +2,7 @@
 
 [Research record](../research/README.md) · [Recorded runs](results/) · [Source](src/)
 
-The starter contains a runner and no scientific data. Activate it only when a calculation can settle a named uncertainty. The model implementer replaces this opening with the actual study, runtime, dependencies and result path.
+One study is recorded. [Run r01](results/r01/) models the yaw half of the Frogbot's emulated mouse and times how a turn settles at five skills ([protocol](protocol.md), claim C143, Chapter 6 §6.5). It needs only the Python standard library and runs in a few seconds. `make compare` recomputes it and checks it byte for byte. Add another run only when a calculation can settle a named uncertainty.
 
 ## Interface for the implementing chat
 

@@ -37,6 +37,7 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 | `FrameAI` (Ch. 1) | Weapon update, `UPDATE_WEAPONS` and `DELAY_UPDATE_WEAPONS` (lines 1812–1819) | Ch. 4 |
 | `FrameAI` (Ch. 1) | SetPath, SetArrows and dodging (lines 1970–1982) | Ch. 5 |
 | `FrameAI` (Ch. 1) | SetMouse, SelectWeapon, fire think every `firing_reflex` | Ch. 6 |
+| `EvalGoal` (Ch. 4) | Its route-time lookup, quoted as the example of a zone lookup | Ch. 2 (excerpt only); explained and classified in Ch. 4 |
 | `FrameAI` (Ch. 1) | Pre-think emulation and gravity correction | Ch. 7 |
 | `FrameAI` (Ch. 1) | Stuck-bot recovery in the pre-think pass (lines 2263–2281: `JUMPSPEED`, `unstick_time` against `numberofclients`, impulse 11) | Ch. 7 (classification); `ClientKill` stays in Ch. 1 |
 | `FrameAI` (Ch. 1) | Think pass for human clients (`LocateMarker`, `BestEnemy` when `.enemy_time` runs out, lines 1823–1827, 2181–2191, 2202–2210) | Ch. 3 says what reads a human's `.enemy` |
@@ -62,7 +63,7 @@ Task `map` (Map the code onto chapters), 19 December 2026. Inputs: [boundary.md]
 
 ## 4. Function homes
 
-Every function on a bot's frame path in either build (211 names; label F in [code_inventory.md §6](code_inventory.md#6-path-build-and-third-party-flags)) plus the load, connect and engine-callback functions the chapters need: 287 rows (284 from the map task; follow_0029_02 added `trigger_teleport`, `info_teleport_destination` and `GetSource`, review 004 F2). "Appendix C only" means messages and scoring that do not change behavior; "cut" means third-party or rune code named once. Generated from code_inventory.json by the map task; Appendix C regenerates it from the final homes.
+Every function on a bot's frame path in either build (211 names; label F in [code_inventory.md §6](code_inventory.md#6-path-build-and-third-party-flags)) plus the load, connect and engine-callback functions the chapters need: 291 rows (284 from the map task; follow_0029_02 added `trigger_teleport`, `info_teleport_destination` and `GetSource`, review 004 F2; recounted by the integrate task, where this text had said 287). "Appendix C only" means messages and scoring that do not change behavior; "cut" means third-party or rune code named once. Generated from code_inventory.json by the map task; Appendix C regenerates it from the final homes.
 
 | Home | File | Function | Path Q/QW | Lineage (QW build, else QUAKE) |
 |---|---|---|---|---|

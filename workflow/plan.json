@@ -1,13 +1,5 @@
 [
   {
-    "id": "integrate",
-    "phase": "05_stability",
-    "title": "Reconcile the whole walkthrough",
-    "task": "Trace transitions across the nine chapters and the dm6 example. Reconcile stage boundaries, names, shared fields, units, lineage, links and diagrams. Compare function homes programmatically with chapter_map.md §§3–4, resolving exceptions. Record only changed homes or limits in research/argument.md. Search open issues for unmeasured effects. Narrow unsupported claims or perform a bounded check where decisive. Defer a run only if a material conclusion depends on unavailable execution.",
-    "done": "one coherent frame path has consistent homes and every consequential unmeasured claim is bounded or tested",
-    "attach": []
-  },
-  {
     "id": "appendix_index",
     "phase": "05_stability",
     "title": "Generate the file and function index appendix",

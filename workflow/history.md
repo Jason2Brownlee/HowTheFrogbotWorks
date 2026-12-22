@@ -4102,3 +4102,37 @@ Removed or revised issues from previous receipt (one-based) — 20, 64
 - content/docs/02-the-waypoint-graph.md
 - content/docs/appendix-a-release-history.md
 
+## 57. [Reconcile the whole walkthrough](prompts/05_stability/integrate.md)
+
+Reconciled Chapters 1 to 9 with the dm6 example. All 291 function homes and lineage labels agree with the inventory; no home changed. Recorded model run r01 narrowed the claim that skill turns the view faster (C143). Corrected the link-choice odds and the run-time DIFFICULT effect in Chapter 5, repaired its seven broken function tables, and removed internal ids from reader text. Changes to homes and limits are in workflow/research/argument.md.
+
+**Decisions**
+
+- No engine run is deferred: no conclusion of the book depends on one. Run r01 and exact arithmetic bound the two effects the chapters leaned on; the rest stay as derivations with stated limits (workflow/research/argument.md).
+
+**Checks**
+
+- make begin; workflow/next.md and workflow/context.md both name integrate.
+- Script comparison of chapter_map.md §4 with code_inventory.json: 291 unique rows, all in the inventory, lineage labels agree, every frame-path function has a row.
+- Script check of captions, internal links, anchors and figure files in the chapters: 147 captions, no broken target.
+- check_excerpts.py on Chapters 1 to 9: every segment matches the stored source.
+- partition.py: output identical before and after the edits.
+- make record and make compare: the unit controls pass and run r01 reproduces byte for byte.
+- make refresh and make check: exit 0.
+- Not done: Hugo rendering (no Hugo or layouts here), any engine run.
+
+**New or revised issues**
+
+- Chapter 6 §6.5 (integrate): the new unnumbered table of model settling times and the seven repaired function tables of Chapter 5 are not rendered in Hugo; run make serve locally.
+- README.md, workflow/setup.md and the make help give port 8888 for make serve, but the Makefile sets PORT 8889; make them agree in a later template pass.
+
+Removed or revised issues from previous receipt (one-based) — 31, 33, 35, 38, 46, 49, 53
+
+**Manual**
+
+- content/docs/03-noticing-an-enemy.md
+- content/docs/04-choosing-a-goal.md
+- content/docs/07-moving-like-a-player.md
+- content/docs/08-avoiding-hazards.md
+- content/docs/09-logic-data-and-constants.md
+

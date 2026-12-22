@@ -5,7 +5,7 @@ weight: 60
 
 *Where does the bot look, which weapon does it hold, and when does it press fire?*
 
-A Frogbot looks at its enemy when it has one in view, and otherwise at a waypoint a step or two ahead on its route, picked toward the enemy or along its own motion. Ordinary aiming does not set its view directly; the high-skill shot correction is an exception. Each think it turns the difference between where it looks and where it wants to look into an angular acceleration, and on every frame Field's QuakeC integrates that acceleration, a mouse friction and a tracking term into the bot's view angles, the way a player's hand moves a mouse. The weapon is the first of a fixed order that suits the enemy's estimated distance and will not kill the bot with its own splash. Fire is a separate, faster decision: every 0.1 to 0.5 seconds the bot presses fire if its view is within a random tolerance of the target, or of the target's predicted position for rockets, grenades and nails. There is no random error added to the aim. The trigger can fire before the view has settled; projectile prediction, weapon spread and target motion can also cause misses. So the skill number buys a view that tracks and turns faster and a trigger that is checked more often and is more patient; above skill 100 it also bends the shot toward the target.
+A Frogbot looks at its enemy when it has one in view, and otherwise at a waypoint a step or two ahead on its route, picked toward the enemy or along its own motion. Ordinary aiming does not set its view directly; the high-skill shot correction is an exception. Each think it turns the difference between where it looks and where it wants to look into an angular acceleration, and on every frame Field's QuakeC integrates that acceleration, a mouse friction and a tracking term into the bot's view angles, the way a player's hand moves a mouse. The weapon is the first of a fixed order that suits the enemy's estimated distance and will not kill the bot with its own splash. Fire is a separate, faster decision: every 0.1 to 0.5 seconds the bot presses fire if its view is within a random tolerance of the target, or of the target's predicted position for rockets, grenades and nails. There is no random error added to the aim. The trigger can fire before the view has settled; projectile prediction, weapon spread and target motion can also cause misses. So the skill number buys a view that tracks a moving target and accelerates harder into a turn, which is not the same as settling sooner ([§6.5](#sec-6-5)), and a trigger that is checked more often and is more patient; above skill 100 it also bends the shot toward the target.
 
 ## 6.1 Where looking, aiming and firing happen {#sec-6-1}
 
@@ -361,6 +361,18 @@ Each frame the mouse's own speed gains the acceleration and loses `mouse_frictio
 
 If the total turning speed exceeds `.stop_turn_speed`, 135 degrees per second at skill 0 and 540 at skill 100, the bot releases its movement key and the turn is capped at 540 degrees per second. `.arrow` stays 0 until a later think's SetArrows chooses a key again, and `.arrow_time`, set one frame ahead, keeps SetArrows and Chapter 8's obstruction branch from overriding it meanwhile ([§5.8](05-following-a-route.md#sec-5-8)). Because the total includes tracking, a close target crossing fast also stops the bot's feet. We infer that Field wanted a bot to stop running while it whips its view round, as a player does, but the code gives no reason.
 
+**A higher skill does not settle a turn sooner in every case.** We retyped the yaw half of the two blocks above as a small model and turned a still bot toward a still target, with 100 random think phases for each of five skills, three turns and four frame times from 1/72 to 0.05 seconds. The times below run from the think that first aims at the target to the moment after which the view stays within 5 degrees of it.
+
+| Turn | Skill 0 | Skill 25 | Skill 50 | Skill 75 | Skill 100 |
+|---|---|---|---|---|---|
+| 30 degrees | 0.98–1.00 | 0.69–0.70 | 0.55–0.57 | 0.69–0.80 | 0.85–0.88 |
+| 90 degrees | 1.83–2.00 | 0.75–1.05 | 1.00–1.14 | 0.90–0.95 | 1.05–1.40 |
+| 170 degrees | 2.03–2.20 | 1.14–1.23 | 1.21–1.25 | 1.00–1.50 | 1.45–1.54 |
+
+*Seconds. Each entry gives the lowest and highest of four medians, one per frame time. Model output, not a measurement of the game: yaw only, no tracking, constant frame time, double-precision arithmetic. The model, its tests and all 6,000 trials are in `workflow/models` in the book's repository.*
+
+Skill 0 is the slowest throughout, but skill 100 settles later than skill 50 on every turn and at every frame time we tried. The arithmetic shows why. A fast turn makes the damping term large, so the error changes sign while the view is still short of the target. The braking order and the friction then remove about 10,800 degrees per second in each second, which stops even a 540-degree turn within about 0.05 seconds. The rest of the 0.2 seconds until the next think is lost, and the view starts again from rest. When a think lands just before the change of sign, the acceleration runs on for another 0.2 seconds and carries the view past the target instead: the largest overshoot in the model was 68 degrees, at skill 100 on a 170-degree turn. What skill 100 adds against a moving opponent is the tracking term, which this model leaves out, and the trigger does not wait for the view to settle ([§6.7](#sec-6-7)).
+
 The view is rounded to multiples of 1.40625 = 360/256 degrees, the step Field's comment in `FixedAngle` names (`mathutil.qc`). We infer that it reproduces the one-byte angles a client sends; the code does not say. The pitch half (lines 1313–1344) is the same, with the speed capped at 450 degrees per second and the pitch held between 78.75 degrees down and 71.72 up, both multiples of 360/256, and the rounded upward pitch is shifted toward zero by up to 2.8125 degrees, which Field's comment calls "crosshair" (1381–1390). These limits are tuned; we infer they keep the view inside the engine's pitch range, which we did not check.
 
 So a Frogbot aims through an emulated mouse. Its view has a speed and an acceleration, the acceleration is set every 0.2 seconds from the error, friction brakes it, and the target's motion is followed by a separate feed-forward term. No line adds random error to the aim. The remaining error includes mouse lag, tracking approximations and rounding.
@@ -645,7 +657,7 @@ The blend starts from `.accuracy`, and above skill 100 `SetAttribs` does not set
 | `W_ChangeWeapon` | `weapons.qc` 1239–1322 | `PlayerPostThink_apply` 1130 | post-physics | Field's code; it replaces id's function and keeps 36% of id's tokens | [§6.8](#sec-6-8) |
 | `T_Damage`, `T_RadiusDamage` | `combat.qc` 61–239, 247–300 | the weapon functions and projectile touches | at a hit | Field's code; they replace id's functions and keep 48% and 41% of id's tokens | [§6.8](#sec-6-8) |
 
-From `.button0` and `.impulse` on, a Frogbot uses the shared player weapon machinery, through the weapon and damage functions of `weapons.qc`, `combat.qc` and `player.qc`. The chapter depth rule stops at their contracts. [Table 6.11](#table-6-3), [Table 6.12](#table-6-3a) and [Table 6.13](#table-6-3b) give the contracts with their lineage.
+From `.button0` and `.impulse` on, a Frogbot uses the shared player weapon machinery, through the weapon and damage functions of `weapons.qc`, `combat.qc` and `player.qc`. This chapter stops at their contracts. [Table 6.11](#table-6-3), [Table 6.12](#table-6-3a) and [Table 6.13](#table-6-3b) give the contracts with their lineage.
 
 ###### Table 6.11 — id's weapon and damage machinery on the path, by contract {#table-6-3}
 
@@ -678,7 +690,7 @@ From `.button0` and `.impulse` on, a Frogbot uses the shared player weapon machi
 | `PlayerPain` | `player.qc` | pain animation and sound | id's code as modified by Field |
 | `FixedAngle` | `mathutil.qc` | NetQuake only: rounds a displayed angle | Field's code |
 
-*Lineage from `lineage_QUAKEWORLD` in [code_inventory.json](../../workflow/research/code_inventory.json), or `lineage_QUAKE` for NetQuake-only functions, mapped as the style guide says. Percentages are the share of id's tokens a replaced function keeps.*
+*Lineage is given for the QuakeWorld build, or for NetQuake where a function exists only there. Percentages are the share of id's tokens a replaced function keeps.*
 
 A port to another mod depends on these contracts unchanged: impulses 1 to 8 mean the eight weapons, `.button0` fires, `.attack_finished` holds the refire time, rockets fly at 1000 units per second and grenades at 600, a rocket's splash reaches 160 units from the impact to the target box centre and costs 120 minus half the distance, the attacker takes half, and the lightning gun reaches 600 units. The replaced functions include rune, CTF and bookkeeping changes (`DELAY_UPDATE_WEAPONS`, the alerts of [§5.6](05-following-a-route.md#sec-5-6)), not these numbers. In both builds `W_FireAxe` and `W_FireLightning` carry QuakeWorld's `deathmatch 4` rules, a 75-point axe and a 50% chance that discharging under water kills only the shooter (`weapons.qc` 101–105, 493–504), which are off at `deathmatch` 1.
 
@@ -700,13 +712,13 @@ One line of `T_Damage` matters for looking. It turns a victim toward an attacker
 | `.accuracy` | $45 - 0.225s$: 45 → 22.5 degrees | `SetFireButton` | ceiling of the random fire tolerance, plus 1440/(*d* − 16) |
 | `.cheat_aim` | 0; above 100, $0.01(s - 100)$: 0 → 1 | `SetFireButton` | blends the tolerance toward 22.5 + 360/(*d* − 16) and pulls each shot that share onto the target |
 
-*`.prediction_error`, which the brief listed here, is not read on this path. `UpdateGoal` copies it into `prediction_error_` (307); `EvalGoal` uses that global (217) to blur predicted item respawn times ([§4.5](04-choosing-a-goal.md#sec-4-5)). SetMouse uses current velocity for its approximate angular lead, scaled by `.mouse_vel`; the fire test uses a separate, unscaled position prediction for yaw.*
+*`.prediction_error` is not read on this path. `UpdateGoal` copies it into `prediction_error_` (307); `EvalGoal` uses that global (217) to blur predicted item respawn times ([§4.5](04-choosing-a-goal.md#sec-4-5)). SetMouse uses current velocity for its approximate angular lead, scaled by `.mouse_vel`; the fire test uses a separate, unscaled position prediction for yaw.*
 
-Every one of the seven makes a better bot by a different route. Four act on the view: what it looks at, how well it follows a moving target, how fast it corrects an error and how freely it turns while running. Two act on the trigger: how often it is checked and how small an error it waits for. None adds or removes noise from the aim point. The bot's precision is the emulated mouse's precision at the moment it fires, and the skill number moves both the mouse and the moment.
+Each of the seven acts by a different route. Four act on the view: what it looks at, how well it follows a moving target, how hard it accelerates against an error and how freely it turns while running. Two act on the trigger: how often it is checked and how small an error it waits for. None adds or removes noise from the aim point. The bot's precision is the emulated mouse's precision at the moment it fires, and the skill number moves both the mouse and the moment. More is not always better: in the model of [§6.5](#sec-6-5) the view of a skill-100 bot comes to rest on a still target later than that of a skill-50 bot.
 
 ## 6.10 The dm6 duel: one rocket {#sec-6-10}
 
-The running example is a hand trace under stated assumptions, not a recorded game. On the leg from m57 to m122 the bot, at skill 100 and holding the rocket launcher with 5 rockets, hears the opponent's shot near m58 and makes the opponent its look target ([§3.8](03-noticing-an-enemy.md#sec-3-8)). The example puts the opponent 414.8 units away in sight (assumptions E6 and E8 of the example).
+The running example is a hand trace under stated assumptions, not a recorded game. On the leg from m57 to m122 the bot, at skill 100 and holding the rocket launcher with 5 rockets, hears the opponent's shot near m58 and makes the opponent its look target ([§3.8](03-noticing-an-enemy.md#sec-3-8)). The example assumes that the opponent stands 414.8 units away with nothing blocking the line between them.
 
 At the next think SetMouse aims at the opponent. The distance exceeds 96 units; if the trace to just above the opponent's feet is clear, the bot sets `SHOOT_GROUND` and aims 38 units lower, at the floor beside it. With a clear aim trace it sets `CLEAR_SHOT`, computes the opponent's tracking estimate with the full factor 180/π, and leads the aim point by the rocket's flight time, 0.41 seconds: nothing if the opponent stands, 18.3 degrees if it crosses at 320 units per second. The turning acceleration is 10 degrees per second squared per degree of adjusted error, with a signed 5400 offset for nonzero acceleration against friction. How far the bot must turn depends on where it was looking, which the stored files do not give.
 
@@ -746,7 +758,7 @@ Two things in this beat are general. The bot aims at the floor, not the body, wi
 | `BestLook` 1142–1182 | candidates are the linked marker's links | map data | dm6: 446 links | the map file |
 | `EvalLook` 34 | `NO_LOOK` | map data | 0, 47, 0 links | comment none; the bit's name |
 | `EvalLook` 36–47 | `DM6_DOOR` links while shut; m41 while open | map data | dm6 only | comments "door closed", "door open" |
-| SetMouse 2032–2045 | shoot the dm6 door on a `DM6_DOOR` step | map data | dm6 only | C10 |
+| SetMouse 2032–2045 | shoot the dm6 door on a `DM6_DOOR` step | map data | dm6 only | |
 | `SetFireButton` 1220–1232; `SelectWeapon` 1573 | the door's weapon | map data | dm6 only | |
 | `BestLook` 1117, 1122 | eye height 22 | derived constant | 22 units | `.view_ofs_z`, `client.qc` 658 |
 | `BestLook` 1139 | velocity over `sv_maxspeed` | derived constant | 1/320 s/unit | engine speed limit |
@@ -801,7 +813,7 @@ In 0.13, Field's later test version, `BestLook` is gone as a function, but its t
 
 ## What this means in practice {#practical-meaning}
 
-You can now say what the skill number does in a fight. A Frogbot at skill 100 looks ahead toward its enemy, follows a moving target with its view, turns quickly, reconsiders the trigger ten times a second and waits for a small error before firing a rocket at the floor by the opponent's feet. At skill 0 it stares at the next waypoint, does not follow motion, turns slowly, reconsiders the trigger twice a second and fires with a sloppier view. It is the same code with seven numbers changed. Apart from the look candidates and their link descriptions, the dm6 door is the only map-specific aiming case, so a better aimer needs no new waypoints.
+You can now say what the skill number does in a fight. A Frogbot at skill 100 looks ahead toward its enemy, follows a moving target with its view, accelerates hard into a turn, reconsiders the trigger ten times a second and waits for a small error before firing a rocket at the floor by the opponent's feet. At skill 0 it stares at the next waypoint, does not follow motion, turns slowly, reconsiders the trigger twice a second and fires with a sloppier view. It is the same code with seven numbers changed. Apart from the look candidates and their link descriptions, the dm6 door is the only map-specific aiming case, so a better aimer needs no new waypoints.
 
 The bot aims through an emulated mouse. Its view has momentum and friction, and its view error includes the lag of that mouse when the trigger is pulled. That is a choice with consequences: the emulated mouse can produce player-like misses, overshoots and late corrections, rather than the random scatter of a bot that adds noise to a perfect aim. Above skill 100 that stops being true for the shot, not the view.
 

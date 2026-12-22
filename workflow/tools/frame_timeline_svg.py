@@ -44,7 +44,7 @@ a('<title>One server frame for a Frogbot, in order</title>')
 a('<desc>Timeline of one server frame in the QuakeWorld build, left to right in two rows. '
   'The engine starts the frame and calls StartFrame, Field\'s code, which sets the frame\'s '
   'timers and products and calls FrameAI. FrameAI makes three passes over the Frogbot\'s client list: '
-  'pass 1 moves bots and checks hazards, pass 2 runs the think of each client that is due, '
+  'pass 1 steers bots and checks hazards, pass 2 runs the think of each client that is due, '
   'pass 3 runs the bots\' pre-think emulation. The engine then moves every entity except the '
   'human players, a Frogbot included. Last, '
   'the postphysics entity\'s think, FrogbotPostPhysics, runs the bots\' post-think. Engine '
@@ -62,7 +62,7 @@ BH = 64
 y1 = 40
 r1 = [('engine', 'Engine', 'starts the frame', ''),
       ('field', 'StartFrame()', 'timers, products', 'Chapter 1'),
-      ('field', 'FrameAI() 1', 'bots: move', 'Chapters 7, 8'),
+      ('field', 'FrameAI() 1', 'bots: steer', 'Chapters 7, 8'),
       ('field', 'FrameAI() 2', 'think when due', 'Chapters 3\u20136')]
 w1, g1 = 148, 24
 for i, (k, l1, l2, ch) in enumerate(r1):

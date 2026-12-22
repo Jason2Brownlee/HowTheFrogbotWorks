@@ -39,10 +39,10 @@ A *marker*, as in Chapter 2, is an entity with the flag `FL_MARKER`: a waypoint 
 ###### Table 5.1 — Functions at this stage {#table-5-1}
 
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
-|---|---|---|---|---|---|---|
-| `FrameAI`, the nearest-waypoint block | `botai.qc` 1821–1827 | every think of a listed player, bot or human, while it can take damage | think pass | Field's code  [§5.3](#sec-5-3) |
-| `FrameAI`, the SetPath block | `botai.qc` 1913–1918 | `StartFrame` ([§1.4](01-one-server-frame.md#sec-1-4)); a bot's think with `AWARE_SURROUNDINGS` | think pass | Field's code  [§5.1](#sec-5-1) |
-| `FrameAI`, the SetArrows block, with dodging | `botai.qc` 1920–1997 | as SetPath | think pass | Field's code  [§5.8](#sec-5-8) |
+|---|---|---|---|---|---|
+| `FrameAI`, the nearest-waypoint block | `botai.qc` 1821–1827 | every think of a listed player, bot or human, while it can take damage | think pass | Field's code | [§5.3](#sec-5-3) |
+| `FrameAI`, the SetPath block | `botai.qc` 1913–1918 | `StartFrame` ([§1.4](01-one-server-frame.md#sec-1-4)); a bot's think with `AWARE_SURROUNDINGS` | think pass | Field's code | [§5.1](#sec-5-1) |
+| `FrameAI`, the SetArrows block, with dodging | `botai.qc` 1920–1997 | as SetPath | think pass | Field's code | [§5.8](#sec-5-8) |
 
 *`EvalLook` and `BestLook`, which the step calls when the chosen link has no description, are Chapter 6's. `NewVelocityForArrow`, which turns a hazard's arrow into velocity, is Chapter 8's.*
 
@@ -60,6 +60,7 @@ A *marker*, as in Chapter 2, is an entity with the flag `FL_MARKER`: a waypoint 
 | `.old_linked_marker` | entity | the waypoint at which the bot last chose | `frogbot_marker_touch`; cleared when lost | SetPath, `frogbot_marker_touch` |
 | `.linked_marker_time` | time | when to give up on the linked waypoint | `frogbot_marker_touch` (5 s or 0.3 s); SetArrows | SetArrows |
 | `.path_state` | bits | the chosen link's description, plus `DIFFICULT` or `DM6_DOOR` set at run time | `frogbot_marker_touch`, SetArrows, SetMouse; cleared at a spawn and by `armor_touch` | SetArrows, `AvoidHazards`, `VelocityForArrow`, SetMouse, `SetFireButton`, `SelectWeapon` |
+
 ## 5.3 Knowing where it is {#sec-5-3}
 
 [Table 5.3](#table-5-6) locates the functions used at this stage.
@@ -67,10 +68,10 @@ A *marker*, as in Chapter 2, is an entity with the flag `FL_MARKER`: a waypoint 
 ###### Table 5.3 — Functions at this stage {#table-5-6}
 
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
-|---|---|---|---|---|---|---|
-| `LocateMarker` | `marker.qc` 82–110 | `FrameAI` 1825 and 1994; `teleport_touch`; the dropped-item functions in `items.qc` (`InitDynamicItem`, `LocateDynamicItem`, `BackpackTouch`; `RuneTouch` in the rune mode) | think pass; at a touch | Field's code  [§5.3](#sec-5-3) |
-| `marker_touch` | `marker.qc` 68–73 | the engine, when a player's box overlaps a placed waypoint, a spawn spot or a teleport destination, or touches a door with health or a name, such as the dm6 door (`doors.qc` 440–448) | engine physics, on frames with `marker_time` | Field's code  [§5.3](#sec-5-3) |
-| `check_marker` | `marker.qc` 44–60 | `marker_touch`; the touch functions of items, buttons, secret doors, lifts, trains and teleporters | engine physics, on frames with `marker_time` | Field's code  [§5.3](#sec-5-3) |
+|---|---|---|---|---|---|
+| `LocateMarker` | `marker.qc` 82–110 | `FrameAI` 1825 and 1994; `teleport_touch`; the dropped-item functions in `items.qc` (`InitDynamicItem`, `LocateDynamicItem`, `BackpackTouch`; `RuneTouch` in the rune mode) | think pass; at a touch | Field's code | [§5.3](#sec-5-3) |
+| `marker_touch` | `marker.qc` 68–73 | the engine, when a player's box overlaps a placed waypoint, a spawn spot or a teleport destination, or touches a door with health or a name, such as the dm6 door (`doors.qc` 440–448) | engine physics, on frames with `marker_time` | Field's code | [§5.3](#sec-5-3) |
+| `check_marker` | `marker.qc` 44–60 | `marker_touch`; the touch functions of items, buttons, secret doors, lifts, trains and teleporters | engine physics, on frames with `marker_time` | Field's code | [§5.3](#sec-5-3) |
 
 A bot knows where it is only by touching markers. A placed waypoint is a trigger 160 units square and 56 high ([§2.3](02-the-waypoint-graph.md#sec-2-3)), so the bot touches it well before it stands on the point. When the engine moves a player and the player's box overlaps a marker, the engine calls the marker's touch function. For a placed waypoint, a spawn spot, a teleport destination and a door with health or a name, such as the dm6 door, that is `marker_touch`, which calls `check_marker` only on frames when `marker_time` is true, every 0.1 seconds ([§1.3](01-one-server-frame.md#sec-1-3)). Items, buttons, secret doors, lifts, trains and teleporters call `check_marker` from their own touch functions under the same test.
 
@@ -143,9 +144,9 @@ The search covers markers within 1000 units, skips teleporter triggers, whose on
 ###### Table 5.4 — Functions at this stage {#table-5-7}
 
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
-|---|---|---|---|---|---|---|
-| `frogbot_marker_touch` | `botai.qc` 901–1099 | the SetPath block | think pass | Field's code  [§5.4](#sec-5-4) |
-| `ExistsPath` | `marker.qc` 222–237 | `frogbot_marker_touch` | think pass | Field's code ([§2.1](02-the-waypoint-graph.md#sec-2-1))  [§5.4](#sec-5-4) |
+|---|---|---|---|---|---|
+| `frogbot_marker_touch` | `botai.qc` 901–1099 | the SetPath block | think pass | Field's code | [§5.4](#sec-5-4) |
+| `ExistsPath` | `marker.qc` 222–237 | `frogbot_marker_touch` | think pass | Field's code ([§2.1](02-the-waypoint-graph.md#sec-2-1)) | [§5.4](#sec-5-4) |
 
 `frogbot_marker_touch` first decides whether the waypoint it has reached calls for a new choice at all.
 
@@ -224,9 +225,9 @@ Any other new touch, including the normal case of arriving at the linked marker,
 ###### Table 5.6 — Functions at this stage {#table-5-8}
 
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
-|---|---|---|---|---|---|---|
-| `EvalPath` | `botai.qc` 812–893 | `frogbot_marker_touch`, up to seven times per step | think pass | Field's code  [§5.5](#sec-5-5) |
-| `.zone_marker`, `.sub_arrival_time` | `marker.qc` | `frogbot_marker_touch`, `EvalPath` | think pass | Field's code ([§2.7](02-the-waypoint-graph.md#sec-2-7))  [§5.5](#sec-5-5) |
+|---|---|---|---|---|---|
+| `EvalPath` | `botai.qc` 812–893 | `frogbot_marker_touch`, up to seven times per step | think pass | Field's code | [§5.5](#sec-5-5) |
+| `.zone_marker`, `.sub_arrival_time` | `marker.qc` | `frogbot_marker_touch`, `EvalPath` | think pass | Field's code ([§2.7](02-the-waypoint-graph.md#sec-2-7)) | [§5.5](#sec-5-5) |
 
 `frogbot_marker_touch` prepares the comparison once and then calls `EvalPath` for each candidate: the current marker itself (the option to stay), then `.P0` to `.P5` in order.
 
@@ -305,7 +306,7 @@ void() EvalPath =
     }
 ```
 
-The door marker m41 on dm6 is refused while the door is open. The door is an entity that moves, and its marker point moves with it (`.absmin` follows the door), so we infer that an open door's marker no longer stands where a bot could walk; the code says only "door open". A link with `DM6_DOOR` is refused until the door's `origin_x` has fallen to −64 or below, "door not open enough". A door's origin starts at 0, so we infer that the dm6 door opens toward −x and the test asks for 64 units of travel. The value belongs to dm6's geometry, which makes it map data written into general code (C10). On dm4 and ztndm3 `dm6_door` is `world`, which `EvalPath` is never asked to score, and no link carries `DM6_DOOR`, so neither test fires.
+The door marker m41 on dm6 is refused while the door is open. The door is an entity that moves, and its marker point moves with it (`.absmin` follows the door), so we infer that an open door's marker no longer stands where a bot could walk; the code says only "door open". A link with `DM6_DOOR` is refused until the door's `origin_x` has fallen to −64 or below, "door not open enough". A door's origin starts at 0, so we infer that the dm6 door opens toward −x and the test asks for 64 units of travel. The value belongs to dm6's geometry, which makes it map data written into general code. On dm4 and ztndm3 `dm6_door` is `world`, which `EvalPath` is never asked to score, and no link carries `DM6_DOOR`, so neither test fires.
 
 A link with `HIGH_ENOUGH` is refused while the bot's origin is more than 18 units below the point of the marker it is touching. We infer the purpose: a bot that reaches a marker's box from below, on a stair or in mid-jump, is not yet on that marker's level, and a link that starts from that level would mislead it. We also infer that 18 is the engine's step height, the largest rise a player climbs without jumping. The code gives no reason for either.
 
@@ -398,13 +399,13 @@ The highest score wins, and the description of the winning link becomes the new 
 
 Three consequences follow from the arithmetic, and none is stated in a comment.
 
-**The bot takes the quickest step, roughly.** Among links that improve its position, *L* is common to all, so the difference in score is the difference in total time plus the difference in direction and noise. Direction and noise together span up to 3 points, so a link up to 3 seconds slower can win if it continues the bot's motion and draws well, and links within a second of each other are close to a coin toss weighted toward going straight on. *L*, which skill sets between 5 and 30 seconds, matters only against links that do not improve: an improving link with total *t* beats a sideways one when *L* − *t* exceeds their difference in direction and noise. Chapter 4's score keeps the goal's route time below *L* when the goal is chosen ([§4.5](04-choosing-a-goal.md#sec-4-5)), so the bonus is positive at the first step. A skill-0 bot with *L* = 5 and a goal 4 seconds away has a bonus of about 1 and wanders more.
+**The bot takes the quickest step, roughly.** Among links that improve its position, *L* is common to all, so the difference in score is the difference in total time plus the difference in direction and noise. Direction and noise together span up to 3 points, so a link up to 3 seconds slower can win if it continues the bot's motion and draws well, and noise alone can reverse the order of links less than 1 second apart. Of two improving links in equally good directions, the one that is *d* seconds quicker wins with probability $1 - (1-d)^2/2$: 72% at a quarter of a second, 87.5% at half a second, and always from 1 second up. Going straight on is worth 1 second against a right-angle turn, so a straight link that is 1 second slower wins half the time. These figures follow from the two uniform draws; how often such near ties arise in play is not measured. *L*, which skill sets between 5 and 30 seconds, matters only against links that do not improve: an improving link with total *t* beats a sideways one when *L* − *t* exceeds their difference in direction and noise, and so always when *L* − *t* is 3 or more. Chapter 4's score keeps the goal's route time below *L* when the goal is chosen ([§4.5](04-choosing-a-goal.md#sec-4-5)), so the bonus is positive at the first step. A skill-0 bot with *L* = 5 and a goal 4 seconds away has a bonus of about 1 and wanders more.
 
 **Danger is strong.** A dangerous link scores between −3.5 and −0.5: −2.5 plus direction and noise, which run from −1 to 2. An improving safe link scores *L* − *t* plus the same −1 to 2, which is far higher whenever the goal is more than a few seconds inside the horizon. So in practice a bot avoids a dangerous link whenever any safe link improves its position. A safe candidate with no route term, staying put included, scores −1 to 2 and loses to a dangerous one only on a poor draw, since the two ranges overlap only between −1 and −0.5; a link way off track with a total above 5.5 seconds always scores lower. A bot takes a dangerous link mainly when every alternative is also dangerous or far off track.
 
 **A bot that would be early dawdles.** When the goal is an item that is not yet there and every total is within `goal_late_time`, no route-time term applies, and the choice is direction and noise alone, among the links and staying put. The bot drifts near its goal and starts to hurry when the remaining wait, less the random margin, falls below its route time. We infer that the margin keeps a bot from arriving exactly at the respawn every time; the figures 5, 10 and 2.5 have no recorded rationale.
 
-`LOOKAHEAD` has a side effect. The total of a `LOOKAHEAD` link is the time of the first link plus the route time from the marker after the target, so the time of the second link is left out. On the running example's route the link m121 → m57 is scored as 0.3643 s plus m122's route time, 0.5190 s less than the true route through m57 ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). The map files suggest what the bit is for. Of the 28 `LOOKAHEAD` links on the three maps, 26 lead to a marker whose `.P0` goes to one of the map's own entities that has a single link, the pattern [§2.7](02-the-waypoint-graph.md#sec-2-7) reads as a teleporter trigger; only dm6's m41 → m121 and m121 → m57 lead toward a ledge. We infer that `LOOKAHEAD` mostly marks the approach to a teleporter, so that the bot judges the approach by the teleporter itself: by its route time through the destination, and by its `.arrow_time`, which `ExplodeAlert` sets when the destination is under a blast and `teleport_touch` sets for 0.5 seconds after each use ([§5.6](#sec-5-6)). Without the bit those dangers would count only once the bot stood in front of the teleporter, and the time left out is then only the short step into the trigger. The stored files do not name the entities, so the teleporters are not confirmed, and the code gives no reason for either use.
+`LOOKAHEAD` has a side effect. The total of a `LOOKAHEAD` link is the time of the first link plus the route time from the marker after the target, so the time of the second link is left out. On the running example's route the link m121 → m57 is scored as 0.3643 s plus m122's route time, 0.5190 s less than the true route through m57 ([Table 2.7](02-the-waypoint-graph.md#table-2-7)). Against another improving link in an equally good direction, that discount turns even odds into 88%. The map files suggest what the bit is for. Of the 28 `LOOKAHEAD` links on the three maps, 26 lead to a marker whose `.P0` goes to one of the map's own entities that has a single link, the pattern [§2.7](02-the-waypoint-graph.md#sec-2-7) reads as a teleporter trigger; only dm6's m41 → m121 and m121 → m57 lead toward a ledge. We infer that `LOOKAHEAD` mostly marks the approach to a teleporter, so that the bot judges the approach by the teleporter itself: by its route time through the destination, and by its `.arrow_time`, which `ExplodeAlert` sets when the destination is under a blast and `teleport_touch` sets for 0.5 seconds after each use ([§5.6](#sec-5-6)). Without the bit those dangers would count only once the bot stood in front of the teleporter, and the time left out is then only the short step into the trigger. The stored files do not name the entities, so the teleporters are not confirmed, and the code gives no reason for either use.
 
 ## 5.6 Danger from explosions and teleporters {#sec-5-6}
 
@@ -413,11 +414,11 @@ Three consequences follow from the arithmetic, and none is stated in a comment.
 ###### Table 5.7 — Functions at this stage {#table-5-9}
 
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
-|---|---|---|---|---|---|---|
-| `ExplodeAlert` | `botai.qc` 1600–1629 | `GrenadeAlert1`, `GrenadeAlert2`, `RocketAlert` | a projectile's think | Field's code  [§5.6](#sec-5-6) |
-| `GrenadeAlert1`, `GrenadeAlert2` | `botai.qc` 1638–1643, 1631–1636 | a grenade's think 1 s after launch (`W_Attack`, `weapons.qc` 1120–1122), then 0.75 s later | a projectile's think | Field's code  [§5.6](#sec-5-6) |
-| `RocketAlert` | `botai.qc` 1645–1654 | a rocket's think from launch, every 0.5 s (`W_Attack`, `weapons.qc` 1181–1183) | a projectile's think | Field's code  [§5.6](#sec-5-6) |
-| `teleport_touch` | `triggers.qc` 322–391 | the engine, when a player touches a teleporter | engine physics | Field's code; it replaces id's function and keeps 45% of id's tokens  [§5.6](#sec-5-6) |
+|---|---|---|---|---|---|
+| `ExplodeAlert` | `botai.qc` 1600–1629 | `GrenadeAlert1`, `GrenadeAlert2`, `RocketAlert` | a projectile's think | Field's code | [§5.6](#sec-5-6) |
+| `GrenadeAlert1`, `GrenadeAlert2` | `botai.qc` 1638–1643, 1631–1636 | a grenade's think 1 s after launch (`W_Attack`, `weapons.qc` 1120–1122), then 0.75 s later | a projectile's think | Field's code | [§5.6](#sec-5-6) |
+| `RocketAlert` | `botai.qc` 1645–1654 | a rocket's think from launch, every 0.5 s (`W_Attack`, `weapons.qc` 1181–1183) | a projectile's think | Field's code | [§5.6](#sec-5-6) |
+| `teleport_touch` | `triggers.qc` 322–391 | the engine, when a player touches a teleporter | engine physics | Field's code; it replaces id's function and keeps 45% of id's tokens | [§5.6](#sec-5-6) |
 
 Two mechanisms put the danger into the score, one in the projectiles and one in the step itself.
 
@@ -590,7 +591,7 @@ The whole description of the chosen link becomes `.path_state`, not only the bit
 
 CheckTasks is the dm6 door task. When the goal's waypoint is in zone 1, behind the door, and the fastest route from here into zone 1 passes a `DM6_DOOR` link (the bit is in this marker's `.Z1_task`, which the loader ORs together along that route, [§B.4](appendix-b-waypoint-format.md#sec-b-4)), and the door can be shot (`.takedamage`, set while it is shut and again as soon as it starts to close), the step traces up to 2048 units from 16 units above the bot, parallel to the line from the bot's origin to a point 40 units below the door's marker point, so the trace passes 24 units below the marker point. If the trace hits the door, `DM6_DOOR` goes into `.path_state`, and Chapter 6's SetMouse, `SelectWeapon` and `SetFireButton` shoot the door open. When the door is open the bit is removed. The offsets 16 and 40 and the length 2048 are tuned. On dm4 and ztndm3 no goal is ever in a zone 1 with a `DM6_DOOR` task, because no link on those maps carries the bit ([Table B.2](appendix-b-waypoint-format.md#table-b-2)).
 
-The last lines decide where the bot looks. With `DIFFICULT` the bot looks at the linked marker and sets `NOTARGET_ENEMY`, which switches off SetEnemy and hearing until the next step ([§3.4](03-noticing-an-enemy.md#sec-3-4)); with `DM6_DOOR` it looks at the door, also with `NOTARGET_ENEMY`. With a path state of 0 it calls `BestLook` (Chapter 6), unless it is already looking at a player. With any other non-zero path state it does neither, and keeps the look target it had (C29). On dm6 that matters more than elsewhere: 168 of dm6's 446 links carry a description, 88 of them only the unnamed bits 1, 2 and 8, against 26 of 331 links on dm4 and 10 of 467 on ztndm3 ([Table B.3](appendix-b-waypoint-format.md#table-b-3)). So 62% of dm6's links let the bot pick a new place to look when it takes them, against 92% on dm4 and 98% on ztndm3. We have not measured how often a bot takes each link, nor whether a player would notice. A `DM6_DOOR` link from the file taken while the goal is outside zone 1 keeps its bit, because the door task runs only for a goal in zone 1, so the bot looks at the open door with `NOTARGET_ENEMY` until SetMouse, later in the same think, drops both ([§6.4](06-looking-and-firing.md#sec-6-4)); the door stays the look target until something replaces it. If the door has already started to close, SetMouse keeps the bit instead and aims at the door to shoot it, as in the door task.
+The last lines decide where the bot looks. With `DIFFICULT` the bot looks at the linked marker and sets `NOTARGET_ENEMY`, which switches off SetEnemy and hearing until the next step ([§3.4](03-noticing-an-enemy.md#sec-3-4)); with `DM6_DOOR` it looks at the door, also with `NOTARGET_ENEMY`. With a path state of 0 it calls `BestLook` (Chapter 6), unless it is already looking at a player. With any other non-zero path state it does neither, and keeps the look target it had. On dm6 that matters more than elsewhere: 168 of dm6's 446 links carry a description, 88 of them only the unnamed bits 1, 2 and 8, against 26 of 331 links on dm4 and 10 of 467 on ztndm3 ([Table B.3](appendix-b-waypoint-format.md#table-b-3)). So 62% of dm6's links let the bot pick a new place to look when it takes them, against 92% on dm4 and 98% on ztndm3. We have not measured how often a bot takes each link, nor whether a player would notice. A `DM6_DOOR` link from the file taken while the goal is outside zone 1 keeps its bit, because the door task runs only for a goal in zone 1, so the bot looks at the open door with `NOTARGET_ENEMY` until SetMouse, later in the same think, drops both ([§6.4](06-looking-and-firing.md#sec-6-4)); the door stays the look target until something replaces it. If the door has already started to close, SetMouse keeps the bit instead and aims at the door to shoot it, as in the door task.
 
 ## 5.8 Choosing the key {#sec-5-8}
 
@@ -611,8 +612,8 @@ The last lines decide where the bot looks. With `DIFFICULT` the bot looks at the
 ###### Table 5.9 — Functions at this stage {#table-5-10}
 
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
-|---|---|---|---|---|---|---|
-| `BestArrowForDirection` | `botutil.qc` 8–74 | the SetArrows block; also `AvoidHazards`, `RunAlongEdge` and `AvoidEdge` (Chapter 8) | think pass; pre-physics pass | Field's code  [§5.8](#sec-5-8) |
+|---|---|---|---|---|---|
+| `BestArrowForDirection` | `botutil.qc` 8–74 | the SetArrows block; also `AvoidHazards`, `RunAlongEdge` and `AvoidEdge` (Chapter 8) | think pass; pre-physics pass | Field's code | [§5.8](#sec-5-8) |
 
 SetArrows runs on every think. It has three branches.
 
@@ -656,7 +657,7 @@ SetArrows runs on every think. It has three branches.
 
 ```
 
-**A hazard or a turn has the key.** While `.arrow_time` is in the future, something else chose `.arrow` within the last moment: `NewVelocityForArrow` holds a hazard's arrow for 0.15 seconds, and `PlayerPostThink_apply` releases the key for a frame while the bot turns faster than its `stop_turn_speed` (Chapters 6–8). SetArrows then leaves the key alone. If `.arrow_time2` is also in the future, which `AvoidEdge` and `RunAlongEdge` set when they turn the bot back from an edge (Chapter 8), the link is treated as hard: the first such think adds `DIFFICULT` to the path state, so the bot looks at its next marker and stops dodging; each later one, with probability 0.5, abandons the link, makes the current marker its target with path state 0 and replans 0.3 seconds later. If the edge keeps turning the bot back, it gives up on the link at the third such think on average, about 0.4 seconds after the first, or at the second if the link already carries `DIFFICULT` from the file. The probability is tuned and has no recorded rationale.
+**A hazard or a turn has the key.** While `.arrow_time` is in the future, something else chose `.arrow` within the last moment: `NewVelocityForArrow` holds a hazard's arrow for 0.15 seconds, and `PlayerPostThink_apply` releases the key whenever the bot turns faster than its `stop_turn_speed`, renewing `.arrow_time` one frame at a time (Chapters 6–8). SetArrows then leaves the key alone. If `.arrow_time2` is also in the future, which `AvoidEdge` and `RunAlongEdge` set when they turn the bot back from an edge (Chapter 8), the link is treated as hard: the first such think adds `DIFFICULT` to the path state, which stops the dodge and, once `.arrow_time2` has passed, allows the air turning of [§7.6](07-moving-like-a-player.md#sec-7-6). It does not move the look target or set `NOTARGET_ENEMY`, because only `frogbot_marker_touch` does that, from the chosen link. Each later such think, with probability 0.5, abandons the link, makes the current marker its target with path state 0 and replans 0.3 seconds later. If the edge keeps turning the bot back, it gives up on the link at the third such think on average, about 0.4 seconds after the first, or at the second if the link already carries `DIFFICULT` from the file. The probability is tuned and has no recorded rationale.
 
 **Following a link.** Otherwise, until the link's time runs out, the desired direction `dir_move` is the unit vector from the bot to the linked marker's point. If the bot chose to stay, the direction is zero unless the marker is the goal item and the item is present, so a bot waiting for an item to respawn, or standing at its enemy's waypoint, presses no key except a dodge.
 
@@ -802,12 +803,12 @@ A missing or wrong bit shows up as a failure of the matching behavior, and the c
 ###### Table 5.12 — Functions at this stage {#table-5-11}
 
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
-|---|---|---|---|---|---|---|
-| `door_killed`, `door_use`, `door_go_up`, `door_go_down` | `doors.qc` 174–180, 127–152, 81–99, 66–79 | `T_Damage` when the door's health runs out; the door's own thinks | at a hit; engine think | id's code as modified by Field  [§5.10](#sec-5-10) |
-| `SUB_CalcMove`, `SUB_UseTargets` | `subs.qc` 46, 118 | `door_go_up`, `door_go_down` | engine think | id's code as modified by Field  [§5.10](#sec-5-10) |
-| `spawn_tfog`, `spawn_tdeath` | `triggers.qc` | `teleport_touch`; `PutClientInServer` at every spawn | at a touch; at a spawn | id's code as modified by Field  [§5.10](#sec-5-10) |
+|---|---|---|---|---|---|
+| `door_killed`, `door_use`, `door_go_up`, `door_go_down` | `doors.qc` 174–180, 127–152, 81–99, 66–79 | `T_Damage` when the door's health runs out; the door's own thinks | at a hit; engine think | id's code as modified by Field | [§5.10](#sec-5-10) |
+| `SUB_CalcMove`, `SUB_UseTargets` | `subs.qc` 46, 118 | `door_go_up`, `door_go_down` | engine think | id's code as modified by Field | [§5.10](#sec-5-10) |
+| `spawn_tfog`, `spawn_tdeath` | `triggers.qc` | `teleport_touch`; `PutClientInServer` at every spawn | at a touch; at a spawn | id's code as modified by Field | [§5.10](#sec-5-10) |
 
-A route on the three supported maps passes id's movers where the map has them, and the bot's step treats them as markers. The core reading confirms two kinds.
+A route on the three supported maps passes id's movers where the map has them, and the bot's step treats them as markers. Two kinds matter here, the dm6 door and teleporters.
 
 The dm6 door, m41, is a shootable `func_door`: `map_dm6.qc` names it `dm6_door`, and its `.takedamage` is what `EvalPath` tests. When the bot shoots it, id's damage code calls `door_killed`, which restores the door's health, sets `.takedamage` to 0 and calls `door_use`. `door_use` runs `door_go_up` on the door and every door linked to it, and `door_go_up` starts the move with `SUB_CalcMove` and fires the door's targets with `SUB_UseTargets`. After its wait at the top, `door_go_down` closes it and, because the door has a `max_health`, sets `.takedamage` again. `door_use` matches id's `door_use` at only 24% because Field moved the body of id's `door_fire` into it; the other three keep 84% to 89% of id's text. None of Field's changes alters this contract. Everything the path step needs from the door is in two fields: `.takedamage`, true while shut and again from the moment it starts to close, and `.origin_x`, how far it has moved. The door is also a marker that a bot touches: as a door with health it gets `marker_touch` ([§5.3](#sec-5-3)).
 
@@ -815,7 +816,7 @@ Teleporters exist as a marker type, and `LocateMarker`, `ExplodeAlert` and `Trav
 
 ## 5.11 The dm6 duel: from m121 to the opponent {#sec-5-11}
 
-The running example is a hand trace under stated assumptions, not a recorded game. The bot holds the rocket launcher, its goal is the opponent ([§4.9](04-choosing-a-goal.md#sec-4-9)), and the opponent's touch marker is m58. The positions of map entities such as m23 and m41 are unknown without dm6's entity list, so their route times cannot be computed, and the assumption that the bot takes m57 is the example's E7.
+The running example is a hand trace under stated assumptions, not a recorded game. The bot holds the rocket launcher, its goal is the opponent ([§4.9](04-choosing-a-goal.md#sec-4-9)), and the opponent's touch marker is m58. The positions of map entities such as m23 and m41 are unknown without dm6's entity list, so their route times cannot be computed, so that the bot takes m57 is an assumption of the example.
 
 At marker m121, `frogbot_marker_touch` runs. The goal is a player, so `.goal_respawn_time` is the time of the choice and `goal_late_time` is negative: every candidate gets a route-time term. *C* is the route time from m121 to m58, 1.6866 seconds along the route if that is the fastest (the four link times of [Table 2.7](02-the-waypoint-graph.md#table-2-7)). Four links are scored after "stay":
 
@@ -824,9 +825,9 @@ At marker m121, `frogbot_marker_touch` runs. The goal is a player, so `.goal_res
 - **P2 → m23, no description.** m23 is an item, goal 11, in m121's own zone 9, away from the opponent.
 - **P3 → m112, 256 = `DM6_DOOR`.** The door's `origin_x` is 0, so the link is refused.
 
-With E7, m57 wins and `.path_state` becomes 3204. `DIFFICULT` makes the bot look at m57 and ignore the opponent until the next step; it also stops the dodge. SetArrows aims at m57, and since the bot is looking at m57, `BestArrowForDirection` returns `FORWARD`. Chapter 8's `AvoidHazards` presses jump on `JUMP_LEDGE`.
+Under that assumption m57 wins and `.path_state` becomes 3204. `DIFFICULT` makes the bot look at m57 and ignore the opponent until the next step; it also stops the dodge. SetArrows aims at m57, and since the bot is looking at m57, `BestArrowForDirection` returns `FORWARD`. Chapter 8's `AvoidHazards` presses jump on `JUMP_LEDGE`.
 
-On the way up, a touch of m57's box in mid-air is ignored, because of `WAIT_GROUND`. When the bot lands on m57, the step runs. P0 → m122 carries `HIGH_ENOUGH`; the bot is on m57's floor, so the link stands, and under E7 it improves position and wins. `NOTARGET_ENEMY` is cleared, and because the path state 8192 is non-zero the bot keeps looking at m57 rather than calling `BestLook`. On this leg it hears the opponent's shot and turns to it ([§3.8](03-noticing-an-enemy.md#sec-3-8)).
+On the way up, a touch of m57's box in mid-air is ignored, because of `WAIT_GROUND`. When the bot lands on m57, the step runs. P0 → m122 carries `HIGH_ENOUGH`; the bot is on m57's floor, so the link stands, and we assume that it improves position and wins. `NOTARGET_ENEMY` is cleared, and because the path state 8192 is non-zero the bot keeps looking at m57 rather than calling `BestLook`. On this leg it hears the opponent's shot and turns to it ([§3.8](03-noticing-an-enemy.md#sec-3-8)).
 
 At m122 the link to m120 has no description, so the path state becomes 0, but the bot is looking at a player and does not call `BestLook`. Now the dodge applies: on the ground, looking at the opponent, and with the opponent facing within 90 degrees, the bot adds a random sideways push of up to `dodge_amount` × firepower × 0.01 = 1 × 10 × 0.01 = 0.1 against the opponent's shotgun rating of 10, a small one. The key is whichever arrow is nearest that direction relative to the bot's view of the opponent; which arrow that is depends on geometry the stored files do not give.
 
@@ -865,9 +866,9 @@ At m120 the link to m58 improves the route time and wins. At m58, the opponent's
 | `EvalPath` 832–836 | `HIGH_ENOUGH`, with the marker's `.view_ofs_z` | map data | 1 link on dm6 | |
 | `EvalPath` 838–842 | `LOOKAHEAD` | map data | 9, 15, 4 links | comment "look ahead to .P0" |
 | `frogbot_marker_touch` 1082; SetArrows 1961 | `DIFFICULT` from the file | map data | 15, 10, 4 links | |
-| `EvalPath` 814–830 | the dm6 door: m41, `DM6_DOOR` links, `origin_x` > −64 | map data | 64 units of travel | C10; −64 is dm6's geometry in general code |
+| `EvalPath` 814–830 | the dm6 door: m41, `DM6_DOOR` links, `origin_x` > −64 | map data | 64 units of travel | −64 is dm6's geometry in general code |
 | `frogbot_marker_touch` 1059–1061 | task zone 1 and `.Z1_task` | map data | dm6 only | built at load from the descriptions |
-| `frogbot_marker_touch` 1047, 1080–1096 | any non-zero description keeps the look target | map data | 26, 168, 10 links | C29 |
+| `frogbot_marker_touch` 1047, 1080–1096 | any non-zero description keeps the look target | map data | 26, 168, 10 links | |
 | `EvalPath` 834 | 18 units below the marker's point | derived constant | 18 units | inferred: the engine's step height |
 | `BestArrowForDirection` 19, 26 | diagonal 0.875 | derived constant | 41.2° | equals `VelocityForArrow`'s diagonal |
 | `GrenadeAlert2`; `W_Attack` 1122 | grenade alert end | derived constant | 2.5 s | id's fuse |

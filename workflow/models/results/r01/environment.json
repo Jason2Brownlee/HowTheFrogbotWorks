@@ -1,0 +1,14 @@
+{
+  "python": "3.13.18",
+  "system": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "source": {
+    ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.py": "dbdd1c32ebab2047fd634a9795e0c710e6bb1835b8a2a931ef5c3fc718ec8f8c",
+    "test_turn.py": "2801afcd91228e744d58946e41875a8e60f6825ea30b838dc24f9a17bebdfa52",
+    "turn.py": "28ac222cf937a86b9252cf9d221022106553f8d5fd1993a9aba5a7ffbfe49045"
+  },
+  "data": {
+    "raw.jsonl": "21ba1b6ff36025884ff0c6b781344207fecf909ce9a29d992d2592450a055a74",
+    "summary.json": "42e77b4ed3b1c0c9f60a4cd17ff37d83e431086087c9440e4aba9414e6b39741"
+  }
+}

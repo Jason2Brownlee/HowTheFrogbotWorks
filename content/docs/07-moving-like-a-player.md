@@ -307,7 +307,7 @@ These rules are NetQuake's in both builds. QuakeWorld's player code, which a hum
 
 After the slide `FrogbotPostPhysics` asks whether a wall stopped the bot. `obstruction` compares the velocity with `.oldvelocity`, the velocity just before the move (`client.qc` 1058). If the horizontal velocity changed by 0.1 units per second or more while the vertical velocity changed only as gravity explains (not at all on the ground or in water, by $-800 \Delta t$ in the air), the code treats the change as an obstruction; this is a velocity heuristic, not a collision-normal measurement. The horizontal velocity lost to it becomes `.velocity_normal`, and its direction, which points into the wall, `.obstruction_normal` (`botphys.qc` 11–52). If horizontal motion stops entirely, the code instead subtracts the projection of the old velocity onto the previous `.obstruction_normal` before normalizing the remainder (`botphys.qc` 53–65). Chapter 5's SetArrows reads that normal to side-step ([§5.8](05-following-a-route.md#sec-5-8)).
 
-A player in NetQuake who runs into a step up to 18 units high climbs it, because the engine retries the blocked move from 18 units higher and then drops the player back down (WinQuake `sv_phys.c` `SV_WalkMove` 958–1049); QuakeWorld's player code does the same on the ground and in water. The engine does not do that for a `MOVETYPE_STEP` slide. the Frogbot does it with the monster's own step.
+A player in NetQuake who runs into a step up to 18 units high climbs it, because the engine retries the blocked move from 18 units higher and then drops the player back down (WinQuake `sv_phys.c` `SV_WalkMove` 958–1049); QuakeWorld's player code does the same on the ground and in water. The engine does not do that for a `MOVETYPE_STEP` slide. The Frogbot does it with the monster's own step.
 
 *From `botphys.qc`, `FrogbotPostPhysics()` (Field's code), the step retry.*
 
@@ -430,8 +430,8 @@ The arrival at m57 is the jump of Chapter 8. On the link from m121, whose descri
 | `VelocityForArrow` 147–224 | key to wish direction relative to the view | general logic | | |
 | `VelocityForArrow` 226–242 | acceleration capped along the wish direction | general logic | | the engine's rule |
 | `VelocityForArrow` 89–131 | the circle through the marker | general logic | | |
-| pre-think pass 2310–2319, `thud_touch`, `FrogbotPostPhysics` 354–355 | the ground-flag handshake | general logic | | C90 |
-| pre-think pass 2332, `FrogbotPostPhysics` 357–358 | water state hidden from the engine and restored | general logic | | C91 |
+| pre-think pass 2310–2319, `thud_touch`, `FrogbotPostPhysics` 354–355 | the ground-flag handshake | general logic | | |
+| pre-think pass 2332, `FrogbotPostPhysics` 357–358 | water state hidden from the engine and restored | general logic | | |
 | `PlayerPreThink_apply` 955–1017 | jump on `.button2` with debounce | general logic | | id's rule |
 | `obstruction`; `FrogbotPostPhysics` 365–383 | wall contact and the step retry | general logic | | |
 | pre-think pass 2271–2281 | stuck in a solid: push up, then suicide by impulse 11 | general logic | | |

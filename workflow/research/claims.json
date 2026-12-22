@@ -589,7 +589,7 @@
     "claim": "EvalPath scores each candidate link as same_dir + random() (each in a unit range) and, unless the marker is dangerous, adds lookahead_time - total when the route time from the scored marker is below the current route time, subtracts total when the link is more than 1.25 s off track, and adds nothing when the bot would arrive before goal_late_time. Among improving links the choice is the shortest total time to within the up-to-3-point spread of direction and noise; lookahead_time (skill) matters only against non-improving links.",
     "kind": "code reading",
     "basis": "L02, botai.qc EvalPath 845-892, frogbot_marker_touch 976-1044",
-    "limit": "The size of the noise relative to typical time differences on the three maps is not measured.",
+    "limit": "How often links lie that close in play is not measured. Two improving links in equal directions: the one d s quicker wins with probability 1 - (1-d)^2/2 for d up to 1 s, always beyond; an improving link beats any non-improving one when L - total is 3 or more (exact, from two uniform draws and the -1 to 1 direction term; integrate, 22 Dec 2026).",
     "home": "content/docs/05-following-a-route.md#sec-5-5",
     "status": "supported"
   },
@@ -598,7 +598,7 @@
     "claim": "A LOOKAHEAD link is scored with the route time and the explosion alert (.arrow_time) of its target's .P0 but with only the first link's time, so its total omits the second link's time (0.5190 s on dm6's m121 -> m57); the predicted-rocket test, the walk and the direction term stay with the target, because test_marker and marker_pos are set before the swap.",
     "kind": "code reading",
     "basis": "L02, botai.qc EvalPath 820-842 (test_marker and marker_pos set before from_marker = from_marker.P0), 848 (.arrow_time of from_marker), 857-859 (rocket test on marker_pos), 872-876; Table 2.7 link times (Table 2.4 before reader_02)",
-    "limit": "Whether Field intended the discount is not recorded; 0.13 drops LOOKAHEAD (botpath.qc EvalPath). What the bit marks is inferred in C136. Corrected by review 008 F3 (Correction G3a, follow_0044_01).",
+    "limit": "Whether Field intended the discount is not recorded; 0.13 drops LOOKAHEAD (botpath.qc EvalPath). What the bit marks is inferred in C136. Corrected by review 008 F3 (Correction G3a, follow_0044_01). Size bounded by integrate (22 Dec 2026): in equal directions 0.5190 s turns even odds against another improving link into 1 - 0.481^2/2 = 88%.",
     "home": "content/docs/05-following-a-route.md#sec-5-5",
     "status": "supported"
   },
@@ -661,7 +661,7 @@
     "claim": "While a hazard holds the key (.arrow_time and .arrow_time2 in the future, set by AvoidEdge or RunAlongEdge), SetArrows first adds DIFFICULT to .path_state and then, at each later such think with probability 0.5, abandons the link, targets the current marker with path state 0 and replans 0.3 s later.",
     "kind": "code reading",
     "basis": "L02, botai.qc FrameAI 1924-1940; botthink.qc 23, 228, 275",
-    "limit": "Chapter 8 traces when the edge checks set the timers. Chapter 8 traced them: AvoidEdge always, RunAlongEdge when n.d > 0.5 (C108, C109).",
+    "limit": "Chapter 8 traces when the edge checks set the timers. Chapter 8 traced them: AvoidEdge always, RunAlongEdge when n.d > 0.5 (C108, C109). Integrate (22 Dec 2026): the run-time DIFFICULT bit stops the dodge and allows air turning; it does not move the look target or set NOTARGET_ENEMY, which only frogbot_marker_touch (1078-1092) sets. Section 5.8 had said otherwise.",
     "home": "content/docs/05-following-a-route.md#sec-5-8",
     "status": "supported"
   },
@@ -697,7 +697,7 @@
     "claim": "The Frogbot adds no random error to its aim point. SetMouse sets turning accelerations once per think from the angle error minus 0.1 s of the current turn, times .mouse_accel, plus or minus 5400 against mouse friction; the turning block of PlayerPostThink_apply integrates them each frame with mouse_friction, adds a feed-forward tracking term scaled by .mouse_vel, caps the speed and rounds the view to 360/256 degrees. BestLook makes random selection and scoring draws; SetFireButton draws for continuous-fire retention and tolerance. No random angular perturbation is added by SetMouse.",
     "kind": "code reading",
     "basis": "L02, botai.qc FrameAI SetMouse 2003-2172, BestLook 1107-1188, SetFireButton 1353-1354; client.qc PlayerPostThink_apply 1311-1390; world.qc StartFrame 269",
-    "limit": "The time an emulated turn takes to settle was not measured; a quick model of the yaw half suggested it is not monotone in .mouse_accel and is sensitive to frame time, so no figure is given.",
+    "limit": "The time an emulated turn takes to settle is modeled, not measured in the game: C143.",
     "home": "content/docs/06-looking-and-firing.md#sec-6-5",
     "status": "supported"
   },
@@ -1275,6 +1275,15 @@
     "basis": "L03 defs.qc 1633, 1644 and route_fields.qc 759-962 (Z17-Z24); L02 defs.qc 1549, 1578-1585 and marker.qc Z1-Z16; L27 defs.qc",
     "limit": "0.13 markers still end at m300; the Trinca sources extend them to m350.",
     "home": "content/docs/appendix-b-waypoint-format.md#sec-b-9; content/docs/02-the-waypoint-graph.md#sec-2-12",
+    "status": "supported"
+  },
+  {
+    "id": "C143",
+    "claim": "In a model of the yaw half of the emulated mouse with a still bot and target, skill 0 settles within 5 degrees latest, and skill 100 settles later than skill 50, for turns of 30, 90 and 170 degrees at frame times of 1/72 to 0.05 s (for 90 degrees the medians are 1.83-2.00 s, 1.00-1.14 s at skill 50 and 1.05-1.40 s at skill 100). Higher .mouse_accel therefore turns harder but does not always settle a turn sooner.",
+    "kind": "model result",
+    "basis": "Run r01, workflow/models/results/r01/data/summary.json, measure stays_5 (medians of 100 trials per cell); model workflow/models/src/turn.py from botai.qc 2150-2172 and client.qc 1346-1378",
+    "limit": "Yaw only, no tracking, constant frame time, fixed look target, double precision. Not run in an engine. The trigger does not wait for the view to settle.",
+    "home": "content/docs/06-looking-and-firing.md#sec-6-5",
     "status": "supported"
   }
 ]
