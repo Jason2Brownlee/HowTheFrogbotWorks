@@ -4223,3 +4223,23 @@ Removed or revised issues from previous receipt (one-based) — 49, 63, 77
 - content/docs/01-one-server-frame.md
 - content/docs/appendix-b-waypoint-format.md
 
+## 61. [Write What We Know](prompts/07_plain_language/summary.md)
+
+Wrote content/docs/00-summary.md (What We Know, weight 8): the whole-book question, a direct answer, the waypoint file as its main condition, six findings framed by what a reader can predict or change, each paired with its limit, and what the counts cannot show. Every answer was read against its owning section. style.md now records that this page names version 0.12c once because it precedes the Introduction.
+
+**Decisions**
+
+- The page is about 1,150 words and links to canonical sections instead of naming functions; it contains no notation or code identifiers.
+- It names version 0.12c once, before the Introduction defines it, so that it stands alone (style.md, Names and spellings).
+
+**Checks**
+
+- make check passed on the staged tree (links, anchors, headings).
+- Each statement compared with its owning passage: Chapter 9 sections 9.1-9.3, 9.5, 9.7 and the worked changes; sections 1.5, 3.1, 3.3, 3.5-3.6, 4.4-4.7, 5.5, 5.9, 6.5, 6.7, 7.6, 7.9, 8.3, 8.6, A.4 and B.9, or that chapter's opening and practical ending where the section only supplied detail. Source code was not re-read; existing evidence was reused.
+- Figures rechecked by arithmetic: 124/274, 129/274, 21/274, 82/877, 51/893.
+- Page converted with Pandoc without warnings; Hugo not run.
+
+**New or revised issues**
+
+- What We Know (00-summary.md) is not rendered in Hugo (layouts absent); check its place before the Introduction with make serve.
+

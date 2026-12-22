@@ -1,13 +1,5 @@
 [
   {
-    "id": "summary",
-    "phase": "07_plain_language",
-    "title": "Write What We Know",
-    "task": "Write content/docs/00-summary.md as an unnumbered answer before the introduction. Lead with the question and a direct answer. Organize findings by what the reader can do or infer. Pair promising opportunities with decisive limitations and ordinary Markdown links to their canonical explanations. Avoid notation and a chapter-by-chapter recap. Use focus.py short and Chapter 9, then check each answer against the owning section.",
-    "done": "a reader can explain the answer and its most important condition without the derivations",
-    "attach": []
-  },
-  {
     "id": "preface",
     "phase": "07_plain_language",
     "title": "Write the preface and A Final Word",
