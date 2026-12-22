@@ -4166,3 +4166,60 @@ Added Appendix C, the file and function index: 364 functions in 27 files, each w
 - content/docs/05-following-a-route.md
 - content/docs/09-logic-data-and-constants.md
 
+## 59. [Retrace the bot from the code](prompts/05_stability/foundation_review.md)
+
+Independent technical review of 0.12c against all nine chapters and the appendices. The frame, branches and partition hold. Two material defects in Chapter 9 were repaired: the headline share left out hand-set skill scales, and one id constant was credited to Field. Note: workflow/research/reviews/013_foundation_review.md.
+
+**Decisions**
+
+- The five classes and the 274 rows stay as they are. Chapter 9 now states how the hand-chosen share moves (45, 47, 49 or 53 per cent) when skill rows are added.
+
+**Checks**
+
+- partition.py reproduces Tables 9.1 to 9.4 totals and prints the new sensitivities
+- function_index.py --check passed before the edits; no function or index row was edited
+- check_excerpts.py: every labeled block matches except the known partial-line quotation in Appendix B, confirmed verbatim in map_dm6.qc line 24
+- Independent scripts: ledger line locators, uncovered literals, dm6 link times, same-zone no-route pairs, sound call count, yaw model, QuakeWorld lineage labels
+- Not done: no engine run, no BSP entity lists, no Hugo render
+
+**New or revised issues**
+
+- Foundation review (013): the labels of weapon_touch and VelocityForDamage rest on id's QuakeC 1.06, which is not stored; engine contracts quoted from id's C source were not rechecked.
+
+**Manual**
+
+- content/docs/09-logic-data-and-constants.md
+
+## 60. [Show how to change or adapt the bot](prompts/06_explanation/transfer.md)
+
+Added three worked changes to Chapter 9's practical section: supporting ztndm5, doubling the megahealth's desire and porting to a round-based mod, each with dependencies, likely breakage and a refuting test. The first two were built and run on MVDSV with bots only; the third is an illustrative plan beside the documented Frogbot Clan Arena port. Evidence in workflow/research/transfer.md (C144-C148, L31).
+
+**Decisions**
+
+- Placed the text inside the practical section as asked, below its two existing paragraphs, so the short reading path can stop before it (reversible: move to a numbered section).
+- Recommend the Frogbot's tree as the base of a port, as Frogbot Clan Arena did.
+- Corrected two statements that the runs made untrue: Appendix B §B.9 (no added map run) and Chapter 1 §1.2 (pool of 24 not run).
+
+**Checks**
+
+- make check passed.
+- check_excerpts.py passed for Chapters 1 and 9; function_index.py --check and partition.py ran with no count changed.
+- engine_trial.py: 23 server runs of about 57 s on MVDSV 0.35; 23 earlier runs with the same edits (16 of them the megahealth games) are counted with them in transfer.md.
+- The NetQuake build was started on darkplaces-server with and without the LSQ change.
+- Not done: Hugo rendering, PDF, the MANUAL editor, any human player, dm4 or dm6 runs, any port.
+
+**New or revised issues**
+
+- Chapter 3 §3.3 (C131) cites id's NetQuake pr_exec.c for the NULL-function error; the QuakeWorld server's interpreter is unread and whether the trace from one unit above the map origin is blocked on dm4, dm6 or ztndm3 needs the BSPs or a run. MVDSV 0.35 does stop with 'NULL function' when a null function is called (C145); the world-waypoint cases themselves were not reproduced.
+- Waypoint libraries (C140): fit was tested by compiling with fteqcc. Only ztndm1 and ztndm5 have been run (C145, bots only, minutes); 1998 compiler limits are unknown, and qwprogs350.rar did not unpack completely.
+- Engine runs are now possible without id data (workflow/tools/engine_trial.py, transfer.md): open ztndm3 items that ask for a run can be tested on MVDSV. dm4 and dm6 need Jason's own BSP files.
+- Chapter 9 (C147): the DarkPlaces loader hang is explained by inferred double precision; its interpreter source was not read and no bots were run there. The port in #change-port is a plan, not built.
+- Chapter 9: Table 9.5 and the third- and fourth-level headings under the practical section are unchecked in Hugo and print; run make serve locally.
+
+Removed or revised issues from previous receipt (one-based) — 49, 63, 77
+
+**Manual**
+
+- content/docs/01-one-server-frame.md
+- content/docs/appendix-b-waypoint-format.md
+

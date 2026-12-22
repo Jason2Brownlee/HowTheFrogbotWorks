@@ -1009,9 +1009,9 @@
   },
   {
     "id": "C113",
-    "claim": "Summed at assumed defaults (QuakeWorld, deathmatch 1, powerups off): 274 counted rows: map data 32 (11.7%), tuned 92 (33.6%), derived 45 (16.4%), skill 21 (7.7%), general logic 84 (30.7%, 8 over map data); 22 option rows apart. Hand-chosen 124 (45%); derived and general 129 (47%).",
+    "claim": "Summed at assumed defaults (QuakeWorld, deathmatch 1, powerups off): 274 counted rows: map data 32 (11.7%), tuned 92 (33.6%), derived 45 (16.4%), skill 21 (7.7%), general logic 84 (30.7%, 8 over map data); 22 option rows apart. Hand-chosen 124 (45%); derived and general 129 (47%). Adding the five SetAttribs formulas with tuned end points gives 129 (47%), adding their six reads 135 (49%), adding all skill rows 145 (53%).",
     "kind": "measurement",
-    "basis": "workflow/tools/partition.py over workflow/research/classification.md; each chapter's sum checked against its section's Counts line; review 012 code_check_09",
+    "basis": "workflow/tools/partition.py over workflow/research/classification.md; each chapter's sum checked against its section's Counts line; review 012 code_check_09; review 013 F1",
     "limit": "Rows are unequal units (one map-data row stands for hundreds of links; one tuned row may hold a dozen literals); a skill field is counted where SetAttribs sets it and again where it is read; counts are of kinds of dependence, not of contribution to play. The sums inherit any error the code checks of Chapters 1-8 find.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-2",
     "status": "supported"
@@ -1036,9 +1036,9 @@
   },
   {
     "id": "C116",
-    "claim": "Tuned constants are the largest class: Chapter 4 has 23 of 92. Rationale for exact literals is rarely recoverable; skill 100 is documented, spawn radius 84 inherited, batch size 40 and RocketAlert scale 600 have functional explanations or inferences, not established exact-value rationales.",
+    "claim": "Tuned constants are the largest class: Chapter 4 has 23 of 92. Rationale for exact literals is rarely recoverable; skill 100 is documented, spawn radius 84 and teleport-destination lift 27 inherited from id, batch size 40 and RocketAlert scale 600 have functional explanations or inferences, not established exact-value rationales.",
     "kind": "measurement",
-    "basis": "classification.md tuned-constant rows and their Rationale cells; review 012 code_check_09",
+    "basis": "classification.md tuned-constant rows and their Rationale cells; review 012 code_check_09; review 013 F2",
     "limit": "Rationale cells were written by each chapter; 'restates the figure' comments are counted as no rationale.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-3",
     "status": "supported"
@@ -1063,9 +1063,9 @@
   },
   {
     "id": "C119",
-    "claim": "Verdicts in §9.6 are synthesis of 274 default rows and static token estimates: clean layers not supported; tangle supported for files, not behaviors; hand-chosen 124 of 274; mostly id rejected under the recorded attribution method.",
+    "claim": "Verdicts in §9.6 are synthesis of 274 default rows and static token estimates: clean layers not supported; tangle supported for files, not behaviors; hand-chosen 124 of 274, up to 145 (53%) if skill rows are added; mostly id rejected under the recorded attribution method.",
     "kind": "synthesis",
-    "basis": "C113-C117; C16; lineage.md §1 finding 2; botai.qc FrameAI order (Chapter 1 §1.4); client.qc PlayerPostThink_apply 1362-1365 (C87); review 012 code_check_09",
+    "basis": "C113-C117; C16; lineage.md §1 finding 2; botai.qc FrameAI order (Chapter 1 §1.4); client.qc PlayerPostThink_apply 1362-1365 (C87); review 012 code_check_09; review 013 F1",
     "limit": "Synthesis over counted rows; no game was run.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-6",
     "status": "supported"
@@ -1284,6 +1284,51 @@
     "basis": "Run r01, workflow/models/results/r01/data/summary.json, measure stays_5 (medians of 100 trials per cell); model workflow/models/src/turn.py from botai.qc 2150-2172 and client.qc 1346-1378",
     "limit": "Yaw only, no tracking, constant frame time, fixed look target, double precision. Not run in an engine. The trigger does not wait for the view to settle.",
     "home": "content/docs/06-looking-and-firing.md#sec-6-5",
+    "status": "supported"
+  },
+  {
+    "id": "C144",
+    "claim": "The unmodified 0.12c QuakeWorld source, compiled with fteqcc, runs on MVDSV 0.35 with two bots and no human: on ztndm3 the bots join, choose goals, fight and score. The first two bots take score positions 23 and 22, so the pool is 24 there.",
+    "kind": "measurement",
+    "basis": "L31; transfer.md section 2; botimp.qc 119-120, AddBot",
+    "limit": "One modern server and compiler, minutes of play, no id data files loaded; not a 1998 server.",
+    "home": "content/docs/09-logic-data-and-constants.md#three-changes; content/docs/01-one-server-frame.md#sec-1-2",
+    "status": "supported"
+  },
+  {
+    "id": "C145",
+    "claim": "Adding the published files for ztndm1 and ztndm5 (declaration, LoadMarkers branch, preprogs.src line) lets bots join and keep choosing goals there. item_marker_index equals the count each file leaves (35, 37). One extra AddToQue before the map entities stops the server on both maps with NULL function in EvalGoal before any goal is chosen; without its file ztndm5 gets no bots.",
+    "kind": "measurement",
+    "basis": "L31; transfer.md section 3; L25, L26",
+    "limit": "Four runs of about a minute per map, two shifted runs on ztndm5 and one on ztndm1. Quality of play not assessed.",
+    "home": "content/docs/09-logic-data-and-constants.md#change-map",
+    "status": "supported"
+  },
+  {
+    "id": "C146",
+    "claim": "Doubling the return value of goal_health2 raises the megahealth desire of a bot at 100 health without armor from 100 to 200 before any enemy repulsion, and raised its share of goal choices on ztndm3 from 51 of 893 to 82 of 877 over 16 one-minute two-bot games per build. Only goal_health2 reads .desire_health2.",
+    "kind": "measurement",
+    "basis": "L31; transfer.md section 4; items.qc 143-146, botai.qc 631, 633, 653",
+    "limit": "Choices within a game are not independent; no test of playing strength.",
+    "home": "content/docs/09-logic-data-and-constants.md#change-priority",
+    "status": "supported"
+  },
+  {
+    "id": "C147",
+    "claim": "LSQ never ends on DarkPlaces (Ubuntu build 0~20180908~beta1-5build3): the logged value of 150 * 0.02 is below 3 there. Replacing * 0.02 by / 50 lets LoadMarkers return. On MVDSV, and in a C check with 32-bit floats, the original expression reaches 150.",
+    "kind": "measurement",
+    "basis": "L31; transfer.md section 5; marker.qc 133-138",
+    "limit": "Double-precision arithmetic is inferred from the logged value, not read in the engine source. No bots run on DarkPlaces.",
+    "home": "content/docs/09-logic-data-and-constants.md#change-port",
+    "status": "supported"
+  },
+  {
+    "id": "C148",
+    "claim": "FBCA 0.92kt keeps lists.qc, marker_load.qc, route_fields.qc and route_lookup.qc byte-identical to 0.13 and keeps the round system in arena.qc (4,711 lines, its largest added file), which walks first_client. The 0.81 and 0.82 notes, before 0.83 moved the base from 0.12c, list roster, scoreboard and too-many-bots faults.",
+    "kind": "measurement",
+    "basis": "L19 whatsnew.txt and fbca092kt-src.zip; cmp against L03",
+    "limit": "Causes of the listed faults are not given. No FBCA build was run.",
+    "home": "content/docs/09-logic-data-and-constants.md#change-port",
     "status": "supported"
   }
 ]

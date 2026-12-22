@@ -218,6 +218,17 @@ nQuake distribution files, repository `nQuake/distfiles`, commit aa26996 of 6 De
 
 ---
 
+**ParboiL (2002).**
+
+Frogbot Clan Arena, version 0.92kt. Source archive `fbca092kt-src.zip`, with files dated to 8 January 2002. The author and version are those of the release text `fbca092kt.txt`, dated 26 January 2002.
+
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/fbca092kt-src.zip>\
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/fbca092kt.txt>
+
+*Inspected edition:* The archive copies at commit 8113130; files compared with the 0.13 source by script, and parts of `arena.qc` read.
+
+---
+
 **ParboiL (2007).**
 
 Frogbot Clan Arena (QW line), version 1.01kt final. Release archive `fbca101final.zip` with `doc/fbca101kt_eng.txt` dated 8 March 2007 and the QuakeC source in `src.zip`.

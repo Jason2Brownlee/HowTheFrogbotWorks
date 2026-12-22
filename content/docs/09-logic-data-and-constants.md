@@ -171,3 +171,62 @@ In 0.13, Field's later test version, the partition moves further from the skill 
 The bot's skill is not hidden in one place. Where it may go is written into the map by hand, and without that annotation it does not play at all. What it wants, and nearly every timer and distance it acts on, are numbers Field chose and did not explain. How well it aims and how quickly it fires is one dial. Everything between, how long a route takes, whom it notices, which goal and link score best and how a key press becomes motion, is computed, much of it by copying the engine's own rules.
 
 If you want a different bot, the class of the input tells you where to work. To change where it goes or how it takes a hard link, edit the map file. To change what it fights for, edit the desire table. To make it a better or worse shot, move the skill. To change how it moves, you are changing an emulation of the engine, and in a modern engine you would drop it, as KTX did. The counts above tell you how often each kind of input decides something; they do not tell you which matters most in a game. That would take play, measured by changing one class at a time.
+
+### Three changes, worked through {#three-changes}
+
+If you write QuakeC, here are three changes taken from requirement to test. We built and ran the first two on MVDSV 0.35, a modern QuakeWorld server, with two bots at skill 100 and no human, on maps whose levels we have. Those runs show that the pieces connect. They do not show that the bot plays well, or what a 1998 server would do. The third is a plan, checked against a port that other people made.
+
+#### Support a new map {#change-map}
+
+*Requirement: bots join and play on ztndm5.* No bot logic changes. Take the published file for the map and strip any guard lines ([§B.9](appendix-b-waypoint-format.md#sec-b-9)), or write one by the steps of [§B.8](appendix-b-waypoint-format.md#sec-b-8). Then declare `map_ztndm5` in `marker.qc`, give `LoadMarkers` a branch for it, add the name to `InvalidMap`'s message and list the file in `preprogs.src`.
+
+Everything in the file hangs on marker numbers, and those depend on how many of the level's own entities joined the queue first ([§B.2](appendix-b-waypoint-format.md#sec-b-2)). A revised level shifts them, and so does a mod whose spawn functions call `AddToQue` once more or once less. The code offers a check: `LoadMarkers` stores the count in `item_marker_index` before it calls the map function. If the file refers to its last waypoint, that count must equal the file's highest marker number minus its number of `N` calls. For ztndm5 that is 72 − 35 = 37, and the server counted 37.
+
+With the published files added, two bots kept choosing goals for a minute in each of four runs on ztndm5 and four on ztndm1. Without its file, ztndm5 got no bots. When we queued one extra entity before the level's own, the server stopped on both maps with a `NULL function` error in `EvalGoal`, before any bot had a goal.
+
+Other mistakes are quieter. A zone whose members cannot all reach each other gives wrong route times ([§2.7](02-the-waypoint-graph.md#sec-2-7)), an unmarked ledge is never jumped, and a door like dm6's needs new code. The change is wrong if the counts differ, if the `zone_reach.py` script reports a member you expected bots to reach, or if a bot keeps retrying one link ([Chapter 5](05-following-a-route.md#practical-meaning)).
+
+#### Change what the bot wants {#change-priority}
+
+*Requirement: value the megahealth more.* The smallest edit is in its desire function. From `items.qc`:
+
+```c
+void() goal_health2 =
+{
+    goal_desire = self.desire_health2;
+};
+```
+
+Return twice that value. Nothing else reads `.desire_health2`, so no other price moves. Weapons are less isolated: `UpdateWeapons` derives the lightning gun's desire from the rocket launcher's, and the rockets' too once the bot holds the launcher. Avoid tuning `.firepower` or `.total_damage` to change a price, because they also decide whether the bot hunts its enemy ([the enemy, §4.4](04-choosing-a-goal.md#the-enemy)).
+
+Predict the effect before you run it. A fresh bot prices the megahealth at 100 and the launcher at 180 ([§4.9](04-choosing-a-goal.md#sec-4-9)). By [§4.5](04-choosing-a-goal.md#sec-4-5)'s score at skill 100, a launcher 10 seconds away scores 240. The megahealth used to beat it only from closer than 5.3 seconds; at twice the desire it wins from closer than 10.9. That leaves out goals fetched on the way and the penalty for an item a stronger enemy will reach first.
+
+On ztndm3 the logged desire of a bot with 100 health and no armor rose from 100 to 200, less that penalty where it applied. The megahealth was the goal in 82 of 877 choices, against 51 of 893 before, over 16 one-minute games of each build. So the bot wants it more. Whether it wins more is untested.
+
+Two limits stay. An item without a goal number is never wanted, and a megahealth that has been taken is not priced until its owner's extra health has worn off ([§4.5](04-choosing-a-goal.md#sec-4-5)). To test your own change, log `goal_desire` and `goal_time` inside `EvalGoal`; `UpdateGoal` later clears the winner's saved desire. The change is wrong if any other item's desire moves for the same inventories.
+
+#### Port the bot into another mod {#change-port}
+
+*Requirement: bots in a mod played in rounds.* This plan is illustrative; we did not build it. A documented case exists. Frogbot Clan Arena joined the Frogbot to such a mod, and its version 0.83 of June 1999 moved it from 0.12c, the release this book reads, to 0.13 (McChesney, 1999).
+
+First choose which source tree is the base. Clan Arena kept the Frogbot's and added the mod. In its 0.92kt source the round system has its own file, `arena.qc`, the largest one added, while the files for the client list, marker loading, route fields and route lookup are still 0.13's, byte for byte (ParboiL, 2002). We recommend the same direction, because the Frogbot's changes run through most of id's files, whereas a round system is mostly its own code. The other way, you carry everything in [§9.7](#sec-9-7) into the mod. Either way, [Table 9.5](#table-9-5) lists where the mod's code must learn about bots.
+
+###### Table 9.5 — What a mod must do differently for bots {#table-9-5}
+
+| When the mod… | For bots it must… | Otherwise |
+|---|---|---|
+| finds players by the class name `player` | walk `first_client` and `.next`; a bot's class name is `frogbot` | bots are left out of rounds and counts |
+| adds code to `PlayerPreThink` or `PlayerPostThink` | put it in `PlayerPreThink_apply` or `PlayerPostThink_apply` | it runs for humans only |
+| tests in a touch function for a player | test `.client_` | bots cannot use the object |
+| sets health or armor | call `UpdateTotalDamage` | the bot decides on old values |
+| gives weapons or ammunition | set `UPDATE_WEAPONS` in the player's `.state` | the same |
+| adds an item | supply the five parts listed in [Chapter 4](04-choosing-a-goal.md#practical-meaning) | the item is never a goal |
+| adds or alters a weapon | extend `UpdateWeapons` and `DesiredWeapon`, and check the literals in the aiming code ([Chapter 6](06-looking-and-firing.md#practical-meaning)) | it is ignored, or aimed by the old numbers |
+
+*Derived from the source. Sound and message calls also need converting ([§9.7](#sec-9-7)).*
+
+Expect trouble where players come and go. Clan Arena's notes for versions 0.81 and 0.82, before that move, list these among the bugs fixed or attempted: "Bots still adding to team & showing up on scoreboard even after removed", "Scoreboard getting mixed up" and "Quakeworld crashing when adding too many bots" (McChesney, 1999). They do not give causes.
+
+The engine is part of the port too. On DarkPlaces the unmodified NetQuake build never finished loading ztndm3. `LSQ` loops until `floor(que_size * 0.02) * 50` equals `que_size`, and there 150 × 0.02 came out just under 3. We infer that this engine calculates in double precision, where the single-precision 0.02 is slightly too small. Dividing by 50 instead let the load finish; we ran no bots there. An engine that moves bots as clients removes the movement code altogether ([§9.8](#sec-9-8)).
+
+So test in this order. Run the unmodified Frogbot on your server. Add the mod's code and play it with humans only. Then run two bots through several rounds with no human, remove one, and compare the mod's count of living players with a walk of `first_client`. The port is wrong if those counts differ, if a bot keeps a goal or an enemy that has left, or if a human and a bot given the same damage and items end with different health or weapons.

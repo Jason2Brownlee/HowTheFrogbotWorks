@@ -401,6 +401,13 @@ Added by the Chapter 9 technical core (19 December 2026). Chapter 9 sums the sec
     | Total | 32 | 92 | 45 | 21 | 84 (8) | 274 | 45 | 22 |
     | Share of counted rows, % | 11.7 | 33.6 | 16.4 | 7.7 | 30.7 | 100 | | |
 
+    Hand-chosen rows if skill rows are added (section 9.2)
+
+    - none: 124 of 274, 45%
+    - tuned formulas: 129 of 274, 47%
+    - tuned formulas and their reads: 135 of 274, 49%
+    - all skill rows: 145 of 274, 53%
+
     Table 9.2 frame-path tokens, QUAKEWORLD build
 
     | Home | Functions | Tokens | Field's % | id's % (lower-upper) | CTF-marked % | Field's / modified id / id / third-party functions |

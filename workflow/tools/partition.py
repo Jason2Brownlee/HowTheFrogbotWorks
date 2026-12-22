@@ -75,6 +75,24 @@ def ledger(path):
     return out
 
 
+# Skill fields whose SetAttribs end points are tuned (Chapter 1, section 1.5).
+TUNED_SKILL = (".accuracy", ".mouse_accel", ".stop_turn_speed", ".lookahead_time", ".firing_reflex")
+
+
+def tuned_skill_rows(path):
+    """Count the skill rows of TUNED_SKILL as (formulas in SetAttribs, reads elsewhere)."""
+    formulas = reads = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.startswith("| ") or len(cells) < 5 or cells[4] != "skill setting":
+            continue
+        if cells[0] == "`SetAttribs`":
+            formulas += cells[2].startswith(tuple(f"`{f} =" for f in TUNED_SKILL))
+        else:
+            reads += cells[3].strip("`") in TUNED_SKILL
+    return formulas, reads
+
+
 def homes(path):
     text = path.read_text(encoding="utf-8")
     sec = text.split("## 4. Function homes")[1].split("## 5.")[0]
@@ -162,6 +180,13 @@ def main():
     print(f"| Total | {tot['map data']} | {tot['tuned constant']} | {tot['derived constant']} | {tot['skill setting']} | "
           f"{tot['general logic']} ({tot['over map data']}) | {n} | {pct(tot['map data'] + tot['tuned constant'], n)} | {tot['server option']} |")
     print("| Share of counted rows, % | " + " | ".join(f"{100 * tot[k] / n:.1f}" for k in CLASSES) + " | 100 | | |")
+    hand = tot["map data"] + tot["tuned constant"]
+    formulas, reads = tuned_skill_rows(res / "classification.md")
+    print("\nHand-chosen rows if skill rows are added (section 9.2)\n")
+    for label, extra in (("none", 0), ("tuned formulas", formulas),
+                         ("tuned formulas and their reads", formulas + reads),
+                         ("all skill rows", tot["skill setting"])):
+        print(f"- {label}: {hand + extra} of {n}, {pct(hand + extra, n)}%")
     print(f"\nTable 9.2 frame-path tokens, {args.build} build\n")
     print("| Home | Functions | Tokens | Field's % | id's % (lower-upper) | CTF-marked % | Field's / modified id / id / third-party functions |")
     print("|---|---:|---:|---:|---:|---:|---|")

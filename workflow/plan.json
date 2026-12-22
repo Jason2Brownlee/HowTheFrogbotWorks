@@ -1,22 +1,5 @@
 [
   {
-    "id": "foundation_review",
-    "phase": "05_stability",
-    "title": "Retrace the bot from the code",
-    "task": "Start from the stored 0.12c code before reading chapters or earlier findings. Independently reconstruct one frame, its stages, branches and decisive inputs. Compare against all nine chapters and the supporting appendices. Test omissions, counterexamples, attribution, build differences, comments mistaken for behavior and 0.13 leakage. Check the partition programmatically and trace disputed rows and claims to source.",
-    "done": "the technical answer has been independently tested and remaining limits stated",
-    "gate": true,
-    "attach": []
-  },
-  {
-    "id": "transfer",
-    "phase": "06_explanation",
-    "title": "Show how to change or adapt the bot",
-    "task": "Write for the QuakeC programmer. Work through two or three realistic changes, such as supporting a new map's waypoints, changing item priorities or porting the bot into another mod, from the requirement to the functions and data that must change, what else depends on them and what is likely to break. Distinguish documented derivations, if the usage task found any, from illustrative ones. Do not claim a change compiles or works unless it was actually built and run. Put it in the practical section of Chapter 9 (content/docs/09-logic-data-and-constants.md) if it fits in about 1,500 words. Keep it concise by linking existing explanations. Read Chapter 9 and the source ranges for the selected changes.",
-    "done": "a QuakeC programmer can plan a change or port and knows what would prove it wrong",
-    "attach": []
-  },
-  {
     "id": "summary",
     "phase": "07_plain_language",
     "title": "Write What We Know",
@@ -38,7 +21,7 @@
     "id": "short_path",
     "phase": "07_plain_language",
     "title": "Review all nine openings and practical endings",
-    "task": "First read only python3 workflow/tools/focus.py short. State the implied answer privately, then check each claim against its owning passage and evidence. Revise all openings and practical endings that need it in one pass. Preserve italic questions, direct answers, actionable examples, failure conditions and the practical-meaning anchors. Reconcile What We Know and A Final Word. Rerun the extract and check continuity, accessibility and qualifications.",
+    "task": "First read only python3 workflow/tools/focus.py short. State the implied answer privately, then check each claim against its owning passage and evidence. Revise all openings and practical endings that need it in one pass. Preserve italic questions, direct answers, actionable examples, failure conditions and the practical-meaning anchors. Reconcile What We Know and A Final Word. Rerun the extract and check continuity, accessibility and qualifications. Chapter 9's ending also carries three worked changes for QuakeC programmers (#three-changes, placed there at Jason's request); the short path there is the two paragraphs before them.",
     "done": "all nine pairs and both bookends work in sequence without overclaiming"
   },
   {

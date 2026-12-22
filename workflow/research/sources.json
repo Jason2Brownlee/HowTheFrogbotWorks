@@ -328,5 +328,16 @@
     "locators": "readme.txt 'that I updated with Trinca's waypoints'",
     "finding": "A NetQuake FBCA with 375 map files (374 map functions, 357 registered), 253 of the functions besides the shipped three within 0.12c's limits.",
     "limit": "Not in bin/frogbot/, not cited in the book, not run."
+  },
+  {
+    "id": "L31",
+    "work": "Programs used for the transfer trials: fteqcc 3343+svn3400-4, MVDSV 0.35-6build2, darkplaces-server 0~20180908~beta1-5build3",
+    "edition": "Ubuntu packages, installed 22 December 2026",
+    "file": "not stored",
+    "origin": "Ubuntu archive, by the transfer chat",
+    "access": "run, not read",
+    "locators": "workflow/tools/engine_trial.py; workflow/research/transfer.md",
+    "finding": "0.12c builds and runs on MVDSV with bots only; its loader does not finish on DarkPlaces (C144-C147).",
+    "limit": "Tools, not cited as works in the book. Modern compiler and engines."
   }
 ]
