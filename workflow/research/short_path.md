@@ -12,7 +12,7 @@ Scope: What We Know, the nine chapter openings and practical endings, and A Fina
 | Ch. 3 opening | picks an enemy without seeing or hearing anyone | a blocked line of sight adds to the score, and a hit or a blocked aim also switches the enemy | C49, C53 |
 | Ch. 3 ending | counts the route twice when out of sight | adds the route back, which can differ | C49 |
 | Ch. 4 opening | armor and health desires are exact arithmetic | two are doubled without a reason, and the yellow and red armor add the enemy's gain | C57, C58, §4.4 |
-| Ch. 4 ending | a fresh bot wants armor more than the launcher | true of red (400) and yellow (300) against 180, not of green (85.7) | C63, Table 4.17 |
+| Ch. 4 ending | a fresh bot wants armor more than the launcher | true of red (400) and yellow (300) against 180, not of green (85.7) | C63, Table 4.18 |
 | Ch. 4 ending | passes up items a stronger enemy would reach first | marks them down; they are dropped only if the desire falls to 0 or less | C60 |
 | Ch. 4 ending | a new item needs five things (four were listed) | respawn recognition is now its own item | items.qc, C46 |
 | Ch. 5 ending | without a label the bot does not know a jump exists | true of ledge jumps; gaps are tested without a mark | C102, C105 |

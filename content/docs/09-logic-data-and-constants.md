@@ -233,7 +233,7 @@ void() goal_health2 =
 
 Return twice that value. Nothing else reads `.desire_health2`, so no other price moves. Weapons are less isolated: `UpdateWeapons` derives the lightning gun's desire from the rocket launcher's, and the rockets' too once the bot holds the launcher. Avoid tuning `.firepower` or `.total_damage` to change a price, because they also decide whether the bot hunts its enemy ([the enemy, §4.4](04-choosing-a-goal.md#the-enemy)).
 
-Predict the effect before you run it. A fresh bot prices the megahealth at 100 and the launcher at 180 ([§4.9](04-choosing-a-goal.md#sec-4-9)). By [§4.5](04-choosing-a-goal.md#sec-4-5)'s score at skill 100, a launcher 10 seconds away scores 240. The megahealth used to beat it only from closer than 5.3 seconds; at twice the desire it wins from closer than 10.9. That leaves out goals fetched on the way and the penalty for an item a stronger enemy will reach first.
+Predict the effect before you run it. A fresh bot prices the megahealth at 100 and the launcher at 180 ([§4.9](04-choosing-a-goal.md#sec-4-9)). By [the score in §4.1](04-choosing-a-goal.md#the-score) at skill 100, a launcher 10 seconds away scores 240. The megahealth used to beat it only from closer than 5.3 seconds; at twice the desire it wins from closer than 10.9. That leaves out goals fetched on the way and the penalty for an item a stronger enemy will reach first.
 
 On ztndm3 the logged desire of a bot with 100 health and no armor rose from 100 to 200, less that penalty where it applied. The megahealth was the goal in 82 of 877 choices, against 51 of 893 before, over 16 one-minute games of each build. So the bot wants it more. Whether it wins more is untested.
 

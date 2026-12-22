@@ -5,7 +5,7 @@ weight: 930
 
 *You have a function or a file name. Which chapter explains it, and whose code is it?*
 
-If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function, and [§C.8](#sec-c-8) does the same for noticing an enemy. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
+If you have a function's name, look it up in the alphabetical list in [§C.6](#sec-c-6). If you have a file, find it in [Table C.3](#table-c-3), follow its link, and read across the function's row. For the waypoint code, [§C.7](#sec-c-7) says who calls each function, [§C.8](#sec-c-8) does the same for noticing an enemy and [§C.9](#sec-c-9) for choosing a goal. The index has 364 functions, every one that this book names and that the Frogbot's source defines. Each has one place that explains it and one lineage label.
 
 ## C.1 How to read a row {#sec-c-1}
 
@@ -130,9 +130,9 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `check_sound` | 65–86 | frame | [§3.6](03-noticing-an-enemy.md#sec-3-6) | Field's code |
 | `sound` | 94–99 | frame | [§3.6](03-noticing-an-enemy.md#sec-3-6) | Field's code |
 | `BestEnemy` | 107–164 | frame | [§3.3](03-noticing-an-enemy.md#sec-3-3) | Field's code |
-| `EvalGoal` | 172–235 | frame | [§4.6](04-choosing-a-goal.md#sec-4-6) | Field's code |
+| `EvalGoal` | 172–235 | frame | [§4.5](04-choosing-a-goal.md#sec-4-5) | Field's code |
 | `EvalGoal2` | 243–295 | frame | [§4.7](04-choosing-a-goal.md#sec-4-7) | Field's code |
-| `UpdateGoal` | 303–540 | frame | [§4.7](04-choosing-a-goal.md#sec-4-7) | Field's code |
+| `UpdateGoal` | 303–540 | frame | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
 | `UpdateGoalEntity` | 548–557 | callback | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
 | `UpdateTotalDamage` | 565–657 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `UpdateWeapons` | 665–804 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
@@ -248,7 +248,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `trigger_changelevel` | 354–362 | load | [§B.2](appendix-b-waypoint-format.md#sec-b-2) | id's code as modified by Field |
 | `respawn` | 376–382 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
 | `ClientKill` | 392–405 | frame | [§1.6](01-one-server-frame.md#sec-1-6) | id's code as modified by Field |
-| `ForceGib` | 413–428 | connect | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
+| `ForceGib` | 413–428 | connect | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `SelectSpawnPoint` | 497–553 | frame | [§1.2](01-one-server-frame.md#sec-1-2) | id's code as modified by Field |
 | `PutClientInServer` | 562–670 | frame | [§1.2](01-one-server-frame.md#sec-1-2) | Field's code |
 | `info_player_deathmatch` | 707–744 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | Field's code |
@@ -325,15 +325,15 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `StartItem` | 108–115 | load | [§2.3](02-the-waypoint-graph.md#sec-2-3) | id's code as modified by Field |
 | `goal_health0` | 138–141 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_health2` | 143–146 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
-| `item_health` | 148–189 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
-| `health_touch` | 191–262 | callback | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `item_health` | 148–189 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
+| `health_touch` | 191–262 | callback | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
 | `item_megahealth_rot` | 264–288 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
 | `armor_touch` | 298–358 | callback | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_armor1` | 363–366 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
-| `item_armor1` | 368–384 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `item_armor1` | 368–384 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
 | `goal_armor2` | 388–405 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_armorInv` | 427–443 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
-| `weapon_touch` | 523–603 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
+| `weapon_touch` | 523–603 | callback | [§4.8](04-choosing-a-goal.md#sec-4-8) | id's code as modified by Field |
 | `goal_supershotgun1` | 609–612 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_supershotgun2` | 614–620 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `weapon_supershotgun` | 622–642 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
@@ -347,21 +347,21 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `goal_grenadelauncher2` | 728–734 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
 | `goal_rocketlauncher1` | 759–762 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_rocketlauncher2` | 764–770 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
-| `weapon_rocketlauncher` | 772–790 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `weapon_rocketlauncher` | 772–790 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
 | `goal_lightning1` | 796–799 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_lightning2` | 801–807 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
-| `ammo_touch` | 838–925 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
+| `ammo_touch` | 838–925 | callback | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
 | `goal_shells` | 932–938 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
-| `item_shells` | 940–967 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
+| `item_shells` | 940–967 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
 | `goal_spikes` | 972–978 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `item_spikes` | 980–1007 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
 | `goal_rockets` | 1012–1019 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `goal_cells` | 1052–1058 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `item_cells` | 1060–1087 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
 | `item_weapon` | 1098–1173 | load | [§4.3](04-choosing-a-goal.md#sec-4-3) | id's code as modified by Field |
-| `powerup_touch` | 1203–1309 | callback | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
+| `powerup_touch` | 1203–1309 | callback | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
 | `item_artifact_invulnerability` | 1315–1333 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
-| `lose_artifact_invulnerability` | 1335–1354 | frame | [§4.8](04-choosing-a-goal.md#sec-4-8) | Field's code |
+| `lose_artifact_invulnerability` | 1335–1354 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
 | `item_artifact_envirosuit` | 1359–1374 | load | [§4.4](04-choosing-a-goal.md#sec-4-4) | id's code as modified by Field |
 | `lose_artifact_envirosuit` | 1376–1381 | frame | [Chapter 4](04-choosing-a-goal.md) | Field's code |
 | `goal_artifact_invisibility` | 1387–1390 | frame | [§4.4](04-choosing-a-goal.md#sec-4-4) | Field's code |
@@ -371,7 +371,7 @@ The files are in alphabetical order, and the functions of a file are in line ord
 | `LocateDynamicItem` | 1517–1549 | callback | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
 | `InitDynamicItem` | 1568–1578 | frame | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
 | `goal_health_backpack` | 1580–1586 | frame | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
-| `BackpackTouch` | 1588–1718 | callback | [§4.5](04-choosing-a-goal.md#sec-4-5) | id's code as modified by Field |
+| `BackpackTouch` | 1588–1718 | callback | [§4.8](04-choosing-a-goal.md#sec-4-8) | id's code as modified by Field |
 | `DropBackpack` | 1726–1820 | frame | [§4.3](04-choosing-a-goal.md#sec-4-3) | Field's code |
 | `goal_rune` | 1838–1844 | frame | [§4.11](04-choosing-a-goal.md#sec-4-11) | Field's code |
 | `RuneTouch` | 1854–1894 | callback | [§5.3](05-following-a-route.md#sec-5-3) | third-party code (CTF) |
@@ -765,7 +765,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `AddToList` | `lists.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
 | `AddToQue` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
 | `AddToQue_apply` | `marker.qc` | [§2.3](02-the-waypoint-graph.md#sec-2-3) |
-| `ammo_touch` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `ammo_touch` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `armor_touch` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `AssignVirtualGoal` | `marker.qc` | [§2.8](02-the-waypoint-graph.md#sec-2-8) |
 | `AutoRemoveBot` | `botimp.qc` | [§1.9](01-one-server-frame.md#sec-1-9) |
@@ -776,7 +776,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 
 | Function | File | Explained in |
 |---|---|---|
-| `BackpackTouch` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `BackpackTouch` | `items.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
 | `BecomeBot` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
 | `BestArrowForDirection` | `botutil.qc` | [§5.8](05-following-a-route.md#sec-5-8) |
 | `BestEnemy` | `botai.qc` | [§3.3](03-noticing-an-enemy.md#sec-3-3) |
@@ -832,7 +832,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | Function | File | Explained in |
 |---|---|---|
 | `EntityAt` | `lists.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
-| `EvalGoal` | `botai.qc` | [§4.6](04-choosing-a-goal.md#sec-4-6) |
+| `EvalGoal` | `botai.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
 | `EvalGoal2` | `botai.qc` | [§4.7](04-choosing-a-goal.md#sec-4-7) |
 | `EvalLook` | `botai.qc` | [§6.3](06-looking-and-firing.md#sec-6-3) |
 | `EvalPath` | `botai.qc` | [§5.5](05-following-a-route.md#sec-5-5) |
@@ -847,7 +847,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `fd_secret_use` | `doors.qc` | [§5.10](05-following-a-route.md#sec-5-10) |
 | `FireBullets` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `FixedAngle` | `mathutil.qc` | [§6.5](06-looking-and-firing.md#sec-6-5) |
-| `ForceGib` | `client.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
+| `ForceGib` | `client.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `FrameAI` | `botai.qc` | [§1.4](01-one-server-frame.md#sec-1-4) |
 | `frogbot_marker_touch` | `botai.qc` | [§5.4](05-following-a-route.md#sec-5-4) |
 | `FrogbotManual` | `marker.qc` | [§2.11](02-the-waypoint-graph.md#sec-2-11) |
@@ -903,7 +903,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | Function | File | Explained in |
 |---|---|---|
 | `HasteSound` | `weapons.qc` | [Chapter 1](01-one-server-frame.md) |
-| `health_touch` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `health_touch` | `items.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
 
 **I**
 
@@ -916,13 +916,13 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `InitFrogbots` | `lists.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
 | `InitParameters` | `botimp.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
 | `InvalidMap` | `marker.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
-| `item_armor1` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_armor1` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `item_artifact_envirosuit` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `item_artifact_invulnerability` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `item_cells` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
-| `item_health` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_health` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `item_megahealth_rot` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
-| `item_shells` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `item_shells` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `item_spikes` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `item_weapon` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 
@@ -941,7 +941,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `LocateMarker` | `marker.qc` | [§5.3](05-following-a-route.md#sec-5-3) |
 | `lose_artifact_envirosuit` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
 | `lose_artifact_invisibility` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
-| `lose_artifact_invulnerability` | `items.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
+| `lose_artifact_invulnerability` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `lose_artifact_super_damage` | `items.qc` | [Chapter 4](04-choosing-a-goal.md) |
 | `LSQ` | `marker.qc` | [§2.4](02-the-waypoint-graph.md#sec-2-4) |
 
@@ -1008,7 +1008,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `PlayerPostThink_apply` | `client.qc` | [§7.8](07-moving-like-a-player.md#sec-7-8) |
 | `PlayerPreThink` | `client.qc` | [§1.4](01-one-server-frame.md#sec-1-4) |
 | `PlayerPreThink_apply` | `client.qc` | [§7.7](07-moving-like-a-player.md#sec-7-7) |
-| `powerup_touch` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `powerup_touch` | `items.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
 | `print_block` | `names.qc` | [§C.3](#sec-c-3) |
 | `PutClientInServer` | `client.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
 
@@ -1095,7 +1095,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | Function | File | Explained in |
 |---|---|---|
 | `UpdateFrags` | `lists.qc` | [§C.3](#sec-c-3) |
-| `UpdateGoal` | `botai.qc` | [§4.7](04-choosing-a-goal.md#sec-4-7) |
+| `UpdateGoal` | `botai.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `UpdateGoalEntity` | `botai.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
 | `UpdateTotalDamage` | `botai.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `UpdateWeapons` | `botai.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
@@ -1122,10 +1122,10 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `W_FireSpikes` | `weapons.qc` | [§6.4](06-looking-and-firing.md#sec-6-4) |
 | `W_SetCurrentAmmo` | `weapons.qc` | [§6.8](06-looking-and-firing.md#sec-6-8) |
 | `weapon_nailgun` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
-| `weapon_rocketlauncher` | `items.qc` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `weapon_rocketlauncher` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `weapon_supernailgun` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
 | `weapon_supershotgun` | `items.qc` | [§4.3](04-choosing-a-goal.md#sec-4-3) |
-| `weapon_touch` | `items.qc` | [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `weapon_touch` | `items.qc` | [§4.8](04-choosing-a-goal.md#sec-4-8) |
 | `worldspawn` | `world.qc` | [§1.2](01-one-server-frame.md#sec-1-2) |
 | `WriteName` | `names.qc` | [§C.3](#sec-c-3) |
 | `WriteName_apply` | `names.qc` | [§C.3](#sec-c-3) |
@@ -1193,3 +1193,41 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `T_Damage`, one block | `combat.qc` 144–158 | damage code | Field's code; it replaces id's `T_Damage` and keeps about 45% of id's tokens, but this block is not in id's version | [§3.7](03-noticing-an-enemy.md#sec-3-7); the rest in [Chapter 6](06-looking-and-firing.md) |
 
 *`button_fire`, `multi_trigger` and `play_teleport` are id's code as modified by Field. The modification that matters here is two added lines in each that credit the sound to a player, and for the teleport flash also the change to `spawn_tfog` that records the player.*
+
+## C.9 Who calls the goal code {#sec-c-9}
+
+[Chapter 4](04-choosing-a-goal.md) explains how a bot chooses its goal. [Table C.35](#table-c-35) lists the functions of the think pass, [Table C.36](#table-c-36) those that make an item or a player a candidate, and [Table C.37](#table-c-37) those that run at a pickup, a hit or a death.
+
+###### Table C.35 — The functions of the think pass that choose a goal {#table-c-35}
+
+| Function | File, lines | Called by | Explained in |
+|---|---|---|---|
+| `FrameAI` → SetGoalentity | `botai.qc` 1906–1911 | `StartFrame` ([§1.4](01-one-server-frame.md#sec-1-4)); a bot's think with `AWARE_SURROUNDINGS` | [§4.1](04-choosing-a-goal.md#sec-4-1); refreshes in [§4.8](04-choosing-a-goal.md#sec-4-8) |
+| `FrameAI`, the weapon-update block | `botai.qc` 1812–1819 | every think of a listed player, bot or human | [when the desires change, §4.8](04-choosing-a-goal.md#when-desires-change) |
+| `UpdateGoal` | `botai.qc` 303–540 | `FrameAI` → SetGoalentity | [§4.3](04-choosing-a-goal.md#sec-4-3), [§4.7](04-choosing-a-goal.md#sec-4-7) |
+| `EvalGoal` | `botai.qc` 172–235 | `UpdateGoal`, once per candidate item | [§4.5](04-choosing-a-goal.md#sec-4-5), [§4.6](04-choosing-a-goal.md#sec-4-6) |
+| `EvalGoal2` | `botai.qc` 243–295 | `UpdateGoal`, once per candidate item | [§4.7](04-choosing-a-goal.md#sec-4-7) |
+| `goal_client`, `goal_client6` | `client.qc` 1513–1533 | `UpdateGoal`, through the enemy's `.desire` | [the enemy, §4.4](04-choosing-a-goal.md#the-enemy) |
+| `goal_NULL` and the 24 other item desires | `items.qc` 50–1586 | `EvalGoal`, through the item's `.desire` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `UpdateWeapons` | `botai.qc` 665–804 | the weapon-update block; `NewItems` at spawn | [weapons and ammunition, §4.4](04-choosing-a-goal.md#weapons-and-ammunition) |
+
+*All of it is Field's code, although the desire functions sit in two of id's files. [Chapter 2](02-the-waypoint-graph.md) explains the goal tables that `UpdateGoal` reads ([§2.8](02-the-waypoint-graph.md#sec-2-8)), [Chapter 1](01-one-server-frame.md) explains `NewItems`, `ResetItems` and `SetAttribs` ([Table 1.2](01-one-server-frame.md#table-1-2) and [Table 1.8](01-one-server-frame.md#table-1-7)), and `check_marker`, which every touch function calls first, belongs to [Chapter 5](05-following-a-route.md).*
+
+###### Table C.36 — The functions that make an item or a player a candidate {#table-c-36}
+
+| Function | File, lines | Called by | Lineage | Explained in |
+|---|---|---|---|---|
+| Item spawn functions (`item_health`, `item_armor1`, `weapon_rocketlauncher`, `item_shells` and the rest) | `items.qc` 148–1478 | the engine, at map load | id's code as modified by Field | goal numbers in [§4.3](04-choosing-a-goal.md#sec-4-3); desires in [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `ClientConnect_apply` | `client.qc` 1535–1562 | `AddBot`, `ClientConnect` ([§1.2](01-one-server-frame.md#sec-1-2)) | Field's code, replacing id's `ClientConnect` | [§4.3](04-choosing-a-goal.md#sec-4-3); [the enemy, §4.4](04-choosing-a-goal.md#the-enemy) |
+| `DropBackpack` | `items.qc` 1726–1820 | `PlayerDie` (`player.qc` 595), at a death | Field's code; it replaces id's `DropBackpack` and keeps id's toss, ammunition copy and two-minute removal (47% of id's tokens) | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+| `InitDynamicItem`, `LocateDynamicItem` | `items.qc` 1568–1578, 1517–1549 | `DropBackpack`; then the backpack's own think, every 1 s while it moves | Field's code | [§4.3](04-choosing-a-goal.md#sec-4-3) |
+
+###### Table C.37 — The functions that run at a pickup, a hit or a death {#table-c-37}
+
+| Function | File, lines | Called by | Lineage | Explained in |
+|---|---|---|---|---|
+| `UpdateTotalDamage` | `botai.qc` 565–657 | `NewItems` at spawn; `health_touch`, `armor_touch`, `item_megahealth_rot`; `T_Damage` (`combat.qc` 188–234); the regeneration rune | Field's code | [health and armor, §4.4](04-choosing-a-goal.md#health-and-armor) |
+| `UpdateGoalEntity` | `botai.qc` 548–557 | the item touch functions and `BackpackTouch`, with `self` the item | Field's code | [§4.8](04-choosing-a-goal.md#sec-4-8) |
+| `weapon_touch`, `ammo_touch`, `BackpackTouch` | `items.qc` 523, 838, 1588 | the engine, when a player touches the item | id's code as modified by Field | [§4.8](04-choosing-a-goal.md#sec-4-8); respawn times in [§4.5](04-choosing-a-goal.md#sec-4-5) |
+| `health_touch`, `armor_touch`, `powerup_touch` | `items.qc` 191, 298, 1203 | the engine, when a player touches the item | Field's code; each replaces id's function and keeps 41–49% of id's tokens | [§4.8](04-choosing-a-goal.md#sec-4-8); `armor_touch`'s `HURT_SELF` in [§4.4](04-choosing-a-goal.md#sec-4-4) |
+| `lose_artifact_invulnerability`, `_envirosuit`, `_invisibility`, `_super_damage` | `items.qc` 1335–1499 | `ResetItems` at a death; `PlayerPostThink_apply` when a powerup runs out; for invulnerability also `ForceGib` at a match start | Field's code | [powerups, §4.4](04-choosing-a-goal.md#powerups) |

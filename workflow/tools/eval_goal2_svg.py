@@ -38,7 +38,7 @@ if k.lineage('EvalGoal2') != 'field':
 fig = k.Figure(720, 800, 'EvalGoal2: a goal on the way, in both orders',
                'Flow chart. UpdateGoal starts with best_goal2 the best goal and best_score2 its '
                'score. For each candidate with a saved desire above 0 and a time t of at most 5 '
-               'seconds, wait included, EvalGoal2 prices two orders. Candidate first: the time '
+               'seconds, wait included, EvalGoal2 scores two orders. Candidate first: the time '
                'T to the best goal is t plus the route time from the candidate to the best '
                'goal, at least the best goal\'s wait, and the score is the candidate\'s desire '
                'times f(t) plus the best goal\'s desire times f(T). Best goal first: T is the '

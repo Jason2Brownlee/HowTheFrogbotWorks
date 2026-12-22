@@ -39,7 +39,7 @@ if k.lineage('UpdateGoal') != 'field':
 
 fig = k.Figure(720, 742, 'UpdateGoal: the candidates and the two passes over them',
                'Flow chart. UpdateGoal first sets the next refresh 2 seconds plus a random '
-               'fraction ahead. If the bot\'s enemy has a waypoint, the enemy is priced with its '
+               'fraction ahead. If the bot\'s enemy has a waypoint, its desire is found with its '
                'own desire function and becomes virtual_enemy: a positive desire is scored like '
                'an item with no wait, and a desire of zero or less becomes the repulsion if the '
                'enemy\'s own enemy is the bot. Without such an enemy, virtual_enemy is the '
@@ -67,7 +67,7 @@ d1 = 156; fig.diamond(CX, d1, 270, 80, ['enemy has', 'a waypoint?'])
 side1 = (RL, d1 - 26, RW, 52)
 fig.box(*side1, 'data', ['virtual_enemy = dropper'], bold_first=False)
 b1 = (ML, 236, MW, 82)
-fig.box(*b1, 'field', ['price the enemy, virtual_enemy = it:',
+fig.box(*b1, 'field', ['virtual_enemy = enemy; desire for it:',
                        'desire > 0: score it, no wait',
                        'else, if it hunts the bot: repulsion'], bold_first=False)
 b2 = (ML, 358, MW, 60)

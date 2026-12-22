@@ -65,7 +65,7 @@ These are the words the book uses in a special sense. The first list belongs to 
 
 **Running example.** The invented game on dm6 that the chapters follow ([Introduction](00-introduction.md#example)). Also called *the dm6 duel*.
 
-**Score.** What the bot maximizes when it chooses a goal: a desire adjusted for the time it takes to get there ([§4.5](04-choosing-a-goal.md#sec-4-5)).
+**Score.** What the bot maximizes when it chooses a goal: a desire adjusted for the time it takes to get there ([the score, §4.1](04-choosing-a-goal.md#the-score)).
 
 **Sub-zone.** The number of a marker within its zone. It names one marker and not an area.
 

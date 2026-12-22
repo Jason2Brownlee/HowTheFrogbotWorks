@@ -127,7 +127,7 @@ Recorded by the Chapter 3 technical core (19 December 2026) from the stored 0.12
 
 ## Chapter 4
 
-Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12c source; nothing in these functions branches on the build except effects lines in the powerup code, which do not affect the choice. Chapter text: [Chapter 4, §4.10](../../content/docs/04-choosing-a-goal.md#sec-4-10); since reader_04 (21 December 2026) the rows are shown beside their prose in Tables 4.5, 4.7, 4.9-4.14 and 4.16, counts unchanged. Claims C56-C65. Every row is in `botai.qc` unless another file is named. Desire values are in *desire points*: hit points for health, armor, powerups and the enemy; points of the unitless 0-100 `.firepower` scale for weapons and ammunition (the two are added as one currency).
+Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12c source; nothing in these functions branches on the build except effects lines in the powerup code, which do not affect the choice. Chapter text: [Chapter 4, §4.10](../../content/docs/04-choosing-a-goal.md#sec-4-10); since reader_04 (21 December 2026) the rows are shown beside their prose, since rewrite_04 in Tables 4.3, 4.6, 4.10-4.14, 4.16 and 4.17, counts unchanged. Claims C56-C65. Every row is in `botai.qc` unless another file is named. Desire values are in *desire points*: hit points for health, armor, powerups and the enemy; points of the unitless 0-100 `.firepower` scale for weapons and ammunition (the two are added as one currency).
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|

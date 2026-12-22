@@ -517,7 +517,7 @@ The omitted lines multiply the estimate by `quad_factor` under quad damage, 4 at
 | Function | File, lines | Called by | Stage | Lineage | Explained in |
 |---|---|---|---|---|---|
 | `SetFireButton` | `botai.qc` 1196–1389 | the fire think | fire think | Field's code | [§6.7](#sec-6-7) |
-| `armor_touch`, the `HURT_SELF` lines | `items.qc` 317–330 | the engine, when a player touches armor | engine physics | Field's code; it replaces id's function and keeps 47% of id's tokens ([Table 4.15](04-choosing-a-goal.md#table-4-15)) | [§6.7](#sec-6-7) |
+| `armor_touch`, the `HURT_SELF` lines | `items.qc` 317–330 | the engine, when a player touches armor | engine physics | Field's code; it replaces id's function and keeps 47% of id's tokens ([Table C.37](appendix-c-function-index.md#table-c-37)) | [§6.7](#sec-6-7) |
 
 Fire is decided on its own clock, in `FrameAI`'s think pass after the think, on every frame.
 

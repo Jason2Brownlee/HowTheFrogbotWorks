@@ -20,13 +20,13 @@ def lookahead(skill):
     return 5 + skill * 0.25
 
 
-# values stated in §4.5 for L = 30
+# values stated in §4.1 for L = 30
 for t, want in [(0, 6), (5, 2.5), (10, 4 / 3), (20, 0.4)]:
     if abs(factor(30, t) - want) > 1e-9:
         k.fail(f'factor at t={t} is {factor(30, t)}, not {want}')
 
 fig = k.Figure(720, 452, 'The score factor (L - t) / (t + 5) at three skills',
-               'Plot. The horizontal axis is the route time t to a candidate, wait included, '
+               'Plot. The horizontal axis is the travel time t to a candidate, wait included, '
                'from 0 to 30 seconds; the vertical axis is the factor (L - t) / (t + 5) that '
                'multiplies the desire, from 0 to 6. Three curves: skill 100, lookahead L = 30 '
                's, starts at 6 and falls to 2.5 at 5 seconds, 1.33 at 10, 0.4 at 20 and 0 at '
@@ -56,7 +56,7 @@ for f in range(0, 7):
     fig.text(X0 - 10, py(f) + 5, str(f), 15, anchor='end')
 fig.add(f'<polyline points="{X0},{Y1} {X0},{Y0} {X1},{Y0}" fill="none" stroke="{k.INK}" '
         'stroke-width="1"/>')
-fig.text((X0 + X1) / 2, Y0 + 50, 'route time t to the candidate, wait included (s)', 16)
+fig.text((X0 + X1) / 2, Y0 + 50, 'travel time t to the candidate, wait included (s)', 16)
 fig.add(f'<text x="30" y="{(Y0 + Y1) / 2:g}" font-size="16" fill="{k.INK}" text-anchor="middle" '
         f'transform="rotate(-90 30 {(Y0 + Y1) / 2:g})">factor (L − t) / (t + 5)</text>')
 

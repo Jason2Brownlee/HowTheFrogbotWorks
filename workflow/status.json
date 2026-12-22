@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 67,
-  "last": "rewrite_03",
-  "next": "rewrite_04",
-  "remaining": 15,
+  "completed": 68,
+  "last": "rewrite_04",
+  "next": "rewrite_05",
+  "remaining": 14,
   "open": [
     "Licensing for a later task: A11 is decided (public licence stated up front). The copyright page is written; still to do in the metadata task: choose the repository's licence and confirm the rights wording; Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code; id's QuakeWorld QuakeC is GPL v2 or later; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
     "Lineage: the QuakeWorld progs version Field used is unidentified; qwqc150.zip (QuakeWorld QuakeC 1.50, April 1997) in the Quake Official Archive is a lead and could be diffed with workflow/tools/lineage.py.",
@@ -54,7 +54,7 @@
     "Chapter 3 figures abstract by design, as their captions say: Figure 3.1 leaves out SetMouse's switch and ResetItems; Figure 3.2 omits the always-true test_enemy != enemy_; Figure 3.3 draws the look-target branch as one box; Figure 3.4 draws NonTeleport as one test; Figure 3.6 places its players by invention and shows the cone in yaw only.",
     "Chapter 4: dm6 item identities and positions are unknown, so whether the launcher is the first goal (E5) and whether the opponent outscores every item present at E2's settings (E6; armor, health, weapons and ammunition, the powerups being removed, C132) are assumptions; a dm6 entity list would settle both.",
     "Chapter 4 (C132): whether dm4, dm6 or ztndm3 numbers a powerup at all, and whether a removed powerup shares its goal number with an unlinked item that it hides at default settings, needs the BSP entity lists. The chapter now states the rule (opening, §4.3, §4.4, §4.9, practical section).",
-    "Chapter 4 figures abstract by design, as their captions say: Figure 4.1 leaves out the candidates and the tests (Figures 4.2 and 4.8); Figure 4.2 draws the enemy's inline chaining test inside the chaining box; Figure 4.4 shows only botai.qc 716-737; Figure 4.8 draws the teammate block (four tests) and the dm6 door block (five) as one test each.",
+    "Chapter 4 figures abstract by design, as their captions say: Figure 4.2 leaves out how candidates are listed and the tests (Figures 4.3 and 4.8); Figure 4.3 draws the enemy's inline chaining test inside the chaining box; Figure 4.5 shows only botai.qc 716-737; Figure 4.8 draws the teammate block (four tests) and the dm6 door block (five) as one test each.",
     "Chapter 5 (C136): the teleporter reading of the LOOKAHEAD targets' first links (dm4 m1, m3, m9; dm6 m2, m4, m22, m42; ztndm3 m4, m5) needs the BSP entity lists, like m1-m51.",
     "Chapter 5 (C137): whether a bot can touch the linkless entity (dm4 m50, dm6 m50, ztndm3 m2) while it has no goal, leaving a stale global new_path_state, needs the entity lists or a run.",
     "Chapter 5 (C138): the world-waypoint trace is a derivation; the QuakeWorld server's interpreter is unread, as for C131 and C133.",
@@ -69,7 +69,7 @@
     "Preface: Jason may add a personal recollection of the Frogbot; the place is after the second paragraph (workflow/research/preface_seed.md).",
     "Not located: releases 0.11 (announced 14 July 1998) and 0.12a (announced 17 October 1998, L32), and frogbot_demo.zip. Appendix A marks the first two as missing and asks readers for them. The announcement of 0.13 is not checked.",
     "Print: no PDF was built (no LaTeX here). Wide tables (A.1, B.4, Chapters 5 to 7, Appendix C), tall Figures 6.1 and 7.1, repeated table headers and A4 margins are for the pdf task. print_pdf.py and paperback.yaml still assume 6 × 9.",
-    "Chapters 4 to 8 still hold 49 paragraphs of 150 words or more, and the other notes queued as rewrite_04 to rewrite_07_08. The final audit of references should follow them. Dispositions: workflow/research/author_notes.md.",
+    "Chapters 5 to 8 still hold 42 paragraphs of 150 words or more, and the other notes queued as rewrite_05 to rewrite_07_08. The final audit of references should follow them. Dispositions: workflow/research/author_notes.md.",
     "The notes promise five first changes and list four. If Jason remembers the fifth, add it to a rewrite task."
   ]
 }

@@ -1,4 +1,4 @@
-# Generates static/figures/f21_goal_flow.svg (Chapter 4, how a bot prices and
+# Generates static/figures/f21_goal_flow.svg (Chapter 4, how a bot
 # chooses its goal). Replaces the text sketch of §4.1 with the same eight nodes:
 # four groups of Field's functions on the left and the four results they write
 # on the right, each result read by the next group.
@@ -41,7 +41,7 @@ for name in ('UpdateTotalDamage', 'UpdateWeapons', 'goal_armor2', 'goal_client',
     if k.lineage(name) != 'field':
         k.fail(f'{name} is drawn as Field\'s code')
 
-fig = k.Figure(720, 478, 'How a bot prices and chooses its goal',
+fig = k.Figure(720, 478, 'How a bot chooses its goal',
                'Code figure with eight nodes in four rows. UpdateTotalDamage and UpdateWeapons, '
                'run at a pickup, a hit or a shot, write every player\'s .desire_* fields, '
                '.total_damage and .firepower. The desire functions goal_* and goal_client, one '

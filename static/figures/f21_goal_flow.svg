@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 478" width="720" height="478" font-family="Arial, Helvetica, sans-serif">
-<title>How a bot prices and chooses its goal</title>
+<title>How a bot chooses its goal</title>
 <desc>Code figure with eight nodes in four rows. UpdateTotalDamage and UpdateWeapons, run at a pickup, a hit or a shot, write every player's .desire_* fields, .total_damage and .firepower. The desire functions goal_* and goal_client, one call per candidate, read those fields of the bot and of its enemy and write a desire, the bot's own plus the enemy's. EvalGoal reads the desire and scores it as desire times (L - t) / (t + 5), keeping the best goal. EvalGoal2 reads the best goal and asks whether a goal within 5 seconds should come first; the result is written to .goalentity. Rows two to four run inside UpdateGoal every 2 to 3 seconds. All of it is Field's code.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
 <rect x="0" y="0" width="720" height="478" fill="#FFFFFF"/>

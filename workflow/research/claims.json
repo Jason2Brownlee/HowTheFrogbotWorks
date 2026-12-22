@@ -559,10 +559,10 @@
   },
   {
     "id": "C63",
-    "claim": "In the dm6 duel at spawn both players rate 10 and the bot's desires are red armor 400, yellow 300, rocket launcher 180, lightning gun 135, megahealth 100, green armor 85.7, grenade launcher 80, rockets 40, opponent 0; the quad and ring (300 each) are absent because E2 leaves the powerup option off (C132). So the launcher is the first goal only if its score wins (for example under 5.9 s against a yellow armor 10 s away). The human opponent's .enemy is the bot, but its desire is 0, so there is no repulsion. After the pickup (rating 50 before the bonus, 100 after) the opponent is worth 90 (190 when looked at), the launcher remains a candidate at 140 with a wait just under 30 s (score below 1), the lightning gun falls to 95, the grenade launcher rises to 90 and rockets to 70, and the armor and health prices are unchanged (Table 4.17); the bot turns to the opponent only where no armor outscores it (E6). Corrects example.md beats 3 and 4.",
+    "claim": "In the dm6 duel at spawn both players rate 10 and the bot's desires are red armor 400, yellow 300, rocket launcher 180, lightning gun 135, megahealth 100, green armor 85.7, grenade launcher 80, rockets 40, opponent 0; the quad and ring (300 each) are absent because E2 leaves the powerup option off (C132). So the launcher is the first goal only if its score wins (for example under 5.9 s against a yellow armor 10 s away). The human opponent's .enemy is the bot, but its desire is 0, so there is no repulsion. After the pickup (rating 50 before the bonus, 100 after) the opponent is worth 90 (190 when looked at), the launcher remains a candidate at 140 with a wait just under 30 s (score below 1), the lightning gun falls to 95, the grenade launcher rises to 90 and rockets to 70, and the armor and health prices are unchanged (Table 4.18); the bot turns to the opponent only where no armor outscores it (E6). Corrects example.md beats 3 and 4.",
     "kind": "derivation",
     "basis": "L02, botai.qc UpdateWeapons, UpdateTotalDamage, EvalGoal, FrameAI 2181-2190; client.qc goal_client; items.qc goal functions; example.md E5, E6",
-    "limit": "Item positions on dm6 unknown; hand trace, not run. Corrected 21 Dec 2026 by follow_0041_01 (review 007 Correction F). Powerups removed from the price list and E6 (F1). Before-and-after prices tabulated as Table 4.17 by reader_04 (21 Dec 2026); the new values (lightning gun 95, grenade launcher 90) recomputed from UpdateWeapons 726-750 and the weights of goal_lightning1 and goal_grenadelauncher1.",
+    "limit": "Item positions on dm6 unknown; hand trace, not run. Corrected 21 Dec 2026 by follow_0041_01 (review 007 Correction F). Powerups removed from the price list and E6 (F1). Before-and-after prices tabulated as Table 4.18 by reader_04 (21 Dec 2026); the new values (lightning gun 95, grenade launcher 90) recomputed from UpdateWeapons 726-750 and the weights of goal_lightning1 and goal_grenadelauncher1.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-9",
     "status": "inferred"
   },
@@ -1201,7 +1201,7 @@
     "claim": "While a taken megahealth rots the player's extra health its think is item_megahealth_rot, not SUB_regen, and its goal_respawn_time is not yet set; AssignVirtualGoal therefore gives it a linked present member of its goal number or dropper, so it is not priced at all until the rot ends, when item_megahealth_rot sets the 20 s respawn and SUB_regen (in deathmatch 4 and 2 it does not return). Health, armor and ammunition do not respawn in deathmatch 2, weapons are never taken there or in deathmatch 3, and powerups, when the powerup option leaves them on the map, respawn in every mode.",
     "kind": "code reading",
     "basis": "L02, items.qc health_touch 211-228 (220-226 for deathmatch 4), item_megahealth_rot 264-288, 237-240, 338-341, 544-552, 588-597, 910-918, 1222; marker.qc 252-277; review 007 F5",
-    "limit": "Stated in Chapter 4 §4.5 and Table 4.5 by follow_0041_01; the respawn row is Table 4.12 since reader_04.",
+    "limit": "Stated in Chapter 4 §4.5 and Table 4.3 by follow_0041_01; the respawn row is Table 4.13 since reader_04.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-5",
     "status": "supported"
   },
@@ -1210,7 +1210,7 @@
     "claim": "For a candidate that is present (its .goal_respawn_time is at or before now), EvalGoal's predicted wait, .goal_respawn_time - time + t x prediction_error x random(), is always below the route time t, because prediction_error is at most 1 and random() is below 1; so the wait raises t only for an item that is still respawning, and the skill-dependent error only ever delays a predicted respawn.",
     "kind": "derivation",
     "basis": "botai.qc EvalGoal 217-220; botimp.qc SetAttribs 52, 65; items.qc touch functions set .goal_respawn_time = time + respawn",
-    "limit": "Derivation, not run; assumes bot skill of at least 0. Stated in Chapter 4 §4.5 and Figure 4.6 by reader_04.",
+    "limit": "Derivation, not run; assumes bot skill of at least 0. Stated in Chapter 4 §4.5 and Figure 4.7 by reader_04.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-5",
     "status": "supported"
   },
@@ -1329,6 +1329,15 @@
     "basis": "L19 whatsnew.txt and fbca092kt-src.zip; cmp against L03",
     "limit": "Causes of the listed faults are not given. No FBCA build was run.",
     "home": "content/docs/09-logic-data-and-constants.md#change-port",
+    "status": "supported"
+  },
+  {
+    "id": "C149",
+    "claim": "Worked chaining pair at L = 30: a bot with 75 health, no armor, shotgun and 25 shells against a fresh opponent it is not looking at wants a health box at 50 and a rocket launcher at 180. With route times 2 s, 8 s and 7 s between them, the launcher alone scores 304.6, health box first 470 and launcher first 342.1, so the health box becomes the goal; with the box 4 s away and 12 s from the launcher the totals are 304.6, 264.4 and 324.6 and the launcher stays.",
+    "kind": "exact example",
+    "basis": "L02, botai.qc UpdateTotalDamage 621-650, UpdateWeapons 706-729, EvalGoal 217-233, EvalGoal2 243-295; items.qc 759-762; client.qc 1522",
+    "limit": "Route times are assumed; not a step of the dm6 duel and not run. Assumes the opponent (desire -2.5) reaches neither item 1.25 s sooner.",
+    "home": "content/docs/04-choosing-a-goal.md#chaining-example",
     "status": "supported"
   }
 ]

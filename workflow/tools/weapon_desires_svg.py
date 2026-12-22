@@ -42,10 +42,10 @@ L2, W2 = 196, 248          # desires set from the inputs
 L3, W3 = 500, 192          # desires derived from desires
 H = 64
 r = [40, 170, 300]
-inputs = [['.ammo_rockets', 'rockets carried'], ['rating', 'before the bonus'],
+inputs = [['.ammo_rockets', 'rockets carried'], ['base rating', 'before the bonus'],
           ['.ammo_cells', 'cells carried']]
 sets = [['.desire_rockets', '20 − rockets, at least 5'],
-        ['.desire_rocketlauncher', '100 − rating'],
+        ['.desire_rocketlauncher', '100 − base rating'],
         ['.desire_cells', '(50 − cells) × 0.2, at least 2.5']]
 for y, a, b in zip(r, inputs, sets):
     fig.box(L1, y, W1, H, 'data', a, bold_first=False)
