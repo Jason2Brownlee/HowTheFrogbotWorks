@@ -2,7 +2,7 @@
 
 [Chapter map](chapter_map.md) · [Boundary](boundary.md#2-competing-answers-and-how-a-reader-can-tell-them-apart) · [Brief](brief.json)
 
-One section per chapter, added by that chapter's technical core and corrected by its code check. Chapter 9 sums the rows; it does not reclassify. The classes are defined in [boundary.md §2](boundary.md#2-competing-answers-and-how-a-reader-can-tell-them-apart): *map data*, *tuned constant*, *derived constant*, *skill setting*, *general logic*. A branch gated by a server setting is recorded as *server option* and counted separately ([chapter_map.md §1](chapter_map.md#1-decisions), decision 5).
+One section per chapter, added by that chapter's technical core and corrected by its code check. Chapter 9 sums the rows. Powerup-only effects are counted as server-option rows at default settings; their underlying class is retained in the rationale. The classes are defined in [boundary.md §2](boundary.md#2-competing-answers-and-how-a-reader-can-tell-them-apart): *map data*, *tuned constant*, *derived constant*, *skill setting*, *general logic*. A branch gated by a server setting is recorded as *server option* and counted separately ([chapter_map.md §1](chapter_map.md#1-decisions), decision 5).
 
 Row format, one row per decisive input:
 
@@ -85,7 +85,7 @@ Recorded by the Chapter 2 technical core (20 December 2026) from the stored 0.12
 | table sizes | map files | | 6 links, 24 goals, 16 zones, 32 sub-zones, 300 markers, queue blocks of 50 | tuned constant | counts | none recoverable; QuakeC has no arrays |
 | `PlaceItem`, `info_player_deathmatch` | items.qc 76-80, 150, 370, 409, 447, 626, 943, 1318, 1395, 1456; botimp.qc 72; client.qc 720 | | `FL_REMOVE` by `deathmatch` mode or the `powerup` option (value 1 of `samelevel`, off at an assumed default of 0); rune precaching | server option |  | outside the count |
 
-**Counts (excluding server options):** map data 9, tuned constant 7 (one id's), derived constant 6, skill setting 0, general logic 7. Server options 1 row (`FL_REMOVE` by `deathmatch` mode or the `powerup` option; rune precaching). Table sizes are one tuned-constant row. Row classes were counted by script from the chapter's Table 2.5 (since reader_02, 20 December 2026, Tables 2.3, 2.6, 2.9 and 2.11; recounted, same totals). Corrected by follow_0029_02 (20 December 2026, review 004 F2 and F6): the item z 25 moved from tuned to derived, and the teleporter point (derived) and the destination's + 27 (tuned, id's) were added; before, tuned 7 and derived 4 over 27 rows, now 29 rows. Chapter 9's Table 9.1 has not been rerun.
+**Counts (excluding server options):** map data 9, tuned constant 7 (one id's), derived constant 6, skill setting 0, general logic 7. Server options 1 row (`FL_REMOVE` by `deathmatch` mode or the `powerup` option; rune precaching). Table sizes are one tuned-constant row. Row classes were counted by script from the chapter's Table 2.5 (since reader_02, 20 December 2026, Tables 2.3, 2.6, 2.9 and 2.11; recounted, same totals). Corrected by follow_0029_02 (20 December 2026, review 004 F2 and F6): the item z 25 moved from tuned to derived, and the teleporter point (derived) and the destination's + 27 (tuned, id's) were added; before, tuned 7 and derived 4 over 27 rows, now 29 rows. Chapter 9’s Table 9.1 was reconciled by code_check_09.
 
 **Map data counts.** The per-map counts of markers, links, descriptions by bit, zones, goals, `.T` and `.view_ofs_z` that map-data rows cite are in [waypoints.md §2](waypoints.md#2-counts-script-output), reproducible with `workflow/tools/waypoints.py`; the format is in [Appendix B](../../content/docs/appendix-b-waypoint-format.md). They are counts, not new rows: each chapter still records its own decisive inputs here.
 
@@ -101,7 +101,7 @@ Recorded by the Chapter 3 technical core (19 December 2026) from the stored 0.12
 | `Visible_360`, `Visible_infront`, `BestEnemy` | `botutil.qc`:118, 151; `botai.qc`:132 | `origin + '0 0 22'` at both ends | eye height | derived constant | 22 units | `PutClientInServer` sets `.view_ofs_z = 22` (`client.qc`:658) |
 | `Visible_360`, `Visible_infront`, `BestEnemy` | same | `traceline(..., TRUE, self)`; `trace_fraction == 1` | world and brush entities block, players and items do not | general logic | | engine contract for nomonsters |
 | `Visible_360`, `Visible_infront` | `botutil.qc`:104, 137 | `visible_object.takedamage` | target can take damage | general logic | | |
-| `Visible_360`, `Visible_infront` | `botutil.qc`:106-110, 139-143 | `invisible_finished` and `attack_finished` | ring of shadows, visible within the refire delay | general logic | | comment "invisible and not shooting" |
+| `Visible_360`, `Visible_infront` | `botutil.qc`:106-110, 139-143 | `invisible_finished` and `attack_finished` | ring of shadows, visible within the refire delay | server option | | comment "invisible and not shooting"; underlying class: general logic; powerup option off at assumed defaults |
 | `Visible_infront` | `botutil.qc`:155 | `v_forward * normalize(...) > 0.5` | field of view | tuned constant | cosine 0.5 = 60° half-angle, a 120° cone including pitch | header comment "120 degree fov" restates it; why 120, none recoverable |
 | `Visible_360`, `Visible_infront` | `botutil.qc`:121, 157, 160-163 | `visible_object_time = time + 3` | memory of a sighting | tuned constant | 3 s | none recoverable |
 | SetEnemy (`FrameAI`) | `botai.qc`:1873-1900 | `goalentity_ == enemy_` selects `Visible_360`, else `Visible_infront` | whether the enemy is the goal | general logic | | over Chapter 4's goal |
@@ -123,7 +123,7 @@ Recorded by the Chapter 3 technical core (19 December 2026) from the stored 0.12
 | `Visible_360`, `Visible_infront`, `NonTeleport` | `botutil.qc`:112-116, 145-149, 82-94 | `game_look_cheat` | `lookcheat` | server option | bit 512 of `samelevel`, off by default | readme 0.12: "experimental lookcheat command" |
 | `Add_client` | `lists.qc`:76-82 | `.realteam` = team, else a counter | `teamplay` | server option | | |
 
-*Counts at default settings: map data 1, tuned constant 9, derived constant 2, skill setting 0, general logic 13; server option 2.*
+*Counts at default settings: map data 1, tuned constant 9, derived constant 2, skill setting 0, general logic 12; server option 3.*
 
 ## Chapter 4
 
@@ -160,7 +160,7 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 | `UpdateTotalDamage` | 575-619 | armor gains and cut-offs | armor items | derived constant | 1 - armortype 0.2, 0.4, 0.7; armorvalue 200, 150, 100; total_armor 160, 90, 30 | the armor spawn functions and `armor_touch`'s refusal test |
 | `UpdateTotalDamage` | 621-653 | health gains | health items | derived constant | +100 to 250 below 150; +25 to 100 below 75 | id's megahealth and health box rules; the 15-point box is priced as 25 |
 | `goal_shells`, `goal_spikes`, `goal_rockets`, `goal_cells` | `items.qc`:934, 974, 1014, 1054 | 0 at the carrying limit | ammunition | derived constant | 100, 200, 100, 100 | `ammo_touch`'s limits |
-| `UpdateWeapons` | 789-790 | `firepower_ * 4` with quad | quad damage | derived constant | factor 4 | id's quad; ignores `quad_factor` 8 (OctaPower option); acts only while a player has quad damage (none at default settings; book-wide rule for code_check_09) |
+| `UpdateWeapons` | 789-790 | `firepower_ * 4` with quad | quad damage | server option | factor 4 | id's quad; ignores `quad_factor` 8 (OctaPower option); acts only while a player has quad damage (none at default settings; book-wide rule for code_check_09); underlying class: derived constant; powerup option off at assumed defaults |
 | `EvalGoal` | 224-226 | `lookahead_time_` as horizon and numerator | `.lookahead_time` | skill setting | 5-30 s | Table 1.6 |
 | `EvalGoal` | 217 | `goal_time * prediction_error_ * random()` | `.prediction_error` | skill setting | 1-0 (0 at skill 100) | Table 1.6 |
 | `UpdateGoal` | `items.qc`:624, 662, 700, 942, 982, 1062, 1108, 1130 | `G19`-`G24` in spawn functions | item kind | general logic | six kinds | same on every map (closes C30's open item) |
@@ -172,7 +172,7 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 | `EvalGoal` | 224-233 | `desire * (L - t) / (t + 5)`, skip if t >= L | score | general logic | | |
 | `EvalGoal2`, `UpdateGoal` | 243-295, 424-476 | both orders of a pair | chaining | general logic | | |
 | `UpdateGoal` | 416 vs 424-476 | "don't pick twice" for items, absent for the enemy | enemy self-pair | general logic | | dead-ends chaining when the enemy is best and within 5 s (C61) |
-| `goal_client` | `client.qc`:1515-1518 | invisible or invulnerable enemy | powerup timers | general logic | desire 0 | comment "can't see so how chase?"; acts only while the enemy has a powerup (none at default settings; book-wide rule for code_check_09) |
+| `goal_client` | `client.qc`:1515-1518 | invisible or invulnerable enemy | powerup timers | server option | desire 0 | comment "can't see so how chase?"; acts only while the enemy has a powerup (none at default settings; book-wide rule for code_check_09); underlying class: general logic; powerup option off at assumed defaults |
 | `goal_client` | `client.qc`:1520-1522 | `total_damage * firepower` against the enemy's | durability and rating | general logic | | |
 | `UpdateGoal` | 347-351 | `enemy_.enemy == self` with desire <= 0 | repulsion | general logic | | |
 | `UpdateWeapons` | 731-753, 776-783 | a held weapon gives its ammunition the weapon's desire; lightning = max | inventory | general logic | | |
@@ -186,11 +186,11 @@ Recorded by the Chapter 4 technical core (19 December 2026) from the stored 0.12
 | `DropBackpack` | `items.qc`:1746, 1792-1795; 1580-1586 | backpack priced by `goal_health_backpack` | `deathmatch 4` | server option | 20, 0 when invulnerable | a backpack gives 10 health there |
 | item touch functions | `items.qc`:237-240, 280-286, 338-341, 910-918, 1222 | health, armor and ammunition: no respawn in `deathmatch 2`; ammunition 15 s in 3 and 5; quad 60 s, ring 300 s under the powerup option | `deathmatch`; powerup option | server option | | weapons stay in 2 and 3 (`items.qc` 544-552, 588-597) |
 
-*Counts at default settings: map data 2, tuned constant 23, derived constant 5, skill setting 2, general logic 15; server option 7.* Revised 21 December 2026 by follow_0041_01 (review 007 Correction F): the quad's and ring's desire moved from the tuned rows to the powerup-option row; floors, respawn and refresh rows restated.
+*Counts at default settings: map data 2, tuned constant 23, derived constant 4, skill setting 2, general logic 14; server option 9.* Revised 21 December 2026 by follow_0041_01 (review 007 Correction F): the quad's and ring's desire moved from the tuned rows to the powerup-option row; floors, respawn and refresh rows restated.
 
 ## Chapter 5
 
-Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 5, §5.12 and Tables 5.4-5.5](../../content/docs/05-following-a-route.md#sec-5-12). Claims C66-C77. Line numbers are `botai.qc` unless a file is named. Per-map link counts are from [waypoints.md §2](waypoints.md) (dm4, dm6, ztndm3).
+Recorded by the Chapter 5 technical core (19 December 2026) from the stored 0.12c source, QuakeWorld build. Chapter text: [Chapter 5, §5.12 and Tables 5.13-5.14](../../content/docs/05-following-a-route.md#sec-5-12). Claims C66-C77. Line numbers are `botai.qc` unless a file is named. Per-map link counts are from [waypoints.md §2](waypoints.md) (dm4, dm6, ztndm3).
 
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|
@@ -251,7 +251,7 @@ Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12
 | `EvalLook` | 34-35 | skip a `NO_LOOK` link | `NO_LOOK` | map data | 0, 47, 0 links | the bit's name |
 | `EvalLook` | 36-47 | skip `DM6_DOOR` links while the door is shut, m41 while it is open | `dm6_door`, `DM6_DOOR` | map data | dm6 only | comments "door closed", "door open"; C10 |
 | `FrameAI` (SetMouse) | 2032-2045 | on a `DM6_DOOR` step aim 38 below the shut door and `try_shoot`; drop the bit once open | `DM6_DOOR`, `.takedamage` | map data | dm6 only | C10 |
-| `SetFireButton`; `SelectWeapon` | 1220-1232; 1573-1574 | door weapon: shotgun, nailgun, super nailgun, lightning gun; `SelectWeapon` stands aside | `DM6_DOOR` | map data | dm6 only | none for the order; we infer splash avoidance |
+| `SetFireButton`; `SelectWeapon` | 1220-1232; 1573-1574 | door weapon preference: shotgun, nailgun, super nailgun, lightning gun; no qualifying choice leaves stale global; `SelectWeapon` stands aside | `DM6_DOOR` | map data | dm6 only | none for the order; we infer splash avoidance |
 | `BestLook` | 1117, 1122 | traces at `+ '0 0 22'` | eye height | derived constant | 22 units | `.view_ofs_z` (`client.qc` 658) |
 | `BestLook` | 1139 | `velocity * inv_sv_maxspeed` | speed limit | derived constant | 1/320 s/unit | engine cvar |
 | SetMouse; `SetFireButton` | 2019, 2065; 1288 | launch height `'0 0 16'` | launch offset | derived constant | 16 units | `W_Attack` 1187 (the 8 units forward are ignored) |
@@ -259,7 +259,7 @@ Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12
 | `SetFireButton` | 1304 | `<= 160` around the blast point | blast radius | derived constant | 160 units | `T_RadiusDamage` `damage_radius = t_radius_damage + 40` (`combat.qc` 251), 120 for rockets |
 | `SetFireButton` | 1252, 1354, 1358 | `- 16`; `1440 = 90 * 16`; `360 = 22.5 * 16` | half width | derived constant | 16 units | inferred: `VEC_HULL_MAX` x (`defs.qc` 772); comments give the products only |
 | `RocketSafe` | 1399 | `0.25 * self.enemy_dist` | slope | derived constant | 0.25 health/unit | `T_RadiusDamage`: half the distance, halved for the attacker (`combat.qc` 264, 282) |
-| `RocketSafe` | 1405-1407 | `* quad_factor` under quad | quad | derived constant | 4 at deathmatch 1-3 | as `T_Damage` 67-68 |
+| `RocketSafe` | 1405-1407 | `* quad_factor` under quad | quad | server option | 4 at deathmatch 1-3 | as `T_Damage` 67-68; underlying class: derived constant; powerup option off at assumed defaults |
 | `DesiredWeapon` | 1456 | lightning gun only within 600 | reach | derived constant | 600 units | `W_FireLightning` trace (`weapons.qc` 547) |
 | turning block | `client.qc`:1343, 1378 | round to `1.40625` | view step | derived constant | 360/256 degrees | Field's comment in `FixedAngle` (`mathutil.qc` 12); we infer one-byte network angles |
 | `BestLook`; `EvalLook` | 1139; 49-50 | motion + facing; cosine + `random()` | weights | tuned constant | 1, 1; 1, 1 | none recoverable |
@@ -287,7 +287,7 @@ Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12
 | SetMouse; `frogbot_marker_touch` | 2005; 1095-1096 | call `BestLook` only without a look target or at a plain step without a player in view | look target | general logic | | |
 | SetMouse | 2010-2063 | enemy's body or the floor; marker's point | look target | general logic | | |
 | SetMouse | 2065-2074 | `CLEAR_SHOT` from the aim trace | trace | general logic | | the enemy switch (2075-2082) is counted in Chapter 3 |
-| SetMouse; turning block | 2098-2148; 1328, 1361 | tracking and lead by flight time | target velocity | general logic | | |
+| SetMouse; turning block | 2098-2148; 1328, 1361 | tracking (yaw divided by 3D distance) and lead by flight time | target velocity | general logic | | |
 | SetMouse; turning block | 2152-2172; 1314-1379 | error, acceleration, friction, rounding | view | general logic | | C78 |
 | turning block | `client.qc`:1362-1365 | fast turn: `.arrow = 0`, `.arrow_time` one frame | turn speed | general logic | | C87 |
 | `DesiredWeapon` | 1450-1533 | weapon order with ammunition and `.enemy_dist` | inventory, distance | general logic | | C88 |
@@ -304,7 +304,7 @@ Recorded by the Chapter 6 technical core (19 December 2026) from the stored 0.12
 | SetMouse; `SetFireButton` | 2139-2143; 1328-1329 | haste rune doubles assumed nail speed | runes | server option | off | |
 | `W_FireAxe`, `W_FireLightning`; `InitParameters` | `weapons.qc`:101-105, 493-504; `botimp.qc`:208-211 | `deathmatch 4` axe and discharge rules; `quad_factor` 8 | `deathmatch` | server option | off | id's QuakeWorld rules (lineage.md §3) |
 
-*Counts at default settings: map data 5, tuned constant 14, derived constant 10, skill setting 7, general logic 16; server option 4. `.prediction_error` is not read on this path (C84). id's weapon and damage functions are named by contract only and add no row; SetMouse's enemy switch and `T_Damage`'s turn toward an attacker are counted in Chapter 3.*
+*Counts at default settings: map data 5, tuned constant 14, derived constant 9, skill setting 7, general logic 16; server option 5. `.prediction_error` is not read on this path (C84). id's weapon and damage functions are named by contract only and add no row; SetMouse's enemy switch and `T_Damage`'s turn toward an attacker are counted in Chapter 3.*
 
 ## Chapter 7
 
@@ -354,7 +354,7 @@ Recorded by the Chapter 8 technical core (19 December 2026) from the stored 0.12
 | Function | File:line | Branch or formula | Input | Class | Value and unit | Rationale |
 |---|---|---|---|---|---|---|
 | `AvoidHazards` | 40 | ledge jump only on a `JUMP_LEDGE` link | `.path_state` | map data | 4, 6, 3 links (dm4, dm6, ztndm3) | the link's description (C102) |
-| `AvoidHazards` | 45, 112 | rise to the linked marker; fall depth lowered to the marker's level | marker position, `.view_ofs_z` | map data | coordinates | the map file |
+| `AvoidHazards` | 45, 112 | rise to the linked marker; fall threshold lowered to 36 below the marker if lower | marker position, `.view_ofs_z` | map data | coordinates | the map file |
 | `CanJumpOver` | 415-418 | refuse a landing near an `UNREACHABLE` entity | `.T` of markers | map data | 20, 3, 0 markers; every client also | the map file; `client.qc` 1553 (C106) |
 | `AvoidHazards` | 55 | apex test (v_z + 270)^2 x 0.000625 >= rise | gravity | derived constant | 0.000625 = 0.5 / 800 per unit | comment; `sv_gravity` forced to 800 (C93) |
 | `AvoidHazards` | 47, 122, 175 | rise needing a jump; the probe's 18-unit lift | step height | derived constant | 18 units | inferred: the engine's `STEPSIZE` (as Chapter 5's `HIGH_ENOUGH`) |
@@ -377,29 +377,29 @@ Recorded by the Chapter 8 technical core (19 December 2026) from the stored 0.12
 | `CanJumpOver` | 354-449 | simulated flight, bent by `turning_speed` | velocity | general logic | | C105 |
 | `AvoidEdge`; `RunAlongEdge` | 215-230; 250-275 | reverse the key, or mirror it in the edge | velocity, edge normal | general logic | | C108, C109 |
 | `FrameAI` | `botai.qc`:1673-1680, 1780-1787 | players removed from the probes | `.solid` | general logic | | C101 |
-| `AvoidHazards` | 67, 98, 104 | no prediction in water, in a water jump or at rest | `.waterlevel`, flags, speed | general logic | | |
-| `AvoidEdge` | 222-223 | `lavacheat` zeroes the horizontal velocity | `gamemode` | server option | off | Field's readme |
+| `AvoidHazards` | 67, 98, 104 | floor prediction skips water or zero horizontal speed; wall branch can return on water jump | `.waterlevel`, flags, speed | general logic | | |
+| `AvoidEdge` | 222-223 | `lavacheat` zeroes old horizontal velocity before a changed key | `gamemode` | server option | off | Field's readme |
 
 *Counts at default settings, QuakeWorld build, excluding the row counted in Chapter 7: map data 3, tuned constant 9, derived constant 5, skill setting 0, general logic 7; server option 1. `SHORT_HAZARD`, `HIGH_ENOUGH` and `NOT_JUMP_LEDGE` are not read on this path. No skill field is read.*
 
 ## Sums for Chapter 9
 
-Added by the Chapter 9 technical core (19 December 2026). Chapter 9 sums the sections above and adds no row. The sums are produced by `python3 workflow/tools/partition.py` from the project root, which skips rows whose rationale is exactly *counted in Chapter N*, counts "tuned constant (id's)" as tuned and "general logic over map data" or "over the BSP" as general logic, and fails if any section's rows disagree with its own Counts line. Output of 19 December 2026 (QuakeWorld build for the lineage table; `--build QUAKE` gives 209 functions, 29,201 tokens, 74-79% Field's):
+Added by the Chapter 9 technical core (19 December 2026). Chapter 9 sums the sections above and adds no row. The sums are produced by `python3 workflow/tools/partition.py` from the project root, which skips rows whose rationale is exactly *counted in Chapter N*, counts "tuned constant (id's)" as tuned and "general logic over map data" or "over the BSP" as general logic, and fails if any section's rows disagree with its own Counts line. Recomputed by code_check_09 (QuakeWorld build for the lineage table; `--build QUAKE` gives 209 functions, 29,201 tokens, 74-79% Field's):
 
     Table 9.1 rows (default settings)
 
     | Chapter | Map data | Tuned | Derived | Skill | General logic (over map data) | Counted | Hand-chosen % | Server option |
     |---|---:|---:|---:|---:|---:|---:|---:|---:|
-    | 1 | 1 | 8 | 4 | 10 | 4 (0) | 27 | 33 | 2 |
-    | 2 | 9 | 7 | 4 | 0 | 7 (4) | 27 | 59 | 1 |
-    | 3 | 1 | 9 | 2 | 0 | 13 (2) | 25 | 40 | 2 |
-    | 4 | 2 | 24 | 5 | 2 | 15 (1) | 48 | 54 | 6 |
+    | 1 | 1 | 9 | 4 | 10 | 4 (0) | 28 | 36 | 2 |
+    | 2 | 9 | 7 | 6 | 0 | 7 (4) | 29 | 55 | 1 |
+    | 3 | 1 | 9 | 2 | 0 | 12 (2) | 24 | 42 | 3 |
+    | 4 | 2 | 23 | 4 | 2 | 14 (1) | 45 | 56 | 9 |
     | 5 | 8 | 15 | 4 | 2 | 15 (1) | 44 | 52 | 0 |
-    | 6 | 5 | 14 | 10 | 7 | 16 (0) | 52 | 37 | 4 |
+    | 6 | 5 | 14 | 9 | 7 | 16 (0) | 51 | 37 | 5 |
     | 7 | 3 | 6 | 11 | 0 | 9 (0) | 29 | 31 | 1 |
     | 8 | 3 | 9 | 5 | 0 | 7 (0) | 24 | 50 | 1 |
-    | Total | 32 | 92 | 45 | 21 | 86 (8) | 276 | 45 | 17 |
-    | Share of counted rows, % | 11.6 | 33.3 | 16.3 | 7.6 | 31.2 | 100 | | |
+    | Total | 32 | 92 | 45 | 21 | 84 (8) | 274 | 45 | 22 |
+    | Share of counted rows, % | 11.7 | 33.6 | 16.4 | 7.7 | 30.7 | 100 | | |
 
     Table 9.2 frame-path tokens, QUAKEWORLD build
 
@@ -417,4 +417,4 @@ Added by the Chapter 9 technical core (19 December 2026). Chapter 9 sums the sec
     | cut (one sentence) | 7 | 537 | 4 | 0 | 96 | 1 / 0 / 0 / 6 |
     | Total | 208 | 28,735 | 73-78 | 18-23 | 4 | 144 / 43 / 15 / 6 |
 
-Chapter text: [Chapter 9, Tables 9.1 and 9.2](../../content/docs/09-logic-data-and-constants.md#sec-9-2). Claims C113-C120. Server options are 17 of 293 rows, so the book reports one partition (chapter_map.md decision 5). A code check that changes a row above must rerun the script and update Chapter 9.
+Chapter text: [Chapter 9, Tables 9.1 and 9.2](../../content/docs/09-logic-data-and-constants.md#sec-9-2). Claims C113-C120. Server options are 22 of 296 rows, so the book reports one partition (chapter_map.md decision 5). A code check that changes a row above must rerun the script and update Chapter 9.

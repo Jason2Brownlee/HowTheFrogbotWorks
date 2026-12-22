@@ -107,7 +107,7 @@
     "access": "metadata (file names); frogphys00.zip and bin/frogbot/fbedit12.txt retrieved",
     "locators": "bin/: frogphys00.zip, frogphys001.zip, frogbot000.zip, frogbot003.zip/.txt, frogbot005.zip, frogbot007.zip, frogbot009.zip/.txt, frogbot011b.zip/.txt, frogbot012b.zip, frogbot012c.zip, ofrogbot012c.zip, frogbot013.zip, frogfix1.zip, frogbot.txt, frogbot.lha, frogmaps.lha, frogsvsp.txt, frogbots-099.zip, hw_frogbot13.zip, hw_frogbot14i.zip, qwsvfrog.zip; bin/frogbot/: fbedit12-18 (.txt, some .zip), map_*.zip waypoint packs (dm1, dm3, e1m1, e1m2, e1m3, e1m7, e2m2, efdm5, efdm6, efdm8, efdm10, start, ztndm6), frogbotmaps.zip, waypoint.zip, botgoals.zip, botthink.zip, src101.zip, src252.rar, src372.rar, src375.rar, qwprogs*.rar, swefrog12.zip, frogbot379_FTE+server+5808.7z",
     "finding": "Jason's definitive listing of available Frogbot files (his statement, 18 Dec 2026). frogphys00.zip from it matches L04 by SHA-256. fbedit12.txt: 'Frog Bot Editor Help File [version 1.2]' ... 'Frog Bot Editor was designed to make bot files for the FrogBot mod for Quake' and 'make \"fun names\" for the bots', so FBEdit edits .bot name files, not waypoints.",
-    "limit": "History task (19 Dec 2026): every file in bin/ whose name contains frog was retrieved at commit 8113130 and its readme or header read (L11-L14). bin/frogbot/ was read as names only: its fbedit, map_*, src*/qwprogs* (.rar) and frogbot379_FTE files are later third-party material for the usage task. Which listed files are Field's is now recorded per file in L11-L14."
+    "limit": "History task (19 Dec 2026): every file in bin/ whose name contains frog was retrieved at commit 8113130 and its readme or header read (L11-L14). bin/frogbot/ was read as names only: its fbedit, map_*, src*/qwprogs* (.rar) and frogbot379_FTE files are later third-party material for the usage task. Which listed files are Field's is now recorded per file in L11-L14. The waypoint_libraries task (21 Dec 2026) read the packages in bin/frogbot/ at the same commit: L25, L27, L28, L29."
   },
   {
     "id": "L11",
@@ -262,5 +262,71 @@
     "locators": "pr_comp.c PR_Statement 151-176, return statement 556-566, if statement 605-620, end of function 730; qcc.h OFS_NULL 369, RESERVED_OFS 376; pr_exec.c PR_RunError 260-276, NULL-function checks 373-377 and 618-622, OP_DONE/OP_RETURN 638-642",
     "finding": "A value-less return and the end of a function emit OP_RETURN/OP_DONE with operand 0 (the reserved null global), which the interpreter copies into the return slot, so a void function's value is 0; qcc does not compare a return expression with the function's type, and an if accepts any expression. OP_CALL on a null function field raises PR_RunError(\"NULL function\"), which calls Host_Error. Used for C128, C131 and the compiler sentence of Chapter 3 (review 006 F5, F6, F9).",
     "limit": "Field compiled 0.12c and 0.13 with Mr Elusive's meqcc, not id's qcc; meqcc's code generation is unchecked. The QuakeWorld server's pr_exec.c was not read."
+  },
+  {
+    "id": "L25",
+    "work": "Unsigned collection of Frogbot waypoint files (frogbotmaps.zip) and thirteen single-map packages (map_*.zip)",
+    "edition": "no readme or version; stored file dates 25 Oct 1998 to 11 Sep 2003 (thirteen packages: 15 Nov 1998 to 22 May 1999)",
+    "file": "not stored. sha256 frogbotmaps.zip 97b2db016e2be397383eeecbaf750f2abc14d5bbb2d6dd08a21271e3cc6e6711; map_dm1.zip 0c42996cccee717476d608306919f31221334544bfda323e318301be1a8cb2a0; map_dm3.zip 4dda1e4afe6a885e4c9edb2e3589dfbe7e32f4f5886be4f2a70c08ea862dc4e6; map_e1m1.zip d0acf79ae25a3b59a2ee7a42aae063461990617f15ce59ac6bfdf21ad40c7695; map_e1m2.zip 2a7a10e11390122a824ee178020c1577efdfe47629d86a001b54539cdea70f7e; map_e1m3.zip efdce127b5259849fbe772056b264bd33bb70d7d0a6bcbcc056b3657583e13dc; map_e1m7.zip 5d1e41e04f4fea6eeaa7c1307ffc5365c6d9e216ece407ff404828767978429a; map_e2m2.zip 846d7442e95de6f38e964d9de776d2c0bbd1130d09dcba547208da746dd68858; map_efdm5.zip afea83e5ba6471dfbd8b0f44fe458d2926af85a51968a2442e985ba6d1808779; map_efdm6.zip a2aa022745455f1cf1b87dc0f60d7de9502229e6dea536d6e88d28aaa201edbd; map_efdm8.zip 78a548e37daa6b52d88d45644a477f6d8f72e3696a47f64f239b7122599a52dd; map_efdm10.zip 1df67ccfa930b6486146b3c1f7b3620b85beaf6d37d0be65891a0020bec56ec6; map_start.zip 8dada0c2373aeb4b40ed96a0ef9b67c912ea89610c2bd3edfbc9c3f70734a395; map_ztndm6.zip 24822520a5d6b5715aec1a1aac53495d9ea91bca8d09db972f9766c01b9432c9",
+    "origin": "QuakeBotArchive commit 8113130, shallow git clone of github.com/Jason2Brownlee/QuakeBotArchive, 21 Dec 2026, by the waypoint_libraries chat; bin/frogbot/",
+    "access": "all 133 files parsed and compiled; author comments read",
+    "locators": "map_*.qc; MAP_FBDM.QC lines 1-3; MAP_DM2.QC; '#ifdef MAP_' guards",
+    "finding": "133 QuakeC map files, 128 distinct map functions, 125 besides dm4, dm6 and ztndm3. Statement forms are those of Appendix B Table B.1 plus P6, P7, D6, D7 and Z17-Z24. 56 files are guarded by maps.h/#ifdef MAP_. Only MAP_FBDM.QC names an author: 'waypoints by Algirdas 'ZeCyber' Kepezinskas', 'For FrogBot v0.12c'. The thirteen singles are byte-identical to the collection's files. MAP_DM2.QC is wholly commented out.",
+    "limit": "File dates are those stored in the ZIPs and may be copy dates. Authors of the other 132 files are not stated in the package. File names sometimes differ from the map name in the function (map_and9.qc holds androm9). Not run in an engine."
+  },
+  {
+    "id": "L26",
+    "work": "Michael, C. (1999). Optimized Frogbot for Quake (frogbot.lha; second copy ofrogbot012c.zip, L14) and its map archive frogmaps.lha",
+    "edition": "frogbot.readme v1.0, 18/04-99; frogmaps.readme file date 15 Apr 1999",
+    "file": "not stored. sha256 frogbot.lha 58c19ae7243c739cb41e156ece5c98f8eb66f0e4c892cc7c09fd4bad948150f2; frogmaps.lha 2b9472327cd49c91cb719c4efd948c38250d575278f056b96db0111518e79176; ofrogbot012c.zip digest in L14",
+    "origin": "QuakeBotArchive commit 8113130, shallow git clone of github.com/Jason2Brownlee/QuakeBotArchive, 21 Dec 2026, by the waypoint_libraries chat; bin/ (outside bin/frogbot/)",
+    "access": "both readmes; strings of progs.dat; entity lumps of the eleven BSP files",
+    "locators": "frogbot.readme 'The maps supported in this release are' and 'Credit must go to'; progs.dat strings 'The list of supported maps is'",
+    "finding": "0.12c source optimized and 'recompile[d] with extra waypoints': ztndm1, ztndm2, ztndm4, ztndm5, ztndm6, bless, rapture1, fribdev1, fribdev1_2, fribdev1_3 besides the shipped three. Waypoint authors credited: Brian 'EraZoR' Mathiasen, Hylke 'Gibbie' Beck, Jonathan 'Crunchy' Slark, Matt 'Asdf' McChesney. progs.dat carries the version string 0.12c and the 13 map names.",
+    "limit": "Which author wrote which map is not stated. No waypoint source in the package. The build was not run and not compared with the files of L25."
+  },
+  {
+    "id": "L27",
+    "work": "Frogbot Clan Arena (FBCA) waypoint packages: ParboiL's 1.01kt source (src101.zip), an unsigned 15-map build (qwprogs1.rar), and the 1.01kt builds and sources credited to Trinca (src252.rar, src372.rar, src375.rar, qwprogs350.rar, qwprogs372.rar, qwprogs375.rar, repackaged in fbca375ways.zip; later fbca_progs.zip and trinca-fbca-qwprogs.zip)",
+    "edition": "src101 files to 6 Jan 2004; qwprogs1 changes.txt 12 july 2004; src252 newest 10 Mar 2005; src372 9 Jan 2006; src375 20 Apr 2006; fbca375ways.txt December 27, 2006",
+    "file": "not stored. sha256 src101.zip 2cfcb6e9a91b4b295cbf6e9ac36b785c00d27ff2c1ab1fa5b98226ce9132f1b9; qwprogs1.rar c3927740c30aad9d94b8e297b55f013f8c8a35e0f552b4c081481be1ab0fcf65; src252.rar bf28d6ce4eb28a3da40f05ca95186accb5a38b773543eaa0a5c9f82ee7d06d68; src372.rar 207aa739c952222defb3e4ee540acc344e5e62a5a26319e5653e853e00b70aa1; src375.rar 74795b72e053f881e454776ba9943219553df59100720359eacaa29496e9aaae; qwprogs350.rar 823b2f637aee5bbd673ef5ffd5943d0634de7edf6e7a00e014c7ac7db342cabf; qwprogs372.rar 402666e30d9c839dc6e9bdcf2368994ee4faa10051caee4ffe10e8aebd64011b; qwprogs375.rar 6ff7afba815f010c4b1d131e25e95a529c856d94d16f641811349c1b412ca08d; fbca375ways.zip dc4e8c9e34102fd89404d48dd98ac7c4bed193351c4e4c70befaf5bf8e13579b; fbca_progs.zip 01a354c40854443caae23bb05f445d0aa961a3ab4b80e85e766477d674442409; trinca-fbca-qwprogs.zip 1b247b39e0f92731a61b2e51e54cf6b23018a57b92ce69f3d1f9146a1f60b3a3",
+    "origin": "QuakeBotArchive commit 8113130, shallow git clone of github.com/Jason2Brownlee/QuakeBotArchive, 21 Dec 2026, by the waypoint_libraries chat; bin/frogbot/ (fbca375ways, fbca_progs and trinca-fbca-qwprogs in bin/)",
+    "access": "readmes; maps.h, loadmap.qc and defs.qc; map files parsed by script",
+    "locators": "fbca375ways.txt first paragraph; qwprogs1 changes.txt; maps.h; defs.qc ROCKET_JUMP = 512 (1496 in src375); loadmap.qc WP_DoLoad",
+    "finding": "All use QuakeC map functions with 0.13's limits (P0-P7, Z1-Z24). maps.h registers 12 (src101), 372 (src372) and 375 (src375) maps; src375 holds 419 map files with 413 map functions, 288 of which compile into 0.12c. The 375-map qwprogs.dat in fbca375ways.zip is identical to qwprogs375.rar's. The readme signed '[WM]Grinder' credits Trinca. fbca_progs.zip's src379 holds 439 files; the bundle of L21 carries the same qwprogs.dat as trinca-fbca-qwprogs.zip.",
+    "limit": "src252.rar has no map files. qwprogs350.rar did not unpack completely with bsdtar or unar, so its maps are unchecked. qwprogs1.rar is unsigned. The attribution to Trinca is second-hand, for the 375-map version. Not run."
+  },
+  {
+    "id": "L28",
+    "work": "Unsigned waypoint-editor package waypoint.zip (progs.dat of Frogbot Clan Arena 0.85 with editor bindings)",
+    "edition": "progs.dat 9 Oct 2013; autoexec.cfg and waypoint.bat 12 May 2014",
+    "file": "not stored. sha256 waypoint.zip e252fe2f01f529c88e1c7f18ec394a483a8b78580decb4b98e529ac0b4c4dcda",
+    "origin": "QuakeBotArchive commit 8113130, shallow git clone of github.com/Jason2Brownlee/QuakeBotArchive, 21 Dec 2026, by the waypoint_libraries chat; bin/frogbot/",
+    "access": "configuration files; strings of progs.dat",
+    "locators": "strings 'Server running Frogbot Clan Arena v0.85', SaveMarkers, SaveCoords, ManualImpulseCommands, 'void() map_', 'LSQ();'; waypoint.bat (joequake.exe -condebug)",
+    "finding": "A NetQuake build with the in-game editor functions compiled in; it prints a QuakeC map function to the console log, as the MANUAL build of 0.12c does.",
+    "limit": "Function strings only; the editor was not run, and no source or author is included. The recompiler is unknown."
+  },
+  {
+    "id": "L29",
+    "work": "Other items in QuakeBotArchive checked and found not to be Frogbot waypoint files: FBEdit 1.2-1.8 (fbedit12.txt/.zip to fbedit18.txt/.zip), swefrog12.zip, botgoals.zip, botthink.zip, wayboxedit20050813.zip",
+    "edition": "FBEdit help files May-August 1998; swe-frog.txt 28 May 1998 (file date); botgoals.qc 14 and botthink.qc 15 June 1999 (file dates); WayBoxEdit 0.5, 13 Aug 2005",
+    "file": "not stored. sha256 fbedit12.txt 092d4aef81d94120cbd999849593e29e01c6a04bf6d112be0f4041151d964c9b; fbedit12.zip eaef802facefe154934055d4423e923a9bbd6f7967b912a4ccd4ccba7ddb316b; fbedit13.txt 0f5ce0b5ad20119d6acf3f86d58e8f2978096076414c4f9367bd16e430de325b; fbedit14.txt 25922b5b0bb18380e0a42621bd127e3e344b2adb4f67ab69f0140881fdd13ca2; fbedit15.txt 0bdf4e491a61d188670960e660f3a96b16a18b890598f15ed81b408edf752c1d; fbedit16.txt df9e41c35e66e7402338a6678a7af54c141ca60dd1c794788257e91e31d656c8; fbedit16.zip cad77d3fd28ad5d799bc51e51fcf1d985db5b455e30da8eeed6bc14e1d98b4ae; fbedit17.txt c894210d6ad785fb86f5fb811be2170078ba9193ab6f5be36715f72e69c13842; fbedit18.txt 2541a633b28d41e39d58506d169e41727d818dac861d075aa214184876f17bf7; fbedit18.zip 1d3787050685f6975c1d87ae794f00c7c5a37425c92016f8a4e88607300f00fe; swefrog12.zip 8b37ab3f20ff5eed12aa45141ef9a167d4f11006f8e71992b924fcf29553c259; botgoals.zip dba3c284df97e8248edf33a76d7ee91e41df0bd171c88ca446bbfa3a97b4c631; botthink.zip d1cddaf5e4362fb8a58222dbff8c17064c89bb17b818d13a2a0bccc688036f7b; wayboxedit20050813.zip 0e3934a9dce3650fc3710dbd92dc70fa3bd707dbd07a0f2e8f4c4cd192487713",
+    "origin": "QuakeBotArchive commit 8113130, shallow git clone of github.com/Jason2Brownlee/QuakeBotArchive, 21 Dec 2026, by the waypoint_libraries chat; bin/frogbot/ (wayboxedit in bin/)",
+    "access": "readmes and help files; diff of the two .qc files against 0.13",
+    "locators": "fbedit18.txt 'About The Frogbot Editor'; swe-frog.txt title block; WayBoxEdit_readme.txt title block",
+    "finding": "FBEdit is a Windows editor for .bot name, color and skill files. Swedish Quake Players Becomes Frogs V1.2 (Joel Wahlund) is a set of bot profiles. botgoals.qc and botthink.qc are single source modules in 0.13's layout (252 and 1 differing lines). WayBoxEdit (Marko 'Urre' Permanto) makes wayboxes 'used by the UrreBot for navigation'.",
+    "limit": "FBEdit executables not run. The two modules carry no author."
+  },
+  {
+    "id": "L30",
+    "work": "Baker (2008). FBCA 0.99 Y source with Trinca's waypoints (fbca099y-source.rar in frogbots-099.zip, L21)",
+    "edition": "readme October 15, 2008",
+    "file": "not stored. digest of frogbots-099.zip in L21",
+    "origin": "QuakeBotArchive commit 8113130, shallow git clone of github.com/Jason2Brownlee/QuakeBotArchive, 21 Dec 2026, by the waypoint_libraries chat; bin/",
+    "access": "readme; maps.h; map files parsed by script",
+    "locators": "readme.txt 'that I updated with Trinca's waypoints'",
+    "finding": "A NetQuake FBCA with 375 map files (374 map functions, 357 registered), 253 of the functions besides the shipped three within 0.12c's limits.",
+    "limit": "Not in bin/frogbot/, not cited in the book, not run."
   }
 ]

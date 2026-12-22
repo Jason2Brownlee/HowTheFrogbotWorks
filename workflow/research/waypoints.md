@@ -104,6 +104,8 @@ A separate listing of in-links (not kept as a script) found that 13 of the 21 ta
 
 The random-graph model `workflow/tools/route_model.py` now also prints this sentinel case. Run 20 December 2026: of 419,650 pairs with a route over 30 graphs, 54,132 exact, 3,846 finite overshoots, 361,672 read 1000 or more. The model draws zones at random, so its zones are seldom connected and these are not book figures; Chapter 2 says only that most model pairs with a route read 1000 and that the model cannot size the effect on a real map.
 
+9. **ztndm3's numbering agrees with its BSP (C141, task `waypoint_libraries`, 21 December 2026).** `ztndm3.bsp` from `frogmaps.lha` holds 51 queued deathmatch entities, the number `map_ztndm3.qc` leaves before m52, and m2 is a `trigger_once`. See [waypoint_libraries.md](waypoint_libraries.md) §3. This supersedes finding 3's "consistent with" for ztndm3 only.
+
 ## 4. Feed to the classification ledger
 
 All of the following are *map data* under the classification test and are counted here rather than reclassified: marker positions (`N`), links, descriptions (by bit), zones, goal numbers written in the file, `.T` and `.view_ofs_z` overrides, and `dm6_door`. Goals 19–24 assigned in `items.qc` are part of the item spawn code, and the chapter that owns item spawn functions classifies them. Chapter 2's core cites §2 for its map-data rows; Chapter 5 cites Table B.2 for the per-bit counts.

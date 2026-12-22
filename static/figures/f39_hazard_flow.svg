@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 810" width="720" height="810" font-family="Arial, Helvetica, sans-serif">
+<title>Grounded hazard decisions</title>
+<desc>Grounded overview; wall handling precedes floor probes. Each worse-floor test compares with the current spot.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="810" fill="#FFFFFF"/>
+<rect x="200" y="24" width="320" height="52" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="360" y="55.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">AvoidHazards(): predict from velocity</text>
+<polyline points="360,76 360,100" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="360,100 535,160 360,220 185,160" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="360" y="145.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Ledge jump ready?</text>
+<text x="360" y="165.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">JUMP_LEDGE, hold expired,</text>
+<text x="360" y="185.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">rise &gt; 18 and within apex</text>
+<polyline points="535,160 565,160" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="550" y="148" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">yes</text>
+<rect x="565" y="130" width="125" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="627.5" y="155" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Press jump</text>
+<text x="627.5" y="176" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">return</text>
+<polyline points="360,220 360,250" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="376" y="240" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">no</text>
+<rect x="155" y="250" width="410" height="75" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="360" y="272" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">If no JUMP_LEDGE: wall handling</text>
+<text x="360" y="293" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">may change key; clip predicted velocity</text>
+<text x="360" y="314" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">water jump may return</text>
+<polyline points="360,325 360,350" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="360,350 510,398 360,446 210,398" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="360" y="393.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">In water or</text>
+<text x="360" y="413.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">no horizontal speed?</text>
+<polyline points="510,398 565,398" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="537" y="386" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">yes</text>
+<text x="575" y="403" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">return</text>
+<polyline points="360,446 360,475" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="376" y="466" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">no</text>
+<polygon points="360,475 525,527 360,579 195,527" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="360" y="532.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">16 ahead: fall or lava?</text>
+<polyline points="195,527 110,527 110,626" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="145" y="515" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">yes</text>
+<rect x="28" y="626" width="320" height="100" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="188" y="650" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">If no worse: return</text>
+<text x="188" y="671" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">If hold expired: CanJumpOver()</text>
+<text x="188" y="692" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Run-off safe: return; jump safe: jump</text>
+<text x="188" y="713" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Otherwise AvoidEdge(); return</text>
+<polyline points="525,527 610,527 610,555 525,555 525,579" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="567" y="515" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">no</text>
+<polygon points="525,579 690,637 525,695 360,637" fill="#FFFFFF" stroke="#182532" stroke-width="2"/>
+<text x="525" y="632.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">32 ahead: fall or lava</text>
+<text x="525" y="652.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">and worse than here?</text>
+<polyline points="525,695 525,738" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="541" y="723" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">yes</text>
+<rect x="400" y="738" width="250" height="44" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="525" y="765.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">RunAlongEdge()</text>
+<polyline points="690,637 704,637 704,715" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="696" y="734" font-size="14" font-weight="normal" fill="#182532" text-anchor="end">return</text>
+<text x="688" y="622" font-size="14" font-weight="normal" fill="#182532" text-anchor="middle">no</text>
+</svg>

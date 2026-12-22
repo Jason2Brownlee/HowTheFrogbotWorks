@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 920" width="540" height="920" font-family="Arial, Helvetica, sans-serif">
+<title>Look, aim and fire</title>
+<desc>Eight stages in frame order; arrows indicate order, not unconditional calls.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="540" height="920" fill="#FFFFFF"/>
+<rect x="18" y="34" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="57" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">BestLook / EvalLook</text>
+<text x="155.5" y="78" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">if look target is absent</text>
+<rect x="320" y="41" width="205" height="42" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="422.5" y="67.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.look_anywhere</text>
+<polyline points="320,62 294,62" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="155,90 155,138" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="165" y="110" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">.look_object</text>
+<rect x="18" y="140" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="163" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">SetMouse: target and lead</text>
+<text x="155.5" y="184" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">tracking estimate</text>
+<rect x="320" y="147" width="205" height="42" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="422.5" y="173.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.mouse_vel</text>
+<polyline points="320,168 294,168" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="155,196 155,244" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="165" y="216" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">.yaw_tangent, .track_yawspeed</text>
+<text x="165" y="233" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">and matching pitch fields</text>
+<rect x="18" y="246" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="269" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">SetMouse: acceleration</text>
+<text x="155.5" y="290" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">pitch and yaw</text>
+<rect x="320" y="253" width="205" height="42" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="422.5" y="279.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.mouse_accel</text>
+<polyline points="320,274 294,274" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="155,302 155,350" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="165" y="322" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">.pitchaccel, .yawaccel</text>
+<rect x="18" y="352" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="375" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">SelectWeapon / DesiredWeapon</text>
+<text x="155.5" y="396" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">40% of eligible thinks</text>
+<polyline points="155,408 155,456" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="165" y="428" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">.impulse</text>
+<rect x="18" y="458" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="481" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Fire think</text>
+<text x="155.5" y="502" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">when clock is due</text>
+<rect x="320" y="465" width="205" height="42" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="422.5" y="491.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.firing_reflex</text>
+<polyline points="320,486 294,486" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="155,514 155,562" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="18" y="564" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="587" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">SetFireButton</text>
+<text x="155.5" y="608" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">test or correct shot</text>
+<rect x="320" y="571" width="205" height="42" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="422.5" y="597.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.accuracy, .cheat_aim</text>
+<polyline points="320,592 294,592" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="155,620 155,668" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="165" y="640" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">.button0</text>
+<rect x="18" y="670" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="693" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">W_Attack</text>
+<text x="155.5" y="714" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">if button down; after impulse</text>
+<polyline points="155,726 155,774" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="18" y="776" width="275" height="56" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="155.5" y="799" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Turning block</text>
+<text x="155.5" y="820" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">PlayerPostThink_apply</text>
+<rect x="320" y="783" width="205" height="42" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="422.5" y="809.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">.stop_turn_speed</text>
+<polyline points="320,804 294,804" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<text x="155" y="856" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">.v_angle; .arrow = 0 on fast turn</text>
+<text x="18" y="20" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">Think pass (conditional stages)</text>
+<text x="310" y="650" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">Post-physics below</text>
+</svg>

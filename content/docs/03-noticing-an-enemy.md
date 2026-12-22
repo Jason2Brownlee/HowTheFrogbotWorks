@@ -334,7 +334,7 @@ Neither function reads a skill field. A skill-0 bot notices exactly what a skill
 | `Visible_360`, `Visible_infront`, `BestEnemy` | eye height of the trace | derived constant | 22 units | `PutClientInServer` sets `.view_ofs_z = 22` |
 | `Visible_360`, `Visible_infront`, `BestEnemy` | trace that ignores players and items | general logic | | |
 | `Visible_360`, `Visible_infront` | damageable target | general logic | | |
-| `Visible_360`, `Visible_infront` | invisible unless within the refire delay | general logic | | |
+| `Visible_360`, `Visible_infront` | invisible unless within the refire delay | server option | powerups enabled | general logic when enabled |
 | `Visible_infront` | field of view | tuned constant | cosine 0.5, a 120° cone | comment "120 degree fov" restates it; why 120, none recoverable |
 | `Visible_360`, `Visible_infront` | memory of a sighting | tuned constant | 3 s | none recoverable |
 | `Visible_360`, `Visible_infront`, `NonTeleport` | `lookcheat` | server option | bit 512 of `samelevel`, off by default | readme: "experimental" |
@@ -504,7 +504,7 @@ Later the opponent is the bot's goal, and the bot runs along marker m57 → m122
 
 ## 3.9 What noticing depends on {#sec-3-9}
 
-The decisive inputs of this chapter are classified beside the code they belong to: the choice in [Table 3.4](#table-3-4), SetEnemy and SetMouse's switch in [Table 3.5](#table-3-5), seeing in [Table 3.6](#table-3-6), hearing in [Table 3.8](#table-3-8) and a hit in [Table 3.9](#table-3-9), each tuned constant with its value, unit and recoverable rationale. Together, at default settings, they hold 1 row of map data, 9 tuned constants, 2 derived constants, 0 skill settings and 13 rows of general logic, and 2 server-option rows.
+The decisive inputs of this chapter are classified beside the code they belong to: the choice in [Table 3.4](#table-3-4), SetEnemy and SetMouse's switch in [Table 3.5](#table-3-5), seeing in [Table 3.6](#table-3-6), hearing in [Table 3.8](#table-3-8) and a hit in [Table 3.9](#table-3-9), each tuned constant with its value, unit and recoverable rationale. Together, at default settings, they hold 1 row of map data, 9 tuned constants, 2 derived constants, 0 skill settings and 12 rows of general logic, and 3 server-option rows.
 
 The partition is the clearest of the book so far. Whom to fight is general logic over Chapter 2's tables, with one tuned cap. What the bot can perceive is general logic about lines and cones, shaped by a handful of tuned numbers (1000 units, 120 degrees, 3 seconds, 1 second), none explained. Map data enters only through two description bits that switch perception off. Skill enters nowhere.
 

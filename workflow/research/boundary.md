@@ -38,7 +38,7 @@ Signatures of each competing answer:
 
 **Working answer to test, not to publish yet.** The likely finding is a partition: map data says where the bot may go and where movement is hard; a small set of tuned weights says what it wants; one skill number scales how well it looks and aims; general logic computes route times, chooses among goals, and emulates player physics. The book should report that partition with counts, and should not choose between "clever logic" and "hand-placed data" in advance.
 
-**Measured by Chapter 9 (19 December 2026).** Over 276 counted rows of the ledger: map data 32, tuned constant 92, derived constant 45, skill setting 21, general logic 86; server options 17 apart. The working answer holds with two corrections: tuned constants are the largest class and set nearly every timer and threshold, not only what the bot wants; and the skill number also reaches the goal horizon and dodging, while perception reads no skill and is mostly general logic. Verdicts on the four answers are in [Chapter 9 §9.6](../../content/docs/09-logic-data-and-constants.md#sec-9-6) (C113-C119).
+**Measured by Chapter 9 (19 December 2026).** Over 274 counted rows of the ledger: map data 32, tuned constant 92, derived constant 45, skill setting 21, general logic 84; server options 22 apart. The working answer holds with two corrections: tuned constants are the largest class and set nearly every timer and threshold, not only what the bot wants; and the skill number also reaches the goal horizon and dodging, while perception reads no skill and is mostly general logic. Verdicts on the four answers are in [Chapter 9 §9.6](../../content/docs/09-logic-data-and-constants.md#sec-9-6) (C113-C119).
 
 ## 3. Unit of analysis
 

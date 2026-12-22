@@ -3890,3 +3890,215 @@ Reduced the schedule from 52 to 30 chats. Generated context.md replaces 21,407 w
 
 - make check and all nine make test cases passed. Dry-run update installed on a clean extraction, regenerated the snapshot and advanced through reader_05 and code_check_06 in isolation. Verified all 30 prompts and original history prefix.
 
+## 47. [Resolve reader notes and explain the chapter — Chapter 5 — Following a route through the waypoints](prompts/03_framework/reader_05.md)
+
+Resolved reader_05 notes: replaced state sketch, added LOOKAHEAD and direction-key figures, split function and state tables by stage, added local QuakeC explanation and numerical trace.
+
+**Decisions**
+
+- Kept the classification and tuned-constant audit tables together; split the function and state inventories. Figure 5.3 is a direction-vector schematic using existing ink and data colors; it is not a control-flow graph. Stable existing table anchors retained while display numbers changed.
+
+**Checks**
+
+- make begin; focus.py issues 5, claims 5 and functions 5; source-token checks in three figure generators; CairoSVG color and grayscale inspection at 720 and 446 px; corrected f32 label collision.
+- check_excerpts.py: 16 blocks, 18 segments matched, zero failures or unlabeled blocks.
+- partition.py: classification unchanged; make check passed.
+
+**New or revised issues**
+
+- Chapter 5: Hugo layouts omitted and Hugo unavailable; check figures and tables in local Hugo and reflowable layouts. The direction-vector schematic is not explicitly defined in the Introduction legend; its caption describes the vector meaning.
+
+## 48. [Verify against source and repair — Chapter 6 — Looking, aiming and firing](prompts/03_framework/code_check_06.md)
+
+Chapter 6 source review repaired yaw geometry, prediction ownership, door weapon/fire fall-through, stale weapon and raw pitch cases; clarified aim limits and ordering. Review 009 records coverage and limits.
+
+**Checks**
+
+- make begin: code_check_06
+- focus issues/claims/functions 6; targeted 0.12c and 0.13 reads (review 009)
+- check_excerpts.py Chapter 6: 14 blocks, 21 matching segments, 0 failures
+- partition.py: Chapter 6 unchanged 5/14/10/7/16; 4 options
+- make refresh; make check passed; no Hugo or runtime check
+
+**New or revised issues**
+
+- Chapter 6 review 009: independent exhaustive Table 6.3 caller/lineage and detailed 0.13 comparison not completed; static repairs verified, no engine run.
+
+Removed or revised issues from previous receipt (one-based) — 65, 66, 92
+
+## 49. [Resolve reader notes and explain the chapter — Chapter 6 — Looking, aiming and firing](prompts/03_framework/reader_06.md)
+
+Resolved Chapter 6 reading notes: replaced pipeline sketch, added yaw geometry and final trigger figures, split function/state/contract inventories, clarified dot product and two-error tolerance. Existing excerpts and classification preserved.
+
+**Checks**
+
+- python3 workflow/tools/aim_fire_svg.py — source and call-edge assertions pass; three SVGs generated
+- Inkscape PNG rendering and grayscale conversion; visual inspection at intrinsic width and 446 px
+- python3 workflow/tools/check_excerpts.py content/docs/06-looking-and-firing.md — 14 blocks, 21 segments match
+- python3 workflow/tools/partition.py — pass; classification unchanged
+- make check — pass
+
+**New or revised issues**
+
+- Chapter 6 reader_06: Figures 6.1–6.3 rendered in Inkscape color/grayscale at intrinsic size and 118 mm; actual Hugo layout, mobile/reflow and print pagination unchecked (layouts absent). Figure 6.1 is tall; verify print scaling locally. Tables 6.1–6.16 and KaTeX in §6.7 need local site check.
+
+Removed or revised issues from previous receipt (one-based) — 37, 38
+
+## 50. [Verify against source and repair — Chapter 7 — Moving like a player](prompts/03_framework/code_check_07.md)
+
+Chapter 7 source check: repaired human exceptions, cross-wired display shadows, dead stuck test, obstruction, air caps, swimming and practical limits; review 010 records limited coverage.
+
+**Decisions**
+
+- Package distributed Chapter 7 corrections together to avoid manual transcription; no classification count change.
+
+**Checks**
+
+- make begin
+- Chapter 7 check_excerpts.py: six blocks, nine segments exact
+- partition.py: Chapter 7 counts unchanged (3/6/11/0/9; 1 option)
+- make refresh; make check passed
+- Targeted source ranges and residual limits in review 010
+
+**New or revised issues**
+
+- Chapter 7 review 010: independent exhaustive engine contract, caller/lineage and complete 0.13 half-step verification not completed; engine C source absent from ZIP. No runtime test.
+
+Removed or revised issues from previous receipt (one-based) — 60, 64, 66
+
+## 51. [Resolve reader notes and explain the chapter — Chapter 7 — Moving like a player](prompts/03_framework/reader_07.md)
+
+Resolved Chapter 7 reader notes with three source-anchored editable SVG figures, stage-specific function tables, grouped state and engine tables, and local movement explanations. Excerpts and classification unchanged.
+
+**Decisions**
+
+- Added a calculated ground-speed plot and a step-retry gate in addition to the required frame diagram; retained audit tables intact. Used a vertical ordered flow for narrow-page readability. Bulk chapter and figure edits are packaged; no manual edits.
+
+**Checks**
+
+- make begin (reader_07)
+- python3 workflow/tools/focus.py issues 7; claims 7; functions 7
+- python3 workflow/tools/movement_svg.py (source-token and inventory call checks)
+- Inkscape and ImageMagick color/grayscale raster proofs at 445 and 446 px; visually inspected and corrected f38
+- python3 workflow/tools/check_excerpts.py content/docs/07-moving-like-a-player.md (6 blocks, 9 segments, zero mismatches)
+- python3 workflow/tools/partition.py (passed, unchanged counts)
+- make refresh; make check (passed)
+
+**New or revised issues**
+
+- Chapter 7 reader_07: Figures 7.1–7.3 rendered in Inkscape at intrinsic size and 118 mm in color and grayscale; Hugo layouts/executable absent, so local site, mobile/reflow, Tables 7.1–7.11 and print pagination remain unchecked. Figure 7.1 is tall; check print scaling.
+
+Removed or revised issues from previous receipt (one-based) — 43, 44
+
+## 52. [Verify against source and repair — Chapter 8 — Avoiding ledges, gaps and lava](prompts/03_framework/code_check_08.md)
+
+Chapter 8 static source audit; corrected landing, probe origin, air comparison, conditional jump and trace limits; reconciled evidence. Limited by absent engine/BSPs and incomplete independent lineage/caller review.
+
+**Checks**
+
+- make begin; task matches code_check_08
+- Read stored 0.12c hazard functions, FrameAI, friction, client type, helper setup, constants, and selected 0.13 branches; checked build list and partition lineage records. Engine C and BSPs absent; no runtime, compiler or Hugo test.
+- Recomputed ideal arc, sample distances and reversal numerically; static upper bounds.
+- check_excerpts.py: six blocks, ten exact segments; partition: Chapter 8 3 map, 9 tuned, 5 derived, 0 skill, 7 logic, 1 option; make refresh; make check.
+
+**New or revised issues**
+
+- Chapter 8: C106 (conditional self-radius rejection of both near-probe attempts) is a derivation; whether such gaps lie on routes of dm4, dm6 or ztndm3 needs the BSPs or a run.
+- Chapter 8/0.13: PredictSpot, FallSpotGround and FallSpotAir were inspected; full 0.13 hazard path not traced (C112).
+
+Removed or revised issues from previous receipt (one-based) — 49, 52
+
+## 53. [Resolve reader notes and explain the chapter — Chapter 8 — Avoiding ledges, gaps and lava](prompts/03_framework/reader_08.md)
+
+Resolved Chapter 8 reader notes: two editable figures, split function/state inventories, clarified prediction scratch and sample interpretation.
+
+**Checks**
+
+- hazards_svg.py source and inventory assertions
+- Inkscape intrinsic and 446 px color/grayscale renders
+- check_excerpts.py Chapter 8: 6 blocks, 10 matching segments
+- partition.py: unchanged classification
+- make check
+
+**New or revised issues**
+
+- Chapter 8 rendering is unchecked in Hugo (Tables 8.1-8.6, the KaTeX display in §8.3, Figures 8.1–8.2); run make test-site and make site locally.
+
+Removed or revised issues from previous receipt (one-based) — 47, 48
+
+## 54. [Verify against source and repair — Chapter 9 — Logic, data and constants across the whole bot](prompts/03_framework/code_check_09.md)
+
+Reconciled Chapter 9 default partition and option-only rows, load scope and wrapper contracts; reproduced recorded lineage totals. Targeted source review only; exhaustive independent audit not complete.
+
+**Decisions**
+
+- Exclude four powerup-only rows at assumed samelevel 0; retain underlying class in rationale. Mixed rows remain counted.
+- Define Chapter 2 load count as homed L functions, excluding E/C/X; distinguish static lineage from execution. Bulk manuscript changes packaged.
+
+**Checks**
+
+- make begin; focus.py issues/claims/functions 9; targeted stored 0.12c and 0.13 source reads and assertions for wrappers, map registration and srcnotes point 8.
+- partition.py defaults, --build QUAKE, --with-callbacks before/after; waypoints.py --check; load tally by home and L label.
+- check_excerpts.py on Chapters 3, 4, 6, 9: 32 blocks, 42 segments matched; no Chapter 9 blocks.
+- make refresh; make check passed. No fresh full lineage diff, complete caller audit, engine run or Hugo render.
+
+**New or revised issues**
+
+- Chapter 9: the partition under deathmatch 4 or teamplay is not computed (22 option rows recorded only).
+- Review 012: Chapter 9 independent exhaustive underlying call-edge/behavior/lineage audit incomplete; NetQuake 1.01/1.06 bases absent, no fresh lineage diff or engine run. Recorded partition reproduced; current descendant evidence inherited.
+
+Removed or revised issues from previous receipt (one-based) — 53, 55, 57, 75, 78
+
+## 55. [Resolve reader notes and explain the chapter — Chapter 9 — Logic, data and constants across the whole bot](prompts/03_framework/reader_09.md)
+
+Reader notes addressed: split both wide tables, added two checked SVGs and worked skill horizon example; preserved counts and original anchors.
+
+**Decisions**
+
+- Chapter 9 had no ASCII art; added only skill data flow and attribution comparison. Split tables renumbered in reading order while retaining old anchors. Chapter is a bulk edit packaged in update.
+
+**Checks**
+
+- make begin; focus issues/claims/functions 9; source assertions and lineage checks in both SVG generators; eight Inkscape/PIL render views inspected; check_excerpts.py (0 blocks); partition.py default, QUAKE and callbacks; make refresh and make check. No Hugo render or runtime test.
+
+**New or revised issues**
+
+- Chapter 9 reader_09: figures 9.1–9.2 inspected in color/grayscale at intrinsic and 118 mm; Hugo layouts/executable absent, so local site, tables 9.1–9.4, mobile/reflow and print pagination remain unchecked.
+
+Removed or revised issues from previous receipt (one-based) — 52
+
+## 56. [Check the published Frogbot waypoint libraries](prompts/05_stability/waypoint_libraries.md)
+
+Listed the Frogbot waypoint collections and editor files in the Quake Bot Archive at commit 8113130 and tested which releases can load them. frogbotmaps.zip covers 125 maps besides the shipped three: 107 fit 0.12c and all 125 fit 0.13; the other 18 use link slots P6-P7 or zones Z17-Z24, which 0.12c lacks. Christian Michael's 0.12c build of April 1999 adds ten maps, and the FBCA sources register up to 375. FBEdit edits .bot files, not waypoints. New Appendix B section B.9 with Table B.4; the Introduction, sections 1.3, 2.12 and the Chapter 2 practical section, A.2, A.4, B.2 and the Bibliography corrected to match. Marker numbering agrees with eleven BSP files, including ztndm3. New sources L25-L30, claims C139-C142, tool waypoint_library.py and record [waypoint_libraries.md](research/waypoint_libraries.md).
+
+**Decisions**
+
+- Recorded a scope exception in project.md and brief.json for Appendix B section B.9, because the stopping rule allows other maps one sentence and the task asks for the list.
+- Listed packages in bin/ (frogbot.lha, frogmaps.lha, fbca375ways.zip) as well as bin/frogbot/ where they hold waypoints or date and credit the packages there.
+- No waypoint file is stored in the project, because no package states a licence for the map files.
+
+**Checks**
+
+- All 133 files of frogbotmaps.zip compiled singly against scratch copies of 0.12c and the 107 fitting maps together in the QUAKE and QUAKEWORLD builds with fteqcc 3343+svn3400: no error; 22 files fail on P6 or Z17-Z24.
+- All 125 other maps compiled together into 0.13 (QUAKE build, Creepcam files from frogbot013.zip): no error.
+- waypoint_library.py gives the same 107 and 18 from the text alone; with --bsp the marker counts agree on all eleven BSP files.
+- SHA-256 of every package recorded; the thirteen single packages compared byte for byte with the collection.
+- make check passed. check_excerpts.py on Chapters 1 and 2: all segments match; Appendix B keeps its known partial-line mismatch (open item).
+- Not done: no engine run, no 1998 compiler, no Hugo render.
+
+**New or revised issues**
+
+- Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50) needs the BSP entity lists, like m1-m51; ztndm3 m2 is a trigger_once (C141).
+- ztndm3 BSP lead: bin/frogmaps.lha in the Quake Bot Archive holds ztndm3.bsp, so every open item that waits for the ztndm3 entity list can now be checked (m4 and m5 are trigger_teleport, m34 is the quad; waypoint_libraries.md section 3). dm4.bsp and dm6.bsp are still needed for the rest.
+- Waypoint libraries (C140): fit was tested by compiling with fteqcc, not by running a map; 1998 compiler limits are unknown, and qwprogs350.rar did not unpack completely.
+- Appendix B Table B.4 (four wide columns) is unchecked in Hugo and in print; run make serve locally.
+
+Removed or revised issues from previous receipt (one-based) — 20, 64
+
+**Manual**
+
+- content/docs/00-introduction.md
+- content/docs/01-one-server-frame.md
+- content/docs/02-the-waypoint-graph.md
+- content/docs/appendix-a-release-history.md
+

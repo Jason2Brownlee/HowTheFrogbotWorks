@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="Arial, Helvetica, sans-serif">
+<title>One skill field, two decision sites</title>
+<desc>SetAttribs writes the horizon to the bot; FrameAI copies it into a working global used by EvalGoal and EvalPath.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B75A1B"/></marker></defs>
+<rect x="0" y="0" width="720" height="330" fill="#FFFFFF"/>
+<rect x="24" y="30" width="174" height="74" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="111" y="62" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">SetAttribs()</text>
+<text x="111" y="83" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">5 + skill × 0.25</text>
+<rect x="268" y="30" width="184" height="74" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="360" y="62" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">.lookahead_time</text>
+<text x="360" y="83" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">30 s at skill 100</text>
+<rect x="522" y="30" width="174" height="74" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="609" y="62" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">FrameAI()</text>
+<text x="609" y="83" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">copy current bot</text>
+<polyline points="198,67 268,67" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="452,67 522,67" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="268" y="135" width="184" height="60" fill="#F8EAE0" stroke="#B75A1B" stroke-width="2.5"/>
+<text x="360" y="160" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">lookahead_time_</text>
+<text x="360" y="181" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">working global</text>
+<polyline points="609,104 609,165 452,165" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<rect x="24" y="240" width="290" height="65" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="169" y="267.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">EvalGoal()</text>
+<text x="169" y="288.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">goal_time &lt; horizon</text>
+<rect x="406" y="240" width="290" height="65" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="551" y="267.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">EvalPath()</text>
+<text x="551" y="288.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">horizon − total_goal_time</text>
+<polyline points="318,195 318,218 169,218 169,240" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+<polyline points="402,195 402,218 551,218 551,240" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
+</svg>

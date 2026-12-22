@@ -136,6 +136,26 @@ Frogbot test version (does not replace older frogbot versions) [0.13]. Release a
 
 ---
 
+***Frogbot map files* (1998–2003).**
+
+Unsigned collection of 133 QuakeC waypoint files, `frogbotmaps.zip`, with file dates from 25 October 1998 to 11 September 2003. The archive also holds thirteen of the files as single packages, such as `map_dm1.zip`.
+
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/frogbot/frogbotmaps.zip>
+
+*Inspected edition:* The archive copies at commit 8113130; every file checked by script against the format and compiled.
+
+---
+
+***Frogbot waypoint editor* (2014).**
+
+Unsigned package `waypoint.zip`: a compiled `progs.dat` that identifies itself as Frogbot Clan Arena 0.85, with key bindings for the waypoint editor. File dates 9 October 2013 and 12 May 2014. No title or author is given; the title here is descriptive.
+
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/frogbot/waypoint.zip>
+
+*Inspected edition:* The archive copy at commit 8113130; configuration files and the text strings of `progs.dat` read, not run.
+
+---
+
 **FTE (2026).**
 
 FTEQW source code, repository `fte-team/fteqw`, commit f09ac7c of 2 November 2026. Cited: `engine/server/pr_q1qvm.c` (`QVM_Add_Bot`, `QVM_SetBotCMD`).
@@ -177,6 +197,17 @@ Frogbot Clan Arena, version 0.83. Release archive `fbca083.zip` with `fbca.txt` 
 
 ---
 
+**Michael, C. (1999).**
+
+Optimized Frogbot for Quake. Release archive `frogbot.lha` with `frogbot.readme`, dated 18 April 1999, and the map archive `frogmaps.lha`.
+
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/frogbot.lha>\
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/frogmaps.lha>
+
+*Inspected edition:* The archive copies at commit 8113130; both readmes, the text strings of `progs.dat` and the entity lists of the eleven BSP files read.
+
+---
+
 **nQuake (2026).**
 
 nQuake distribution files, repository `nQuake/distfiles`, commit aa26996 of 6 December 2026. Cited: `gpl/qw/ktx.pk3` (`qwprogs.qvm` and `bots/maps/`) and `non-gpl/qw/autoexec.cfg`.
@@ -204,3 +235,14 @@ KTX source code, repository `QW-Group/ktx`, commit aca79c3 of 18 December 2026. 
 <https://github.com/QW-Group/ktx>
 
 *Inspected edition:* A clone of the commit named, with its history, read on 19 December 2026.
+
+---
+
+**Trinca (2006).**
+
+Frogbot Clan Arena 1.01kt with waypoints for 375 maps. Source and map files in `src375.rar`, newest file 20 April 2006. The attribution to Trinca comes from the readme of a repackaging, `fbca375ways.zip`, signed "[WM]Grinder" and dated 27 December 2006.
+
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/frogbot/src375.rar>\
+<https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/8113130baaecce81aa29295f3cbd950805315636/bin/fbca375ways.zip>
+
+*Inspected edition:* The archive copies at commit 8113130; the readme and map registration read, and the map files checked by script.

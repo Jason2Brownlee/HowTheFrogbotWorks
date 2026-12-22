@@ -1,10 +1,10 @@
 # How the Frogbot Works
 
-**[Next chat — Resolve reader notes and explain the chapter — Chapter 5 — Following a route through the waypoints](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
+**[Next chat — Reconcile the whole walkthrough](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
 
 How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?
 
-**46 finished** · 30 scheduled · synthesis
+**56 finished** · 20 scheduled · synthesis
 
 ## Route to publication
 
@@ -13,21 +13,8 @@ How does the Frogbot decide, on each server frame, which movement keys, jump, fi
 [Past tasks](history.md) · [Machine queue](plan.json) · [Open issues](status.md)
 
 
-### 03 Framework
-
-- [Resolve reader notes and explain the chapter — Chapter 5 — Following a route through the waypoints](prompts/03_framework/reader_05.md)
-- [Verify against source and repair — Chapter 6 — Looking, aiming and firing](prompts/03_framework/code_check_06.md)
-- [Resolve reader notes and explain the chapter — Chapter 6 — Looking, aiming and firing](prompts/03_framework/reader_06.md)
-- [Verify against source and repair — Chapter 7 — Moving like a player](prompts/03_framework/code_check_07.md)
-- [Resolve reader notes and explain the chapter — Chapter 7 — Moving like a player](prompts/03_framework/reader_07.md)
-- [Verify against source and repair — Chapter 8 — Avoiding ledges, gaps and lava](prompts/03_framework/code_check_08.md)
-- [Resolve reader notes and explain the chapter — Chapter 8 — Avoiding ledges, gaps and lava](prompts/03_framework/reader_08.md)
-- [Verify against source and repair — Chapter 9 — Logic, data and constants across the whole bot](prompts/03_framework/code_check_09.md)
-- [Resolve reader notes and explain the chapter — Chapter 9 — Logic, data and constants across the whole bot](prompts/03_framework/reader_09.md)
-
 ### 05 Stability
 
-- [Check the published Frogbot waypoint libraries](prompts/05_stability/waypoint_libraries.md)
 - [Reconcile the whole walkthrough](prompts/05_stability/integrate.md)
 - [Generate the file and function index appendix](prompts/05_stability/appendix_index.md)
 - Review · [Retrace the bot from the code](prompts/05_stability/foundation_review.md)

@@ -7,7 +7,7 @@ weight: 920
 
 The Frogbot knows three maps, dm4, dm6 and ztndm3, and each one is a QuakeC source file: `map_dm4.qc`, `map_dm6.qc` and `map_ztndm3.qc`. Each file defines one function that adds waypoints to the map and then sets fields on them: links between waypoints, descriptions of those links, zones, goal numbers, a marker type, a height and, on dm6 only, the door. This appendix gives the grammar of those files as the loader reads them, what each field means, which code reads it and how many of each the three maps carry. It describes the format, not the routing. The chapters explain how the bot uses these tables to choose a route.
 
-The waypoint editor compiled into the `MANUAL` build writes this format with its `SaveMarkers` function, which prints a map file to the console; the editor is otherwise outside this book.
+The waypoint editor compiled into the `MANUAL` build writes this format with its `SaveMarkers` function, which prints a map file to the console; the editor is otherwise outside this book. Waypoint files that other people published for other maps are listed in [§B.9](#sec-b-9), with the release that can load each kind.
 
 ## B.1 A map file is a function {#sec-b-1}
 
@@ -55,9 +55,9 @@ Two kinds of entity join the queue.
 - **The map's own entities, first.** The spawn functions of items (through `StartItem`), deathmatch spawn points (`info_player_deathmatch`), doors and secret doors, buttons, plats, trains, teleporters and their destinations, the level exit, and the `trigger_multiple`, `trigger_once`, `trigger_secret`, `trigger_counter`, `trigger_setskill`, `trigger_onlyregistered`, `trigger_hurt` and `trigger_push` entities all call `AddToQue`. The engine runs those functions in the order the entities appear in the map's BSP file, before `LoadMarkers` runs.
 - **The placed waypoints, after them.** Each `N` call spawns a waypoint with `spawn_marker` and queues it.
 
-So a map's own entities take the low numbers in spawn order and the file's waypoints take the numbers after them, in the order of the `N` calls ([Table B.3](#table-b-3) gives the split for each map). The files agree with this reading: on all three maps every goal and every `.view_ofs_z` override, which only make sense on items and other map entities, falls below the first number left for the `N` calls. This is a reading of the code checked against the files, not against the BSP files, which were not available: which item or spawn point each low number is remains unidentified.
+So a map's own entities take the low numbers in spawn order and the file's waypoints take the numbers after them, in the order of the `N` calls ([Table B.3](#table-b-3) gives the split for each map). The files agree with this reading: on all three maps every goal and every `.view_ofs_z` override, which only make sense on items and other map entities, falls below the first number left for the `N` calls. One of the three can be checked against its level. The entity list in a copy of `ztndm3.bsp` holds exactly 51 entities of the queued kinds that spawn in deathmatch, the number the file leaves for them. The same count agrees for ten other maps with published waypoint files ([§B.9](#sec-b-9)). The BSP files of dm4 and dm6 were not available, so which item or spawn point each low number is on those two maps remains unidentified.
 
-A queued entity is a *marker*, an entity that the routing code treats as a waypoint, only if it also carries the flag `FL_MARKER`. Placed waypoints, items (once they settle on the floor), spawn points, teleporters, teleport destinations that some teleporter targets, and some doors, buttons, plats and trains set it (a door, for example, only if it is shot or triggered open). The trigger entities in the list above take a number but never become markers. In all three files one queued entity has no zone and no links (m50 on dm4 and dm6, m2 on ztndm3), which fits an entity of that kind.
+A queued entity is a *marker*, an entity that the routing code treats as a waypoint, only if it also carries the flag `FL_MARKER`. Placed waypoints, items (once they settle on the floor), spawn points, teleporters, teleport destinations that some teleporter targets, and some doors, buttons, plats and trains set it (a door, for example, only if it is shot or triggered open). The trigger entities in the list above take a number but never become markers. In all three files one queued entity has no zone and no links (m50 on dm4 and dm6, m2 on ztndm3), which fits an entity of that kind. In `ztndm3.bsp` the second queued entity is indeed a `trigger_once`.
 
 `spawn_marker` gives a placed waypoint a box from (−80, −80, −24) to (80, 80, 32) around its rounded origin, so that a player touches it from up to about 80 units away, and a `.view_ofs` of (81, 81, 25). The code measures every distance to a marker from its *point*, `absmin + view_ofs`, which for a placed waypoint is its origin.
 
@@ -158,3 +158,34 @@ The format and the loader together set the following rules. A file that keeps th
 7. **Register the map.** Name the function `map_` plus the map name, declare it in `marker.qc`, add a branch to `LoadMarkers`, add the map to the message in `InvalidMap`, and list the file in `preprogs.src`.
 
 The script that counts [Table B.3](#table-b-3) reports a file whose statements fall outside [Table B.1](#table-b-1), a link slot or description written twice, a description without a link, a marker with links but no zone, a zone with more than 32 markers, and a goal or marker number out of range.
+
+## B.9 Published files for other maps {#sec-b-9}
+
+The three shipped maps are not the only ones with waypoints. Other people wrote files for many more, and the Quake Bot Archive holds several collections of them. Almost all are QuakeC map functions in the format of this appendix, so they are source code: apart from the ready-built mods in [Table B.4](#table-b-4), a file does nothing until it is compiled in.
+
+###### Table B.4 — Waypoint packages in the Quake Bot Archive {#table-b-4}
+
+| Package | What it holds | Author and date given | What can load it |
+|---|---|---|---|
+| `frogbotmaps.zip` | 133 map files, covering 125 maps besides dm4, dm6 and ztndm3 | No readme. One file, for fbdm1, names Algirdas "ZeCyber" Kepezinskas and says "For FrogBot v0.12c". File dates October 1998 to September 2003. | Once compiled in: the Frogbot for 107 of the 125 maps, 0.13 for all 125 |
+| Thirteen `map_*.zip` | One file each: dm1, dm3, e1m1, e1m2, e1m3, e1m7, e2m2, efdm5, efdm6, efdm8, efdm10, start and ztndm6 | None. File dates November 1998 to May 1999. | Same as above: each is a byte-for-byte copy of a file in `frogbotmaps.zip` that fits both releases |
+| `frogbot.lha`, with the maps in `frogmaps.lha` | A NetQuake build of 0.12c, optimized for the Amiga, that adds ztndm1, ztndm2, ztndm4, ztndm5, ztndm6, bless, rapture1, fribdev1, fribdev1_2 and fribdev1_3 | Christian Michael, 18 April 1999; waypoints credited to Brian Mathiasen, Hylke Beck, Jonathan Slark and Matt McChesney | Ready built; no waypoint source included |
+| `src101.zip` | Source of Frogbot Clan Arena (FBCA) 1.01kt with 12 map files | File dates to January 2004 | FBCA |
+| `qwprogs1.rar` | An FBCA build and map files for 15 maps | Unsigned change note, 12 July 2004 | FBCA |
+| `src372.rar`, `src375.rar` and their builds | FBCA 1.01kt source that registers 372 and 375 maps, with their map files | The 375-map version is credited to Trinca by a later readme. Newest files January and April 2006. | FBCA |
+| `waypoint.zip` | A NetQuake build of FBCA 0.85 with the in-game waypoint editor | Unsigned. File dates 2013 and 2014. | Writes map files; the bots of FBCA read them |
+
+*From the archive at commit 8113130: Frogbot map files (1998–2003), Michael (1999), Trinca (2006) and Frogbot waypoint editor (2014). `frogbot.lha` and `frogmaps.lha` are in the archive's `bin/` folder and the rest in `bin/frogbot/`. File dates are those stored in the packages and may be dates of copying. The archive's `src252.rar` is an earlier state of the Trinca source without its map files. FBEdit (`fbedit12` to `fbedit18`), in the same folder, edits the `.bot` files that name and color the bots, not waypoints. The list says what survives in one archive, not how much any of it was used.*
+
+What decides whether a file fits is how many links and zones it uses. The Frogbot declares six link slots, `.P0` to `.P5`, and zones `Z1` to `Z16`. In 0.13 there are eight slots, `.P0` to `.P7`, and zones up to `Z24`, and FBCA keeps those limits. A file that uses `.P6` or `Z17` names something the Frogbot's source does not define, and the compiler stops. Eighteen of the 125 maps in `frogbotmaps.zip` have only files of that kind: aerowalk, airar, amphi2, argonaut, blizz2, condemn, ctf1, ctf2, ctf5, ctf8, e1m5duel, marena2, pkeg1, povdmm4, q1arena, ravage, ravage2 and spinev2. The collection's own versions of dm4, dm6 and ztndm3 are also of that kind.
+
+To add a file that fits, follow step 7 of [§B.8](#sec-b-8) and look at two more things.
+
+- **The guard lines.** 56 of the 133 files are wrapped in `#include "maps.h"` and `#ifdef MAP_` lines, which select maps in 0.13. The Frogbot has no `maps.h`. Delete the preprocessor lines and keep the function.
+- **The descriptions.** 0.13 lists only `DM6_DOOR` and `JUMP_LEDGE` as values that a map file sets, and its editor saves no others, so a file saved with it leaves out hints such as `WAIT_GROUND` and `LOOKAHEAD` that the Frogbot could use. FBCA gives bit 512 a new meaning, a rocket jump. The Frogbot tests no such bit, so it would treat that link as an ordinary one.
+
+For 0.13, name the file in `progs.src`, define `MAP_` plus the map's name in `maps.h`, and add a branch to `LoadMap`. Field left branches there for eight maps he did not ship: dm1, dm2, dm3, e1m2, aerowalk, ukooldm2, ztndm1 and ztndm5.
+
+*We checked the fit by compiling, not by playing. The files for all 107 maps that fit were added to the 0.12c source at once, each with its branch in `LoadMarkers`, and both its NetQuake and its QuakeWorld build compiled with a modern compiler, fteqcc. All 125 compiled into 0.13 in the same way. Field's readmes name other compilers, whose limits may be lower. Marker numbers were checked against the level for only the eleven maps whose BSP files are in `frogmaps.lha`, and no added map was run in an engine.*
+
+The bots in KTX, the Frogbot's descendant in C, do not use map functions at all. They read a `.bot` text file per map ([§A.4](appendix-a-release-history.md#sec-a-4)), so neither kind of file loads in the other without conversion.

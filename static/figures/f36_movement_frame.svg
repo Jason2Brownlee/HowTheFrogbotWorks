@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 710" width="445" height="710" font-family="Arial, Helvetica, sans-serif">
+<title>Movement across the engine boundary</title>
+<desc>Ordered conditional stages for a living bot; engine slide and touch separate pre- and post-physics.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="445" height="710" fill="#FFFFFF"/>
+<rect x="25" y="10" width="395" height="75" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="222.5" y="32" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Pre-physics</text>
+<text x="222.5" y="53" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">DoFriction / VelocityForArrow</text>
+<text x="222.5" y="74" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Read .arrow, .v_angle, .flags</text>
+<polyline points="222,85 222,109" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="235" y="102" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">.velocity</text>
+<rect x="25" y="110" width="395" height="75" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="222.5" y="142.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">AvoidHazards</text>
+<text x="222.5" y="163.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">May set .arrow and .button2</text>
+<polyline points="222,185 222,209" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="25" y="210" width="395" height="75" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="222.5" y="232" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">Pre-think / PlayerPreThink_apply</text>
+<text x="222.5" y="253" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Read .button2 and water level</text>
+<text x="222.5" y="274" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Jump; clear FL_ONGROUND if needed</text>
+<polyline points="222,285 222,309" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="235" y="302" font-size="14" font-weight="normal" fill="#182532" text-anchor="start">water gravity offset</text>
+<rect x="25" y="310" width="395" height="75" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
+<rect x="25" y="310" width="395" height="6" fill="#182532"/>
+<text x="222.5" y="335" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">MOVETYPE_STEP</text>
+<text x="222.5" y="356" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Gravity, slide, touches</text>
+<text x="222.5" y="377" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">thud_touch(): ground → FL_THUD</text>
+<polyline points="222,385 222,409" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="25" y="410" width="395" height="75" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="222.5" y="442.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">FrogbotPostPhysics</text>
+<text x="222.5" y="463.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">FL_THUD → FL_ONGROUND; restore water</text>
+<polyline points="222,485 222,509" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="25" y="510" width="395" height="75" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="222.5" y="542.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">obstruction / walkmove retry</text>
+<text x="222.5" y="563.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Set or clear .obstruction_normal</text>
+<polyline points="222,585 222,609" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="25" y="610" width="395" height="75" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="222.5" y="642.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">PlayerPostThink_apply</text>
+<text x="222.5" y="663.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Landing sound, damage, weapon, view</text>
+</svg>

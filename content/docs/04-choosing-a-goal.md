@@ -282,7 +282,7 @@ The table mixes units. Armor and health desires count hit points; weapon desires
 | `UpdateWeapons` 766–777 | super shotgun and nailgun desire | tuned constant | 20 − rating, 0 from 20; at least the shell desire (super shotgun) or the nail desire (nailguns) | none recoverable |
 | item desire functions ([Table 4.6](#table-4-6), [Table 4.8](#table-4-8)) | weight on the enemy's desire | tuned constant | factor 1, 0.5 or 0 by item | none recoverable |
 | `goal_shells`, `goal_spikes`, `goal_rockets`, `goal_cells` | carrying limits | derived constant | 100, 200, 100, 100 | `ammo_touch` |
-| `UpdateWeapons` | quad multiplies the rating | derived constant | 4 | id's quad damage; acts only while a player has quad damage |
+| `UpdateWeapons` | quad multiplies the rating | server option | 4 when powerups enabled | derived constant; id's quad damage; acts only while a player has quad damage |
 | `UpdateWeapons` | a held weapon gives its ammunition the weapon's desire | general logic | | |
 | weapon spawn functions | form *1* or *2* of a weapon's desire | server option | `deathmatch` 1 or not | weapons stay in 2 and 3 |
 | `UpdateWeapons` | rating 100, or 800 with quad, and no desires | server option | `deathmatch 4` | |
@@ -332,7 +332,7 @@ The bot wants its enemy in proportion to how much stronger it is, measured as du
 |---|---|---|---|---|
 | `goal_client` 1520–1522 | scale of the enemy desire | tuned constant | 0.01 per rating point | none recoverable |
 | `goal_client` 1520 | extra durability when looking at the enemy | tuned constant | 100 hit points | none recoverable |
-| `goal_client` | invisible or invulnerable enemy | general logic | 0 | comment "can't see so how chase?"; acts only while the enemy has a powerup |
+| `goal_client` | invisible or invulnerable enemy | server option | 0 when powerups enabled | general logic; comment "can't see so how chase?"; acts only while the enemy has a powerup |
 | `goal_client` | durability × firepower against the enemy's | general logic | | |
 | `ClientConnect_apply` | `goal_client` or `goal_client6` | server option | `deathmatch` ≤ 3 or not; `goal_client6`'s 300 hit points | |
 
@@ -594,7 +594,7 @@ The opponent is now worth (100 × 100 − 100 × 10) × 0.01 = 90, or 190 once t
 
 ## 4.10 What choosing a goal depends on {#sec-4-10}
 
-The decisive inputs of this chapter are classified beside the code they belong to: the candidates in [Table 4.5](#table-4-5), the health and armor desires in [Table 4.7](#table-4-7), the weapon and ammunition desires in [Table 4.9](#table-4-9), the powerups in [Table 4.10](#table-4-10), the enemy in [Table 4.11](#table-4-11), the score in [Table 4.12](#table-4-12), the tests in [Table 4.13](#table-4-13), chaining in [Table 4.14](#table-4-14) and the refresh in [Table 4.16](#table-4-16), each tuned constant with its value, unit and recoverable rationale. Together, at default settings, they hold 2 rows of map data, 23 tuned constants, 5 derived constants, 2 skill settings and 15 rows of general logic, and 7 server-option rows.
+The decisive inputs of this chapter are classified beside the code they belong to: the candidates in [Table 4.5](#table-4-5), the health and armor desires in [Table 4.7](#table-4-7), the weapon and ammunition desires in [Table 4.9](#table-4-9), the powerups in [Table 4.10](#table-4-10), the enemy in [Table 4.11](#table-4-11), the score in [Table 4.12](#table-4-12), the tests in [Table 4.13](#table-4-13), chaining in [Table 4.14](#table-4-14) and the refresh in [Table 4.16](#table-4-16), each tuned constant with its value, unit and recoverable rationale. Together, at default settings, they hold 2 rows of map data, 23 tuned constants, 4 derived constants, 2 skill settings and 14 rows of general logic, and 9 server-option rows.
 
 Most of what a Frogbot wants is a table typed in by hand: 23 tuned constants, against 2 skill settings and 2 inputs from the map. But the table is not the whole of it. Armor and health are priced by exact arithmetic over id's damage rule, the combination of desire and distance is one general formula, and which items exist to be wanted at all is map data, because the map file gives most goals their numbers.
 

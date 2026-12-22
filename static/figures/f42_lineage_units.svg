@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 225" width="720" height="225" font-family="Arial, Helvetica, sans-serif">
+<title>Two units of attribution</title>
+<desc>DropBackpack is classified as replaced but retains some matching id tokens; crandom is unchanged. Boxes are not scaled by token count.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="720" height="225" fill="#FFFFFF"/>
+<rect x="24" y="30" width="310" height="65" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="179" y="57.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">DropBackpack()</text>
+<text x="179" y="78.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Field’s code (replaced)</text>
+<rect x="386" y="30" width="310" height="65" rx="10" fill="#FFFFFF" stroke="#52677A" stroke-width="2.5"/>
+<text x="541" y="57.5" font-size="16" font-weight="bold" fill="#182532" text-anchor="middle">crandom()</text>
+<text x="541" y="78.5" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">id’s code (unchanged)</text>
+<text x="179" y="127" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Function count: 1 Field</text>
+<text x="179" y="148" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Token count: matching id text</text>
+<text x="179" y="169" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">may still be counted as id’s</text>
+<text x="541" y="127" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Function count: 1 id</text>
+<text x="541" y="148" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Token count: all tokens</text>
+<text x="541" y="169" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">count as id’s</text>
+<text x="360" y="205" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Equal box sizes do not imply equal amounts of code.</text>
+</svg>

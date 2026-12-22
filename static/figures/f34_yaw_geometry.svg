@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" font-family="Arial, Helvetica, sans-serif">
+<title>Yaw tracking geometry</title>
+<desc>Plan view of perpendicular sideways velocity; the code uses three-dimensional distance.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#182532"/></marker></defs>
+<rect x="0" y="0" width="520" height="320" fill="#FFFFFF"/>
+<polyline points="70,230 290,230" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="290,230 290,70" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<circle cx="70" cy="230" r="6" fill="#182532"/><circle cx="290" cy="230" r="7" fill="white" stroke="#182532" stroke-width="2"/>
+<text x="70" y="254" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Bot</text>
+<text x="290" y="254" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Target projection</text>
+<text x="180" y="216" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">Horizontal distance</text>
+<text x="304" y="100" font-size="16" font-weight="normal" fill="#182532" text-anchor="start">Positive yaw</text>
+<text x="304" y="121" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">tangent</text>
+<polyline points="290,230 410,145" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
+<text x="412" y="115" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">Target</text>
+<text x="412" y="135" font-size="15" font-weight="normal" fill="#182532" text-anchor="start">velocity</text>
+<path d="M290 145 H410" stroke="#9CA8B3" stroke-dasharray="5 4" fill="none"/>
+<text x="300" y="285" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Sideways speed = velocity · unit tangent</text>
+<text x="260" y="305" font-size="15" font-weight="normal" fill="#182532" text-anchor="middle">Code divides by 3D distance, not horizontal distance.</text>
+</svg>

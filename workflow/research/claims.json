@@ -58,7 +58,7 @@
     "claim": "0.12c ships waypoint data for exactly three maps, dm4, dm6 and ztndm3; on any other map LoadMarkers sets invalid_map and no Frogbots load.",
     "kind": "code reading",
     "basis": "L02, marker.qc LoadMarkers and InvalidMap; preprogs.src lists map_dm6.qc, map_dm4.qc, map_ztndm3.qc",
-    "limit": "Other maps' entries are commented out in LoadMarkers. 0.13 not checked.",
+    "limit": "Other maps' entries are commented out in LoadMarkers. 0.13 enables the same three (maps.h). Files published by others: C139, C140.",
     "home": "content/docs/00-introduction.md",
     "status": "supported"
   },
@@ -67,7 +67,7 @@
     "claim": "A Frogbot is an ordinary entity from a pool that InitFrogbots spawns at map load, put on Field's own client list (Add_client); it takes a scoreboard position but is not an engine client, so the engine runs neither player physics nor PlayerPreThink/PlayerPostThink for it. It has MOVETYPE_STEP, its inputs are fields (.arrow, .button2, .button0_, .v_angle), and FrameAI, botphys.qc and the _apply halves of the player think functions emulate a player.",
     "kind": "code reading",
     "basis": "L02, lists.qc InitFrogbots; botimp.qc AddBot; lists.qc Add_client; client.qc PutClientInServer; world.qc StartFrame; botai.qc FrameAI; botphys.qc FrogbotPostPhysics, VelocityForArrow, DoFriction",
-    "limit": "Reworded by the inventory task: the boundary wording 'occupies a client entity' was imprecise. In NetQuake the bot borrows a client-slot entity as a display shadow (.aiment). How the ground-flag handling lets the engine move a MOVETYPE_STEP bot on the ground is traced in Chapter 7 (C90).",
+    "limit": "Reworded by the inventory task: the boundary wording 'occupies a client entity' was imprecise. In NetQuake the bot borrows a client-slot entity as a display shadow (.aiment). How the ground-flag handling lets the engine move a MOVETYPE_STEP bot on the ground is traced in Chapter 7 (C90). Review 010: human .aiment points to pool entity (client.qc 1582); model ownership reverses on gibbing (player.qc 546–575).",
     "home": "content/docs/00-introduction.md; content/docs/01-one-server-frame.md#sec-1-2; content/docs/07-moving-like-a-player.md#sec-7-3",
     "status": "supported"
   },
@@ -229,7 +229,7 @@
     "claim": "On dm6 the markers m1-m51 are the map's own entities (items, spawn points, doors, triggers) queued by AddToQue in spawn order, and m52-m124 are the 73 placed N() markers in file order.",
     "kind": "code reading",
     "basis": "L02, marker.qc AddToQue, AddToQue_apply, LSQ, N, LoadMarkers; items.qc StartItem; client.qc info_player_deathmatch; world.qc worldspawn schedules InitFrogbots; map_dm6.qc: all goal indices and view_ofs_z overrides fall on m1-m51 and the 73 N() calls fill m52-m124.",
-    "limit": "Not checked against dm6.bsp; which entity each of m1-m51 is remains unknown. The same reading gives dm4 m1-m54 entities and m55-m114 waypoints, ztndm3 m1-m51 and m52-m132; on all three maps every goal and .view_ofs_z override falls on the entity range (waypoints.md).",
+    "limit": "Not checked against dm6.bsp; the same count agrees with ztndm3.bsp (C141); which entity each of m1-m51 is remains unknown. The same reading gives dm4 m1-m54 entities and m55-m114 waypoints, ztndm3 m1-m51 and m52-m132; on all three maps every goal and .view_ofs_z override falls on the entity range (waypoints.md).",
     "home": "content/docs/appendix-b-waypoint-format.md#sec-b-2",
     "status": "supported"
   },
@@ -274,7 +274,7 @@
     "claim": "Each server frame the engine calls StartFrame, which (inside if (postphysics)) sets postphysics.nextthink = 0.001 and calls FrameAI; FrameAI makes three passes over Field's client list: (1) for bots, release jump, friction, VelocityForArrow and AvoidHazards on the arrow chosen at the previous think, with all listed players made non-solid; (2) for every listed player whose .frogbot_nextthink has come, a think rescheduled 0.19 + 0.02*random() s after the old schedule (time + 0.2 if behind), with the bot decision blocks only under FL_FROGBOT and AWARE_SURROUNDINGS, followed on every frame by the bot's fire think every .firing_reflex s; (3) for non-FL_PLAYER entries, water level, PlayerPreThink_apply, ground flags, the water gravity correction, stuck-bot recovery, or PlayerDeathThink when dead. The engine then moves every non-player entity and runs FrogbotPostPhysics, which calls PlayerPostThink_apply for MOVETYPE_STEP entries. The QuakeWorld engine skips the client slots in that pass and moves the human players, with PlayerPreThink and PlayerPostThink, as it reads their packets after it, so a human's add-bot impulse runs after the bots' post-think; NetQuake moves clients in the same pass, before the bots.",
     "kind": "code reading",
     "basis": "L02, world.qc StartFrame 234-290; botai.qc FrameAI 1662-2347 (1673-1787, 1793-2256, 2258-2346); botphys.qc FrogbotPostPhysics 347-426; lists.qc InitFrogbots 159-160; L23 QW sv_phys.c SV_Physics 893-933, pr_edict.c ED_Alloc 78-108; QW sv_phys.c SV_Physics 924 (clients skipped), sv_main.c SV_Frame 1254-1257 (SV_Physics, then SV_ReadPackets), sv_user.c SV_RunCmd 1423 (PlayerPreThink), SV_PostRunCmd 1527 (PlayerPostThink), SV_ExecuteClientMessage 1655-1657; WinQuake sv_phys.c SV_Physics 1534-1535 (review 002 R4)",
-    "limit": "Engine order confirmed by the Chapter 7 chat from id's source (L23): QW SV_Physics runs non-client entities in edict order (893-933) and ED_Alloc gives each spawn the first free slot (pr_edict.c 78-108), so postphysics, spawned after the pool in InitFrogbots, runs after every pool bot; read, not run. The MOVETYPE_STEP move is traced in C90. Review 002 R4: the human players are not moved in the QuakeWorld physics pass; Chapter 1's opening paragraph, §1.4 and Figure 1.2's caption corrected by follow_0024_02 (engine source re-fetched at bf4ac424, SHA-256 of sv_phys.c, sv_main.c and sv_user.c match L23). Figure 1.2's box label is left for the teaching pass. Chapter 7 §7.1 still says the engine moves every entity.",
+    "limit": "Engine order confirmed by the Chapter 7 chat from id's source (L23): QW SV_Physics runs non-client entities in edict order (893-933) and ED_Alloc gives each spawn the first free slot (pr_edict.c 78-108), so postphysics, spawned after the pool in InitFrogbots, runs after every pool bot; read, not run. The MOVETYPE_STEP move is traced in C90. Review 002 R4: the human players are not moved in the QuakeWorld physics pass; Chapter 1's opening paragraph, §1.4 and Figure 1.2's caption corrected by follow_0024_02 (engine source re-fetched at bf4ac424, SHA-256 of sv_phys.c, sv_main.c and sv_user.c match L23). Figure 1.2's box label is left for the teaching pass. Chapter 7 §7.1 corrected in review 010.",
     "home": "content/docs/01-one-server-frame.md#sec-1-4",
     "status": "supported"
   },
@@ -694,7 +694,7 @@
   },
   {
     "id": "C78",
-    "claim": "The Frogbot adds no random error to its aim point. SetMouse sets turning accelerations once per think from the angle error minus 0.1 s of the current turn, times .mouse_accel, plus or minus 5400 against mouse friction; the turning block of PlayerPostThink_apply integrates them each frame with mouse_friction, adds a feed-forward tracking term scaled by .mouse_vel, caps the speed and rounds the view to 360/256 degrees. The only random draws on the aim path are BestLook's scores and SetFireButton's tolerance.",
+    "claim": "The Frogbot adds no random error to its aim point. SetMouse sets turning accelerations once per think from the angle error minus 0.1 s of the current turn, times .mouse_accel, plus or minus 5400 against mouse friction; the turning block of PlayerPostThink_apply integrates them each frame with mouse_friction, adds a feed-forward tracking term scaled by .mouse_vel, caps the speed and rounds the view to 360/256 degrees. BestLook makes random selection and scoring draws; SetFireButton draws for continuous-fire retention and tolerance. No random angular perturbation is added by SetMouse.",
     "kind": "code reading",
     "basis": "L02, botai.qc FrameAI SetMouse 2003-2172, BestLook 1107-1188, SetFireButton 1353-1354; client.qc PlayerPostThink_apply 1311-1390; world.qc StartFrame 269",
     "limit": "The time an emulated turn takes to settle was not measured; a quick model of the yaw half suggested it is not monotone in .mouse_accel and is sensitive to frame time, so no figure is given.",
@@ -703,7 +703,7 @@
   },
   {
     "id": "C79",
-    "claim": "With probability .look_anywhere (0 at skill 0, 1 at skill 100) BestLook scores each link target beyond the linked marker by the cosine between its direction from the linked marker and dir_look, plus random(); dir_look points at the enemy if the enemy is visible from the bot's eye or from the linked marker, else along the bot's velocity over sv_maxspeed plus its facing. Otherwise the bot looks at the linked marker. BestLook never chooses the enemy. EvalLook skips NO_LOOK links (47, all on dm6), DM6_DOOR links while the door is shut and the door marker m41 while it is open.",
+    "claim": "With probability .look_anywhere (0 at skill 0, 1 at skill 100) BestLook scores each link target beyond the linked marker by the cosine between its direction from the linked marker and dir_look, plus random(); dir_look points at the enemy if the enemy is visible from the bot's eye or from the linked marker, else along the bot's velocity over sv_maxspeed plus its facing. Otherwise the bot looks at the linked marker. BestLook never chooses the enemy. EvalLook skips NO_LOOK links (47, all on dm6), DM6_DOOR links while the door is shut and the door marker m41 while it is open. If every candidate is rejected or absent, look_object_ is not assigned in the scoring branch. Door damageability includes closing.",
     "kind": "code reading",
     "basis": "L02, botai.qc BestLook 1107-1188, EvalLook 30-57; callers FrameAI 2005-2006 and frogbot_marker_touch 1095-1096; NO_LOOK count from workflow/tools/waypoints.py",
     "limit": "Effect on play not measured.",
@@ -712,7 +712,7 @@
   },
   {
     "id": "C80",
-    "claim": "RocketSafe's splash estimate 80 - 0.25 x enemy_dist has a slope derived from T_RadiusDamage (120 minus half the distance, halved for the attacker, i.e. 60 - 0.25d) and a tuned intercept 80; rockets and grenades count as unsafe only when the estimate (times quad_factor under quad) reaches .total_damage, so without quad a bot with at least 80 total damage never refuses them, and beyond 320 units they are always safe.",
+    "claim": "RocketSafe's splash estimate 80 - 0.25 x enemy_dist has a slope derived from T_RadiusDamage (120 minus half the distance, halved for the attacker, i.e. 60 - 0.25d) and a tuned intercept 80; rockets and grenades count as unsafe only when the estimate (times quad_factor under quad) reaches .total_damage, so without quad a bot with more than 80 total damage never refuses them, and beyond 320 units they are always safe.",
     "kind": "derivation",
     "basis": "L02, botai.qc RocketSafe 1397-1421, DesiredWeapon 1440, 1484, 1505; combat.qc T_RadiusDamage 251, 264, 282; weapons.qc T_MissileTouch 383, GrenadeExplode 588",
     "limit": "Why 80 rather than 60 is not recorded; .enemy_dist is half the route length for an enemy chosen unseen.",
@@ -721,7 +721,7 @@
   },
   {
     "id": "C81",
-    "claim": "HURT_SELF is not a rocket jump. armor_touch sets it when the bot touches the armor that is its goal but whose total_armor does not exceed its own, while not looking at a player, with no rocket in flight and not firing; SelectWeapon then switches to the rocket launcher if the bot has rockets, at least 50 health and no quad, SetMouse aims the pitch at 180 degrees (clamped to 78.75, straight down) and SetFireButton fires when .real_pitch is 78.75 and clears the bit. Nothing presses jump.",
+    "claim": "HURT_SELF is not a rocket jump. armor_touch sets it when the bot touches the armor that is its goal but whose total_armor does not exceed its own, with marker_time nonzero, while not looking at a player, with no rocket in flight and not firing; SelectWeapon then switches to the rocket launcher if the bot has rockets, at least 50 health and no quad, SetMouse aims the pitch at 180 degrees (clamped to 78.75, steeply down) and SetFireButton fires when .real_pitch is 78.75 and clears the bit. Nothing presses jump.",
     "kind": "code reading",
     "basis": "L02, items.qc armor_touch 317-330; botai.qc SelectWeapon 1576-1588, FrameAI 2089-2090, SetFireButton 1234-1243; client.qc PlayerPostThink_apply 1338-1339; frogbot_marker_touch 941",
     "limit": "The purpose, wearing the armor down so the item can be taken, is inferred. Corrects the brief's 'rocket-jump special case'.",
@@ -739,7 +739,7 @@
   },
   {
     "id": "C83",
-    "claim": "Above skill 100 .accuracy is unset, so on a pool entity that never held a bot it is 0 and the fire tolerance is u^2 x 1440/(d-16) blended toward 22.5 + 360/(d-16) with weight c = .cheat_aim; at 400 units the mean tolerance is 1.25 + 22.2c degrees against 8.75 at skill 100, equal only at c = 0.34 (skill 134). Between skill 101 and 133 such a bot fires less readily than at skill 100, while each shot is pulled c of the way onto the target; on a reused entity the blend starts from the previous bot's .accuracy.",
+    "claim": "Above skill 100 .accuracy is unset, so on a pool entity that never held a bot it is 0 and the fire tolerance is u^2 x 1440/(d-16) blended toward 22.5 + 360/(d-16) with weight c = .cheat_aim; at 400 units the mean tolerance is 1.25 + 22.2c degrees against 8.75 at skill 100, equal only at c = 0.34 (skill 134). Between skill 101 and 133 such a bot has a smaller mean tolerance than at skill 100, while each shot is pulled c of the way onto the target; on a reused entity the blend starts from the previous bot's .accuracy.",
     "kind": "derivation",
     "basis": "L02, botimp.qc SetAttribs 44-53; botai.qc SetFireButton 1353-1374",
     "limit": "Not run; the comparison ignores the pull, which reduces the error of the shots that are fired. Answers C34's open effect.",
@@ -748,7 +748,7 @@
   },
   {
     "id": "C84",
-    "claim": ".prediction_error is not read on the look-aim-fire path; it only blurs predicted item respawns in UpdateGoal. The aim's lead uses the target's current velocity and the projectile speed (600 for grenades, 1000 for rockets and nails): scaled by .mouse_vel/57.29578 in SetMouse, unscaled in SetFireButton's fire test, which takes the smaller of the plain and led yaw errors and never leads pitch.",
+    "claim": ".prediction_error is not read on the look-aim-fire path; it only blurs predicted item respawns in EvalGoal, after UpdateGoal copies it into prediction_error_. The aim's lead uses the target's current velocity and the projectile speed (600 for grenades, 1000 for rockets and nails): scaled by .mouse_vel/57.29578 in SetMouse, unscaled in SetFireButton's fire test, which takes the smaller of the plain and led yaw errors and never leads pitch. SetMouse yaw tracking divides by 3D aim distance rather than horizontal distance, so it underestimates true yaw rate for nonlevel aim points; lead multiplies by the same 3D distance over speed.",
     "kind": "code reading",
     "basis": "L02, grep of .qc files for prediction_error (botai.qc 217, 307; botimp.qc 65, 1049; client.qc 1640); botai.qc FrameAI 2125-2148, SetFireButton 1276-1350; weapons.qc W_Attack 1106-1110, 1175, W_FireSpikes 684, 729",
     "limit": "The grenade lead ignores the grenade's 200 units/s of lift and its fall. Corrects the brief, which listed prediction_error among the chapter's skill settings.",
@@ -784,10 +784,10 @@
   },
   {
     "id": "C88",
-    "claim": "DesiredWeapon's order is: under rl_pref a safe rocket launcher; the lightning gun within 600 units (W_FireLightning's reach) and, when looking at the enemy, within 15 degrees of level; a safe rocket launcher; a lightning gun held back by the pitch test; within 600 units a safe grenade launcher, super nailgun, super shotgun, nailgun; else the shotgun. It never tests for water, and with no shells and nothing else qualifying it leaves the global desired_weapon unchanged.",
+    "claim": "DesiredWeapon's order is: under rl_pref a safe rocket launcher; the lightning gun within 600 units (W_FireLightning's reach) and, when looking at the enemy, passing the raw vectoangles pitch test (-15,15), without signed conversion; a safe rocket launcher; a lightning gun held back by the pitch test; within 600 units a safe grenade launcher, super nailgun, super shotgun, nailgun; else the shotgun. It never tests for water, and with no shells and nothing else qualifying it leaves the global desired_weapon unchanged. W_ChangeWeapon rejects insufficient ammo as well as missing weapons; stale valid choices can be applied.",
     "kind": "code reading",
-    "basis": "L02, botai.qc DesiredWeapon 1429-1534, CheckNewWeapon 1542-1563, SelectWeapon 1571-1592; weapons.qc W_FireLightning 491-547, W_ChangeWeapon 1299-1321",
-    "limit": "Whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units was not checked; the effect of a stale desired_weapon was not traced beyond W_ChangeWeapon's refusal.",
+    "basis": "L02, botai.qc DesiredWeapon 1429-1534, CheckNewWeapon 1542-1563, SelectWeapon 1571-1592; weapons.qc W_FireLightning 491-547, W_ChangeWeapon 1299-1321; defs.qc 1213; weapons.qc 1239-1322; client.qc 1121-1149; doors.qc 66-77",
+    "limit": "Whether a bot on dm4, dm6 or ztndm3 can be in water with an enemy within 600 units was not checked; the effect of a stale desired_weapon was not traced beyond W_ChangeWeapon's refusal. Door override (botai.qc 1220-1232, 1573-1574): no qualifying weapon leaves desired_weapon stale, and the impulse gate precedes the override. The firing test can fall through; client.qc 1121-1149 handles the switch before attack.",
     "home": "content/docs/06-looking-and-firing.md#sec-6-6",
     "status": "supported"
   },
@@ -805,7 +805,7 @@
     "claim": "The engine moves a MOVETYPE_STEP entity only when none of FL_ONGROUND, FL_FLY and FL_SWIM is set: it adds gravity, slides it with SV_FlyMove and plays demon/dland2.wav if it lands while it had been falling faster than 0.1 sv_gravity. Field's pre-think pass removes FL_ONGROUND from every living bot before the move (recording FL_WASONGROUND; a bot marked FL_ONTRAIN keeps FL_ONGROUND and is not moved), so the engine treats a walking bot as falling every frame and re-detects the floor in SV_FlyMove. thud_touch, the bot's touch function, which SV_FlyMove calls through SV_Impact after setting FL_ONGROUND, swaps a fresh landing's FL_ONGROUND for FL_THUD when the bot was not on the ground before the move, so the engine's landing test fails; FrogbotPostPhysics swaps it back.",
     "kind": "code reading",
     "basis": "L02 botai.qc FrameAI 2306-2333; botphys.qc thud_touch 333-339, FrogbotPostPhysics 352-355; client.qc PutClientInServer 625-626; plats.qc train_touch 227-237. L23 QW sv_phys.c SV_Physics_Step 790-818, SV_FlyMove 287-306, SV_Impact 162-186; WinQuake sv_phys.c 1468-1496.",
-    "limit": "Read, not run. That Field removes the flag in order to make the engine move the bot is our reading of the effect. Whether dm4, dm6 or ztndm3 has a func_train is unknown.",
+    "limit": "Read, not run. That Field removes the flag in order to make the engine move the bot is our reading of the effect. Whether dm4, dm6 or ztndm3 has a func_train is unknown. Reader 07: illustrated in Chapter 7 #f36; no new runtime evidence.",
     "home": "content/docs/07-moving-like-a-player.md#sec-7-3",
     "status": "supported"
   },
@@ -814,13 +814,13 @@
     "claim": "Field zeroes .waterlevel and .watertype before the engine move, so SV_CheckWaterTransition takes its 'just spawned' branch and plays no h2ohit1 splash; FrogbotPostPhysics restores Field's own measurement, taken before the move by pointcontents at 24 below, 4 above and 22 above the origin (the engine's player test uses 23 below, the box middle, 4, and view height 22). The water level a bot's code reads therefore describes its position before the last move, as NetQuake's PlayerPreThink reads for a player.",
     "kind": "code reading",
     "basis": "L02 botai.qc FrameAI 2265-2304, 2332; botphys.qc FrogbotPostPhysics 357-358. L23 QW sv_phys.c SV_CheckWaterTransition 673-703; WinQuake sv_phys.c SV_CheckWater 808-859, SV_Physics_Client 1069-1095.",
-    "limit": "Purpose (suppressing the splash) inferred from the effect; not run.",
+    "limit": "Purpose (suppressing the splash) inferred from the effect; not run. Reader 07: illustrated in Chapter 7 #f36; no new runtime evidence.",
     "home": "content/docs/07-moving-like-a-player.md#sec-7-3",
     "status": "supported"
   },
   {
     "id": "C92",
-    "claim": "For a bot, Field's frame order (friction and acceleration in the pre-physics pass, then PlayerPreThink_apply with the jump, then the engine's gravity and slide, then PlayerPostThink_apply) is NetQuake's order for a player (SV_RunClients/SV_ClientThink before SV_Physics: PlayerPreThink, gravity, SV_WalkMove, PlayerPostThink). DoFriction and the ground and air branches of VelocityForArrow reproduce the engine's formulas: proportional friction above stopspeed 100 and a fixed drop below; acceleration of sv_accelerate x dt x wish speed capped so the component along the wish direction does not exceed the wish speed; in the air the component cap is 30 while the step uses the full wish speed.",
+    "claim": "For a bot, Field's frame order (friction and acceleration in the pre-physics pass, then PlayerPreThink_apply with the jump, then the engine's gravity and slide, then PlayerPostThink_apply) is NetQuake's order for a player (SV_RunClients/SV_ClientThink before SV_Physics: PlayerPreThink, gravity, SV_WalkMove, PlayerPostThink). DoFriction and the ground and air branches of VelocityForArrow reproduce the engine's formulas: proportional friction above stopspeed 100 and a fixed drop below; acceleration of sv_accelerate x dt x wish speed capped by the remaining room below wish speed along the wish direction (no addition if already at or above it); in the air the component cap is 30 while the step uses the full wish speed.",
     "kind": "code reading",
     "basis": "L02 botai.qc FrameAI 1682-1740, 2258-2346; botphys.qc DoFriction 275-324, VelocityForArrow 173-242. L23 WinQuake host.c Host_ServerFrame; sv_user.c SV_UserFriction 122-160, SV_Accelerate 190-205, SV_AirAccelerate 207-226, SV_AirMove 326-360; QW pmove.c PM_Friction 324-382, PM_Accelerate 390-410, PM_AirAccelerate 412-434.",
     "limit": "QuakeWorld's player order differs (pmove does jump, friction, acceleration, gravity and move in one call); not run.",
@@ -838,7 +838,7 @@
   },
   {
     "id": "C94",
-    "claim": "In both builds a Frogbot in water follows NetQuake's rules, not QuakeWorld's: water friction sv_friction plus id's QuakeC drag 0.8 x waterlevel (a QuakeWorld player gets sv_waterfriction x waterlevel, 8 per second waist-deep against the bot's 5.6), a water jump of 225 units/s with no gravity until out of water (QuakeWorld: 310 with gravity), and the swim stroke 100/80/50 set in QuakeC. Neither build gives a bot edge friction in QuakeWorld: the QuakeWorld build has none, and QuakeWorld's own edge test traces the player hull from 24 units below the origin, which starts inside a floor, so its doubling does not fire on a floor; Field's NetQuake option qwphysics ('Quakeworld wall and edge slide') removes it too.",
+    "claim": "In both builds a Frogbot in water follows NetQuake's rules, not QuakeWorld's: water friction sv_friction plus id's QuakeC drag 0.8 x waterlevel (a QuakeWorld player gets sv_waterfriction x waterlevel, 8 per second waist-deep against the bot’s two successive scalings, whose first-order rate is 5.6 per second), a water jump of 225 units/s with no gravity until out of water (QuakeWorld: 310 with gravity), and the swim stroke 100/80/50 set in QuakeC. Neither build gives a bot edge friction in QuakeWorld: the QuakeWorld build has none, and QuakeWorld's own edge test traces the player hull from 24 units below the origin, which starts inside a floor, so its doubling does not fire on a floor; Field's NetQuake option qwphysics ('Quakeworld wall and edge slide') removes it too.",
     "kind": "code reading",
     "basis": "L02 client.qc PlayerPreThink_apply 836-866, 937-941, 960-976; botai.qc 1698-1713, 2328-2329; botphys.qc DoFriction 312-322; defs.qc 1112. L09 id_qw client.qc PlayerJump 758-791, WaterMove 802-878. L23 QW pmove.c PM_Friction 348-372, PM_WaterMove 444-502, CheckWaterJump 691-723, PlayerMove 862-904; pmovetst.c PM_PlayerMove 393-398; WinQuake sv_user.c SV_WaterMove 247-305, sv_phys.c SV_Physics_Client 1089-1090.",
     "limit": "Read, not run. Whether the QuakeWorld servers of 1998 matched the 1999 source is not established. Whether bots meet water on dm4, dm6 or ztndm3 is not checked.",
@@ -847,19 +847,19 @@
   },
   {
     "id": "C95",
-    "claim": "The step retry: obstruction finds a horizontal velocity change of at least 0.1 not explained by gravity, records the lost horizontal velocity and its direction into the wall; FrogbotPostPhysics then, if the bot was on the ground before the move or its waterlevel is at most 1, sets FL_ONGROUND and FL_PARTIALGROUND and calls walkmove into the wall for the distance lost, which uses the engine's monster step (18 units up, down to 36) and accepts unsupported spots; on success the lost velocity is restored with velocity_z 0. The condition differs from both engines: an airborne bot out of water may step up (NetQuake forbids it, 'don't stair up while jumping', QuakeWorld steps only on the ground or in water), and an airborne bot in deep water may not.",
+    "claim": "The step retry: obstruction finds a horizontal velocity change of at least 0.1 not explained by gravity, estimates the lost horizontal velocity and its direction; at zero surviving horizontal velocity it subtracts the projection onto the previous obstruction normal; FrogbotPostPhysics then, if the bot was on the ground before the move or its waterlevel is at most 1, sets FL_ONGROUND and FL_PARTIALGROUND and calls walkmove into the wall for the distance lost, which uses the engine's monster step (18 units up, down to 36) and accepts unsupported spots; on success the lost velocity is restored with velocity_z 0. The condition differs from both engines: an airborne bot out of water may step up (NetQuake forbids it, 'don't stair up while jumping', QuakeWorld steps only on the ground or in water), and an airborne bot in deep water may not.",
     "kind": "code reading",
     "basis": "L02 botphys.qc obstruction 9-66, FrogbotPostPhysics 365-383; client.qc PlayerPreThink_apply 1058. L23 QW pr_cmds.c PF_walkmove 970-1004, sv_move.c SV_movestep 110-218; WinQuake sv_phys.c SV_WalkMove 958-1049 (981-982); QW pmove.c PM_GroundMove, PM_WaterMove.",
-    "limit": "How often an airborne bot steps onto a lip on the three maps is unmeasured.",
+    "limit": "How often an airborne bot steps onto a lip on the three maps is unmeasured. Review 010: Stuck test also runs after death; a pending impulse 11 may survive respawn and kill the bot when post-think gates allow. botai.qc 2265–2281; player.qc 546–575; client.qc 562–670, 1120–1136; botphys.qc 347–385. Derivation, not run. Reader 07: illustrated in Chapter 7 #f38; no new runtime evidence.",
     "home": "content/docs/07-moving-like-a-player.md#sec-7-8",
     "status": "supported"
   },
   {
     "id": "C96",
-    "claim": "On a link whose .path_state has DIFFICULT, out of water, in the air and after .arrow_time2, VelocityForArrow ignores the key and rotates the horizontal velocity at the rate of the circle tangent to it through the linked marker, omega = 2 v (r.n)/(r.r), within the engine's air rule (step at most sv_accelerate x dt x sv_maxspeed, component at most 30). Its wish direction is any horizontal direction, not one of the eight keys relative to the view, and the turn per frame is at most about 30/v radians, so the turn per second grows as frames shorten.",
+    "claim": "On a link whose .path_state has DIFFICULT, out of water, in the air and after .arrow_time2, VelocityForArrow ignores the key and rotates the horizontal velocity at the rate of the circle tangent to it through the linked marker, omega = 2 v (r.n)/(r.r), within the engine's air rule (step at most sv_accelerate x dt x sv_maxspeed, component at most 30). Its wish direction is any horizontal direction, not one of the eight keys relative to the view, and the turn per frame has a rough scale of 30/v radians, only as a small-turn scale, not a strict bound; the acceleration budget also scales with frame time, so the effect depends on the binding cap.",
     "kind": "derivation",
     "basis": "L02 botphys.qc VelocityForArrow 85-134; botai.qc SetArrows 1926-1938 (DIFFICULT also set at run time while an edge holds the key, C74); botthink.qc AvoidEdge 228, RunAlongEdge 275 (.arrow_time2).",
-    "limit": "The per-frame bound is an approximation from the 30-unit cap for a request nearly perpendicular to the velocity; not run.",
+    "limit": "Small-turn scale only; not a strict bound; no runtime measurement.",
     "home": "content/docs/07-moving-like-a-player.md#sec-7-6",
     "status": "supported"
   },
@@ -886,7 +886,7 @@
     "claim": "Worked example: with sv_accelerate 10, sv_friction 4, a 320 limit and a 0.03 s frame, a forward key on flat ground gives speeds 96, 180, 254.4, 319.9, then 320 units/s; full speed after five frames (0.15 s), 12.9 units (0.040 s) behind a run at full speed from the start; for frame times 0.0125-0.05 s the shortfall is 10-17 units (0.03-0.05 s). At full speed each 0.03 s frame friction removes 38.4 units/s and the key restores it, so TravelTime's full-speed assumption holds once the bot runs.",
     "kind": "exact example",
     "basis": "Arithmetic of DoFriction (QuakeWorld branch) and VelocityForArrow's ground branch, botphys.qc 312-322, 226-242; StartFrame 268-272. Recomputed by hand and with a throwaway script in the Chapter 7 chat.",
-    "limit": "Flat ground, one forward key, constant frame time; slopes, stairs and the 57-unit rise of m57 -> m122 are not modelled.",
+    "limit": "Flat ground, one forward key, constant frame time; slopes, stairs and the 57-unit rise of m57 -> m122 are not modelled. Reader 07: illustrated in Chapter 7 #f37; no new runtime evidence.",
     "home": "content/docs/07-moving-like-a-player.md#sec-7-10",
     "status": "supported"
   },
@@ -901,7 +901,7 @@
   },
   {
     "id": "C101",
-    "claim": "Field's FrameAI makes every client SOLID_NOT for the whole pre-physics pass (Remove_Obstacles 1673-1680, Restore_Obstacles 1780-1787), so the droptofloor and trace probes of AvoidHazards and CanJumpOver ignore players; because the engine's findradius skips SOLID_NOT entities, CanJumpOver restores the clients' solidity for its one findradius call and removes it again.",
+    "claim": "Field's FrameAI makes every client SOLID_NOT for the whole pre-physics pass (Remove_Obstacles 1673-1680, Restore_Obstacles 1780-1787), so the droptofloor and trace probes of AvoidHazards and CanJumpOver ignore players; because the engine's findradius skips SOLID_NOT entities, CanJumpOver restores the clients' solidity for each landing-clearance findradius call and removes it again.",
     "kind": "code reading",
     "basis": "L02 botai.qc FrameAI 1673-1687, 1734-1739, 1780-1787; botutil.qc CanJumpOver 406-432. L23 QW pr_cmds.c PF_findradius 763-793 (781-782).",
     "limit": "Read, not run.",
@@ -910,7 +910,7 @@
   },
   {
     "id": "C102",
-    "claim": "AvoidHazards' JUMP_LEDGE branch is the only code that jumps up: it presses .button2 on the first frame, on the ground and after .arrow_time2, on which the linked marker's point is more than 18 units above the origin and (v_z + 270)^2 x 0.000625 reaches it, with no test of horizontal distance; lines 49-51 compute a normal nothing reads; the else-if skips the wall branch on such links even when no jump is pressed; the fall prediction and CanJumpOver look only for falls.",
+    "claim": "AvoidHazards' JUMP_LEDGE branch is the dedicated ledge-jump trigger: it presses .button2 on the first frame, on the ground and after .arrow_time2, on which the linked marker's point is more than 18 units above the origin and (v_z + 270)^2 x 0.000625 reaches it, with no test of horizontal distance; lines 49-51 compute a normal nothing reads; the else-if skips the wall branch on such links even when no jump is pressed; the other hazard jump trigger responds to falls, not ledge height.",
     "kind": "code reading",
     "basis": "L02 botthink.qc AvoidHazards 36-96, 144-206; botutil.qc CanJumpOver 345-452; defs.qc 1457, 1583.",
     "limit": "18 as STEPSIZE is inference (Chapter 5 records the same for HIGH_ENOUGH).",
@@ -928,7 +928,7 @@
   },
   {
     "id": "C104",
-    "claim": "FallSpot drops a player-sized helper (dropper) with droptofloor (256 units), uses a one-unit slab 'platform' to tell a stuck box (FALL_BLOCKED) from a deep drop, retries from 256 lower and returns FALL_DEATH for lava at the box's bottom or no floor within 512 units, FALL_LAND below fallheight (36 below the origin, or below the linked marker's point if lower) and FALL_FALSE otherwise. Only lava is tested by contents; gaps narrower than the 32-unit box are invisible; on the ground the probes start 18 up and 16 and 32 units ahead, so a straight, axis-aligned approach notices an edge only when the origin reaches it (16-unit probe) or 16 units before (32-unit probe).",
+    "claim": "FallSpot drops a player-sized helper (dropper) with droptofloor (256 units), uses a one-unit slab 'platform' to tell a stuck box (FALL_BLOCKED) from a deep drop, retries from 256 lower and returns FALL_DEATH for lava at the box's bottom or no floor within 512 units, FALL_LAND below fallheight (36 below the origin, or 36 below the linked marker's point if lower) and FALL_FALSE otherwise. Only lava is tested by contents; ideal level axis-aligned gaps narrower than the box can retain support; on the ground the probes start 18 up and 16 and 32 units ahead, so a straight, axis-aligned approach notices an edge only when the origin reaches it (16-unit probe) or 16 units before (32-unit probe).",
     "kind": "code reading",
     "basis": "L02 botutil.qc FallSpot 176-215, TestTopBlock 223-276; botthink.qc AvoidHazards 98-206; botimp.qc InitParameters 124-134; defs.qc 771-772, 1505-1508. L23 QW pr_cmds.c PF_droptofloor 1013-1036.",
     "limit": "The notice distance is a derivation for a head-on approach along a map axis; not run.",
@@ -937,7 +937,7 @@
   },
   {
     "id": "C105",
-    "claim": "CanJumpOver samples the flight exactly on the gravity-800 parabola: steps of 32 horizontal units (refined once to 8 after a block) with the mid-step vertical velocity (12800 = 800 x 16, 9600 = 800 x 12, 800 per unit step time), at most 20 steps while the last point is above fallheight; it accepts the first point over ground no worse than the present spot, slides blocked points along walls found by TestTopBlock and TestBottomBlock, and bends the arc by VelocityForArrow's turning_speed.",
+    "claim": "CanJumpOver samples the ideal gravity-800 parabola exactly without collision correction or speed changes: steps of 32 horizontal units (refined once to 8 after a block) with the mid-step vertical velocity (12800 = 800 x 16, 9600 = 800 x 12, 800 per unit step time), at most 20 steps while the last point is at or above fallheight; it accepts the first point over ground no worse than the present spot, slides blocked points along walls found by TestTopBlock and TestBottomBlock, and bends the arc by VelocityForArrow's turning_speed.",
     "kind": "derivation",
     "basis": "L02 botutil.qc CanJumpOver 345-452; botphys.qc VelocityForArrow 78, 103-105.",
     "limit": "Midpoint exactness assumes constant gravity 800 and no air control between points; not run.",
@@ -946,10 +946,10 @@
   },
   {
     "id": "C106",
-    "claim": "On the ground CanJumpOver refuses a landing within 84 units of any UNREACHABLE entity, and the bot itself is one (Field's comment: 'includes clients and self'); the first two points from the bot's origin lie within 84 units (about 37 and 73 for a jump at 320 units/s, 33 and 67 running off), so the bot turns back from a gap wider than its 32-unit box whose far side lies within about 80 units of its origin, which a running player would cross.",
+    "claim": "Grounded CanJumpOver rejects the first acceptable sample if a solid UNREACHABLE entity (including self) is within 84 units of its centre. At 320 units/s the first two ideal samples from the origin are within that radius for either run-off or jump. If both attempts first find acceptable ground there, AvoidEdge follows; a far edge within about 80 units of the origin can supply support at the second sample.",
     "kind": "derivation",
     "basis": "L02 botutil.qc CanJumpOver 404-435; client.qc ClientConnect_apply 1553; botthink.qc AvoidHazards 151-165. L23 PF_findradius (centre = origin + (mins+maxs)/2). Point distances computed in the Chapter 8 chat with a throwaway script.",
-    "limit": "Not run; whether such gaps lie on the routes of dm4, dm6 or ztndm3 is unchecked; why self is included cannot be recovered.",
+    "limit": "Conditional geometric derivation, not a universal gap width or measured crossing limit; BSP geometry and runtime unknown.",
     "home": "content/docs/08-avoiding-hazards.md#sec-8-6",
     "status": "supported"
   },
@@ -964,7 +964,7 @@
   },
   {
     "id": "C108",
-    "claim": "RunAlongEdge tries CanJumpOver from the first probe's point without and with a jump and returns on success without pressing .button2 (AvoidHazards presses it at 160); otherwise it traces 24.1 units below the origin from 32 ahead to 16 behind and mirrors the heading in the edge's horizontal normal, d' = d - 2(n.d)n, falling back to AvoidEdge if nothing is hit or n.d <= 0, and copies the hold into .arrow_time2 when n.d > 0.5.",
+    "claim": "RunAlongEdge tries CanJumpOver from the second probe's point minus the 18-unit lift without and with a jump and returns on success without pressing .button2 (AvoidHazards presses it at 160); otherwise it traces 24.1 units below the origin from 32 ahead to 16 behind and mirrors the heading in the edge's horizontal normal, d' = d - 2(n.d)n, falling back to AvoidEdge if nothing is hit or n.d <= 0, and copies the hold into .arrow_time2 when n.d > 0.5.",
     "kind": "code reading",
     "basis": "L02 botthink.qc RunAlongEdge 238-276; AvoidHazards 158-161, 170-180.",
     "limit": "Whether the missing jump press is deliberate cannot be recovered.",
@@ -973,7 +973,7 @@
   },
   {
     "id": "C109",
-    "claim": "AvoidEdge picks the key nearest the reverse of oldvelocity_'s horizontal part and copies the 0.15 s hold into .arrow_time2 (suspending JUMP_LEDGE jumps, jump simulations and DIFFICULT air turning); with lavacheat it first zeroes that horizontal velocity, so a changed key restarts from rest. Worked example: at default sv_accelerate 10 and sv_friction 4, a bot at 320 units/s that reverses its key stops within about 8 units at 0.03 s frames (5 to 11 units for 0.05 to 0.0125 s).",
+    "claim": "AvoidEdge picks the key nearest the reverse of oldvelocity_'s horizontal part and copies the 0.15 s hold into .arrow_time2 (suspending JUMP_LEDGE jumps, ground jump simulations and DIFFICULT air turning); with lavacheat it first zeroes that horizontal velocity, so a changed key restarts from rest. Worked example: at default sv_accelerate 10 and sv_friction 4, a bot at 320 units/s that reverses its key stops within about 8 units at 0.03 s frames (5 to 11 units for 0.05 to 0.0125 s).",
     "kind": "exact example",
     "basis": "L02 botthink.qc AvoidEdge 215-230, NewVelocityForArrow 19-28; botphys.qc DoFriction, VelocityForArrow ground branch (C92, C99); readme.txt 'lavacheat'. Recomputed with a throwaway script in the Chapter 8 chat.",
     "limit": "Flat ground, head-on, constant frame time; not run in the engine.",
@@ -982,16 +982,16 @@
   },
   {
     "id": "C110",
-    "claim": "Engine calls per bot per frame in the hazard check: none in water, at rest or on a JUMP_LEDGE jump frame; one droptofloor and one pointcontents in the air with no edge; two of each on open floor; about 14-40 droptofloor calls at an edge on flat ground at 320 units/s; at most about 210 droptofloor, 325 traceline, 43 pointcontents and 1 findradius.",
+    "claim": "Conditional builtin counts: two drops and contents tests on unobstructed open ground; one of each in clear air; no floor probes on early return. Ideal near-edge exhaustive 4+8 samples and two preliminary probes yield 14–42 drops. Conservative independent bounds: 212 droptofloor, 325 traceline, 44 pointcontents, 2 findradius.",
     "kind": "derivation",
     "basis": "L02 botthink.qc AvoidHazards 98-206, RunAlongEdge 250; botutil.qc FallSpot 176-215, TestTopBlock, TestBottomBlock, CanJumpOver 345-452.",
-    "limit": "Counts from the code, not measured; cost per call not measured.",
+    "limit": "Static bounds, not necessarily jointly attainable; no engine measurement.",
     "home": "content/docs/08-avoiding-hazards.md#sec-8-8",
     "status": "supported"
   },
   {
     "id": "C111",
-    "claim": "On the dm6 duel's link m121 -> m57 (rise 96) the JUMP_LEDGE test cannot fire at m121, so at least 50.4 units are climbed without a jump; the jump is pressed when the remaining rise first falls to 45.5625 units (more with upward v_z). The test guarantees only that the apex reaches m57's height; the airborne step retry of C95 lifts a bot whose feet are within 18 units of the lip, widening the window to about 63.5 units at contact. Whether this jump uses the retry depends on unknown geometry (E7).",
+    "claim": "On the dm6 duel's link m121 -> m57 (rise 96) the JUMP_LEDGE test cannot fire at m121 assuming zero vertical speed, so at least 50.4375 units must be gained before the ledge jump if trigger vertical speed is zero; the jump is pressed when the remaining rise first falls to 45.5625 units (more with upward v_z). The test checks ideal apex height only; the airborne step retry of C95 may lift a bot whose feet are within 18 units of the lip, widening the window to about 63.5 units at contact. Whether this jump uses the retry depends on unknown geometry (E7).",
     "kind": "inference",
     "basis": "C28, C95; L02 botthink.qc AvoidHazards 40-62; botphys.qc FrogbotPostPhysics 365-383; example.md beat 6.",
     "limit": "Geometry between m121 and m57 unknown (E7); not run.",
@@ -1000,7 +1000,7 @@
   },
   {
     "id": "C112",
-    "claim": "In 0.13 AvoidHazards (bothazd.qc 137-504) grows from 172 to 368 lines; the ledge jump adds an 80-unit horizontal gate below 100 units/s, a back-off when blocked and WAIT_GROUND; FallSpot is replaced by PredictSpot, FallSpotGround and FallSpotAir (botutil.qc 141, 181, 224); RunAlongEdge survives only inline under a comment (bothazd.qc 415-441); JUMP_LEDGE implies NO_DODGE (route_calc.qc 186-187, bothazd.qc 427, 436, botthink.qc 169); TestTopBlock and TestBottomBlock are unchanged.",
+    "claim": "In 0.13 AvoidHazards (bothazd.qc 137-504) grows from 172 to 368 lines; the ledge jump adds an 80-unit horizontal gate at or below 100 units/s before the key, a back-off when blocked and WAIT_GROUND; FallSpot is replaced in hazard prediction by FallSpotGround and FallSpotAir; PredictSpot serves enemy prediction (botutil.qc 141, 181, 224); RunAlongEdge survives only inline under a comment (bothazd.qc 415-441); JUMP_LEDGE implies NO_DODGE (route_calc.qc 186-187, bothazd.qc 427, 436, botthink.qc 169); TestTopBlock and TestBottomBlock are unchanged.",
     "kind": "code reading",
     "basis": "L03 0.13 bothazd.qc 118-525; botutil.qc 141-337; route_calc.qc 180-190; botthink.qc 165-172; code_inventory.json in_013.",
     "limit": "0.13's hazard prediction itself was located, not traced. Corrects the brief's 'RunAlongEdge and FallSpot are removed' (removed as functions only).",
@@ -1009,9 +1009,9 @@
   },
   {
     "id": "C113",
-    "claim": "Summed over Chapters 1-8 at default settings (QuakeWorld build, deathmatch 1), the classification ledger has 276 counted decisive inputs: map data 32 (11.6%), tuned constant 92 (33.3%), derived constant 45 (16.3%), skill setting 21 (7.6%), general logic 86 (31.2%, 8 of them computed over map data or the BSP); 17 more rows are server options. Map data and tuned constants together are 124 rows (45%); derived constants and general logic 131 (47%).",
+    "claim": "Summed at assumed defaults (QuakeWorld, deathmatch 1, powerups off): 274 counted rows: map data 32 (11.7%), tuned 92 (33.6%), derived 45 (16.4%), skill 21 (7.7%), general logic 84 (30.7%, 8 over map data); 22 option rows apart. Hand-chosen 124 (45%); derived and general 129 (47%).",
     "kind": "measurement",
-    "basis": "workflow/tools/partition.py over workflow/research/classification.md; each chapter's sum checked against its section's Counts line",
+    "basis": "workflow/tools/partition.py over workflow/research/classification.md; each chapter's sum checked against its section's Counts line; review 012 code_check_09",
     "limit": "Rows are unequal units (one map-data row stands for hundreds of links; one tuned row may hold a dozen literals); a skill field is counted where SetAttribs sets it and again where it is read; counts are of kinds of dependence, not of contribution to play. The sums inherit any error the code checks of Chapters 1-8 find.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-2",
     "status": "supported"
@@ -1036,45 +1036,45 @@
   },
   {
     "id": "C116",
-    "claim": "Tuned constants appear in every chapter and are the largest class overall; Chapter 4 (goal choice) holds 24 of the 92 and is half tuned. For at most four of the 92 rows does the source explain the figure: Calc_G_time_2's 40 markers per think (comment on the instruction limit), the skill-100 cheat threshold (readme), SelectSpawnPoint's 84-unit radius (id's code) and RocketAlert's 600 trace scale (inferred: it only has to reach a wall).",
+    "claim": "Tuned constants are the largest class: Chapter 4 has 23 of 92. Rationale for exact literals is rarely recoverable; skill 100 is documented, spawn radius 84 inherited, batch size 40 and RocketAlert scale 600 have functional explanations or inferences, not established exact-value rationales.",
     "kind": "measurement",
-    "basis": "classification.md tuned-constant rows and their Rationale cells",
+    "basis": "classification.md tuned-constant rows and their Rationale cells; review 012 code_check_09",
     "limit": "Rationale cells were written by each chapter; 'restates the figure' comments are counted as no rationale.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-3",
     "status": "supported"
   },
   {
     "id": "C117",
-    "claim": "By home chapter (QuakeWorld frame path, lineage.py attribution), Chapters 2, 3 and 8 are 100% Field's tokens, Chapter 4 96-100%, Chapter 7 89-94%, Chapter 1 74-77%, Chapter 5 57% and Chapter 6 54-67%; id's surviving text lies in death and respawn (Ch. 1), doors, buttons and triggers (Ch. 5) and weapons and damage (Ch. 6). Only 15 of 208 frame-path functions are id's unchanged. Chapter 2's load stage, off the frame path, is 61 functions and 22,161 tokens, all Field's code except StartItem (id's as modified by Field).",
+    "claim": "Tables 9.3–9.4 reproduce recorded frame-path lineage totals (208 functions, 28,735 tokens QUAKEWORLD; 209, 29,201 QUAKE). Chapter 2 load-only homed L functions: 58, 21,842 tokens QUAKEWORLD; StartItem and trigger_teleport modified id, others new or replaced.",
     "kind": "measurement",
-    "basis": "workflow/tools/partition.py over lineage.json (QUAKEWORLD) with homes from chapter_map.md §4; totals reproduce lineage.json summary.frame_path",
+    "basis": "workflow/tools/partition.py over lineage.json (QUAKEWORLD) with homes from chapter_map.md §4; totals reproduce lineage.json summary.frame_path; review 012 code_check_09",
     "limit": "Token similarity, not authorship; id's share in replaced functions is an upper estimate; engine callbacks (path E) are outside the frame path, and adding the homed ones raises Chapter 5 to 62-65%.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-5",
     "status": "supported"
   },
   {
     "id": "C118",
-    "claim": "Server options are 17 of 293 ledger rows (6%), most in goal choice (6) and looking and firing (4); they change the rules, not the balance of the partition, so the book reports one partition at default settings (closes chapter_map.md decision 5's open alternative).",
+    "claim": "22 of 296 distinct ledger rows (7%) are server options or powerup-only effects, including 9 in Chapter 4 and 5 in Chapter 6. The default partition excludes these; no alternative partition is computed.",
     "kind": "measurement",
-    "basis": "classification.md server-option rows; workflow/tools/partition.py",
+    "basis": "classification.md server-option rows; workflow/tools/partition.py; review 012 code_check_09",
     "limit": "Default settings and deathmatch 1 only; the partition under deathmatch 4 or teamplay is not computed.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-4",
     "status": "supported"
   },
   {
     "id": "C119",
-    "claim": "Verdicts on the four competing answers: clean layers not supported (the dm6 door's rows span three stages, DIFFICULT changes perception, looking, dodging and air turning, and control does not flow one way); tangle supported for files, not behaviors (every one of 276 rows names one function and line); data and constants supported for what the bot wants, when it acts and where it may go (45% of rows, more than half in Chapters 2, 4 and 5), rejected for routing, perception and movement; mostly id's code rejected (Field 73-79%).",
+    "claim": "Verdicts in §9.6 are synthesis of 274 default rows and static token estimates: clean layers not supported; tangle supported for files, not behaviors; hand-chosen 124 of 274; mostly id rejected under the recorded attribution method.",
     "kind": "synthesis",
-    "basis": "C113-C117; C16; lineage.md §1 finding 2; botai.qc FrameAI order (Chapter 1 §1.4); client.qc PlayerPostThink_apply 1362-1365 (C87)",
+    "basis": "C113-C117; C16; lineage.md §1 finding 2; botai.qc FrameAI order (Chapter 1 §1.4); client.qc PlayerPostThink_apply 1362-1365 (C87); review 012 code_check_09",
     "limit": "Synthesis over counted rows; no game was run.",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-6",
     "status": "supported"
   },
   {
     "id": "C120",
-    "claim": "To move the bot to another map or mod, five groups go with it besides the driver (StartFrame, FrameAI, lists.qc): a map file per map and its LoadMarkers entry with the loader and route-time code (srcnotes.txt: 'The map file must be in the compile list and be loaded in LoadMarkers (in marker.qc). You have to recompile.'); the desire table (UpdateWeapons, UpdateTotalDamage, the goal_* functions, goal_client); SetAttribs; the physics emulation with engine values written as literals (gravity 800, stop speed 100, jump 270, air limit 30, the player's box); and the wrapped builtins sound (botai.qc 94-99), remove, stuffcmd, sprint and bprint (defs.qc 1167-1170, 1183-1187, 1297-1328).",
+    "claim": "Porting groups in §9.7: map files registered in preprogs.src and LoadMarkers; desire functions; SetAttribs; physics emulation; sound/remove/stuffcmd wrappers and sprint/bprint message routines, plus frame driver. sound uses msg_entity and calls sound_apply then check_sound; remove uses self; stuffcmd filters FL_PLAYER; sprint writes network messages and bprint iterates players. srcnotes.txt point 8 requires recompilation.",
     "kind": "code reading",
-    "basis": "L02 srcnotes.txt point 8; marker.qc LoadMarkers; defs.qc 1160-1328; botai.qc 94-99; Chapters 1, 2, 4, 6 and 7",
+    "basis": "L02 srcnotes.txt point 8; marker.qc LoadMarkers; defs.qc 1160-1328; botai.qc 94-99; Chapters 1, 2, 4, 6 and 7; review 012 code_check_09",
     "limit": "Not tried on a new map or mod. The centerprint wrapper is commented out (defs.qc 1239-1246).",
     "home": "content/docs/09-logic-data-and-constants.md#sec-9-7",
     "status": "supported"
@@ -1239,6 +1239,42 @@
     "basis": "botai.qc FrameAI 1910-1918, 2204-2208; frogbot_marker_touch 989-1098; C121, C133",
     "limit": "Derivation, not run; the QuakeWorld server's interpreter is unread, as for C131 and C133.",
     "home": "content/docs/05-following-a-route.md#sec-5-7",
+    "status": "supported"
+  },
+  {
+    "id": "C139",
+    "claim": "The Quake Bot Archive holds published Frogbot waypoint files for many maps that Field did not ship: frogbotmaps.zip covers 125 maps besides dm4, dm6 and ztndm3 in QuakeC map functions, thirteen single packages duplicate files of it, Christian Michael's 0.12c build of April 1999 plays ten more maps, and the Frogbot Clan Arena sources register up to 375 maps.",
+    "kind": "cited result",
+    "basis": "L25, L26, L27; workflow/tools/waypoint_library.py; workflow/research/waypoint_libraries.md",
+    "limit": "One archive at one commit, not a census. Says what files exist, not who used them. Most authors are unnamed.",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-9; content/docs/00-introduction.md; content/docs/appendix-a-release-history.md#sec-a-2",
+    "status": "supported"
+  },
+  {
+    "id": "C140",
+    "claim": "Of the 125 other maps in frogbotmaps.zip, 107 have a file that compiles into 0.12c once its preprocessor lines are removed and it is registered in preprogs.src and LoadMarkers; the other 18 use link slots P6-P7 or zones Z17-Z24, which 0.12c does not declare. All 125 compile into 0.13.",
+    "kind": "measurement",
+    "basis": "L25, L02, L03; fteqcc 3343+svn3400 on scratch copies of both source trees, each file alone and all fitting files together (0.12c in its QUAKE and QUAKEWORLD builds, 0.13 in its QUAKE build); waypoint_library.py gives the same split from the text alone",
+    "limit": "Compiled, not run. fteqcc is not a compiler Field's readmes name, and 1998 compilers may have lower limits. 0.13 was compiled with the Creepcam files from L03. A file that compiles is still correct only for the BSP it was made for.",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-9; content/docs/00-introduction.md; content/docs/01-one-server-frame.md#sec-1-3; content/docs/02-the-waypoint-graph.md#practical-meaning",
+    "status": "supported"
+  },
+  {
+    "id": "C141",
+    "claim": "The marker numbering rule of C26 agrees with the level itself on eleven maps: for ztndm1-ztndm6, bless, rapture1, fribdev1, fribdev1_2 and fribdev1_3 the number of BSP entities whose spawn functions call AddToQue (deathmatch entities only) equals the number of markers the waypoint file leaves before its first N() call (51 for Field's own ztndm3). ztndm3's m2, the marker without zone or links, is a trigger_once.",
+    "kind": "measurement",
+    "basis": "L26 BSP entity lumps, L25 and L02 map files; workflow/tools/waypoint_library.py --bsp",
+    "limit": "A count and one identity, not a check of every marker. The two fribdev1 variants are compared with the fribdev1 file. dm4.bsp and dm6.bsp not available.",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-2",
+    "status": "supported"
+  },
+  {
+    "id": "C142",
+    "claim": "0.13 widens the map file format of 0.12c: eight link and description slots (P0-P7, D0-D7) instead of six and 24 zone functions instead of 16. FBCA 1.01kt keeps those limits and adds ROCKET_JUMP on description bit 512, which 0.12c names SHORT_HAZARD and no runtime code tests.",
+    "kind": "code reading",
+    "basis": "L03 defs.qc 1633, 1644 and route_fields.qc 759-962 (Z17-Z24); L02 defs.qc 1549, 1578-1585 and marker.qc Z1-Z16; L27 defs.qc",
+    "limit": "0.13 markers still end at m300; the Trinca sources extend them to m350.",
+    "home": "content/docs/appendix-b-waypoint-format.md#sec-b-9; content/docs/02-the-waypoint-graph.md#sec-2-12",
     "status": "supported"
   }
 ]

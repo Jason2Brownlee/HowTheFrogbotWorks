@@ -1,0 +1,7 @@
+# Reader round 5: Chapter 5
+
+- Replace ASCII: adopted, Figure 5.1 (f30), preserving the four states, deferred touch, candidate scoring, commitment, key choice and timeout/recovery. The state diagram abstracts the detailed early returns and hazard override, which remain in prose.
+- Add explanatory pictures: adopted, Figure 5.2 (f31) distinguishes the original target from the LOOKAHEAD scoring reference; Figure 5.3 (f32) gives an illustrative horizontal dot-product comparison. The direction diagram uses an explicit vector schematic (solid candidate vectors and dashed desired vector), rather than control-flow arrows. No figures in opening or practical conclusion.
+- Break up large tables: adopted for the function and state inventories, distributed by stage with linked explained-in cells for functions. The classification and constants tables remain together in §5.12 to preserve the audit totals.
+- Added local entity-reference and function-field explanation and numerical key trace. Existing source excerpts unchanged. C136–C138 remain applicable; no classification change. Existing map and interpreter uncertainties remain open.
+- Figures generated with figkit and checked against stored source; inspected CairoSVG color and grayscale renders at 720 and 446 pixels (118 mm at 96 dpi); corrected label collision in f32. Hugo unavailable and layouts omitted, so actual site/reflow not checked.
