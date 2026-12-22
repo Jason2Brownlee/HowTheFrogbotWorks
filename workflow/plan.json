@@ -1,13 +1,5 @@
 [
   {
-    "id": "introduction",
-    "phase": "07_plain_language",
-    "title": "Build the reading guide",
-    "task": "Rewrite the introduction as an invitation to the problem and a usable guide. Link the short route through What We Know, the chapter openings and practical endings, and A Final Word. Show a full reading route and precise paths to technical support. Keep the synopsis separate. From Jason's Chapter 1 reading notes (20 Dec 2026): give a short guide to how the book is laid out, with one line per chapter and appendix saying what it covers, after the section on how we read the code; and state the method in plain words (one frame as the unit, the five-way classification test, the lineage comparison with id's QuakeC, excerpts checked against the stored source). The diagram key already sits in that section. Use focus.py short and extract page titles and headings programmatically.",
-    "done": "a reader can choose a path and follow it without guessing where material lives",
-    "attach": []
-  },
-  {
     "id": "author_book",
     "phase": "08_editorial",
     "title": "Resolve my end-to-end reading notes",

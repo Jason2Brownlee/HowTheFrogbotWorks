@@ -4285,3 +4285,28 @@ Reviewed the short path as one sequence and revised all nine openings and practi
 
 - Short path: the revised endings of Chapters 1, 4 and 8 now contain lists and are not rendered in Hugo (layouts absent); check them with make serve.
 
+## 64. [Build the reading guide](prompts/07_plain_language/introduction.md)
+
+Rewrote content/docs/00-introduction.md as an invitation and a reading guide. It now states the method in four parts (one frame, five input classes, lineage comparison, checked excerpts), gives one short entry per chapter and appendix, and sets out a short route, a full route, a route for changing the bot and a table for finding technical support. The question, version definition, dm6 game and diagram key are kept. No new finding or claim; the synopsis is untouched.
+
+**Decisions**
+
+- The introduction is delivered in the package, because the whole page is rewritten.
+- The short route stops each practical ending at the paragraph that begins 'If you write QuakeC'; all nine endings have exactly one.
+- The lookup table in the introduction is unnumbered, like the diagram key, because the page has no chapter number.
+- The verifier's list names repository paths under workflow/; if that folder is ever dropped from the public repository, the list must change.
+
+**Checks**
+
+- make check passed on the staged tree.
+- Every internal link label in the introduction was compared by script with the title or heading at its destination.
+- check_excerpts.py run on all pages: every block in Chapters 1 to 9 matches; the one known partial-line block in Appendix B still fails the tool.
+- Short route measured by word count at under a tenth of the full route.
+- Page rendered with Pandoc and headless Chrome; top half inspected, through the short route list. Not done: Hugo, PDF and EPUB rendering, and the public address of the companion repository.
+
+**New or revised issues**
+
+- The rewritten Introduction (routes, lookup table, repository paths) is not rendered in Hugo (layouts absent); check it with make serve. The companion repository URL and its workflow/ paths were not reachable from the task's environment; confirm they are public before release.
+
+Removed or revised issues from previous receipt (one-based) — 18
+

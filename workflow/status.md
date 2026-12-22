@@ -1,10 +1,10 @@
 # How the Frogbot Works
 
-**[Next chat — Build the reading guide](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
+**[Next chat — Resolve my end-to-end reading notes](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
 
 How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?
 
-**63 finished** · 13 scheduled · synthesis
+**64 finished** · 12 scheduled · synthesis
 
 ## Open decisions and checks
 
@@ -25,7 +25,7 @@ How does the Frogbot decide, on each server frame, which movement keys, jump, fi
 - Map: F labels over-include; Chapter 5 confirmed only the dm6 door chain on a supported map (C76); Chapter 6 found no trap or button function on the look-aim-fire path, so which traps a bot reaches still needs the BSP entity lists for dm4, dm6 and ztndm3. Chapter 5 §5.3 and §5.10 now name lifts and trains (plat_center_touch, train_touch) among check_marker's callers; whether the maps have them is equally unknown.
 - Example: dm6 entity markers m1-m51 (spawn points, launcher, zone 1 items, door) are unidentified; an entity list extracted from Jason's own dm6.bsp would make E4-E8 concrete.
 - Example: the geometry between m121 and m57 (96-unit rise) and the line of sight to m58 are assumptions (E7, E8).
-- The new introduction paragraph is not rendered in Hugo; run make test-site and make site locally.
+- The rewritten Introduction (routes, lookup table, repository paths) is not rendered in Hugo (layouts absent); check it with make serve. The companion repository URL and its workflow/ paths were not reachable from the task's environment; confirm they are public before release.
 - Appendix B rendering (Tables B.1-B.3) unchecked in Hugo; run make test-site and make site locally.
 - Waypoints: the identity of the one queued entity per map without zone or links (dm4 m50, dm6 m50) needs the BSP entity lists, like m1-m51; ztndm3 m2 is a trigger_once (C141).
 - Chapter 1 as revised by reader_01 (Figures 1.1-1.5, Tables 1.1-1.8, KaTeX in Table 1.6) and the Introduction's diagram key were rendered with Pandoc and headless Chrome, not Hugo (the review ZIP carries no layouts); run make serve locally and check the figures and the split tables.
@@ -99,11 +99,11 @@ How does the Frogbot decide, on each server frame, which movement keys, jump, fi
 
 ## Latest work
 
+- [Build the reading guide](prompts/07_plain_language/introduction.md) — Rewrote content/docs/00-introduction.md as an invitation and a reading guide. It now states the method in four parts (one frame, five input classes, lineage comparison, checked excerpts), gives one short entry per chapter and appendix, and sets out a short route, a full route, a route for changing the bot and a table for finding technical support. The question, version definition, dm6 game and diagram key are kept. No new finding or claim; the synopsis is untouched.
 - [Review all nine openings and practical endings](prompts/07_plain_language/short_path.md) — Reviewed the short path as one sequence and revised all nine openings and practical endings, with smaller corrections to What We Know and A Final Word. Openings now answer in plain language without code identifiers; endings give the practical meaning first and keep the QuakeC directions after it. Overclaims and errors were corrected against the owning sections and source, among them six (not seven) aim settings between skill 0 and 100, the enemy choice that does use line of sight, gap jumps that need no mark, and step climbing under a client engine. Findings and evidence: workflow/research/short_path.md. No new claim. Also fixed focus.py issues -q, which failed without a chapter number.
 - [Write the preface and A Final Word](prompts/07_plain_language/preface.md) — Wrote the preface (00-preface.md) and A Final Word on the Frogbot (90-conclusion.md). Both open on one question: when the bot does something clever, did it work that out, or did somebody tell it? The closing answers with the marked ledge jump and the simulated gap jump, then gives the findings, which approach suits which conditions, a first experiment, the confidence justified, what was not covered and five next studies. No new result or claim.
 - [Write What We Know](prompts/07_plain_language/summary.md) — Wrote content/docs/00-summary.md (What We Know, weight 8): the whole-book question, a direct answer, the waypoint file as its main condition, six findings framed by what a reader can predict or change, each paired with its limit, and what the counts cannot show. Every answer was read against its owning section. style.md now records that this page names version 0.12c once because it precedes the Introduction.
 - [Show how to change or adapt the bot](prompts/06_explanation/transfer.md) — Added three worked changes to Chapter 9's practical section: supporting ztndm5, doubling the megahealth's desire and porting to a round-based mod, each with dependencies, likely breakage and a refuting test. The first two were built and run on MVDSV with bots only; the third is an illustrative plan beside the documented Frogbot Clan Arena port. Evidence in workflow/research/transfer.md (C144-C148, L31).
 - [Retrace the bot from the code](prompts/05_stability/foundation_review.md) — Independent technical review of 0.12c against all nine chapters and the appendices. The frame, branches and partition hold. Two material defects in Chapter 9 were repaired: the headline share left out hand-set skill scales, and one id constant was credited to Field. Note: workflow/research/reviews/013_foundation_review.md.
-- [Generate the file and function index appendix](prompts/05_stability/appendix_index.md) — Added Appendix C, the file and function index: 364 functions in 27 files, each with one row, one home and one lineage label, generated by workflow/tools/function_index.py from the inventory, the chapter map and the lineage record. 73 functions the book names had no home in chapter_map.md; its new section 9 gives them one, settles the seven rows section 4 cuts and corrects four stage labels. Checking the chapters against the index found one wrong label (train_touch in §5.10 is Field's, not id's modified) and one pointer to the wrong section (spawn_tfog and spawn_tdeath in Table 5.12). Tables 9.3 and 9.4 are unaffected.
 
 [Full history](history.md) · [Plan](plan.md)
