@@ -6,14 +6,22 @@ title: "How the Frogbot Works"
 
 **Jason Brownlee**
 
-*How do you make a computer opponent move and fight like a person, using nothing but the scripting language that shipped with the game?*
+*A bot from 1998 hops up onto a ledge. A moment later it leaps across a gap. Which of those jumps did it work out for itself?*
 
-In 1998 Robert Field set out to build a Quake bot that played like a human. Instead of sliding a monster across the floor, his Frogbot was meant to steer with the same movement, jump and fire commands a player uses, all in QuakeC. The bot became a long-lived opponent in the Quake community, and its source code is now available under the GPL.
+Only the second. Somebody marked the ledge for it in advance. At the gap, the bot simulated its own flight and found safe ground on the far side. On the screen both look like the same skill. The source code tells them apart.
 
-This book reads that source code with you. It follows the last stable release, version 0.12c, through the questions a programmer would ask of it. What happens on every server frame? How does the bot know where it can go? How does it pick what to chase, how does it aim, and how does it turn a decision into a key press? Which parts did Field write, and which came from id Software's own QuakeC?
+The bot is the Frogbot, which Robert Field wrote for Quake in the game's own scripting language, QuakeC. He built it to play through the direction keys, jump and fire buttons that a person uses. This book opens its source code and follows one bot, frame by frame, as it finds its way, picks its fights and pulls the trigger.
 
-There is a less flattering possibility to test as well. The bot plays only on maps that have been annotated by hand, and many of its choices rest on numbers that someone tuned. For each behavior the book asks whether the skill lives in general logic, in those annotations or in the tuning, and says plainly when the answer is the data.
+Along the way you will discover:
 
-Each answer is grounded in the code itself. Short functions and excerpts, call graphs, state diagrams and plain explanation take the place of page-long listings.
+- how the bot knows where it can go, and why it cannot play on a map that nobody has marked
+- how it weighs what an item is worth against the time it takes to get there
+- why it always has an idea where you are, yet normally has to see or hear you before it takes aim
+- how it turns its view as if a hand were moving a mouse, and why more skill does not improve everything
+- how much of its play comes from general logic, and how much from map notes and numbers that somebody chose by hand
 
-If you are a programmer with an interest in Quake, you can read it cover to cover and come away able to explain how the bot works. If you write QuakeC, you should finish knowing where to change the bot and what you would have to adapt to move it into a mod of your own.
+Short excerpts from the code, diagrams and plain explanation replace page-long listings. One duel on the map dm6, worked out by hand from the code, runs through the chapters and ties them together. The book is also clear about what code cannot tell you, such as how strong the bot is against people.
+
+If you can read a C-like language and have played some Quake, you have what you need. A short primer covers QuakeC, and a short route takes you through the findings without the code. By the end you should be able to explain the bot to somebody else. If you write QuakeC, you should also know where to change it and what has to come along if you move it into a mod of your own.
+
+**[Start with the Introduction](00-introduction.md)**

@@ -31,9 +31,9 @@ Inside the function there are only statements of the nine forms in [Table B.1](#
 
 *All the statements after `LSQ()` are grouped by marker in the order `SaveMarkers` writes them: `.view_ofs_z`, `.T`, goal, zone, links, descriptions, and the door record. `LoadMarkers` does not depend on that order, but it does need every `N` to come before `LSQ()` and every other statement after it.*
 
-Here are the last waypoint line of `map_dm6.qc`, the closing of the numbering, and the record of one waypoint from line 24 of the same file.
+Here are the last three waypoints of `map_dm6.qc`, the statement that closes the numbering, and the record of one waypoint.
 
-*Reformatted from `map_dm6.qc`, lines 10, 11 and 24. The file puts many statements on one line; here each has its own.*
+*Reformatted from `map_dm6.qc`: the end of line 10, all of line 11 and part of line 24. The file puts many statements on one line; here each has its own, and `...` marks what is left out.*
 
 ```text
 N('554 -1089 113');
@@ -79,7 +79,7 @@ The consequence for a new map: the numbers in its file are valid only for one BS
 
 ![Call graph and flow. N calls spawn_marker and AddToQue, and info_player_deathmatch calls AddToQue and sets its own fields; both give the entity FL_MARKER and a .view_ofs of 81, 81, 25, so its point is its origin. StartItem calls AddToQue and schedules PlaceItem 0.2 seconds later; if droptofloor finds the floor, PlaceItem sets FL_MARKER and a .view_ofs of 31, 31, 25, a point 25 units above the floor, then calls AssignVirtualGoal; otherwise it removes the item.](/figures/f07_marker_routes.svg)
 
-*Generated from the project's function inventory and checked against `marker.qc`, `client.qc` and `items.qc`. `StartItem` is id's code as modified by Field; the rest is Field's code. Teleporters, their destinations and doors take smaller routes of their own, described below.*
+*Generated from an inventory of the source's functions and checked against `marker.qc`, `client.qc` and `items.qc`. `StartItem` is id's code as modified by Field; the rest is Field's code. Teleporters, their destinations and doors take smaller routes of their own, described below.*
 
 **Placed waypoints.** `spawn_marker` also sets `.frame` to 12, which no part of the route code reads.
 
@@ -258,7 +258,7 @@ The three shipped maps are not the only ones with waypoints. Other people wrote 
 | `src372.rar`, `src375.rar` and their builds | FBCA 1.01kt source that registers 372 and 375 maps, with their waypoint files | The 375-map version is credited to Trinca by a later readme. Newest files January and April 2006. | FBCA |
 | `waypoint.zip` | A NetQuake build of FBCA 0.85 with the in-game waypoint editor | Unsigned. File dates 2013 and 2014. | Writes waypoint files; the bots of FBCA read them |
 
-*From the Quake Bot Archive (Brownlee, 2026): Frogbot map files (1998–2003), Michael (1999), Trinca (2006) and Frogbot waypoint editor (2014). `frogbot.lha` and `frogmaps.lha` are in the archive's `bin/` folder and the rest in `bin/frogbot/`. File dates are those stored in the packages and may be dates of copying. The archive's `src252.rar` is an earlier state of the Trinca source without its waypoint files. The *Frogbot Editor* (1998), `fbedit12.zip` to `fbedit18.zip` in the same folder, edits the `.bot` files that name and color the bots, not waypoints. The list says what survives in one archive, not how much any of it was used.*
+*From the Quake Bot Archive (Brownlee, 2026): Frogbot map files (1998–2003), Michael (1999), Trinca (2006) and Frogbot waypoint editor (2014). `frogbot.lha` and `frogmaps.lha` are in the archive's `bin/` folder and the rest in `bin/frogbot/`. File dates are those stored in the packages and may be dates of copying. The archive's `src252.rar` is an earlier state of the Trinca source without its waypoint files. The *Frogbot Editor* (1998), `fbedit12.zip` to `fbedit18.zip` in the same folder, edits the `.bot` files that name and color the bots, not waypoints; Field's 0.12c readme credits it to Tony Browneller (Field, 1998i). The list says what survives in one archive, not how much any of it was used.*
 
 What decides whether a file fits is how many links and zones it uses. The Frogbot declares six link slots, `.P0` to `.P5`, and zones `Z1` to `Z16`. In 0.13 there are eight slots, `.P0` to `.P7`, and zones up to `Z24`, and FBCA keeps those limits. A file that uses `.P6` or `Z17` names something the Frogbot's source does not define, and the compiler stops. Eighteen of the 125 maps in `frogbotmaps.zip` have only files of that kind: aerowalk, airar, amphi2, argonaut, blizz2, condemn, ctf1, ctf2, ctf5, ctf8, e1m5duel, marena2, pkeg1, povdmm4, q1arena, ravage, ravage2 and spinev2. The collection's own versions of dm4, dm6 and ztndm3 are also of that kind.
 

@@ -137,6 +137,9 @@ def inventory():
                 else:
                     need(rest and rest[0].startswith('|'), f'{where}: supply a table')
             clean = re.sub(r'`+[^`]*`+', '', line)
+            # assemble() rewrites links only outside code, so such a link would break in print and EPUB
+            need(not re.search(r'\[[^\]\n]*`[^\]\n]*\]\((?:#|[^)\s]*\.md)', line),
+                 f'{where}: move the code out of the internal link label')
             foot = re.match(r'^\[\^([\w-]+)\]:', clean)
             if foot:
                 defs.append(foot[1])

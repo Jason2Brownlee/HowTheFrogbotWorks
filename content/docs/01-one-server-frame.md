@@ -21,7 +21,7 @@ The [Introduction](00-introduction.md#architecture) says what the parts of the b
 
 *Conceptual schematic of the QuakeWorld build, read from `world.qc`, `botai.qc` and `botphys.qc`. The engine's physics step moves every entity except the human players, whom QuakeWorld moves after it, as it reads their packets. The position of `FrogbotPostPhysics` after the bots' movement, and of the humans' moves after the whole pass, are read from id's engine source in [§1.4](#sec-1-4). Entities later in the entity table than `postphysics`, such as the waypoints and anything spawned during play, are run after it. Under each box is the chapter that explains that step.*
 
-The labels name the functions that [Table 1.1](#table-1-1) lists with their files, callers and lineage. Lineage here uses four words throughout the book: *Field's code* for functions he wrote or rewrote, *id's code* for id Software's QuakeC kept unchanged, *id's code as modified by Field*, and *third-party code*. The labels come from a token-level comparison of every function with [id's QuakeC](00-introduction.md#versions); for a function Field replaced, the table says when id's lines survive inside it. Each later section gives a short table of its own functions in the same form. [Appendix C](appendix-c-function-index.md) lists every function the book names by file, with the same labels, and [§C.2](appendix-c-function-index.md#sec-c-2) says how they were measured and how far to trust them.
+The labels name the functions that [Table 1.1](#table-1-1) lists with their files, callers and lineage. Lineage takes one of four labels throughout the book: *Field's code* for functions he wrote or rewrote, *id's code* for id Software's QuakeC kept unchanged, *id's code as modified by Field*, and *third-party code*. The labels come from a token-level comparison of every function with [id's QuakeC](00-introduction.md#versions); for a function Field replaced, the table says when id's lines survive inside it. Each later section gives a short table of its own functions in the same form. [Appendix C](appendix-c-function-index.md) lists every function the book names by file, with the same labels, and [§C.2](appendix-c-function-index.md#sec-c-2) says how they were measured and how far to trust them.
 
 ###### Table 1.1 — Functions that run every frame {#table-1-1}
 
@@ -33,7 +33,7 @@ The labels name the functions that [Table 1.1](#table-1-1) lists with their file
 | `FrogbotPostPhysics` | `botphys.qc` | the engine, as the think of the `postphysics` entity | after entity physics | Field's code |
 | `PlayerPostThink_apply` | `client.qc` | `FrogbotPostPhysics`; `PlayerPostThink` for humans | after entity physics | Field's code; replaces id's `PlayerPostThink` |
 
-*Lineage in this chapter's tables is the QuakeWorld build's label from the project's lineage comparison.*
+*Lineage in this chapter's tables is the label from our comparison of the QuakeWorld build with id's QuakeC.*
 
 ### Three things called a think
 
@@ -55,7 +55,7 @@ A bot is on the second list only. The engine gives it none of the services in th
 
 ### The pool of bot entities
 
-The bots' entities are made before anyone asks for a bot. When the map loads, `worldspawn` schedules `InitFrogbots` to run 0.2 seconds later, as the think of a helper entity called [`dropper`](00-quakec-primer.md#dropper). `InitFrogbots` does three things in order.
+The bots' entities are made before anyone asks for a bot. When the map loads, `worldspawn` schedules `InitFrogbots` to run 0.2 seconds later, as the think of a helper entity called `dropper` ([QuakeC primer](00-quakec-primer.md#dropper)). `InitFrogbots` does three things in order.
 
 1. It spawns a pool of ordinary entities, one for each of `maxplayers`, the Frogbot's own count of player slots, and numbers their `.score_pos` from 0 upward.
 2. It spawns one more entity, `postphysics`, whose think is `FrogbotPostPhysics`.
@@ -77,7 +77,7 @@ Otherwise it counts the new bot in `numberofbots` and takes the pool entity `Ent
 
 ![Call graph: ImpulseCommands, AddBots and LoadFrogbot call AddBot, which calls in order EntityAt, ClientConnect_apply (which calls Add_client, which calls AddToList), SetAttribs and PutClientInServer (which calls SelectSpawnPoint and NewItems). All are Field's code except SelectSpawnPoint, id's code as modified by Field.](/figures/f02_bot_joins.svg)
 
-*Call graph of the QuakeWorld build, generated from the project's function inventory and checked against `botimp.qc`, `client.qc` and `lists.qc`. Calls that only print, save or name the bot (`SaveFrogbot`, `SetColorName`, `UpdateFrags`, `AddRandomBot`) are left out. `ImpulseCommands` runs inside a human's `PlayerPostThink`.*
+*Call graph of the QuakeWorld build, generated from an inventory of the source's functions and checked against `botimp.qc`, `client.qc` and `lists.qc`. Calls that only print, save or name the bot (`SaveFrogbot`, `SetColorName`, `UpdateFrags`, `AddRandomBot`) are left out. `ImpulseCommands` runs inside a human's `PlayerPostThink`.*
 
 ###### Table 1.2 — Functions that load the pool and add a bot {#table-1-2}
 
@@ -96,7 +96,7 @@ Otherwise it counts the new bot in `numberofbots` and takes the pool entity `Ent
 
 *`thud_touch`, which `PutClientInServer` installs, is Field's code and is explained in [Chapter 7](07-moving-like-a-player.md) with the rest of the movement.*
 
-`ClientConnect_apply` is the half of connection that humans and bots share. It prints the "entered the game" message, calls `Add_client`, gives the bot `.desire = goal_client` (or `goal_client6` when `deathmatch` is above 3), and sets `.T = UNREACHABLE`; [Chapter 4](04-choosing-a-goal.md) explains what those two fields mean to other bots that chase this one. `Add_client` sets `.client_` and `FL_CLIENT` and links the entity into the Frogbot's doubly linked list of players with `AddToList`, which inserts `self` at the head, before the old `first_client`. 
+`ClientConnect_apply` is the half of connection that humans and bots share. It prints the "entered the game" message, calls `Add_client`, gives the bot `.desire = goal_client` (or `goal_client6` when `deathmatch` is above 3), and sets `.T = UNREACHABLE`; [Chapter 4](04-choosing-a-goal.md) explains what those two fields mean to other bots that chase this one. `Add_client` sets `.client_` and `FL_CLIENT` and links the entity into the Frogbot's doubly linked list of players with `AddToList`, which inserts `self` at the head, before the old `first_client`.
 
 A bot appears on the scoreboard because the Frogbot's code writes its name, colors and frags to the clients with scoreboard messages that carry its `.score_pos` (`SetColorName`, `UpdateFrags`). Its controls are fields, not network input: `.arrow` for the direction keys, `.button2` for jump, `.button0_` for fire and `.v_angle` for the crosshair. The rest of this chapter shows where Field's code reads them.
 
@@ -158,7 +158,7 @@ The factor 100 in `sv_friction_frametime_100` is the engine's default `sv_stopsp
 
 `mouse_friction` is different. It is 5400 degrees per second squared times the frame time, the rate at which the bot's emulated mouse loses turning speed, and it has no counterpart in the engine. The same 5400 is added to every nonzero turning acceleration in `FrameAI`'s mouse block, so that the friction is cancelled while the bot is turning. [Chapter 6](06-looking-and-firing.md) explains that mouse. The value 5400 is a tuned constant with no recoverable rationale.
 
-`if (postphysics)` is the gate for the whole bot. It is false until `InitFrogbots` has run, 0.2 seconds into the level, and true afterwards on every map, supported or not. Inside it, `StartFrame` sets `postphysics.nextthink` to 0.001, a time that is already in the past, which makes the engine run `FrogbotPostPhysics` later in this same frame. Then, at the start of each level and until it has read back any bots saved at the end of the last one, it calls `LoadFrogbot`, and finally it calls `FrameAI`. `LoadMarkers` starts that reading when the waypoints have loaded, or at once on an unsupported map; `LoadFrogbot` then reads one saved value per frame, adds each saved bot with `AddBot`, and stops at the first empty save slot, and until it stops `AddBot` ignores any human's add-bot command.
+`if (postphysics)` is the gate for the whole bot. It is false until `InitFrogbots` has run, 0.2 seconds into the level, and true afterward on every map, supported or not. Inside it, `StartFrame` sets `postphysics.nextthink` to 0.001, a time that is already in the past, which makes the engine run `FrogbotPostPhysics` later in this same frame. Then, at the start of each level and until it has read back any bots saved at the end of the last one, it calls `LoadFrogbot`, and finally it calls `FrameAI`. `LoadMarkers` starts that reading when the waypoints have loaded, or at once on an unsupported map; `LoadFrogbot` then reads one saved value per frame, adds each saved bot with `AddBot`, and stops at the first empty save slot, and until it stops `AddBot` ignores any human's add-bot command.
 
 Whether the map is supported is decided elsewhere. `LoadMarkers` sets `invalid_map` when `mapname` is not dm4, dm6 or ztndm3, and on such a map `markers_loaded` never becomes true, so `AddBot` refuses every bot and tells a human who asks that the map is not supported. That test reads map data: whether the progs was compiled with a waypoint file for the map's name. The three files are QuakeC (`map_dm4.qc`, `map_dm6.qc`, `map_ztndm3.qc`), and `LoadMarkers` compares `mapname` with their three names, so a new map needs its own file compiled in and a branch in `LoadMarkers`. Files published for 107 other maps can be added this way ([§B.9](appendix-b-waypoint-format.md#sec-b-9)).
 
@@ -270,7 +270,7 @@ Before the loop every player on the list is made non-solid, and after it their s
 | `AvoidHazards` | 1738 | [Chapter 8](08-avoiding-hazards.md) |
 | NetQuake friction and aim corrections (`DoubleFriction`, `game_qwphysics`, `game_qwaim`) | 1691–1696, 1715–1731, 1741–1775 | [Chapter 7](07-moving-like-a-player.md) |
 
-*Line numbers here and in Tables 1.4 and 1.5 are those of the stored `botai.qc`.*
+*Line numbers here and in [Table 1.4](#table-1-4) and [Table 1.5](#table-1-5) are those of the stored `botai.qc`.*
 
 ### Pass 2: make new decisions {#pass-2}
 
@@ -340,15 +340,15 @@ Humans move at another moment. In NetQuake the engine moves them in the same pas
 
 Last, the engine runs `postphysics`'s think. This comes after every bot has moved: the engine runs the entities that are not clients in the order of the entity table, and each new entity takes the first free slot, so `postphysics`, which `InitFrogbots` spawns after the whole pool, comes after every pool entity (id Software, 1999, QuakeWorld `sv_phys.c` `SV_Physics` and `pr_edict.c` `ED_Alloc`).
 
-`FrogbotPostPhysics` walks the client list once more, and for each `MOVETYPE_STEP` entity it restores the water state, handles contact with walls and steps, and calls `PlayerPostThink_apply`, which fires the weapon, handles impulses and runs out powerups as the engine's `PlayerPostThink` would for a human. [Chapter 7](07-moving-like-a-player.md) owns this function.
+`FrogbotPostPhysics` walks the client list once more, and for each `MOVETYPE_STEP` entity it restores the water state, handles contact with walls and steps, and calls `PlayerPostThink_apply`, which fires the weapon, handles impulses and runs out powerups as the engine's `PlayerPostThink` would for a human. [Chapter 7](07-moving-like-a-player.md) explains this function.
 
 So the order in [Figure 1.1](#f01-frame-timeline) is a bot's whole frame: numbers, movement from the last decision, new decisions, pre-think, the engine's physics, post-think. In QuakeWorld the human players' moves come after it.
 
 ### The clocks {#clocks}
 
-Not everything in the frame happens on every frame. [Table 1.6](#table-clocks) gathers the clocks that later chapters refer to.
+Not everything in the frame happens on every frame. [Table 1.6](#table-1-6) gathers the clocks that later chapters refer to.
 
-###### Table 1.6 — The clocks a bot runs on {#table-clocks}
+###### Table 1.6 — The clocks a bot runs on {#table-1-6}
 
 | Clock | Interval | Kept in | What happens |
 |---|---|---|---|
@@ -405,9 +405,9 @@ void() SetAttribs =
 };
 ```
 
-Skill runs from 0 to 200, and Field's readme calls the default, 100, "the hardest noncheating skill." Each formula is a straight line from a value at skill 0 to a value at skill 100, and the comments give the two ends. Above 100 the extra skill goes into `.cheat_aim`, a fraction from 0 to 1, and `skill_` is clamped to 100 for every other formula. [Table 1.7](#table-1-6) gives each setting, what it controls and the chapter that explains the code that reads it.
+Skill runs from 0 to 200, and Field's readme calls the default, 100, "the hardest noncheating skill." Each formula is a straight line from a value at skill 0 to a value at skill 100, and the comments give the two ends. Above 100 the extra skill goes into `.cheat_aim`, a fraction from 0 to 1, and `skill_` is clamped to 100 for every other formula. [Table 1.7](#table-1-7) gives each setting, what it controls and the chapter that explains the code that reads it.
 
-###### Table 1.7 — The skill dial set by SetAttribs {#table-1-6}
+###### Table 1.7 — The skill dial set by SetAttribs {#table-1-7}
 
 | Field | Formula (skill $s \le 100$) | Skill 0 → 100 | Unit | Read by | Chapter |
 |---|---|---|---|---|---|
@@ -467,7 +467,7 @@ A human gets `MOVETYPE_WALK`, the engine's player movement. A bot gets `MOVETYPE
 
 ## 1.6 Death and respawn {#sec-1-6}
 
-A bot entity moves through six states, and every change of state is a call we can name. [Figure 1.4](#f04-bot-life-cycle) draws them, and [Table 1.8](#table-1-7) lists the functions of the death half of the cycle.
+A bot entity moves through six states, and every change of state is a call we can name. [Figure 1.4](#f04-bot-life-cycle) draws them, and [Table 1.8](#table-1-8) lists the functions of the death half of the cycle.
 
 ###### Figure 1.4 — The life cycle of a Frogbot entity {#f04-bot-life-cycle}
 
@@ -475,7 +475,7 @@ A bot entity moves through six states, and every change of state is a call we ca
 
 *State diagram of the QuakeWorld build, generated from and checked against `botimp.qc`, `client.qc`, `player.qc` and `botai.qc`. Each arrow is labeled with the call that makes it. A respawned bot re-enters the state "alive, unaware", so its next think is again a first think. A bot can also be killed or kill itself in that first think, by the same calls as from "alive, aware"; those two arrows are left out. Dying ends when the death animation does, or one second after the body is gibbed.*
 
-###### Table 1.8 — Functions of death and respawn {#table-1-7}
+###### Table 1.8 — Functions of death and respawn {#table-1-8}
 
 | Function | File | Called by | Stage | Lineage |
 |---|---|---|---|---|
@@ -500,7 +500,7 @@ A bot can also die by its own command. When it is stuck inside a wall for too lo
 
 In the running example, one Frogbot at skill 100 (*the bot*) plays one human (*the opponent*) on dm6, in the QuakeWorld build at `deathmatch 1`. Suppose the opponent has asked for a bot, dm6's waypoints and route times have loaded, and `AddBot` succeeds. (The command is impulse 23. When no name is typed, `AddRandomBot` and `SpawnBot` first run a random `.bot` profile through the opponent's console, and only the `addbot` command at its end takes an entity.)
 
-The bot gets the last entity of the pool, a place on the client list, and the skill-100 column of [Table 1.7](#table-1-6). `PutClientInServer` puts it on a random free deathmatch spawn spot. On dm6 that is one of the entity markers m1 to m51; which one cannot be told without the level's entity list. It stands there with `MOVETYPE_STEP`, `thud_touch` and `.state` 0.
+The bot gets the last entity of the pool, a place on the client list, and the skill-100 column of [Table 1.7](#table-1-7). `PutClientInServer` puts it on a random free deathmatch spawn spot. On dm6 that is one of the entity markers m1 to m51; which one cannot be told without the level's entity list. It stands there with `MOVETYPE_STEP`, `thud_touch` and `.state` 0.
 
 On the next frame `StartFrame` calls `FrameAI`. In the first pass the bot is alive, so friction, `VelocityForArrow` and `AvoidHazards` run with `.arrow` still 0, and nothing moves it.
 
@@ -518,9 +518,9 @@ The third pass runs `PlayerPreThink_apply`, the engine drops the bot the one uni
 
 ## 1.8 What the frame itself depends on {#sec-1-8}
 
-Following the book's classification test, each decisive input this chapter has met falls into one of five classes: *map data*, *tuned constant*, *derived constant*, *skill setting* or *general logic*. A branch gated by a server setting is counted apart, as a *server option*. [Table 1.9](#table-1-8) lists the inputs of the frame and the life cycle; the ten skill settings are in [Table 1.7](#table-1-6). [Chapter 9](09-logic-data-and-constants.md#table-9-1) sums these tables across the book.
+Following the book's classification test, each decisive input this chapter has met falls into one of five classes: *map data*, *tuned constant*, *derived constant*, *skill setting* or *general logic*. A branch gated by a server setting is counted apart, as a *server option*. [Table 1.9](#table-1-9) lists the inputs of the frame and the life cycle; the ten skill settings are in [Table 1.7](#table-1-7). [Chapter 9](09-logic-data-and-constants.md#table-9-1) sums these tables across the book.
 
-###### Table 1.9 — Decisive inputs of the frame and the life cycle {#table-1-8}
+###### Table 1.9 — Decisive inputs of the frame and the life cycle {#table-1-9}
 
 | Where | Input | Class | Value |
 |---|---|---|---|
@@ -576,7 +576,7 @@ Several things the source does around the frame are outside this book's path.
 
 ## 1.10 What changed in Frogbot 0.13 {#sec-1-10}
 
-In 0.13, Field's later test version and the ancestor of today's bots, the frame is reorganized. `StartFrame` (`world.qc` in 0.13) clamps `real_frametime` to 0.1 seconds, initializes the bots in stages on the second and third frames (`InitFrogbots1`, `InitFrogbots2`), adds a hazard timer every 0.025 seconds and an optional double rate of bot physics in QuakeWorld, and schedules a `prephysics` entity alongside `postphysics`.
+In 0.13 the frame is reorganized. `StartFrame` (`world.qc` in 0.13) clamps `real_frametime` to 0.1 seconds, initializes the bots in stages on the second and third frames (`InitFrogbots1`, `InitFrogbots2`), adds a hazard timer every 0.025 seconds and an optional double rate of bot physics in QuakeWorld, and schedules a `prephysics` entity alongside `postphysics`.
 
 `FrameAI` is gone: its passes become `FrogbotPrePhysics1` and `FrogbotPrePhysics2` (`botphys.qc` in 0.13), and the think moves into `ThinkTime` (`botthink.qc` in 0.13), which 0.13's `PlayerPostThink_apply` calls.
 

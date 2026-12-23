@@ -174,8 +174,8 @@
     "id": "C20",
     "claim": "FBEdit (Frog Bot Editor, Tony Browneller) makes .bot name files for the Frogbot; it is not a waypoint editor.",
     "kind": "cited result",
-    "basis": "L10, bin/frogbot/fbedit12.txt 'About Frog Bot Editor'; L02 readme 'Frogbot name Editor'",
-    "limit": "Only version 1.2's help file read.",
+    "basis": "L10, bin/frogbot/fbedit12.txt 'About Frog Bot Editor'; L02 readme 'Frogbot name Editor'; L33 fberead.txt (version 1.8)",
+    "limit": "Neither help file names an author; the attribution is Field's.",
     "home": "workflow/research/sources.md",
     "status": "supported"
   },
@@ -201,7 +201,7 @@
     "id": "C23",
     "claim": "Every documented current use descends from Field's 0.13 test through Frogbot Clan Arena: FBCA 0.83 (June 1999) switched its base from 0.12c to 0.13, ParboiL's FBCA 1.01kt (2007) states it is based on 0.13test, and KTX's bots are a 2016 C conversion of FBCA 1.01kt (meag, commit ca4c716).",
     "kind": "cited result",
-    "basis": "L19 whatsnew.txt 'Using Frogbot 0.13 Test as base instead of 0.12c'; L20 fbca101kt_eng.txt; L15 headers 'Converted from .qc on 05/02/2016', 21 of 22 copyright blocks identical to L20; 46 KTX names only in 0.13, none only in 0.12c.",
+    "basis": "L19 whatsnew.txt 'Using Frogbot 0.13 Test as base instead of 0.12c'; L20 fbca101kt_eng.txt; L15 headers 'Converted from .qc on 05/02/2016', 21 of 22 copyright blocks identical to L20; more than forty KTX names only in 0.13 (count depends on the parser, L15), none only in 0.12c.",
     "limit": "Lineage by readmes, headers, file identity and names; KTX logic not diffed line by line against FBCA.",
     "home": "content/docs/appendix-a-release-history.md#sec-a-4; content/docs/09-logic-data-and-constants.md#sec-9-8",
     "status": "supported"
@@ -346,7 +346,7 @@
     "claim": "A placed marker's point (absmin + view_ofs) equals its origin: spawn_marker and info_player_deathmatch use a box of (-80,-80,-24)-(80,80,32) with view_ofs (81,81,25), and SV_LinkEdict widens a non-item absolute box by one unit. Items use view_ofs (31,31,25) after droptofloor, matching the 15-unit item widening.",
     "kind": "code reading",
     "basis": "L02, marker.qc 12-36, client.qc 707-744, items.qc 62-99; L22 SV_LinkEdict",
-    "limit": "Engine source read is the NetQuake copy, summarised by a fetch tool; the QuakeWorld server copy was not read.",
+    "limit": "Both engine copies read at commit bf4ac42 (L22). The 1998 servers may differ.",
     "home": "content/docs/02-the-waypoint-graph.md#sec-2-3; content/docs/appendix-b-waypoint-format.md#sec-b-2",
     "status": "supported"
   },
@@ -454,7 +454,7 @@
     "claim": "Visible_360 and Visible_infront see a target that can take damage, is not invisible (or is within its refire delay), and is reached by an eye-to-eye traceline at 22 units ignoring monsters; Visible_infront also needs v_forward . direction > 0.5 (a 120-degree cone, pitch included) unless a sighting in the last 3 s is remembered. No skill field is read anywhere on the noticing path.",
     "kind": "code reading",
     "basis": "L02, botutil.qc 102-168; client.qc 658; botai.qc 1846-1904",
-    "limit": "Engine nomonsters contract taken from the engine source read for Chapter 2, not rechecked.",
+    "limit": "The nomonsters contract holds in both engine copies (L22): such a trace skips every entity that is not SOLID_BSP.",
     "home": "content/docs/03-noticing-an-enemy.md#sec-3-5",
     "status": "supported"
   },
@@ -1174,7 +1174,7 @@
     "claim": "If a bot's .touch_marker is the world entity (the SelectSpawnPoint fallback, C121), BestEnemy's first term reads the world's zero zone fields as 0 for every candidate, and a blocked trace makes the second term call touch_marker_.zone_marker() on the world, a null function field; id's NetQuake interpreter answers PR_RunError(\"NULL function\"), which ends in Host_Error(\"Program error\").",
     "kind": "derivation",
     "basis": "L02, botai.qc 117-137, 1823-1826; marker.qc 976-980, 815-851; client.qc 654-656; L24, WinQuake/pr_exec.c 270-276, 618-622; review 006 F9",
-    "limit": "Not run. Whether the trace from one unit above the map origin is blocked depends on the map; the QuakeWorld server's interpreter was not read. The SetPath half of the C121 question stays with code_check_05. Chapter 4 §4.3 states it as a code reading, not a run.",
+    "limit": "Not run. Whether the trace from one unit above the map origin is blocked depends on the map. The QuakeWorld server's interpreter makes the same check and ends in SV_Error (L24). The SetPath half of the C121 question stays with code_check_05. Chapter 4 §4.3 states it as a code reading, not a run.",
     "home": "content/docs/04-choosing-a-goal.md#spawn-without-waypoint",
     "status": "inferred"
   },
@@ -1192,7 +1192,7 @@
     "claim": "If a bot's .touch_marker is the world entity after the SelectSpawnPoint fallback (C121), UpdateGoal reads touch_marker_.Gk_ as the world entity for every k, whose .virtual_goal is again the world, and EvalGoal calls world.desire(), a null function field; in id's NetQuake interpreter that is PR_RunError(\"NULL function\"). FrameAI clears .goal_refresh_time at the first think after a spawn (2198), so this happens at the first aware think unless a marker touch has replaced the waypoint; unlike C131 it needs no blocked trace.",
     "kind": "derivation",
     "basis": "L02, botai.qc 174, 356-357, 1821-1827, 2193-2200; client.qc 654-656; L24, WinQuake/pr_exec.c 618-622; C121, C131; review 007 F8",
-    "limit": "Not run. The QuakeWorld server's interpreter was not read. How often the fallback occurs is unmeasured (C121). Stated in Chapter 4 §4.3 by follow_0041_01.",
+    "limit": "Not run. The QuakeWorld server's interpreter makes the same check and ends in SV_Error (L24). How often the fallback occurs is unmeasured (C121). Stated in Chapter 4 §4.3 by follow_0041_01.",
     "home": "content/docs/04-choosing-a-goal.md#sec-4-3",
     "status": "inferred"
   },
@@ -1237,7 +1237,7 @@
     "claim": "A bot whose touch marker is the world entity after the spawn fallback reaches UpdateGoal (goal_refresh_time 0 at the first aware think) before SetPath, so the null .desire error (C133) comes first; if an interpreter carried on, SetPath would add no new error: world has no links and the stay candidate is skipped by if (from_marker), so the step is C137's no-candidate case, and .old_linked_marker becomes world, which blocks further steps until a real touch.",
     "kind": "derivation",
     "basis": "botai.qc FrameAI 1910-1918, 2204-2208; frogbot_marker_touch 989-1098; C121, C133",
-    "limit": "Derivation, not run; the QuakeWorld server's interpreter is unread, as for C131 and C133.",
+    "limit": "Derivation, not run. The QuakeWorld server's interpreter makes the same check and ends in SV_Error (L24).",
     "home": "content/docs/05-following-a-route.md#sec-5-7",
     "status": "supported"
   },
@@ -1292,7 +1292,7 @@
     "kind": "measurement",
     "basis": "L31; transfer.md section 2; botimp.qc 119-120, AddBot",
     "limit": "One modern server and compiler, minutes of play, no id data files loaded; not a 1998 server.",
-    "home": "content/docs/09-logic-data-and-constants.md#three-changes; content/docs/01-one-server-frame.md#sec-1-2",
+    "home": "content/docs/09-logic-data-and-constants.md#sec-9-8; content/docs/01-one-server-frame.md#sec-1-2",
     "status": "supported"
   },
   {

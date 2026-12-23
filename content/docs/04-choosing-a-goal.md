@@ -63,7 +63,7 @@ The choice runs inside a bot's think, in the block `FrameAI` → SetGoalentity. 
 
 `UpdateGoal` sets the next refresh 2 seconds plus a random fraction of a second ahead (`botai.qc` 305), so a bot that nothing disturbs reconsiders its goal every 2 to 3 seconds, about every twelfth think. Several events set `.goal_refresh_time` to 0 so that the next think, at most about 0.2 seconds later, chooses again ([§4.8](#sec-4-8)).
 
-[Figure 4.2](#f21-goal-flow) draws the whole path as one flow. In it, as in every code figure of the book, a teal rounded box is Field's code, an orange square box data and a dashed orange arrow a value written or read; the [diagram key](00-diagram-key.md) has them all. Notice the split in time: what each player would gain from each kind of item is kept up to date at events, and the choice every 2 to 3 seconds only reads it.
+[Figure 4.2](#f21-goal-flow) draws the whole path as one flow. The [diagram key](00-diagram-key.md) explains the shapes. Notice the split in time: what each player would gain from each kind of item is kept up to date at events, and the choice every 2 to 3 seconds only reads it.
 
 ###### Figure 4.2 — How a bot chooses its goal {#f21-goal-flow}
 
@@ -71,7 +71,7 @@ The choice runs inside a bot's think, in the block `FrameAI` → SetGoalentity. 
 
 *Code figure, an abstraction of `botai.qc` 172–540, 565–657 and 665–804, the `goal_*` functions in `items.qc` and `goal_client` in `client.qc`; every function drawn is Field's code. Each result is read by the group below it. Left out: how the candidates are listed ([Figure 4.3](#f22-update-goal)) and the tests that rule a candidate out ([Figure 4.8](#f28-eval-goal-tests)).*
 
-### Where the functions are {#table-4-1}
+### Where the functions are {#where-the-functions-are}
 
 The functions that compute a desire are Field's, but most of them sit in id's files. The 25 `goal_*` functions for items (26 with the rune's), the `lose_artifact_*` timers and the backpack helpers are in `items.qc`. `goal_client` and `goal_client6`, the desire to chase a player, are in `client.qc`. None has a counterpart in id's QuakeC.
 
@@ -79,9 +79,9 @@ File names are therefore a poor guide here: the goal logic is split between `bot
 
 ## 4.2 What the choice reads {#sec-4-2}
 
-As in [Chapter 3](03-noticing-an-enemy.md), the think copies the bot's fields into globals with a trailing underscore at its top, and the functions pass arguments and results in globals. [Table 4.1](#table-4-2) lists the fields this chapter uses and [Table 4.2](#table-4-3) the globals.
+As in [Chapter 3](03-noticing-an-enemy.md), the think copies the bot's fields into globals with a trailing underscore at its top, and the functions pass arguments and results in globals. [Table 4.1](#table-4-1) lists the fields this chapter uses and [Table 4.2](#table-4-2) the globals.
 
-###### Table 4.1 — Fields that the choice reads and writes {#table-4-2}
+###### Table 4.1 — Fields that the choice reads and writes {#table-4-1}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ As in [Chapter 3](03-noticing-an-enemy.md), the think copies the bot's fields in
 | `.Gk_`, `.virtual_goal` | entity fields of a marker | nearest member of goal *k*; a stand-in while it respawns | [Chapter 2](02-the-waypoint-graph.md)'s code ([§2.8](02-the-waypoint-graph.md#sec-2-8)) | `UpdateGoal` |
 | `.touchPlayer`, `.touchPlayerTime` | entity and float field of an item | a player who touched it, sampled, and until when it counts | `check_marker` (`marker.qc` 46–50) | `EvalGoal` |
 
-###### Table 4.2 — Globals that carry values between these functions {#table-4-3}
+###### Table 4.2 — Globals that carry values between these functions {#table-4-2}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -146,13 +146,13 @@ Its `.goal_respawn_time` is the moment of the drop, so it is available at once. 
 
 A backpack needs a waypoint before the bot can plan a route to it. `InitDynamicItem` gives it the one that `LocateMarker` finds from the dying player's position, or none if that waypoint is marked unreachable. `LocateDynamicItem` looks again every second while the backpack is still moving and once more when it comes to rest. A backpack that then has no waypoint loses its classname, which takes it off the list.
 
-### Where the candidate functions are {#table-4-4}
+### Where the candidate functions are {#where-the-candidate-functions-are}
 
 [Table C.36](appendix-c-function-index.md#table-c-36) lists the functions that make an item or a player a candidate. The item spawn functions (`item_health`, `item_armor1`, `weapon_rocketlauncher`, `item_shells` and the rest) run at map load, `ClientConnect_apply` when a player joins, and `DropBackpack` at a death.
 
-[Table 4.3](#table-4-5) classifies what decides the list of candidates. Here and in the tables that follow, each tuned constant has its value and unit, and a rationale where there is one to give.
+[Table 4.3](#table-4-3) classifies what decides the list of candidates. Here and in the tables that follow, each tuned constant has its value and unit, and a rationale where there is one to give.
 
-###### Table 4.3 — Inputs of the candidates {#table-4-5}
+###### Table 4.3 — Inputs of the candidates {#table-4-3}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -178,7 +178,7 @@ In `deathmatch 4` every backpack is a goal, with `goal_health_backpack` as its d
 
 Neither `BestEnemy` nor `UpdateGoal` tests the bot's own waypoint. That matters after the rare spawn that leaves `.touch_marker` as the world entity for five seconds ([§1.5](01-one-server-frame.md#sec-1-5)). The two functions run in the same think, `BestEnemy` first.
 
-In `BestEnemy` ([§3.3](03-noticing-an-enemy.md#sec-3-3)), the first term reads the world's empty fields as 0 for every candidate. A blocked trace then makes the second term call the world's `.zone_marker`, which holds no function. id's NetQuake interpreter ends the game on such a call with a "NULL function" program error (`pr_exec.c` 621–622).
+In `BestEnemy` ([§3.3](03-noticing-an-enemy.md#sec-3-3)), the first term reads the world's empty fields as 0 for every candidate. A blocked trace then makes the second term call the world's `.zone_marker`, which holds no function. id's interpreter ends the game on such a call with a "NULL function" program error, in NetQuake and in QuakeWorld (id Software, 1999, `pr_exec.c` 621–622 in both trees).
 
 If `BestEnemy` gets through, `UpdateGoal` meets the same fault. Every `touch_marker_.Gk_.virtual_goal` reads the world entity, whose `.desire` holds no function, and calling it is the same error. Unless a marker touch has given the bot a waypoint first, its first `UpdateGoal`, at the next think, stops the game. This is a code reading, not a run.
 
@@ -194,7 +194,7 @@ The weight is 1, 0.5 or 0, depending on the item. The gains are worked out in ad
 
 `EvalGoal` starts with `goal_entity.desire()`. QuakeC calls a function stored in a field without changing `self`, so inside the desire function `self` is the bot, and `virtual_enemy` is the enemy. The result goes in the global `goal_desire`.
 
-Most item desire functions read at most two things: the bot's own `.desire_*` field for that kind of item, and the same field of `virtual_enemy`. The exceptions, detailed in [Table 4.5](#table-4-6) and [Table 4.9](#table-4-8), are these.
+Most item desire functions read at most two things: the bot's own `.desire_*` field for that kind of item, and the same field of `virtual_enemy`. The exceptions, detailed in [Table 4.5](#table-4-5) and [Table 4.9](#table-4-9), are these.
 
 - The yellow and red armor also test the bot's weapons, rockets, health and quad, and the yellow its armor.
 - The ammunition functions test how much the bot carries.
@@ -222,9 +222,9 @@ void(entity client) UpdateTotalDamage =
         client.total_damage = min_second;
 ```
 
-So `.total_damage` is the damage the player can take, apart from the rounding of id's `ceil`. Each armor's gain is the increase in that number the armor would give. The code repeats the same two-term minimum with the item's own values, and sets the gain to zero when the player's `.total_armor` already reaches the item's, which is the test `armor_touch` uses to refuse a pickup. Health works in the same way with id's pickup rules. [Table 4.4](#table-4-gains) sets out the arithmetic for a fresh player with 100 health and no armor.
+So `.total_damage` is the damage the player can take, apart from the rounding of id's `ceil`. Each armor's gain is the increase in that number the armor would give. The code repeats the same two-term minimum with the item's own values, and sets the gain to zero when the player's `.total_armor` already reaches the item's, which is the test `armor_touch` uses to refuse a pickup. Health works in the same way with id's pickup rules. [Table 4.4](#table-4-4) sets out the arithmetic for a fresh player with 100 health and no armor.
 
-###### Table 4.4 — What a fresh player gains from health and armor {#table-4-gains}
+###### Table 4.4 — What a fresh player gains from health and armor {#table-4-4}
 
 | Item | What the code assumes it gives | No gain once | Damage the player could take | Gain |
 |---|---|---|---:|---:|
@@ -238,9 +238,9 @@ So `.total_damage` is the damage the player can take, apart from the rounding of
 
 Two weights are tuned: the green armor's gain and the health box's gain are doubled (`botai.qc` 611–613, 645–647).
 
-[Table 4.5](#table-4-6) shows how the desire functions use these gains. Only the two better armors add the enemy's.
+[Table 4.5](#table-4-5) shows how the desire functions use these gains. Only the two better armors add the enemy's.
 
-###### Table 4.5 — The desire functions of health and armor {#table-4-6}
+###### Table 4.5 — The desire functions of health and armor {#table-4-5}
 
 | Function | Item | Desire | Weight on the enemy's gain |
 |---|---|---|---|
@@ -250,9 +250,9 @@ Two weights are tuned: the green armor's gain and the health box's gain are doub
 | `goal_armor2` | yellow armor | own + enemy's `.desire_armor2`; enemy's alone under the conditions of [Figure 4.4](#f23-armor-desire) | 1 |
 | `goal_armorInv` | red armor | as yellow, without the test on the bot's own armor | 1 |
 
-So the bot's appetite for health and armor is general logic: an exact count of hit points under id's rules, in units of damage, with two tuned doublings. [Table 4.6](#table-4-7) classifies it.
+So the bot's appetite for health and armor is general logic: an exact count of hit points under id's rules, in units of damage, with two tuned doublings. [Table 4.6](#table-4-6) classifies it.
 
-###### Table 4.6 — Inputs of the health and armor desires {#table-4-7}
+###### Table 4.6 — Inputs of the health and armor desires {#table-4-6}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -319,9 +319,9 @@ It makes the rating twice, and the two results must be kept apart.
 
 Both pass through the same global, `firepower_`, so the code has to be read in order.
 
-[Table 4.7](#table-4-rating) gives every contribution. The base rating is the sum of the rows that match what the player holds, capped at 100.
+[Table 4.7](#table-4-7) gives every contribution. The base rating is the sum of the rows that match what the player holds, capped at 100.
 
-###### Table 4.7 — What each weapon adds to the rating {#table-4-rating}
+###### Table 4.7 — What each weapon adds to the rating {#table-4-7}
 
 | Weapon held | Ammunition | Base rating | Most it can add | Attack bonus, added later |
 |---|---|---:|---|---|
@@ -337,9 +337,9 @@ Both pass through the same global, `firepower_`, so the code has to be read in o
 
 ### The two ratings in order {#two-ratings}
 
-[Table 4.8](#table-4-firepower) follows one bot through the function. It has just taken a rocket launcher with 5 rockets and still has its first 25 shells. Notice where the desires are set: after the base rating, before the bonus.
+[Table 4.8](#table-4-8) follows one bot through the function. It has just taken a rocket launcher with 5 rockets and still has its first 25 shells. Notice where the desires are set: after the base rating, before the bonus.
 
-###### Table 4.8 — From base rating to `.firepower` {#table-4-firepower}
+###### Table 4.8 — From base rating to `.firepower` {#table-4-8}
 
 | Step | What `UpdateWeapons` does | Lines | The example bot |
 |---:|---|---|---|
@@ -410,9 +410,9 @@ As with rockets and cells, a player who holds the matching weapon wants its ammu
 
 The thresholds have a visible logic, the only part of the table that the code explains. Every one sits where its formula meets its floor (20 − 15 = 5, (50 − 37.5) × 0.2 = 2.5, 0.4 × 25 = 10, 0.4 × 50 = 20), so these desires reach their floors without a jump. Only the shell and nail desires fall to 0 at once when the rating reaches 20.
 
-[Table 4.9](#table-4-8) shows what the desire functions add for the enemy. The rocket launcher, the grenade launcher and rockets count its gain in full, the other weapons and cells by half, shells and nails not at all.
+[Table 4.9](#table-4-9) shows what the desire functions add for the enemy. The rocket launcher, the grenade launcher and rockets count its gain in full, the other weapons and cells by half, shells and nails not at all.
 
-###### Table 4.9 — The desire functions of weapons and ammunition {#table-4-8}
+###### Table 4.9 — The desire functions of weapons and ammunition {#table-4-9}
 
 | Function | Item | Desire | Weight on the enemy's gain |
 |---|---|---|---|
@@ -423,9 +423,9 @@ The thresholds have a visible logic, the only part of the table that the code ex
 | `goal_rockets` | rockets | own + enemy's, 0 at 100 rockets | 1 |
 | `goal_cells` | cells | own + 0.5 × enemy's, 0 at 100 cells | 0.5 |
 
-The desires mix units. Those for armor and health count hit points. Those for weapons count points of a rating that has no unit. `goal_client` multiplies hit points by rating and divides by 100. All are added and compared as if they were one currency, and only the tuned literals make the exchange rate. [Table 4.10](#table-4-9) lists those literals.
+The desires mix units. Those for armor and health count hit points. Those for weapons count points of a rating that has no unit. `goal_client` multiplies hit points by rating and divides by 100. All are added and compared as if they were one currency, and only the tuned literals make the exchange rate. [Table 4.10](#table-4-10) lists those literals.
 
-###### Table 4.10 — Inputs of the weapon and ammunition desires {#table-4-9}
+###### Table 4.10 — Inputs of the weapon and ammunition desires {#table-4-10}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -437,7 +437,7 @@ The desires mix units. Those for armor and health count hit points. Those for we
 | `UpdateWeapons` 740–746 | grenade launcher desire | tuned constant | 50 − base rating, 0 from 50; at least the rocket desire | |
 | `UpdateWeapons` 755–764 | small ammunition, only below base rating 20 | tuned constant | nails 2.5 − 0.0125 × nails; shells 2.5 − 0.05 × shells, 0 from 50 | nails reach 0 at the 200-nail limit |
 | `UpdateWeapons` 766–777 | super shotgun and nailgun desire | tuned constant | 20 − base rating, 0 from 20; at least the shell desire (super shotgun) or the nail desire (nailguns) | |
-| item desire functions ([Table 4.5](#table-4-6), [Table 4.9](#table-4-8)) | weight on the enemy's gain | tuned constant | factor 1, 0.5 or 0 by item | |
+| item desire functions ([Table 4.5](#table-4-5), [Table 4.9](#table-4-9)) | weight on the enemy's gain | tuned constant | factor 1, 0.5 or 0 by item | |
 | `goal_shells`, `goal_spikes`, `goal_rockets`, `goal_cells` | carrying limits | derived constant | 100, 200, 100, 100 | `ammo_touch` |
 | `UpdateWeapons` | quad multiplies the rating | server option | 4 when powerups enabled | derived constant; id's quad damage; acts only while a player has quad damage |
 | `UpdateWeapons` | a held weapon gives its ammunition the weapon's desire | general logic | | |
@@ -460,11 +460,11 @@ The biosuit has no such test, but it is never a goal either: its spawn function 
 
 ### With the powerup option on
 
-With the option on, the quad and the ring are worth 200 plus the bot's own durability whatever it carries, with no term for the enemy (`goal_artifact_super_damage` 1450, `goal_artifact_invisibility` 1389). The pentagram still is never a goal, because it too has `goal_NULL` (1331). [Table 4.11](#table-4-10) classifies both settings.
+With the option on, the quad and the ring are worth 200 plus the bot's own durability whatever it carries, with no term for the enemy (`goal_artifact_super_damage` 1450, `goal_artifact_invisibility` 1389). The pentagram still is never a goal, because it too has `goal_NULL` (1331). [Table 4.11](#table-4-11) classifies both settings.
 
 The `lose_artifact_*` functions end each powerup's effect. `ResetItems` calls them at death, `PlayerPostThink_apply` when the time runs out, and `ForceGib` calls `lose_artifact_invulnerability` at a match start. They matter here only because they clear the `invisible_finished`, `invincible_finished` and `super_damage_finished` times that `goal_client` and `goal_armor2` read.
 
-###### Table 4.11 — Inputs of the powerup desires {#table-4-10}
+###### Table 4.11 — Inputs of the powerup desires {#table-4-11}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -501,9 +501,9 @@ The comment "can't see so how chase?" gives the reason for the first test. An en
 
 *Code figure, an abstraction of `client.qc` 1513–1523. `goal_client6` (1525–1533) has the same two tests and then 300 minus the enemy's `.total_damage`. What `UpdateGoal` does with the result is in [Figure 4.3](#f22-update-goal). Both are Field's code.*
 
-In `deathmatch` 4 to 6, where everyone starts fully armed, `goal_client6` wants an enemy by 300 minus its durability. [Table 4.12](#table-4-11) classifies the inputs of both forms.
+In `deathmatch` 4 to 6, where everyone starts fully armed, `goal_client6` wants an enemy by 300 minus its durability. [Table 4.12](#table-4-12) classifies the inputs of both forms.
 
-###### Table 4.12 — Inputs of the enemy's desire {#table-4-11}
+###### Table 4.12 — Inputs of the enemy's desire {#table-4-12}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -565,7 +565,7 @@ The route time is looked up from the bot's waypoint to the item's, as [§2.7](02
 
 ### Skill enters twice
 
-[Table 1.7](01-one-server-frame.md#table-1-6) gives both skill settings.
+[Table 1.7](01-one-server-frame.md#table-1-7) gives both skill settings.
 
 The horizon *L* is `.lookahead_time`. It runs from 5 seconds at skill 0 to 30 at skill 100, so a weak bot ignores everything more than 5 seconds away and its factor is at most 1.
 
@@ -577,15 +577,15 @@ The respawn times are id's rules, which Field's touch functions keep: 20 seconds
 
 The megahealth takes longer. Its 20 seconds start only when the extra health it gave has rotted away (`item_megahealth_rot`, `items.qc` 280–287). Until then its think is not `SUB_regen`, so `AssignVirtualGoal` does not let it stand in for itself, and only a linked member of its goal number, if there is one, is considered in its place.
 
-[Table 4.13](#table-4-12) classifies the inputs of the score.
+[Table 4.13](#table-4-13) classifies the inputs of the score.
 
-###### Table 4.13 — Inputs of the score {#table-4-12}
+###### Table 4.13 — Inputs of the score {#table-4-13}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
 | `EvalGoal` 226; `UpdateGoal` 337, 446–467; `EvalGoal2` 265–285 | time offset in the score | tuned constant | 5 s | we infer it bounds the score of a near item |
-| `EvalGoal` | horizon and numerator | skill setting | `.lookahead_time` 5–30 s | [Table 1.7](01-one-server-frame.md#table-1-6) |
-| `EvalGoal` | respawn error | skill setting | `.prediction_error` 1–0 | [Table 1.7](01-one-server-frame.md#table-1-6) |
+| `EvalGoal` | horizon and numerator | skill setting | `.lookahead_time` 5–30 s | [Table 1.7](01-one-server-frame.md#table-1-7) |
+| `EvalGoal` | respawn error | skill setting | `.prediction_error` 1–0 | [Table 1.7](01-one-server-frame.md#table-1-7) |
 | `EvalGoal`, `UpdateGoal` | route time from the bot's waypoint | general logic over map data | s | [Chapter 2](02-the-waypoint-graph.md)'s tables |
 | `EvalGoal` | wait for the respawn | general logic | id's 20 s (health, armor; the megahealth after its rot), 30 s (weapons, ammunition) | id's respawn rules |
 | `EvalGoal` | desire × (*L* − *t*)/(*t* + 5) | general logic | | |
@@ -679,9 +679,9 @@ This test belongs to the `teamplay` server option. It drops an item that is resp
 
 Without `teamplay` every player has a team number of its own ([§3.2](03-noticing-an-enemy.md#sec-3-2)), so the test never fires.
 
-[Table 4.14](#table-4-13) classifies the inputs of all the tests.
+[Table 4.14](#table-4-14) classifies the inputs of all the tests.
 
-###### Table 4.14 — Inputs of the tests {#table-4-13}
+###### Table 4.14 — Inputs of the tests {#table-4-14}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -706,9 +706,9 @@ The opponent has just spawned, and the bot is not looking at it. The desires fol
 - The launcher is worth 90 to the bot and 90 to the opponent, together 180.
 - The opponent is slightly stronger, (75 × 10 − 100 × 10) × 0.01 = −2.5, so it is not a candidate. We assume that it would not reach either item 1.25 seconds sooner, so no desire is lowered.
 
-Alone, the launcher scores 304.6 and the health box 50 × 28/7 = 200. The launcher is the best goal. [Table 4.15](#table-4-chain) then compares three plans.
+Alone, the launcher scores 304.6 and the health box 50 × 28/7 = 200. The launcher is the best goal. [Table 4.15](#table-4-15) then compares three plans.
 
-###### Table 4.15 — One goal or two, and in which order {#table-4-chain}
+###### Table 4.15 — One goal or two, and in which order {#table-4-15}
 
 | Plan | First trip | Second trip | Total |
 |---|---|---|---:|
@@ -716,7 +716,7 @@ Alone, the launcher scores 304.6 and the health box 50 × 28/7 = 200. The launch
 | health box, then launcher | health box at 2 s: 50 × 28/7 = 200 | launcher at 2 + 7 = 9 s: 180 × 21/14 = 270 | 470 |
 | launcher, then health box | launcher at 8 s: 304.6 | health box at 8 + 7 = 15 s: 50 × 15/20 = 37.5 | 342.1 |
 
-*Exact arithmetic with the formula of §4.1 at L = 30, for assumed route times. Totals are rounded to one decimal.*
+*Exact arithmetic with [the formula in §4.1](#the-score) at L = 30, for assumed route times. Totals are rounded to one decimal.*
 
 The comparison that decides is 470 against 342.1. The plan that starts with the health box beats the launcher alone and also the plan that starts with the launcher, so the health box becomes the goal. The detour delays the launcher by one second and costs 34.6 points of its score. The health box brings 200.
 
@@ -788,9 +788,9 @@ A plan that starts with the best goal cannot change the first destination. It ca
 
 The first stop of the best plan becomes `.goalentity`, and its wait becomes the bot's `.goal_respawn_time` (535–536). [Chapter 5](05-following-a-route.md)'s `frogbot_marker_touch` reads that time to decide whether to wait at the item.
 
-[Table 4.16](#table-4-14) classifies the inputs of chaining.
+[Table 4.16](#table-4-16) classifies the inputs of chaining.
 
-###### Table 4.16 — Inputs of chaining {#table-4-14}
+###### Table 4.16 — Inputs of chaining {#table-4-16}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -829,11 +829,11 @@ Firing sets `DELAY_UPDATE_WEAPONS` instead, which each think turns into an updat
 
 Humans run these updates too, so what the bot counts as the enemy's gain comes from a human opponent's real inventory.
 
-### Where the event functions are {#table-4-15}
+### Where the event functions are {#where-the-event-functions-are}
 
-[Table C.37](appendix-c-function-index.md#table-c-37) lists the functions that run at these events: `UpdateTotalDamage`, `UpdateGoalEntity`, the `lose_artifact_*` functions and the touch functions `weapon_touch`, `ammo_touch`, `BackpackTouch`, `health_touch`, `armor_touch` and `powerup_touch`. [Table 4.17](#table-4-16) classifies the timing.
+[Table C.37](appendix-c-function-index.md#table-c-37) lists the functions that run at these events: `UpdateTotalDamage`, `UpdateGoalEntity`, the `lose_artifact_*` functions and the touch functions `weapon_touch`, `ammo_touch`, `BackpackTouch`, `health_touch`, `armor_touch` and `powerup_touch`. [Table 4.17](#table-4-17) classifies the timing.
 
-###### Table 4.17 — Inputs of the refresh {#table-4-16}
+###### Table 4.17 — Inputs of the refresh {#table-4-17}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -850,15 +850,15 @@ A backpack in `deathmatch 4` is removed without the call to `UpdateGoalEntity` (
 
 One assumption matters more here than in other chapters: dm6's item positions are unknown without the level's entity list.
 
-The bot and the opponent have just spawned with 100 health, no armor and the shotgun with 25 shells. Both rate 10, and `UpdateWeapons` gives each the same gains. The bot's desires, its own gain plus the opponent's as [Table 4.5](#table-4-6) and [Table 4.9](#table-4-8) weight it, are in the first column of [Table 4.18](#table-4-17).
+The bot and the opponent have just spawned with 100 health, no armor and the shotgun with 25 shells. Both rate 10, and `UpdateWeapons` gives each the same gains. The bot's desires, its own gain plus the opponent's as [Table 4.5](#table-4-5) and [Table 4.9](#table-4-9) weight it, are in the first column of [Table 4.18](#table-4-18).
 
 The opponent is worth 0, since the two are equal. Because the opponent, a human, also runs `BestEnemy` in `FrameAI` ([§3.1](03-noticing-an-enemy.md#sec-3-1)), its `.enemy` is the bot, but its desire is 0, so there is no repulsion. The quad and the ring would be worth 300 each, but the example's server leaves the powerup option off, so any powerup on dm6 was removed at load ([powerups, §4.4](#powerups)).
 
 So the launcher is not the strongest desire. The example's assumption that the bot first goes for the launcher holds only where the launcher's score wins: against a yellow armor 10 seconds away (score 300 × 4/3 = 400), the launcher must be less than 5.9 seconds away (180 × (30 − *t*)/(*t* + 5) above 400).
 
-When the bot takes the launcher, `weapon_touch` adds 5 rockets, sets `UPDATE_WEAPONS`, refreshes the bot's goal and schedules the respawn 30 seconds ahead. At the next think the bot rates 8 × 5 + 10 = 50 before the bonus and 100 after it ([Table 4.8](#table-4-firepower)). Its desires become the second column of [Table 4.18](#table-4-17).
+When the bot takes the launcher, `weapon_touch` adds 5 rockets, sets `UPDATE_WEAPONS`, refreshes the bot's goal and schedules the respawn 30 seconds ahead. At the next think the bot rates 8 × 5 + 10 = 50 before the bonus and 100 after it ([Table 4.8](#table-4-8)). Its desires become the second column of [Table 4.18](#table-4-18).
 
-###### Table 4.18 — The bot's desires before and after it takes the launcher {#table-4-17}
+###### Table 4.18 — The bot's desires before and after it takes the launcher {#table-4-18}
 
 | Candidate | Just spawned | Holding the launcher, 5 rockets |
 |---|---:|---:|
@@ -873,7 +873,7 @@ When the bot takes the launcher, `weapon_touch` adds 5 rockets, sets `UPDATE_WEA
 | health box | 0 | 0 |
 | the opponent | 0 | 90, or 190 while the bot looks at it |
 
-*Desire points: the bot's own gain plus the opponent's, weighted as in the tables of §4.4; the opponent's inventory is unchanged. Only items whose kind dm6 has, and that are present, are candidates; which they are needs the map's entity list.*
+*Desire points: the bot's own gain plus the opponent's, weighted as in the tables of [§4.4](#sec-4-4); the opponent's inventory is unchanged. Only items whose kind dm6 has, and that are present, are candidates; which they are needs the map's entity list.*
 
 The opponent is now worth (100 × 100 − 100 × 10) × 0.01 = 90, or 190 once the bot looks at it, at a factor (30 − *t*)/(*t* + 5) for a travel time *t* to the opponent. The launcher is still a candidate, through its own marker while it respawns, at 50 + 90 = 140, but with a wait just under 30 seconds its score is below 1. Rockets are worth 50 + 20 = 70, the yellow armor still 300 and the red 400.
 
@@ -881,7 +881,7 @@ The bot turns to the opponent only where no armor outscores it, which the exampl
 
 ## 4.10 What choosing a goal depends on {#sec-4-10}
 
-The decisive inputs of this chapter are classified beside the code they belong to: the candidates in [Table 4.3](#table-4-5), the health and armor desires in [Table 4.6](#table-4-7), the weapon and ammunition desires in [Table 4.10](#table-4-9), the powerups in [Table 4.11](#table-4-10), the enemy in [Table 4.12](#table-4-11), the score in [Table 4.13](#table-4-12), the tests in [Table 4.14](#table-4-13), chaining in [Table 4.16](#table-4-14) and the refresh in [Table 4.17](#table-4-16). Together, at default settings, they hold 2 rows of map data, 23 tuned constants, 4 derived constants, 2 skill settings and 14 rows of general logic, and 9 server-option rows.
+The decisive inputs of this chapter are classified beside the code they belong to: the candidates in [Table 4.3](#table-4-3), the health and armor desires in [Table 4.6](#table-4-6), the weapon and ammunition desires in [Table 4.10](#table-4-10), the powerups in [Table 4.11](#table-4-11), the enemy in [Table 4.12](#table-4-12), the score in [Table 4.13](#table-4-13), the tests in [Table 4.14](#table-4-14), chaining in [Table 4.16](#table-4-16) and the refresh in [Table 4.17](#table-4-17). Together, at default settings, they hold 2 rows of map data, 23 tuned constants, 4 derived constants, 2 skill settings and 14 rows of general logic, and 9 server-option rows.
 
 Most of what a Frogbot wants is a table typed in by hand: 23 tuned constants, against 2 skill settings and 2 inputs from the map. But the table is not the whole of it. The desire for armor and health is exact arithmetic over id's damage rule, the combination of desire and travel time is one general formula, and which items exist to be wanted at all is map data, because the waypoint file gives most goals their numbers.
 
@@ -893,7 +893,7 @@ The enemy is judged in the same way. The bot hunts when it rates its own health,
 
 The guess is only as good as the numbers. The values of health and armor follow the game's rules, apart from two that are doubled without explanation. The code gives no basis for the values of weapons, so a mod with different weapons needs new ones. An item placed on the map without a goal number is never fetched, however useful it would be.
 
-If you write QuakeC, compute a desire from [Table 4.5](#table-4-6), [Table 4.9](#table-4-8) and [Table 4.12](#table-4-11) with both players' inventories, and score it by [the formula in §4.1](#the-score), counting the wait for an item that is not there. The priorities live in `UpdateWeapons` and `UpdateTotalDamage` in `botai.qc` and in the `goal_*` functions in `items.qc` and `client.qc`, not where the file names suggest. A new item needs five things:
+If you write QuakeC, compute a desire from [Table 4.5](#table-4-5), [Table 4.9](#table-4-9) and [Table 4.12](#table-4-12) with both players' inventories, and score it by [the formula in §4.1](#the-score), counting the wait for an item that is not there. The priorities live in `UpdateWeapons` and `UpdateTotalDamage` in `botai.qc` and in the `goal_*` functions in `items.qc` and `client.qc`, not where the file names suggest. A new item needs five things:
 
 1. a spawn function that assigns a desire function to `.desire` and ends in `StartItem`, so that `PlaceItem` makes the item a marker;
 2. a goal number, either a built-in one in the spawn code or a `G` call in each waypoint file, within the 24 that `UpdateGoal` reads;
@@ -909,7 +909,7 @@ A port that keeps the table keeps its blind spots too. The pentagram is never a 
 
 ## 4.12 What changed in Frogbot 0.13 {#sec-4-12}
 
-In 0.13, Field's later test version, the functions move but most of their text stays. `UpdateGoal`, `EvalGoal` and `EvalGoal2` go to `botgoals.qc` (77%, 64% and 90% of their text kept), `UpdateWeapons` to `botweap.qc` (99%) and `UpdateTotalDamage` to `botstat.qc` unchanged. The desire functions and `goal_client` are identical.
+In 0.13 the functions move but most of their text stays. `UpdateGoal`, `EvalGoal` and `EvalGoal2` go to `botgoals.qc` (77%, 64% and 90% of their text kept), `UpdateWeapons` to `botweap.qc` (99%) and `UpdateTotalDamage` to `botstat.qc` unchanged. The desire functions and `goal_client` are identical.
 
 The largest change is that the enemy is no longer a goal. The blocks that score and chain the enemy are commented out, and `goal_client`'s result is used only to decide whether to run away.
 
@@ -917,4 +917,4 @@ Running away has a new test, under `#define _runaway_`, for a bot that is the we
 
 `UpdateGoal` also writes a team bit, `.teamflag`, on the chosen goal, which we found read only by a debug print.
 
-Today's bots descend from 0.13 ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)), so the code they descend from fetches items by this table but does not hunt by desire; whether today's C translation still does was not checked.
+Today's bots descend from 0.13 ([§A.4](appendix-a-release-history.md#sec-a-4)), which fetches items by this table but does not hunt by desire. We did not check whether today's C translation behaves the same way.

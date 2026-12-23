@@ -3,7 +3,7 @@ title: "Bibliography"
 weight: 980
 ---
 
-Release archives are cited by the readme inside them. The copies we read are those in the Quake Bot Archive (Brownlee, 2026), and each link leads straight to the file there. Every Frogbot release that survives has its own entry.
+Release archives are cited by the readme inside them. The Frogbot archives we read are the copies in the Quake Bot Archive (Brownlee, 2026), and each link leads straight to the file there. Every Frogbot release that survives has its own entry, except that the two physics betas share one. Readmes have no page numbers, so where a passage is hard to find the citation names its file or heading. For a source repository we give the date of the copy we read.
 
 **Blue's News (1998a).**
 
@@ -40,6 +40,8 @@ Quake Bot Archive. A repository of releases, readmes and source code of bots for
 Unsigned text `fix.txt`, dated 29 January 1999, in the archive `frogfix1.zip`. No author is named.
 
 <https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogfix1.zip>
+
+*Inspected edition:* The heading and the list of fixes read. The replacement functions were not tested.
 
 ---
 
@@ -156,7 +158,7 @@ Frogbot test version (does not replace older frogbot versions) [0.13]. Release a
 
 ***Frogbot Editor*, version 1.8 (1998).**
 
-Windows program for editing the `.bot` files that name and color the bots. Release archive `fbedit18.zip` with `fberead.txt`, dated 5 August 1998. The author is not named.
+Windows program for editing the `.bot` files that name and color the bots. Release archive `fbedit18.zip` with `fberead.txt`, file date 5 August 1998. The help file names no author; Field's readme for 0.12c credits the Frogbot Editor to Tony Browneller (Field, 1998i).
 
 <https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot/fbedit18.zip>
 
@@ -206,11 +208,21 @@ Quake QuakeC source code, version 1.06. Release archive `progs106.zip`, with fil
 
 **id Software (1999).**
 
-Quake and QuakeWorld source code, GPL release of 21 December 1999, in the repository `id-Software/Quake`. It holds the C source of both engines and the QuakeC of QuakeWorld. Cited: the QuakeWorld QuakeC in `qw-qc`, the `WinQuake` server files `sv_phys.c`, `sv_user.c`, `sv_move.c` and `pr_cmds.c`, and the `QW` files `server/sv_phys.c`, `server/sv_move.c`, `server/pr_cmds.c`, `server/pr_edict.c`, `client/pmove.c` and `client/pmovetst.c`.
+Quake and QuakeWorld source code, GPL release of 21 December 1999, in the repository `id-Software/Quake`. It holds the C source of both engines and the QuakeC of QuakeWorld. Cited: the QuakeWorld QuakeC in `QW/progs`, with a second copy in `qw-qc` that adds the license notices; the `WinQuake` files `sv_phys.c`, `sv_user.c`, `sv_move.c`, `world.c` and `pr_exec.c`; and the `QW` files `server/sv_main.c`, `server/sv_phys.c`, `server/sv_move.c`, `server/world.c`, `server/pr_cmds.c`, `server/pr_edict.c`, `server/pr_exec.c`, `client/pmove.c` and `client/pmovetst.c`.
 
 <https://github.com/id-Software/Quake>
 
-*Inspected edition:* The files named, read on 19 December 2026.
+*Inspected edition:* The files named, in the repository's version of 31 January 2012, the latest when we read it in December 2026. Line numbers refer to that version.
+
+---
+
+**id Software (2012).**
+
+Quake tools source code, repository `id-Software/Quake-Tools`, published under the GPL on 31 January 2012 with the note that the compiler had been "updated long ago to be GPL". Cited: the QuakeC compiler `qcc` and, in `qcc/v101qc`, version 1.01 of the QuakeC for the original Quake.
+
+<https://github.com/id-Software/Quake-Tools>
+
+*Inspected edition:* The repository's version of 31 January 2012, the latest when we read it in December 2026.
 
 ---
 
@@ -278,11 +290,11 @@ Frogbot Clan Arena (QW line), version 1.01kt final. Release archive `fbca101fina
 
 **QW-Group (2022).**
 
-MVDSV, a QuakeWorld server, version 0.35. Source repository `QW-Group/mvdsv`.
+MVDSV, a QuakeWorld server, version 0.35, released 31 July 2022. Source repository `QW-Group/mvdsv`.
 
 <https://github.com/QW-Group/mvdsv>
 
-*Inspected edition:* Used as a program to run the trials in Chapter 9, from the Ubuntu package `mvdsv` 0.35-6build2. Its source was not read.
+*Inspected edition:* Used as a program to run the trials in [Chapter 9](09-logic-data-and-constants.md#sec-9-8), from the Ubuntu package `mvdsv` 0.35-6build2. Its source was not read.
 
 ---
 

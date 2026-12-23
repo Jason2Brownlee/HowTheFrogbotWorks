@@ -29,11 +29,15 @@ These are the words the book uses in a special sense. The first list belongs to 
 
 **Level file.** The map itself as the engine loads it, a `.bsp` file such as `dm6.bsp`. It is not the same as a *waypoint file*.
 
+**NetQuake.** The original multiplayer Quake, a name players gave it to set it apart from *QuakeWorld* ([Introduction](00-introduction.md#versions)).
+
 **Plat.** A lift that rises when a player steps on it.
 
 **Progs.** Compiled QuakeC. The file is `progs.dat` for NetQuake and `qwprogs.dat` for QuakeWorld.
 
-**Splash damage.** Damage from an explosion to things near it. The bot's code also calls it radius damage.
+**QuakeWorld.** id Software's separate version of Quake for play over the Internet. The examples in this book follow its build of the bot ([Introduction](00-introduction.md#versions)).
+
+**Splash damage.** Damage from an explosion to things near it, or *splash* for short. The bot's code also calls it radius damage.
 
 **Think.** A function that an entity asks the engine to run at a set time. The bot's own *think* is a different thing ([§1.1](01-one-server-frame.md#sec-1-1)).
 
@@ -45,7 +49,7 @@ These are the words the book uses in a special sense. The first list belongs to 
 
 ## The Frogbot {#frogbot-terms}
 
-**Decisive input.** One thing that a decision in the code reads and that changes what the bot does. It is the unit of the counts in [Chapter 9](09-logic-data-and-constants.md#sec-9-1).
+**Decisive input.** One thing that a decision in the code reads and that changes what the bot does. Each is put in one of five classes: map data, tuned constant, derived constant, skill setting or general logic ([Introduction](00-introduction.md#reading-the-code)). It is the unit of the counts in [Chapter 9](09-logic-data-and-constants.md#sec-9-1).
 
 **Description.** The bits on a link that say how to take it, such as `JUMP_LEDGE` ([§B.4](appendix-b-waypoint-format.md#sec-b-4)).
 

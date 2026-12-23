@@ -13,11 +13,11 @@ Up to 100, a higher skill makes the bot follow a moving target more closely, tur
 
 ## Part 1: Looking and aiming {#part-aim}
 
-This part covers §§6.1 to 6.5. It follows the view, from the choice of something to look at to the frame-by-frame turn toward it. [Part 2](#part-fire) covers the weapon and the trigger.
+This part covers [§6.1](#sec-6-1) to [§6.5](#sec-6-5). It follows the view, from the choice of something to look at to the frame-by-frame turn toward it. [Part 2](#part-fire) covers the weapon and the trigger.
 
 ## 6.1 Where looking, aiming and firing happen {#sec-6-1}
 
-The work is spread over one server frame. In outline:
+The work is spread over one server frame. Two names recur. The *fire clock* is the time kept in `.fire_nextthink`, when the trigger is next due to be checked. The *turning block* is the part of `PlayerPostThink_apply` that turns the view. In outline:
 
 ```text
 about every 0.2 seconds, in the bot's think:
@@ -33,9 +33,9 @@ on every frame:
 
 ### Three things to keep apart {#three-aims}
 
-It is easy to say that a bot aims and mean three different things. [Table 6.1](#table-6-aims) separates them, and the rest of the chapter keeps to these names.
+It is easy to say that a bot aims and mean three different things. [Table 6.1](#table-6-1) separates them, and the rest of the chapter keeps to these names.
 
-###### Table 6.1 — Desired aim, actual view and firing test {#table-6-aims}
+###### Table 6.1 — Desired aim, actual view and firing test {#table-6-1}
 
 | Name | What it is | Where it is kept | When it changes |
 |---|---|---|---|
@@ -47,19 +47,19 @@ It is easy to say that a bot aims and mean three different things. [Table 6.1](#
 
 The desired aim can be exact while the actual view is still on its way there. The trigger judges the view, not the desired aim, and it does not wait for the two to meet.
 
-### Where the blocks run {#table-6-1}
+### Where the blocks run {#where-the-blocks-run}
 
 Three blocks of `FrameAI` and one block of `PlayerPostThink_apply` do this work ([Table 1.4](01-one-server-frame.md#table-1-4)). In the think pass, `FrameAI` → SetMouse comes after the enemy ([§3.4](03-noticing-an-enemy.md#sec-3-4)), the goal ([§4.1](04-choosing-a-goal.md#sec-4-1)) and the path step ([§5.1](05-following-a-route.md#sec-5-1)). It chooses a look target if there is none, finds the desired aim and sets the turning accelerations. `FrameAI` → SelectWeapon follows and may ask for another weapon.
 
 After the think comes the *fire check*, on every frame. It asks only whether the fire clock is due. If it is, `SetFireButton` makes a *fire decision* ([§1.4](01-one-server-frame.md#sec-1-4)). Later in the frame, after the engine has moved the bot, `FrogbotPostPhysics` calls `PlayerPostThink_apply`. That changes weapon on a pending impulse, calls `W_Attack` if the fire button is down, and then turns the view.
 
-[Figure 6.1](#f33) follows the eight stages in frame order. Teal rounded boxes represent code written or replaced by Field, square boxes represent inputs, solid arrows show execution order, and dashed arrows show data passing to its reader (see the [diagram key](00-diagram-key.md)). The arrows do not mean that each stage runs unconditionally.
+[Figure 6.1](#f33) follows the eight stages in frame order. The [diagram key](00-diagram-key.md) explains the shapes. The solid arrows show execution order. They do not mean that each stage runs unconditionally.
 
 ###### Figure 6.1 — Look, aim and fire in one frame {#f33}
 
 ![Eight stages from choosing a look target to applying the view, with skill inputs, intermediate fields, weapon impulse, fire button and fast-turn movement cancellation](/figures/f33_aim_pipeline.svg)
 
-*Frame-order schematic; the weapon change is applied before the attack, and the view turns afterward. The fire clock is separate from the ordinary think. Weapon selection and the attack have no direct skill input; SetFireButton writes `.button0_`, which the fire think copies to `.button0`.*
+*Frame-order schematic; the weapon change is applied before the attack, and the view turns afterward. The fire clock is separate from the ordinary think. Weapon selection and the attack have no direct skill input; `SetFireButton` writes `.button0_`, which the fire think copies to `.button0`.*
 
 [§C.11](appendix-c-function-index.md#sec-c-11) lists every function of this chapter with its lines and its callers.
 
@@ -74,16 +74,16 @@ The tables here are for looking things up. A trailing underscore marks a global 
 | `.look_object`, `look_object_` | entity field; global copy | what the bot aims at: a player, a marker, or nothing | SetEnemy, `check_sound`, `T_Damage` ([Chapter 3](03-noticing-an-enemy.md)); `frogbot_marker_touch` ([Chapter 5](05-following-a-route.md)); `BestLook`; SetMouse's aim trace | SetMouse, `SetFireButton`, `DesiredWeapon`, `armor_touch` |
 | `.enemy`, `enemy_` | entity field; global copy | the player the bot means to fight | `BestEnemy`, `T_Damage` ([Chapter 3](03-noticing-an-enemy.md)); SetMouse's aim trace | `BestLook`, SetMouse, `DesiredWeapon` |
 | `.enemy_dist` | float field, units | the distance to it, true when seen, half the route length when chosen unseen | `BestEnemy`, SetEnemy ([§3.3](03-noticing-an-enemy.md#sec-3-3)) | `DesiredWeapon`, `RocketSafe` |
-| `.linked_marker`, `linked_marker_` | entity field; global copy | the marker the bot is walking to | `armor_touch` and those of [Table 5.3](05-following-a-route.md#table-5-2) | `BestLook` |
-| `.path_state` | float field, bits | the chosen link's description; `DM6_DOOR` matters here | `frogbot_marker_touch`, SetMouse and those of [Table 5.3](05-following-a-route.md#table-5-2) | SetMouse, `SelectWeapon`, `SetFireButton` |
+| `.linked_marker`, `linked_marker_` | entity field; global copy | the marker the bot is walking to | `armor_touch` and those of [Table 5.3](05-following-a-route.md#table-5-3) | `BestLook` |
+| `.path_state` | float field, bits | the chosen link's description; `DM6_DOOR` matters here | `frogbot_marker_touch`, SetMouse and those of [Table 5.3](05-following-a-route.md#table-5-3) | SetMouse, `SelectWeapon`, `SetFireButton` |
 | `.state & SHOOT_GROUND` | one bit of a field | aim at the floor below the target | SetMouse | `SetFireButton` |
 | `.state & CLEAR_SHOT` | one bit of a field | the last aim trace was clear | SetMouse | SetMouse, `SetFireButton` |
 | `.state & HURT_SELF` | one bit of a field | hurt yourself to wear down armor | set by `armor_touch`; cleared by `SelectWeapon`, `SetFireButton` and `frogbot_marker_touch` | SetMouse, `SelectWeapon`, `SetFireButton` |
 | `.state & NOTARGET_ENEMY` | one bit of a field | ignore enemies until the next step | `frogbot_marker_touch`; cleared by SetMouse once the dm6 door is open, and by `PlayerPain` | SetEnemy, `check_sound` |
 
-[Table 6.3](#table-6-2a) holds the view. Its first four rows are what one think leaves for the frames that follow, and the rest is what each frame changes.
+[Table 6.3](#table-6-3) holds the view. Its first four rows are what one think leaves for the frames that follow, and the rest is what each frame changes.
 
-###### Table 6.3 — View and movement state {#table-6-2a}
+###### Table 6.3 — View and movement state {#table-6-3}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -96,9 +96,9 @@ The tables here are for looking things up. A trailing underscore marks a global 
 | `.v_angle` | vector field, degrees | the actual view rounded to 360/256 degrees | turning block; `SetFireButton` above skill 100 | SetMouse, `BestLook`, `SetFireButton`, `W_Attack` |
 | `.arrow`, `.arrow_time` | float fields | the movement key and a time before which SetArrows keeps it ([§5.8](05-following-a-route.md#sec-5-8)) | SetArrows; turning block on a fast turn | SetArrows; the movement code |
 
-[Table 6.4](#table-6-2b) holds the weapon and the trigger, which belong to Part 2.
+[Table 6.4](#table-6-4) holds the weapon and the trigger, which belong to Part 2.
 
-###### Table 6.4 — Weapon and trigger state {#table-6-2b}
+###### Table 6.4 — Weapon and trigger state {#table-6-4}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ The tables here are for looking things up. A trailing underscore marks a global 
 | `.fire_nextthink` | float field, time | when the next fire decision is due | the fire check | the fire check |
 | `.attack_finished` | float field, time | id's refire time | `W_Attack` and the weapon functions; 0 at a spawn | `SetFireButton`, `PlayerPostThink_apply` |
 
-### Two values from Chapter 4 {#table-6-2c}
+### Two values from Chapter 4 {#two-values-from-chapter-4}
 
 `.total_damage` is the damage the bot can take before it dies, written by `UpdateTotalDamage` and read here by `RocketSafe`. `.firepower` is the rating of a player's weapons, written by `UpdateWeapons` and read here by `T_Damage`. [§4.4](04-choosing-a-goal.md#sec-4-4) explains both.
 
@@ -116,7 +116,7 @@ The tables here are for looking things up. A trailing underscore marks a global 
 
 Choosing a look target is not turning the view. This section settles only *what* the bot looks at. The view starts to move in [§6.4](#sec-6-4).
 
-### When the bot needs a look target {#table-6-1a}
+### When the bot needs a look target {#when-the-bot-needs-a-look-target}
 
 SetEnemy clears the look target when a player it was looking at goes out of sight ([§3.4](03-noticing-an-enemy.md#sec-3-4)). SetMouse then finds none, and opens by asking for one.
 
@@ -371,7 +371,7 @@ self.track_yawspeed = look_object_.velocity * self.yaw_tangent;
 
 `rel_hor_dir` is the horizontal unit vector toward the aim point, and `yaw_tangent_` is that vector turned 90 degrees to the left, the direction in which a point at the target moves when the bot's yaw grows. The dot product gives the sideways speed. The pitch lines, omitted, do the same in the vertical plane.
 
-`.mouse_vel` does two jobs. At skill 100 it is 180/π, which converts the estimate to degrees per second. At skill *s* it scales it by *s*/100, so a bot at skill 50 tracks half the target's motion and one at skill 0 tracks none. Field's comment calls it "a skill factor from 0 to 1"; `SetAttribs` makes it 0 to 57.29578, so the comment is older than the code ([Table 1.7](01-one-server-frame.md#table-1-6)).
+`.mouse_vel` does two jobs. At skill 100 it is 180/π, which converts the estimate to degrees per second. At skill *s* it scales it by *s*/100, so a bot at skill 50 tracks half the target's motion and one at skill 0 tracks none. Field's comment calls it "a skill factor from 0 to 1"; `SetAttribs` makes it 0 to 57.29578, so the comment is older than the code ([Table 1.7](01-one-server-frame.md#table-1-7)).
 
 ### An error when the target is above or below
 
@@ -461,13 +461,13 @@ These accelerations are set once per think, about every 0.2 seconds, and act on 
 
 ## 6.5 The emulated mouse: the turning block {#sec-6-5}
 
-In ordinary aiming the actual view changes only in `PlayerPostThink_apply`, after the engine has moved the bot. The high-skill shot correction ([above skill 100, §6.7](#above-100)) is an exception. That function's home is [Chapter 7](07-moving-like-a-player.md#sec-7-8); its turning block is explained here.
+In ordinary aiming the actual view changes only in `PlayerPostThink_apply`, after the engine has moved the bot. The high-skill shot correction ([above skill 100, §6.7](#above-100)) is an exception. The rest of `PlayerPostThink_apply` is explained in [§7.8](07-moving-like-a-player.md#sec-7-8) and its turning block here.
 
 ### One turn, think by think {#turn-trace}
 
-Take a still bot at skill 100 whose still target is 30 degrees to its left. [Table 6.5](#table-turn-trace) follows the loop for a second. Watch the third row.
+Take a still bot at skill 100 whose still target is 30 degrees to its left. [Table 6.5](#table-6-5) follows the loop for a second. Watch the third row.
 
-###### Table 6.5 — A 30-degree turn at skill 100 {#table-turn-trace}
+###### Table 6.5 — A 30-degree turn at skill 100 {#table-6-5}
 
 | Time, s | Angle left | Mouse speed | Error after look-ahead | Push | Until the next think |
 |---:|---:|---:|---:|---:|---|
@@ -482,7 +482,7 @@ Take a still bot at skill 100 whose still target is 30 degrees to its left. [Tab
 
 At 0.4 seconds the view is still 7.5 degrees short. But at 93.9 degrees per second it would cover 9.4 degrees in the next tenth of a second, so the adjusted error has changed sign and the bot brakes. Push and friction now work together, and the mouse stops within one frame. Nothing moves it forward again until the next think, 0.2 seconds later.
 
-### The code of the turn {#table-6-1b}
+### The code of the turn {#the-code-of-the-turn}
 
 Each frame the turning block changes the mouse speed, adds the target's motion, takes away the bot's own, and moves the view.
 
@@ -536,9 +536,9 @@ If the total turning speed exceeds `.stop_turn_speed`, 135 degrees per second at
 
 ### Does more skill settle a turn sooner? {#settling}
 
-**A higher skill does not settle a turn sooner in every case.** We retyped the yaw half of the two blocks above as a small model and turned a still bot toward a still target, with 100 random think phases for each of five skills, three turns and four frame times from 1/72 to 0.05 seconds. The times in [Table 6.6](#table-settling) run from the think that first aims at the target to the moment after which the view stays within 5 degrees of it.
+**A higher skill does not settle a turn sooner in every case.** We retyped the yaw half of the two blocks above as a small model and turned a still bot toward a still target, with 100 random think phases for each of five skills, three turns and four frame times from 1/72 to 0.05 seconds. The times in [Table 6.6](#table-6-6) run from the think that first aims at the target to the moment after which the view stays within 5 degrees of it.
 
-###### Table 6.6 — Time to settle on a still target, by skill and turn {#table-settling}
+###### Table 6.6 — Time to settle on a still target, by skill and turn {#table-6-6}
 
 | Turn | Skill 0 | Skill 25 | Skill 50 | Skill 75 | Skill 100 |
 |---|---|---|---|---|---|
@@ -548,7 +548,7 @@ If the total turning speed exceeds `.stop_turn_speed`, 135 degrees per second at
 
 *Seconds. Each entry gives the lowest and highest of four medians, one per frame time. Model output, not a measurement of the game: yaw only, no tracking, constant frame time, double-precision arithmetic. The model, its tests and all 6,000 trials are in `workflow/models` in the book's repository.*
 
-Skill 0 is the slowest throughout, but skill 100 settles later than skill 50 on every turn and at every frame time we tried. [Table 6.5](#table-turn-trace) shows why. A fast turn makes the look-ahead term large, so the error changes sign while the view is still short of the target. The braking order and the friction then remove about 10,800 degrees per second in each second, which stops even a 540-degree turn within about 0.05 seconds. The rest of the 0.2 seconds until the next think is lost, and the view starts again almost from rest.
+Skill 0 is the slowest throughout, but skill 100 settles later than skill 50 on every turn and at every frame time we tried. [Table 6.5](#table-6-5) shows why. A fast turn makes the look-ahead term large, so the error changes sign while the view is still short of the target. The braking order and the friction then remove about 10,800 degrees per second in each second, which stops even a 540-degree turn within about 0.05 seconds. The rest of the 0.2 seconds until the next think is lost, and the view starts again almost from rest.
 
 When a think lands just before the change of sign, the opposite happens. The acceleration runs on for another 0.2 seconds and carries the view past the target. The largest overshoot in the model was 68 degrees, at skill 100 on a 170-degree turn.
 
@@ -566,15 +566,15 @@ No line adds random error to the desired aim. The error that remains in the actu
 
 ## Part 2: Choosing a weapon and firing {#part-fire}
 
-This part covers §§6.6 to 6.10. The view is now turning by itself, as [Part 1](#part-aim) described. Two questions are left: which weapon to hold, and whether to press fire at this moment. The sections after §6.10 look back over both parts.
+This part covers [§6.6](#sec-6-6) to [§6.10](#sec-6-10). The view is now turning by itself, as [Part 1](#part-aim) described. Two questions are left: which weapon to hold, and whether to press fire at this moment. The sections after that look back over both parts.
 
 ## 6.6 Which weapon: `SelectWeapon`, `DesiredWeapon` and `RocketSafe` {#sec-6-6}
 
-### One ordered list {#table-6-1c}
+### One ordered list {#one-ordered-list}
 
-The bot does not weigh its weapons against each other. It goes down a fixed list and takes the first one that qualifies. [Table 6.7](#table-weapon-order) is that list at default settings.
+The bot does not weigh its weapons against each other. It goes down a fixed list and takes the first one that qualifies. [Table 6.7](#table-6-7) is that list at default settings.
 
-###### Table 6.7 — The weapon choice, first match wins {#table-weapon-order}
+###### Table 6.7 — The weapon choice, first match wins {#table-6-7}
 
 | Order | Weapon | Taken if the bot has it, has ammunition for it, and |
 |---:|---|---|
@@ -783,7 +783,7 @@ The rocket is intended to strike the floor near the bot's feet, and the armor ru
 
 The bot now asks whether its actual view is good enough to shoot. This is the firing test. It is separate from aiming: it starts from the view as it is, and the only way it can change the shot is the [correction above skill 100](#above-100).
 
-### A check on every frame, a decision when it is due {#table-6-1d}
+### A check on every frame, a decision when it is due {#a-check-on-every-frame-a-decision-when-it-is-due}
 
 The trigger has its own clock. `FrameAI` runs the fire check after the think, on every frame, for each listed bot that can take damage.
 
@@ -868,9 +868,9 @@ $$
 22.5 + \frac{1440}{400 - 16} = 22.5 + 3.75 = 26.25 \text{ degrees}.
 $$
 
-The bot draws a random number *u* from 0 to 1, squares it, and takes that share of the ceiling. [Table 6.8](#table-trigger-work) follows two decisions, 0.1 seconds apart, with the view held still between them.
+The bot draws a random number *u* from 0 to 1, squares it, and takes that share of the ceiling. [Table 6.8](#table-6-8) follows two decisions, 0.1 seconds apart, with the view held still between them.
 
-###### Table 6.8 — One shot refused and one fired {#table-trigger-work}
+###### Table 6.8 — One shot refused and one fired {#table-6-8}
 
 | Step | First decision | Second decision |
 |---|---:|---:|
@@ -1031,11 +1031,11 @@ On an entity that last held a bot at skill *s* ≤ 100 the blend starts from tha
 
 From `.button0` and `.impulse` on, a Frogbot uses the shared player weapon machinery, through the weapon and damage functions of `weapons.qc`, `combat.qc` and `player.qc`. This chapter stops at what those functions promise.
 
-### The promises the aim depends on {#table-6-1e}
+### The promises the aim depends on {#the-promises-the-aim-depends-on}
 
-The aiming code holds copies of id's numbers. [Table 6.9](#table-6-3) sets each promise beside the place where the bot relies on it. A port to another mod needs every row unchanged, or both columns changed together.
+The aiming code holds copies of id's numbers. [Table 6.9](#table-6-9) sets each promise beside the place where the bot relies on it. A port to another mod needs every row unchanged, or both columns changed together.
 
-###### Table 6.9 — What the bot relies on in id's weapon code {#table-6-3}
+###### Table 6.9 — What the bot relies on in id's weapon code {#table-6-9}
 
 | Promise | Kept by | Relied on in |
 |---|---|---|
@@ -1053,13 +1053,13 @@ The aiming code holds copies of id's numbers. [Table 6.9](#table-6-3) sets each 
 
 [Tables C.43 to C.45](appendix-c-function-index.md#table-c-43) give the contract and the lineage of each function.
 
-### What a shot does {#table-6-3a}
+### What a shot does {#what-a-shot-does}
 
 `W_Attack` fires the current weapon and launches rockets and grenades itself. The others have a function each. `W_FireShotgun`, through `FireBullets`, fires 6 pellets of 4 damage with a small spread, or 14 with a wider one for the super shotgun. `W_FireSpikes`, through `launch_spike`, fires nails of 9 or 18 damage from 16 units above the origin. `W_FireLightning` traces its 600 units and deals 30 damage per cell through `LightningDamage` and `LightningHit`. `W_FireAxe` swings the axe.
 
 Around the shot, `W_SetCurrentAmmo` updates the ammunition display. `W_BestWeapon` picks a weapon when the current one runs dry, and never picks a launcher. `crandom` supplies the random spread, `SpawnBlood` the blood and `SuperDamageSound` the quad's sound. The attack animations of `player.qc` start at `player_shot1`, `player_axe1`, `player_axeb1`, `player_axec1`, `player_axed1`, `player_rocket1`, `player_nail1` and `player_light1`, with `muzzleflash` in the QuakeWorld build. The nail and lightning frames refire while `.button0` is down. `CycleWeaponCommand` and `CycleWeaponReverseCommand` answer impulses 10 and 12, which a bot never sends.
 
-### What a hit does {#table-6-3b}
+### What a hit does {#what-a-hit-does}
 
 `T_Damage` applies quad, armor, knockback, health, and pain or death. `T_RadiusDamage` deals a blast to the targets that `CanDamage` can see, and to the attacker last. `TeamArmorDam` protects a teammate's armor under the `armorplay` option, and `PlayerPain` plays the pain animation and sound.
 
@@ -1077,9 +1077,9 @@ In the dm6 duel, a bot with the launcher (firepower 100) that catches its own sp
 
 ## 6.9 What skill buys {#sec-6-9}
 
-Seven skill settings are read on this path. [Table 6.10](#table-6-4) gathers them. The first four act on the view and the last three on the trigger and the shot.
+Seven skill settings are read on this path. [Table 6.10](#table-6-10) gathers them. The first four act on the view and the last three on the trigger and the shot.
 
-###### Table 6.10 — Skill settings on the look-aim-fire path {#table-6-4}
+###### Table 6.10 — Skill settings on the look-aim-fire path {#table-6-10}
 
 | Field | Formula, skill 0 → 100 | Read in | Effect |
 |---|---|---|---|
@@ -1119,7 +1119,7 @@ The turning acceleration is 10 degrees per second squared per degree of adjusted
 
 ### The weapon
 
-On 40% of thinks `SelectWeapon` runs. The step from m57 has no `DM6_DOOR` and `HURT_SELF` is clear, so `DesiredWeapon` goes down [Table 6.7](#table-weapon-order). The bot has no lightning gun, so row 1 fails. It has the launcher with rockets, and `RocketSafe` estimates 80 − 0.25 × 414.8 = −23.7, no splash. Row 2 holds, and `desired_weapon` is the launcher.
+On 40% of thinks `SelectWeapon` runs. The step from m57 has no `DM6_DOOR` and `HURT_SELF` is clear, so `DesiredWeapon` goes down [Table 6.7](#table-6-7). The bot has no lightning gun, so row 1 fails. It has the launcher with rockets, and `RocketSafe` estimates 80 − 0.25 × 414.8 = −23.7, no splash. Row 2 holds, and `desired_weapon` is the launcher.
 
 If the bot already holds it, `CheckNewWeapon` does nothing. Otherwise it sets impulse 7, fire waits, and `W_ChangeWeapon` switches at the next post-physics stage.
 
@@ -1133,13 +1133,13 @@ Suppose the 600-unit trace along its view meets the floor beside the opponent ab
 
 When both errors fit, `.button0_` is set and copied to `.button0`. In the post-physics stage `W_Attack` spends a rocket, plays the launch sound through the Frogbot's `sound` wrapper, and launches the rocket from 8 units ahead and 16 up along the bot's rounded view at 1000 units per second. The rocket's think is `RocketAlert` ([§5.6](05-following-a-route.md#sec-5-6)), and `.attack_finished` is set 0.8 seconds ahead. On the next frame, if the fire clock is not due, the fire check releases the button.
 
-Two things in this beat are general. The bot aims at the floor, not the body, with the launcher. And the moment it fires is random within a window the distance and skill set, so two runs of the same trace would fire at different times with different errors.
+Two things in this step are general. The bot aims at the floor, not the body, with the launcher. And the moment it fires is random within a window the distance and skill set, so two runs of the same trace would fire at different times with different errors.
 
 ## 6.11 What looking and firing depend on {#sec-6-11}
 
-What would you have to change to change this behavior? The tables answer for each part of the chapter in turn. [Table 6.11](#table-6-5) and [Table 6.12](#table-6-5b) give the numbers that were tuned by hand. [Table 6.13](#table-6-6), [Table 6.14](#table-6-6b) and [Table 6.15](#table-6-6c) sort every decisive input by where it comes from.
+What would you have to change to change this behavior? The tables answer for each part of the chapter in turn. [Table 6.11](#table-6-11) and [Table 6.12](#table-6-12) give the numbers that were tuned by hand. [Table 6.13](#table-6-13), [Table 6.14](#table-6-14) and [Table 6.15](#table-6-15) sort every decisive input by where it comes from.
 
-###### Table 6.11 — Tuned constants of looking and aiming {#table-6-5}
+###### Table 6.11 — Tuned constants of looking and aiming {#table-6-11}
 
 | Where | Constant | Value | Unit |
 |---|---|---|---|
@@ -1153,7 +1153,7 @@ What would you have to change to change this behavior? The tables answer for eac
 
 *24 of the 39 units is a player's depth below its origin. The 5400 equals `StartFrame`'s tuned mouse friction ([§1.3](01-one-server-frame.md#sec-1-3)). The 540 is also skill 100's `.stop_turn_speed`. The pitch limits and the shift are multiples of 360/256; the comment says "crosshair", and we infer the engine's pitch range, unchecked.*
 
-###### Table 6.12 — Tuned constants of weapon choice and firing {#table-6-5b}
+###### Table 6.12 — Tuned constants of weapon choice and firing {#table-6-12}
 
 | Where | Constant | Value | Unit |
 |---|---|---|---|
@@ -1167,7 +1167,7 @@ What would you have to change to change this behavior? The tables answer for eac
 
 *The band of 600 reuses the lightning gun's reach. The derived intercept would be 60. The comments give the products 90 × 16 and 22.5 × 16, not the origin of 90 and 22.5.*
 
-###### Table 6.13 — Decisive inputs of looking and aiming {#table-6-6}
+###### Table 6.13 — Decisive inputs of looking and aiming {#table-6-13}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -1180,8 +1180,8 @@ What would you have to change to change this behavior? The tables answer for eac
 | SetMouse 2015–2019, 2065; `SetFireButton` 1288 | launch height 16 | derived constant | 16 units | `W_Attack` 1187 |
 | SetMouse 2134–2142; `SetFireButton` 1280–1330 | projectile speeds | derived constant | 600, 1000 units/s | `W_Attack` 1106–1110, 1175; `W_FireSpikes` 684, 729 |
 | turning block (`client.qc` 1343, 1378) | view rounding | derived constant | 360/256 degrees | comment in `FixedAngle` |
-| all of [Table 6.11](#table-6-5) | the 7 rows | tuned constant | | |
-| `BestLook` 1109 | `.look_anywhere` | skill setting | 0–1 | [Table 1.7](01-one-server-frame.md#table-1-6) |
+| all of [Table 6.11](#table-6-11) | the 7 rows | tuned constant | | |
+| `BestLook` 1109 | `.look_anywhere` | skill setting | 0–1 | [Table 1.7](01-one-server-frame.md#table-1-7) |
 | SetMouse 2098; turning block | `.mouse_vel` | skill setting | 0–57.3 | |
 | SetMouse 2161–2162 | `.mouse_accel` | skill setting | 2–10 s⁻² | |
 | turning block (`client.qc` 1362) | `.stop_turn_speed` | skill setting | 135–540 degrees/s | |
@@ -1195,7 +1195,7 @@ What would you have to change to change this behavior? The tables answer for eac
 
 *4 rows of map data, 5 derived constants, 7 tuned constants, 4 skill settings and 7 of general logic. The launch height and the projectile speeds also serve the firing test and are counted here only.*
 
-###### Table 6.14 — Decisive inputs of weapon choice and firing {#table-6-6b}
+###### Table 6.14 — Decisive inputs of weapon choice and firing {#table-6-14}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -1204,7 +1204,7 @@ What would you have to change to change this behavior? The tables answer for eac
 | `SetFireButton` 1252, 1354, 1358 | half a player's width, 16 | derived constant | 16 units | `VEC_HULL_MAX`; inferred |
 | `RocketSafe` 1399 | slope 0.25 | derived constant | health per unit | half of half the distance, `T_RadiusDamage` |
 | `DesiredWeapon` 1456 | lightning gun band | derived constant | 600 units | `W_FireLightning` 547 |
-| all of [Table 6.12](#table-6-5b) | the 7 rows | tuned constant | | |
+| all of [Table 6.12](#table-6-12) | the 7 rows | tuned constant | | |
 | fire check 2242–2244 | `.firing_reflex` | skill setting | 0.5–0.1 s | |
 | `SetFireButton` 1354 | `.accuracy` | skill setting | 45–22.5 degrees | unset above skill 100 |
 | `SetFireButton` 1356–1374 | `.cheat_aim` | skill setting | 0–1 | |
@@ -1220,7 +1220,7 @@ What would you have to change to change this behavior? The tables answer for eac
 
 *1 row of map data, 4 derived constants, 7 tuned constants, 3 skill settings and 9 of general logic.*
 
-###### Table 6.15 — Server options that touch aiming and firing {#table-6-6c}
+###### Table 6.15 — Server options that touch aiming and firing {#table-6-15}
 
 | Where | Option | Default |
 |---|---|---|
@@ -1230,7 +1230,7 @@ What would you have to change to change this behavior? The tables answer for eac
 | SetMouse 2139–2143; `SetFireButton` 1328–1329 | haste rune doubles nail speed | off |
 | `W_FireAxe`, `W_FireLightning`; `quad_factor` | `deathmatch 4` rules; quad ×8 | off |
 
-*At default settings [Table 6.13](#table-6-6) and [Table 6.14](#table-6-6b) together have 5 rows of map data, 14 tuned constants, 9 derived constants, 7 skill settings and 16 of general logic. The 5 server options here are counted separately. `.prediction_error` is not read on this path. id's weapon and damage functions are named by contract and add no row.*
+*At default settings [Table 6.13](#table-6-13) and [Table 6.14](#table-6-14) together have 5 rows of map data, 14 tuned constants, 9 derived constants, 7 skill settings and 16 of general logic. The 5 server options here are counted separately. `.prediction_error` is not read on this path. id's weapon and damage functions are named by contract and add no row.*
 
 The partition for this stage is the reverse of route following's. The waypoint file enters only through the look candidates and the dm6 door. Skill enters everywhere: seven of the ten skill settings are read here, more than in any other chapter.
 
@@ -1246,7 +1246,7 @@ The emulated mouse gives the bot a particular way to miss: late, or past the tar
 
 If you write QuakeC and want to change aim, the dials are in `SetAttribs` and the shape is in three places: `SetFireButton`'s tolerance line for how patient the trigger is, SetMouse's last lines for how the view accelerates, and the turning block of `PlayerPostThink_apply` for friction, caps and rounding. Reaction time is `.firing_reflex` for the trigger and the 0.2-second think for everything else. Weapon choice is `DesiredWeapon`'s order and its 600-unit bands. `RocketSafe` only screens out rockets and grenades whose estimated splash would kill the bot.
 
-A port to another mod depends on id's weapon contracts in [Table 6.9](#table-6-3) unchanged, especially the projectile speeds 600 and 1000 and the 160-unit splash, which the aiming code copies as literals. A mod that changes a weapon must change those literals too.
+A port to another mod depends on id's weapon contracts in [Table 6.9](#table-6-9) unchanged, especially the projectile speeds 600 and 1000 and the 160-unit splash, which the aiming code copies as literals. A mod that changes a weapon must change those literals too.
 
 ## 6.12 Other implementation details {#sec-6-12}
 
@@ -1254,9 +1254,9 @@ The NetQuake build adds two things to the view: `FixedAngle` rounds the angles s
 
 ## 6.13 What changed in Frogbot 0.13 {#sec-6-13}
 
-In 0.13, Field's later test version, skill is a trigger and an aim dial and nothing else. Today's bots descend from 0.13 ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)).
+In 0.13 skill is a trigger and an aim dial and nothing else. Today's bots descend from 0.13 ([§A.4](appendix-a-release-history.md#sec-a-4)).
 
-**Looking.** `BestLook` is gone as a function, but its test on `.look_anywhere` survives inline in the path code of `botpath.qc`. There the bot now looks at a marker in sight of the enemy's waypoint when the enemy’s marker (or the goal marker if absent) is nearer by route through it.
+**Looking.** `BestLook` is gone as a function, but its test on `.look_anywhere` survives inline in the path code of `botpath.qc`. There the bot now looks at a marker in sight of the enemy's waypoint when the enemy's marker (or the goal marker if absent) is nearer by route through it.
 
 **Turning.** `.mouse_vel` and `.mouse_accel` disappear. The turning code in `botthink.qc` always tracks with 180/π and sets acceleration from the error divided by `.firing_reflex`, with `.fast_aim` moving that share into direct tracking.
 

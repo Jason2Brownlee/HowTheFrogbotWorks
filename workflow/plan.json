@@ -1,32 +1,5 @@
 [
   {
-    "id": "references",
-    "phase": "08_editorial",
-    "title": "Audit citations and supporting material",
-    "task": "Match citations and locators programmatically, inspecting exceptions. Reconcile claims, inline author–year citations, inspected editions, exact locators, the alphabetical bibliography, glossary and thematic evidence appendix. Preserve visible URLs and DOI links for print. Verify disputed material against supplied or retrieved originals. Flag unavailable material and narrow unsupported assertions. Keep the public book independent of the ledger.",
-    "done": "each citation has one matching entry and every consequence-changing qualification is visible",
-    "attach": [
-      "Only attach a disputed source if named in the current open issues. Include the edition or file origin unless already recorded."
-    ]
-  },
-  {
-    "id": "continuity",
-    "phase": "08_editorial",
-    "title": "Copyedit and verify navigation",
-    "task": "Read in order and remove duplicate motivation, unexplained terms, weak transitions and project history. Audit chapter and appendix weights, numbered sections, figures, tables, captions, filenames, notes, return links, internal destinations and chapter titles. Run make check and inspect the assembled Markdown. Preserve scientific meaning. Check the known Appendix B partial-line excerpt and Chapter 2 compiler wording. Automate structural scans first.",
-    "done": "the whole manuscript reads continuously and every navigational reference has the right destination",
-    "attach": []
-  },
-  {
-    "id": "public",
-    "phase": "08_editorial",
-    "title": "Finish the three public entry points",
-    "task": "Write an inviting repository README, a digital title page and a distinct Kindle-style synopsis. Keep the active-draft notice on README and home until release. Link only existing destinations. Ensure the repository still has a short route to the workflow dashboard, code, results and figures. Write for a prospective reader rather than the author. Keep {{< chapter-toc >}} exactly once in content/_index.md. Let the layout provide the page titles.",
-    "done": "each entry page serves its own purpose and gives a clear first action",
-    "with_layouts": true,
-    "attach": []
-  },
-  {
     "id": "final_review",
     "phase": "08_editorial",
     "title": "Red-team the complete manuscript",

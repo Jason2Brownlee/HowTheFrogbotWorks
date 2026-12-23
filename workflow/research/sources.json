@@ -84,8 +84,8 @@
     "origin": "git clone https://github.com/id-Software/Quake-Tools, 18 Dec 2026, by the lineage chat",
     "access": "full text",
     "locators": "qcc/v101qc/*.qc; qcc/readme.txt; qcc/COPYING",
-    "finding": "The QuakeC that id released under the GPL in 1999 is 1.01, not 1.06. It differs from 1.06 in 23 files; used only to tell 1.01 from 1.06 in the Frogbot.",
-    "limit": "Not Field's base (lineage.md §3)."
+    "finding": "The QuakeC for the original Quake that id released under the GPL is 1.01, not 1.06. It differs from 1.06 in 23 files; used only to tell 1.01 from 1.06 in the Frogbot.",
+    "limit": "Not Field's base (lineage.md §3). The GPL date is not stated: the 2012 commit says \"updated long ago to be GPL\", so the earlier \"in 1999\" was unsupported. Cited as id Software (2012). Rechecked 22 Dec 2026 (citation_audit.md)."
   },
   {
     "id": "L09",
@@ -96,7 +96,7 @@
     "access": "full text",
     "locators": "all .qc files parsed by workflow/tools/lineage.py; three copies compared token by token",
     "finding": "Base of the QUAKEWORLD build and source of QuakeWorld code merged into the shared Frogbot text (lineage.md §3). The three copies are token-identical. 413 functions; 76 not reused.",
-    "limit": "No version number. Field may have used an earlier QuakeWorld progs (1997-98) that is not in hand."
+    "limit": "No version number. Field may have used an earlier QuakeWorld progs (1997-98) that is not in hand. The first commit (0023db3), described as the release of 21 Dec 1999, holds QW/progs; qw-qc was added by the second commit with GPL notices. Rechecked 22 Dec 2026 (citation_audit.md)."
   },
   {
     "id": "L10",
@@ -162,7 +162,7 @@
     "access": "full text of cited files; history",
     "locators": "src/bot_*.c, src/route_*.c, src/marker_*.c headers; src/bot_blocked.c opening comment; src/bot_movement.c trap_SetBotCMD; CMakeLists.txt BOT_SUPPORT; commit ca4c716",
     "finding": "Frogbots integrated into KTX by meag on 8 Nov 2016 ('FROGBOTS: Integrate frogbots into KTX'). 22 files say 'Converted from .qc on 05/02/2016' and keep FBCA copyright blocks starting with Field 1997-1999; 21 of 22 match FBCA 1.01kt final exactly. Bots are engine clients moved by the server's player physics via trap_SetBotCMD; Field's movement emulation is gone. Of 115 KTX functions named like Field's, 46 exist only in 0.13 and none only in 0.12c. Bot support defaults on. Waypoints are per-map .bot files.",
-    "limit": "Name and header comparison, not a line diff of logic. Says nothing about how many servers run KTX or players use the bots."
+    "limit": "Name and header comparison, not a line diff of logic. Says nothing about how many servers run KTX or players use the bots. Rechecked 22 Dec 2026 at the same commit: 25 files in src/ carry the conversion line, 16 of them name Field; simple name matches gave 45 and 44 functions only in 0.13 instead of 46, none only in 0.12c, so the book says \"more than forty\"."
   },
   {
     "id": "L16",
@@ -217,7 +217,7 @@
     "access": "readme openings; source headers; line diffs of routing files against 0.13",
     "locators": "doc/fbca101kt_eng.txt first line; src bot/*.qc and route/marker headers",
     "finding": "'This mod based on frogbot 0.13test by Robert Field'. Copyright blocks match KTX's converted files. Routing and waypoint-loading files differ from 0.13 by 4-40 non-blank lines, route_calc by 400.",
-    "limit": "Line counts include header comments."
+    "limit": "Line counts include header comments. The archive also holds a 1.02kt dated Jan-Feb 2005; the 1.01kt final of 2007 is later. A diff ignoring white space on 22 Dec 2026 gave route_fields 6, marker_load 13, marker_util 44, route_lookup 46, route_calc 451 changed lines."
   },
   {
     "id": "L21",
@@ -232,14 +232,14 @@
   },
   {
     "id": "L22",
-    "work": "id Software, Quake engine source (WinQuake/world.c, SV_LinkEdict)",
-    "edition": "id's GPL release of the Quake engine source",
-    "file": "not stored",
-    "origin": "GitHub id-Software/Quake, fetched and summarised by the fetch tool, 20 Dec 2026, by the Chapter 2 chat",
-    "access": "summary of SV_LinkEdict",
-    "locators": "WinQuake/world.c SV_LinkEdict",
-    "finding": "FL_ITEM entities get an absolute box widened by 15 units in x and y; other entities by one unit on every axis.",
-    "limit": "NetQuake copy only, read through a summarising tool; the QuakeWorld server copy was not read. Not stored."
+    "work": "id Software, Quake and QuakeWorld engine source (world.c, SV_LinkEdict)",
+    "edition": "id-Software/Quake commit bf4ac42 (31 Jan 2012)",
+    "file": "not stored. SHA-256: WinQuake/world.c 258b9a79a35fd40bc6e06cf9d1b426818c407e1f3fd05820bfb8d215654a354d; QW/server/world.c b818008cfc5000c8c5ac2bf6acd8cffa5ffa077efbef1c621fcf7f52b20d9b31",
+    "origin": "GitHub id-Software/Quake, fetched and summarised by the fetch tool, 20 Dec 2026, by the Chapter 2 chat; git clone on 22 Dec 2026 by the references chat",
+    "access": "selected passages, both copies read directly on 22 Dec 2026",
+    "locators": "WinQuake/world.c 421-437; QW/server/world.c 383-399; SV_ClipToLinks MOVE_NOMONSTERS test (WinQuake 832, QW 734)",
+    "finding": "FL_ITEM entities get an absolute box widened by 15 units in x and y; other entities by one unit on every axis. Both servers do the same. In both, a nomonsters trace skips every entity that is not SOLID_BSP.",
+    "limit": "Read, not run. The 1998 servers may differ from this release. Not stored."
   },
   {
     "id": "L23",
@@ -255,13 +255,13 @@
   {
     "id": "L24",
     "work": "id Software. QuakeC compiler qcc (repository id-Software/Quake-Tools, folder qcc) and the NetQuake interpreter pr_exec.c (repository id-Software/Quake, WinQuake/pr_exec.c), GPL releases",
-    "edition": "master branches as served by raw.githubusercontent.com on 20 Dec 2026; commits not recorded (the GitHub API was unavailable to the chat)",
-    "file": "not stored. SHA-256: qcc/pr_comp.c 2daa81bbb038383219a9b0aa0011b00c083fa70410602a775ccd44d70e524d79; qcc/qcc.h 4764368c9d4c0bfaa152772508c919893af7215a35adbcdddcad1c678638a836; WinQuake/pr_exec.c 43cc7181ee0a74f43e32045fb77f05767041fa1d94ef69f4cc8532d933340b8b",
+    "edition": "master branches as served by raw.githubusercontent.com on 20 Dec 2026; commits not recorded (the GitHub API was unavailable to the chat). The digests of pr_comp.c and WinQuake/pr_exec.c equal those at Quake-Tools c0d1b91 and Quake bf4ac42, checked 22 Dec 2026",
+    "file": "not stored. SHA-256: qcc/pr_comp.c 2daa81bbb038383219a9b0aa0011b00c083fa70410602a775ccd44d70e524d79; qcc/qcc.h 4764368c9d4c0bfaa152772508c919893af7215a35adbcdddcad1c678638a836; WinQuake/pr_exec.c 43cc7181ee0a74f43e32045fb77f05767041fa1d94ef69f4cc8532d933340b8b; QW/server/pr_exec.c d3c8181d82f7a7d561f0876d9383e124a40f599b5c1fc78d9e658ac1746ddddf",
     "origin": "curl from https://raw.githubusercontent.com/id-Software/Quake-Tools/master/qcc/ and https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/pr_exec.c, 20 Dec 2026, by the code_check_03 chat",
     "access": "selected passages",
     "locators": "pr_comp.c PR_Statement 151-176, return statement 556-566, if statement 605-620, end of function 730; qcc.h OFS_NULL 369, RESERVED_OFS 376; pr_exec.c PR_RunError 260-276, NULL-function checks 373-377 and 618-622, OP_DONE/OP_RETURN 638-642",
     "finding": "A value-less return and the end of a function emit OP_RETURN/OP_DONE with operand 0 (the reserved null global), which the interpreter copies into the return slot, so a void function's value is 0; qcc does not compare a return expression with the function's type, and an if accepts any expression. OP_CALL on a null function field raises PR_RunError(\"NULL function\"), which calls Host_Error. Used for C128, C131 and the compiler sentence of Chapter 3 (review 006 F5, F6, F9).",
-    "limit": "Field compiled 0.12c and 0.13 with Mr Elusive's meqcc, not id's qcc; meqcc's code generation is unchecked. The QuakeWorld server's pr_exec.c was not read."
+    "limit": "Field compiled 0.12c and 0.13 with Mr Elusive's meqcc, not id's qcc; meqcc's code generation is unchecked. The QuakeWorld server's pr_exec.c was read on 22 Dec 2026: the NULL-function check is on the same lines (621-622) and ends in SV_Error(\"Program error\")."
   },
   {
     "id": "L25",
@@ -354,13 +354,13 @@
   {
     "id": "L33",
     "work": "Frogbot Editor (FBEdit) 1.8, fbedit18.zip",
-    "edition": "readme dated 5 August 1998",
+    "edition": "version 1.8; files dated 5 August 1998, revision history 4 August 1998",
     "file": "not stored",
     "origin": "https://raw.githubusercontent.com/Jason2Brownlee/QuakeBotArchive/main/bin/frogbot/fbedit18.zip",
     "access": "readme read in full; program not run",
     "locators": "About The Frogbot Editor",
     "finding": "Edits .bot files and frogbot.cfg. Does not make waypoints.",
-    "limit": "Names no author."
+    "limit": "Its help file names no author. Field's 0.12b and 0.12c readmes credit the Frogbot Editor to Tony Browneller."
   },
   {
     "id": "L34",
@@ -372,5 +372,16 @@
     "locators": "whole archive",
     "finding": "Gives the origin of the QuakeC 1.06 base used in the lineage comparison.",
     "limit": "Carries no license text."
+  },
+  {
+    "id": "L35",
+    "work": "ParboiL. Frogbot Clan Arena 0.92kt final, release text fbca092kt.txt",
+    "edition": "dated Jan 26, 2002",
+    "file": "not stored. sha256 49940ae84512420288bfeb41a7592973fc2a714186fbe18dcc724212c313ae1d",
+    "origin": "github.com/Jason2Brownlee/QuakeBotArchive commit 8113130, bin/fbca092kt.txt, 22 Dec 2026, by the references chat",
+    "access": "title block read",
+    "locators": "title block",
+    "finding": "Gives author, version and date for the 0.92kt source archive (L19).",
+    "limit": "The source archive itself carries no such text."
   }
 ]

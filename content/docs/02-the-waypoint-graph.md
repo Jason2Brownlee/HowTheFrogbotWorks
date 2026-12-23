@@ -44,9 +44,9 @@ The entry point is `LoadMarkers` (`marker.qc`), the last statement of `InitFrogb
 
 ###### Figure 2.2 — The waypoint load across frames {#f06-load-pipeline}
 
-![Call graph in five time bands. At map load worldspawn schedules dropper's think 0.2 seconds ahead and each map entity's spawn function calls AddToQue, which numbers it. When dropper thinks, InitFrogbots calls LoadMarkers, which runs map_dm6, map_dm4 or map_ztndm3 and then spawn_load twenty times; any other map stops the load. On the next engine pass the first loader runs Calc_G_time_1, which calls TravelTime once per link. On each later frame each of the twenty loaders runs Calc_G_time_2, which calls Calc_G_time_2_apply once per link, until a whole pass changes nothing. Afterwards BestEnemy, EvalGoal, UpdateGoal, EvalPath and frogbot_marker_touch call the zone and sub-zone lookups and ExistsPath, and items call AssignVirtualGoal.](/figures/f06_load_pipeline.svg)
+![Call graph in five time bands. At map load worldspawn schedules dropper's think 0.2 seconds ahead and each map entity's spawn function calls AddToQue, which numbers it. When dropper thinks, InitFrogbots calls LoadMarkers, which runs map_dm6, map_dm4 or map_ztndm3 and then spawn_load twenty times; any other map stops the load. On the next engine pass the first loader runs Calc_G_time_1, which calls TravelTime once per link. On each later frame each of the twenty loaders runs Calc_G_time_2, which calls Calc_G_time_2_apply once per link, until a whole pass changes nothing. Afterward BestEnemy, EvalGoal, UpdateGoal, EvalPath and frogbot_marker_touch call the zone and sub-zone lookups and ExistsPath, and items call AssignVirtualGoal.](/figures/f06_load_pipeline.svg)
 
-*Call graph of the QuakeWorld build, generated from the project's function inventory and checked against `world.qc`, `lists.qc`, `marker.qc` and `botai.qc`. Bands run down the page in time, and calls run left to right within a band. All of it is Field's code except `worldspawn`. Band 2 is detailed in [§2.4](#sec-2-4), bands 3 and 4 in [Figure 2.3](#f08-first-pass) and [Figure 2.4](#f09-relax-think), and band 5's lookups in [Figure 2.5](#f10-zone-lookup).*
+*Call graph of the QuakeWorld build, generated from an inventory of the source's functions and checked against `world.qc`, `lists.qc`, `marker.qc` and `botai.qc`. Bands run down the page in time, and calls run left to right within a band. All of it is Field's code except `worldspawn`. Band 2 is detailed in [§2.4](#sec-2-4), bands 3 and 4 in [Figure 2.3](#f08-first-pass) and [Figure 2.4](#f09-relax-think), and band 5's lookups in [Figure 2.5](#f10-zone-lookup).*
 
 The waypoint code is Field's throughout, and [§C.7](appendix-c-function-index.md#sec-c-7) lists its functions with their callers. Nothing in `marker.qc` outside the `MANUAL` build branches on `QUAKE` or `QUAKEWORLD`, so everything below holds for both builds.
 
@@ -113,7 +113,7 @@ The route code finds the point by adding two fields, `absmin + view_ofs`. `absmi
 
 So the odd-looking 81, 81, 25 is the box's half-width and depth plus the engine's one unit, and it makes the point of a placed waypoint its origin.
 
-This reading is ours, since the code never says it. The widening is in `SV_LinkEdict` (id's `world.c`), and we took it from id's NetQuake source rather than the QuakeWorld server's copy.
+This reading is ours, since the code never says it. The widening is in the engine's `SV_LinkEdict`, and the NetQuake and QuakeWorld servers do it alike (id Software, 1999, `world.c`, WinQuake 421–437 and QW 383–399).
 
 *From `marker.qc`, `spawn_marker()` (Field's code), with the `MANUAL` branch left out.*
 
@@ -884,10 +884,10 @@ The editor's constants `NUMBER_GOALS`, `NUMBER_ZONES` and `NUMBER_SUBZONES` (`de
 
 ## 2.12 What changed in Frogbot 0.13 {#sec-2-12}
 
-In 0.13, Field's later test version, the loader is rewritten and the maps are the same three. `LoadMarkers` is replaced by `LoadMap` (`loadmap.qc`), which tries one `#ifdef MAP_...` branch per map name and finds only dm4, dm6 and ztndm3 enabled in the stored `maps.h`.
+In 0.13 the loader is rewritten and the maps are the same three. `LoadMarkers` is replaced by `LoadMap` (`loadmap.qc`), which tries one `#ifdef MAP_...` branch per map name and finds only dm4, dm6 and ztndm3 enabled in the stored `maps.h`.
 
 `TravelTime` moves to `route_calc.qc` and changes in three ways: a link out of a teleporter takes 0 seconds, a link that starts or ends at a marker whose `.T` has `T_WATER` is marked `WATER_PATH` and divided by a separate `sv_maxwaterspeed`, and a `JUMP_LEDGE` link also gets `NO_DODGE` in its description.
 
 Link times are computed in 0.13's `Calc_G_time_2`, so the stage names no longer line up one for one. 0.13's `route_calc.qc` declares fifteen stages, `Calc_G_time_path` to `Calc_G_time_14`, where 0.12c has two. The first new one, `Calc_G_time_3_path`, relaxes sub-zone times as here and also records the next marker on each route (`.S1_next` and the like); we did not read the later stages. `route_lookup.qc` keeps the `S1_time_` to `S32_time_` lookups, adds an error function that returns 1,000,000, and adds functions such as `SightMarker` that trace lines between markers.
 
-The file format widens too: a marker can have eight links instead of six, and a map 24 zones instead of 16, so a waypoint file that uses the extra ones does not compile into the Frogbot ([§B.9](appendix-b-waypoint-format.md#sec-b-9)). Waypoint files are still hand-made: today's KTX bots read one file per map ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)).
+The file format widens too: a marker can have eight links instead of six, and a map 24 zones instead of 16, so a waypoint file that uses the extra ones does not compile into the Frogbot ([§B.9](appendix-b-waypoint-format.md#sec-b-9)). Waypoint files are still hand-made: today's KTX bots read one file per map ([§A.4](appendix-a-release-history.md#sec-a-4)).

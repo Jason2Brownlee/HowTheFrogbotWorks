@@ -15,7 +15,7 @@ The book's repository holds the manuscript, the stored source code, the evidence
 
 <https://github.com/Jason2Brownlee/HowTheFrogbotWorks>
 
-**The code in this book.** The copyright above does not cover the code excerpts. They come from Frogbot 0.12c by Robert Field, who in 2007 gave permission to release all versions of the Frogbot under the GNU General Public License (JohnNy_cz, 2007). Field built the Frogbot on id Software's QuakeC. id released its QuakeWorld QuakeC and version 1.01 of its original Quake QuakeC under the same license (id Software, 1999a, 1999b). Version 1.06, which Field also drew on, carries no license text of its own (id Software, 1996).
+**The code in this book.** The copyright above does not cover the code excerpts. They come from Frogbot 0.12c by Robert Field, who in 2007 gave permission to release all versions of the Frogbot under the GNU General Public License (JohnNy_cz, 2007). Field built the Frogbot on id Software's QuakeC. id released its QuakeWorld QuakeC and version 1.01 of its original Quake QuakeC under the same license (id Software, 1999, 2012). Version 1.06, which Field also drew on, carries no license text of its own (id Software, 1996).
 
 This book was developed with assistance from large language models (LLMs).
 

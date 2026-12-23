@@ -45,7 +45,7 @@ A direction diagram compares arrows that start from one point, such as the direc
 
 ![Key to direction diagrams. An ink arrow is a direction or a velocity, a dashed orange arrow is the direction the code is given and a thin gray dashed line is a construction line.](/figures/legend_direction_diagrams.svg)
 
-*[Figure 5.3](05-following-a-route.md#f32), [Figure 6.2](06-looking-and-firing.md#f34) and [Figure 7.3](07-moving-like-a-player.md#f45) are direction diagrams. In Figure 7.3 the orange dot is a waypoint, as in a map view.*
+*[Figure 5.3](05-following-a-route.md#f32), [Figure 6.2](06-looking-and-firing.md#f34) and [Figure 7.3](07-moving-like-a-player.md#f45) are direction diagrams. In [Figure 7.3](07-moving-like-a-player.md#f45) the orange dot is a waypoint, as in a map view.*
 
 ## Side views {#side-views}
 

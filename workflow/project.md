@@ -12,10 +12,10 @@ These are the live, book-specific instructions. They take precedence over the ge
 | Subtitle | Reading the Source Code of a 1998 Quake Bot | Settled by the identity task, 18 December 2026 |
 | Project name | `HowTheFrogbotWorks` | Decided by Jason, 18 December 2026, to match his live repository. Replaces `HowFrogbotWorks`. |
 | Repository | <https://github.com/Jason2Brownlee/HowTheFrogbotWorks> | **Live and public.** Recorded live by the rename chat on 18 December 2026 (one commit, an early copy of the project); not rechecked since. Filled in book.json. |
-| Site base | <https://jasonbrownlee.me/HowTheFrogbotWorks/> | **Proposed, not live.** Unverified. Used as `baseURL` in hugo.toml. |
+| Site base | <https://jasonbrownlee.me/HowTheFrogbotWorks/> | **Live.** Home, synopsis, Introduction and Chapter 9 loaded on 23 December 2026 (public task). Used as `baseURL` in hugo.toml. |
 | Author | Jason Brownlee | From the notes |
 
-`book.json` gives the live repository and leaves the website blank until the site is published. The website home and the README link to the companion repository. When the site goes live, fill `website` in book.json.
+`book.json` gives the live repository and the live website. The website home links to the companion repository, and the README links to the website.
 
 **Why this title.** *How the Frogbot Works* promises an explanation of a mechanism, which the book delivers even if the answer is that much of the skill lives in hand-placed waypoints and tuned numbers. The subtitle says what the book is (a reading of source code), what it reads (a bot for Quake) and when it dates from (0.12c's readme is dated 23 October 1998). It drops the seed's "Classic", an unverified status claim that the usage task has not yet checked, and "Code Walkthrough", which says the method without the subject. It names neither Field nor the version: both appear in the first lines of every entry point, and the subtitle sits directly above Jason's byline, where another person's name invites a misreading of authorship.
 

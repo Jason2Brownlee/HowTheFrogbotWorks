@@ -15,11 +15,11 @@ Every function this chapter excerpts is Field's code, and none of it branches on
 
 - **At a think.** In `FrameAI`'s second pass ([§1.4](01-one-server-frame.md#sec-1-4)), a bot whose `AWARE_SURROUNDINGS` flag is set runs the block `FrameAI` → SetEnemy (`botai.qc` 1846–1904), about five times a second. It tests the current look target or enemy with `Visible_360` or `Visible_infront`, and calls `BestEnemy` when there is no enemy, or when the enemy has been out of sight past its `.enemy_time`.
 - **At a sound.** Every sound in the mod goes through the QuakeC function `sound` (`botai.qc` 94), which plays it and calls `check_sound` (65). That runs whenever the code that makes the sound runs, outside the bot's think.
-- **At a hit.** `T_Damage` (`combat.qc`), whose home is [Chapter 6](06-looking-and-firing.md), contains a block (144–158) that turns the victim toward its attacker and, for an attacker on another team, makes it the victim's enemy.
+- **At a hit.** `T_Damage` (`combat.qc`), explained in [Chapter 6](06-looking-and-firing.md), contains a block (144–158) that turns the victim toward its attacker and, for an attacker on another team, makes it the victim's enemy.
 
-Two more places on the frame path write `.enemy`. `FrameAI` → SetMouse, the aiming block explained in [§6.4](06-looking-and-firing.md#sec-6-4), switches to any enemy player that blocks its aim trace (`botai.qc` 2071–2081). `ResetItems` ([Chapter 1](01-one-server-frame.md#table-1-7)) clears every other player's `.enemy`, and a look target that is a player, when they point at a player who dies, disconnects or becomes an observer (`client.qc` 115–128). Only `BestEnemy` compares candidates.
+Two more places on the frame path write `.enemy`. `FrameAI` → SetMouse, the aiming block explained in [§6.4](06-looking-and-firing.md#sec-6-4), switches to any enemy player that blocks its aim trace (`botai.qc` 2071–2081). `ResetItems` ([Chapter 1](01-one-server-frame.md#table-1-8)) clears every other player's `.enemy`, and a look target that is a player, when they point at a player who dies, disconnects or becomes an observer (`client.qc` 115–128). Only `BestEnemy` compares candidates.
 
-[Figure 3.1](#f14-enemy-paths) draws the three ways in as one flow. In it, as in every code figure of the book, a teal rounded box is Field's code, an orange square box a field, a solid arrow a call and a dashed orange arrow a write; the [diagram key](00-diagram-key.md) has them all. Notice that hearing and seeing write only the look target; the enemy comes from `BestEnemy` or from a hit.
+[Figure 3.1](#f14-enemy-paths) draws the three ways in as one flow. The [diagram key](00-diagram-key.md) explains the shapes. Notice that hearing and seeing write only the look target; the enemy comes from `BestEnemy` or from a hit.
 
 ###### Figure 3.1 — How a player's look target and enemy are set {#f14-enemy-paths}
 
@@ -27,7 +27,7 @@ Two more places on the frame path write `.enemy`. `FrameAI` → SetMouse, the ai
 
 *Code figure, an abstraction of `botai.qc` 65–164 and 1846–1904 and `combat.qc` 144–158; each edge label is the condition in the code. The fields belong to the player being updated: the listener, the thinking bot or the player hit. Left out: SetMouse's switch to an enemy that blocks its aim, and `ResetItems`, which clears both fields.*
 
-### Where each function is explained {#table-3-1}
+### Where each function is explained {#where-each-function-is-explained}
 
 [Table C.33](appendix-c-function-index.md#table-c-33) lists the functions of the think pass, where the bot chooses and looks, with their callers. [Table C.34](appendix-c-function-index.md#table-c-34) does the same for those that run at a sound or a hit.
 
@@ -42,9 +42,9 @@ A bot keeps four answers to four different questions, and at one moment all four
 
 This chapter is about the first and, for players, the last. The other two matter here only where noticing reads them.
 
-The think copies a bot's fields into globals at its top (`botai.qc` 1837–1844), and the functions below read those globals. A trailing underscore marks such a copy: `enemy_` is `self.enemy`, `touch_marker_` is `self.touch_marker`. [Table 3.1](#table-3-2) lists the fields of a player that this chapter reads and writes, and [Table 3.2](#table-3-3) the globals that carry values between its functions.
+The think copies a bot's fields into globals at its top (`botai.qc` 1837–1844), and the functions below read those globals. A trailing underscore marks such a copy: `enemy_` is `self.enemy`, `touch_marker_` is `self.touch_marker`. [Table 3.1](#table-3-1) lists the fields of a player that this chapter reads and writes, and [Table 3.2](#table-3-2) the globals that carry values between its functions.
 
-###### Table 3.1 — Fields of a player that this chapter reads and writes {#table-3-2}
+###### Table 3.1 — Fields of a player that this chapter reads and writes {#table-3-1}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ The think copies a bot's fields into globals at its top (`botai.qc` 1837–1844)
 
 *The reader column names the readers that matter to noticing and fighting.*
 
-###### Table 3.2 — Globals that carry values between these functions {#table-3-3}
+###### Table 3.2 — Globals that carry values between these functions {#table-3-2}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -137,9 +137,9 @@ A candidate in the line of sight therefore scores its distance once, and one beh
 
 ### A worked choice
 
-Here are three opponents, with invented route times. This is not the dm6 duel. A is in view and 3 seconds away. B is 2 seconds away behind a wall, and needs 2.4 seconds to get back to the bot. C is in view and 9 seconds away. [Table 3.3](#table-3-example) scores them; look at what the wall does to B.
+Here are three opponents, with invented route times. This is not the dm6 duel. A is in view and 3 seconds away. B is 2 seconds away behind a wall, and needs 2.4 seconds to get back to the bot. C is in view and 9 seconds away. [Table 3.3](#table-3-3) scores them; look at what the wall does to B.
 
-###### Table 3.3 — Scoring three opponents {#table-3-example}
+###### Table 3.3 — Scoring three opponents {#table-3-3}
 
 | Player | Time there | Line of sight | Time back added | Score |
 |---|---:|---|---:|---:|
@@ -322,7 +322,7 @@ The consequence is a strong bias toward the current enemy, even though `BestEnem
 | SetEnemy | `Visible_360` when the enemy is the goal, else `Visible_infront` | general logic | | over [Chapter 4](04-choosing-a-goal.md)'s goal |
 | SetEnemy, `check_sound` | `NOTARGET_ENEMY` from the chosen link | map data | `DIFFICULT`, `DM6_DOOR` | we infer that the bot concentrates on a hard move |
 | SetEnemy | true distance when the enemy is in view | general logic | units | |
-| `FrameAI` → SetMouse | an enemy player blocking the aim becomes the enemy | general logic | | [Chapter 6](06-looking-and-firing.md) owns the block |
+| `FrameAI` → SetMouse | an enemy player blocking the aim becomes the enemy | general logic | | explained in [Chapter 6](06-looking-and-firing.md) |
 
 ### A look target that is not the enemy
 
@@ -338,7 +338,7 @@ So a hand-placed bit in the waypoint file makes the bot single-minded on hard ju
 
 ### Human players
 
-`FrameAI` also thinks for each human on the list. When a human's `.enemy_time` has passed, it copies the human's team, waypoint and origin into the globals and calls `BestEnemy` for the human (`botai.qc` 2181–2191). This answers the question [Chapter 1](01-one-server-frame.md) left open: what reads a human's `.enemy`?
+`FrameAI` also thinks for each human on the list. When a human's `.enemy_time` has passed, it copies the human's team, waypoint and origin into the globals and calls `BestEnemy` for the human (`botai.qc` 2181–2191). A human presses their own keys, so what reads a human's `.enemy`?
 
 `check_sound` reads it when the human is the listener, so a human's `.look_object` can be set too. `UpdateGoal` reads `enemy_.enemy == self` (`botai.qc` 349) to tell whether the bot's enemy is hunting the bot, which [Chapter 4](04-choosing-a-goal.md) explains. `ResetItems` clears it. `T_Damage` also compares it with `.goalentity` when a hit turns the human toward an attacker on another team, to no effect, since only a bot's think acts on the refresh time that it may reset.
 
@@ -464,7 +464,7 @@ Starting from the target's waypoint, `self.touch_marker.zone_marker()` sets `mid
 
 We infer that the test is meant to stop the bot from seeing through a teleporter, but the code tests one marker of the zone, and no comment says what it is for.
 
-The function is declared `void()` yet returns values, which its callers test. Field's readme says the mod was compiled with Mr Elusive's `meqcc` ("Compiler Credit"), and id's own `qcc` accepts the same text, because it does not compare a returned value with the function's type.
+The function is declared `void()` yet returns values, which its callers test. Field's readme says the mod was compiled with Mr Elusive's `meqcc` ("Compiler Credit"), and id's own `qcc` accepts the same text, because it does not compare a returned value with the function's type (id Software, 2012, `pr_comp.c` 556–566).
 
 Field's readme lists "Added experimental lookcheat command" among the changes of 0.12, and describes it as making the Frogbots "cheat in their ability to see you". The option is off by default and in the dm6 duel.
 
@@ -537,7 +537,7 @@ Field's comment calls the 1000 "ear shot". The distance is straight-line and thr
 
 So hearing does less than one might expect. It never chooses an enemy, because the source must already be the listener's enemy, and it never works through a wall, because `Visible_360` must succeed (unless the look cheat is on).
 
-What it adds is direction. A bot whose enemy is not its goal sees only within its 120-degree cone at a think; a sound from that enemy within 1000 units makes it the look target at once, from any direction. The view itself then turns over the following frames ([§6.5](06-looking-and-firing.md#sec-6-5)). The new look target is read at the bot's next think by SetEnemy and SetMouse and by the fire think, which runs every `.firing_reflex` seconds (0.1 s at skill 100, [Table 1.7](01-one-server-frame.md#table-1-6)); [Chapter 6](06-looking-and-firing.md) says what they do with it.
+What it adds is direction. A bot whose enemy is not its goal sees only within its 120-degree cone at a think; a sound from that enemy within 1000 units makes it the look target at once, from any direction. The view itself then turns over the following frames ([§6.5](06-looking-and-firing.md#sec-6-5)). The new look target is read at the bot's next think by SetEnemy and SetMouse and by the fire think, which runs every `.firing_reflex` seconds (0.1 s at skill 100, [Table 1.7](01-one-server-frame.md#table-1-7)); [Chapter 6](06-looking-and-firing.md) says what they do with it.
 
 [Figure 3.6](#f19-perception) puts seeing and hearing side by side. A bot has one enemy at a time, so read the four players as four separate tests: in each, the enemy the bot has already chosen stands at that place. Notice place B. It is outside the cone, yet a sound from there makes the enemy the look target at once. At place C nothing perceives the enemy, though `BestEnemy` can still have chosen it.
 
@@ -547,9 +547,9 @@ What it adds is direction. A bot whose enemy is not its goal sees only within it
 
 *Conceptual schematic drawn to one scale; the players' places are invented. `lookcheat` is off and no one carries the Ring of Shadows. The view shows the cone in yaw only; the code's cone limits pitch too. Each letter is an alternative position of the bot's one enemy. "Heard" means that a sound from there makes the enemy the look target.*
 
-[Table 3.7](#table-3-8) classifies the inputs of hearing.
+[Table 3.7](#table-3-7) classifies the inputs of hearing.
 
-###### Table 3.7 — Inputs of hearing {#table-3-8}
+###### Table 3.7 — Inputs of hearing {#table-3-7}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -566,10 +566,6 @@ Three of id's functions make a sound on behalf of a player and call `check_sound
 ### A shared global
 
 `sound` overwrites the global `enemy_`. A sound played in the middle of another think's use of `enemy_` would change it; we did not check every caller for that.
-
-### Where the sound functions are explained {#table-3-7}
-
-[Table C.34](appendix-c-function-index.md#table-c-34) lists the functions that run at a sound or a hit, with their callers and lineage.
 
 ## 3.7 Being hit {#sec-3-7}
 
@@ -614,9 +610,9 @@ An attacker on another team also becomes the enemy at once, held for one second,
 
 *Code figure, an abstraction of `combat.qc` 144–158, a block that runs for every player that takes damage. `T_Damage` is Field's code.*
 
-[Table 3.8](#table-3-9) classifies the inputs of a hit.
+[Table 3.8](#table-3-8) classifies the inputs of a hit.
 
-###### Table 3.8 — Inputs of a hit {#table-3-9}
+###### Table 3.8 — Inputs of a hit {#table-3-8}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -634,13 +630,13 @@ About 0.2 seconds after its first think, the bot thinks with `AWARE_SURROUNDINGS
 
 Its score is the route time from the bot's spawn waypoint to the opponent's last waypoint, at most 5 + `random()` seconds, plus the time back if the line between them is blocked. With one candidate the score does not matter: the opponent becomes `.enemy`, `.enemy_time` is one second ahead, and `.enemy_dist` is the smaller term times 160 (`sv_maxspeed` 320 × 0.5). This is the moment the bot first notices its opponent, and it has neither seen nor heard anything.
 
-Later the opponent is the bot's goal, and the bot runs along marker m57 → m122 toward the opponent near marker m58. The opponent fires, about 415 units away. `W_Attack` sets `msg_entity` to the opponent and calls `sound`. `check_sound` finds that the bot is not ignoring enemies (the m57 → m122 link carries `HIGH_ENOUGH`, not `DIFFICULT`), that the opponent is its enemy and not its look target, and that 415 is under 1000. Under the example's assumption of a clear line, `Visible_360` succeeds and the bot's `.look_object` becomes the opponent.
+Later the opponent is the bot's goal, and the bot runs along the link m57 → m122 toward the opponent near marker m58. The opponent fires, about 415 units away. `W_Attack` sets `msg_entity` to the opponent and calls `sound`. `check_sound` finds that the bot is not ignoring enemies (the m57 → m122 link carries `HIGH_ENOUGH`, not `DIFFICULT`), that the opponent is its enemy and not its look target, and that 415 is under 1000. Under the example's assumption of a clear line, `Visible_360` succeeds and the bot's `.look_object` becomes the opponent.
 
 Because the opponent is also the goal, the next think's SetEnemy would have found it with `Visible_360` anyway; in the duel, hearing moves the bot's attention earlier by at most one think, about 0.2 seconds.
 
 ## 3.9 What noticing depends on {#sec-3-9}
 
-The decisive inputs of this chapter are classified beside the code they belong to: the choice in [Table 3.4](#table-3-4), SetEnemy and SetMouse's switch in [Table 3.5](#table-3-5), seeing in [Table 3.6](#table-3-6), hearing in [Table 3.7](#table-3-8) and a hit in [Table 3.8](#table-3-9), each tuned constant with its value and unit. Together, at default settings, they hold 1 row of map data, 9 tuned constants, 2 derived constants, 0 skill settings and 12 rows of general logic, and 3 server-option rows.
+The decisive inputs of this chapter are classified beside the code they belong to: the choice in [Table 3.4](#table-3-4), SetEnemy and SetMouse's switch in [Table 3.5](#table-3-5), seeing in [Table 3.6](#table-3-6), hearing in [Table 3.7](#table-3-7) and a hit in [Table 3.8](#table-3-8), each tuned constant with its value and unit. Together, at default settings, they hold 1 row of map data, 9 tuned constants, 2 derived constants, 0 skill settings and 12 rows of general logic, and 3 server-option rows.
 
 The partition is the clearest of the book so far. Whom to fight is general logic over [Chapter 2](02-the-waypoint-graph.md)'s tables, with one tuned cap. What the bot can perceive is general logic about lines and cones, shaped by a handful of tuned numbers (1000 units, 120 degrees, 3 seconds, 1 second). Map data enters only through two description bits that switch perception off. Skill enters nowhere.
 
@@ -658,14 +654,14 @@ Porting the bot means porting the `sound` wrapper with it. In the Frogbot every 
 
 ## 3.10 Other implementation details {#sec-3-10}
 
-`ResetItems` ([Chapter 1](01-one-server-frame.md#table-1-7)) releases other players' hold on a player who dies, kills itself or leaves. `RocketAlert` and `ExplodeAlert`, which make bots steer away from a rocket's path, are not perception of players and belong to [Chapter 5](05-following-a-route.md). Field wraps `remove`, `sprint`, `bprint` and `stuffcmd` the same way as `sound`; none of those wrappers alerts a bot. The sixteen `sound` calls in Zoid's grappling hook (`hook.qc`) go through the wrapper like the rest, but the hook is outside this book.
+`ResetItems` ([Chapter 1](01-one-server-frame.md#table-1-8)) releases other players' hold on a player who dies, kills itself or leaves. `RocketAlert` and `ExplodeAlert`, which make bots steer away from a rocket's path, are not perception of players and belong to [Chapter 5](05-following-a-route.md). Field wraps `remove`, `sprint`, `bprint` and `stuffcmd` the same way as `sound`; none of those wrappers alerts a bot. The sixteen `sound` calls in Zoid's grappling hook (`hook.qc`) go through the wrapper like the rest, but the hook is outside this book.
 
 ## 3.11 What changed in Frogbot 0.13 {#sec-3-11}
 
-In 0.13, Field's later test version, the text of `sound` and `check_sound` is unchanged but moved to `botenemy.qc`, with the same 1000-unit radius, and `BestEnemy` moves there too, keeping about 40% of its text. It now scores each candidate once in each direction, through a helper `BestEnemy_apply` that uses `sight_from_marker` and `SightMarker`, functions we did not read, and keeps the lower score instead of adding them; it adds `random()` to every score with no 5-second cap, and sets `.enemy_dist` to a distance between waypoints, 600 by default.
+In 0.13 the text of `sound` and `check_sound` is unchanged but moved to `botenemy.qc`, with the same 1000-unit radius, and `BestEnemy` moves there too, keeping about 40% of its text. It now scores each candidate once in each direction, through a helper `BestEnemy_apply` that uses `sight_from_marker` and `SightMarker`, functions we did not read, and keeps the lower score instead of adding them; it adds `random()` to every score with no 5-second cap, and sets `.enemy_dist` to a distance between waypoints, 600 by default.
 
 `NonTeleport` is removed, and with it the look cheat: no 0.13 source file mentions `lookcheat`. `Visible_360` and `Visible_infront` (`botutil.qc` in 0.13) return their answer in a global, `enemy_visible`, trace from 32 units above the origin instead of 22, drop the 3-second memory, and test the cosine against 0.7071067, a 90-degree cone, under the same comment "120 degree fov".
 
-`check_sound` was not converted: it still tests the return value of `Visible_360`, which now returns nothing. With id's own compiler a function that returns nothing yields 0, so a sound would never turn a listener in 0.13; Field compiled 0.13 with Mr Elusive's `meqcc`, whose output we have not checked, so this is an inference.
+`check_sound` was not converted: it still tests the return value of `Visible_360`, which now returns nothing. With id's own compiler (id Software, 2012) a function that returns nothing yields 0, so a sound would never turn a listener in 0.13; Field compiled 0.13 with Mr Elusive's `meqcc`, whose output we have not checked, so this is an inference.
 
-0.13's copy of the hit block, `CheckCombatEnemy`, moves the test `attacker != targ` so that it also guards the look target, which the block in [§3.7](#sec-3-7) does not. Today's bots descend from 0.13 ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)), so their perception follows these rules, not the ones in this chapter.
+0.13's copy of the hit block, `CheckCombatEnemy`, moves the test `attacker != targ` so that it also guards the look target, which the block in [§3.7](#sec-3-7) does not. Today's bots descend from 0.13 ([§A.4](appendix-a-release-history.md#sec-a-4)), so their perception follows these rules, not the ones in this chapter.

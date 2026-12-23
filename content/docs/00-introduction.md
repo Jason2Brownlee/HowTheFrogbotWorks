@@ -3,7 +3,7 @@ title: "Introduction"
 weight: 6
 ---
 
-Suppose you are playing Quake on the map dm6 and you fire a shot. A Frogbot hears it, turns toward you and sends a rocket back. A person in its place would have used ears, eyes, a mouse and a few keys. The bot has only a program. Something in that program has to notice the shot, decide that you matter, find you, take aim and choose the moment to fire.
+Suppose you are playing Quake on the map dm6 and you fire a shot. A Frogbot hears it, turns toward you and sends a rocket back. To do that, its program has to notice the shot, decide that you matter, find you, take aim and choose the moment to fire.
 
 This book asks one question of that program.
 
@@ -12,8 +12,6 @@ This book asks one question of that program.
 ## What you need to know {#readers}
 
 The book is for programmers who are curious about Quake or about how game bots work. You should be able to read a C-like language and you will follow the examples more easily if you have played Quake. You do not need to have written QuakeC, the language of the bot. A short [QuakeC primer](00-quakec-primer.md) comes just before [Chapter 1](01-one-server-frame.md), and the [glossary](97-glossary.md) explains the words that Quake programmers take for granted.
-
-If you do write QuakeC, you should finish able to change the bot, or to carry it into a mod of your own.
 
 ## Two Quakes, and the code we read {#versions}
 
@@ -24,7 +22,7 @@ For this book the difference that matters is who moves a player. In NetQuake the
 Three bodies of source code appear in the book. We define them here and use the short names from now on.
 
 - ***The Frogbot*** is version 0.12c, released by Robert Field in October 1998 (Field, 1998i). It is the last 0.12 release known, and it includes its source. Any other version is named. A later test version, 0.13, was an experiment that Field said "does not replace older frogbot versions" (Field, 1999). Each of the first eight chapters ends with a short section on what it changed. [Appendix A](appendix-a-release-history.md) has the whole history.
-- ***id's QuakeC*** is the code that Field started from. We compare his code with two versions, and count the closer match: QuakeC 1.06, the last one for the original game (id Software, 1996), and the QuakeWorld QuakeC that id released under the GPL in 1999 (id Software, 1999).
+- ***id's QuakeC*** is the code that Field started from. We compare his code with two versions, and count the closer match: QuakeC 1.06 of September 1996, for the original game (id Software, 1996), and the QuakeWorld QuakeC that id released under the GPL in 1999 (id Software, 1999).
 - ***The engine*** is id's own C source for Quake and QuakeWorld, from the same GPL release (id Software, 1999). We look into it only where the bot's code hands control to it.
 
 [§C.2](appendix-c-function-index.md#sec-c-2) says how the comparison with id's code was made.
@@ -108,7 +106,7 @@ Read [Chapter 1](01-one-server-frame.md) for the order of events, then the three
 | what a Quake word means | the [glossary](97-glossary.md) |
 | what a shape in a figure means | [How to Read the Diagrams](00-diagram-key.md) |
 | what the skill number sets | [§1.5](01-one-server-frame.md#sec-1-5) for the formulas, [§6.9](06-looking-and-firing.md#sec-6-9) for their effect on aim |
-| what a mark on a connection does | [Table 5.8](05-following-a-route.md#table-5-3) |
+| what a mark on a connection does | [Table 5.8](05-following-a-route.md#table-5-8) |
 | how to write a waypoint file | [§B.8](appendix-b-waypoint-format.md#sec-b-8) |
 | a published file for another map | [§B.9](appendix-b-waypoint-format.md#sec-b-9) |
 | the inputs behind the counts | [Table 9.1](09-logic-data-and-constants.md#table-9-1) |

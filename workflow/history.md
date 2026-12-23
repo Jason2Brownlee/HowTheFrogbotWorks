@@ -4487,3 +4487,86 @@ Chapters 7 and 8 reworked. Chapter 7: Table 7.4 traces the ground flags for walk
 
 Removed or revised issues from previous receipt (one-based) — 39, 62, 63
 
+## 72. [Audit citations and supporting material](prompts/08_editorial/references.md)
+
+Matched all 71 author-year citations to 31 bibliography entries with a new checker and rechecked them against the retrieved originals (workflow/research/citation_audit.md). Repaired the copyright page's two missing keys with a new id Software (2012) entry, corrected one misread readme passage in Appendix A, narrowed five unsupported or overstated statements, named exact files, headings and repository dates, and settled two engine questions from id's QuakeWorld source.
+
+**Decisions**
+
+- QuakeC 1.01 and qcc are cited as id Software (2012), the date of the repository, because no source in hand dates their GPL release.
+- No separate thematic evidence appendix: Appendices A, B and section C.2 already carry that evidence.
+- No commit numbers in the book, as style.md requires; repository copies are dated there and the commits stay in sources.json.
+
+**Checks**
+
+- check_citations.py: 71 citations, 31 entries, 0 problems; it reported both planted errors
+- SHA-256 of 26 retrieved archives equal to the recorded digests
+- quotation search over the retrieved archives, misses inspected by hand
+- 290 QuakeC line locators in range; numbered engine locators in Chapters 4, 7 and 8 read at commit bf4ac42
+- internal links and anchors: none broken; claim homes: one stale anchor fixed (C144)
+- check_excerpts.py on the edited chapters and appendices: all segments match
+- function_index.py --check and make check passed; Hugo, PDF and EPUB not built
+
+**New or revised issues**
+
+- Chapter 1/SelectSpawnPoint (C121, review 003 F1): §1.5 now says the fallback can return the world entity; derived from the code, not run in an engine. Chapter 5 code check: with .touch_marker = world for up to five seconds after such a spawn (FrameAI's comment asserts it is never world, botai.qc 1829), what SetPath does is untraced; review 006 F9 (C131) traced BestEnemy (a blocked trace calls the world's null .zone_marker) and review 007 F8 (C133) traced UpdateGoal, which calls world.desire() at the first aware think without needing any trace: a 'NULL function' program error in id's NetQuake interpreter (derivation; the QuakeWorld interpreter makes the same check, L24). Chapter 4 §4.3 now states the UpdateGoal case (C133, follow_0041_01). Chapter 5 §5.7 now states the SetPath case (C138, follow_0044_01).
+- Chapter 4 §4.3 (C131) cites id's NetQuake pr_exec.c for the NULL-function error; both id interpreters make the same check (L24); whether the trace from one unit above the map origin is blocked on dm4, dm6 or ztndm3 needs the BSPs or a run. MVDSV 0.35 does stop with 'NULL function' when a null function is called (C145); the world-waypoint cases themselves were not reproduced.
+- Chapter 5 (C138): the world-waypoint trace is a derivation; both id interpreters stop on the null call (L24).
+- Public entry points task: README.md calls 0.12c 'the last stable release'. No source says stable; the book says 'the last 0.12 release known'.
+
+Removed or revised issues from previous receipt (one-based) — 14, 18, 33, 44, 51, 63
+
+## 73. [Copyedit and verify navigation](prompts/08_editorial/continuity.md)
+
+Read the whole manuscript in order (Appendix C: its prose and a sample of its tables), removed repeated motivation, repeated legends, project wording and undefined terms, and audited every navigational reference. All printed labels were already right. 105 anchors that disagreed with their table number or belonged to a renamed heading were renamed with their 145 links. One internal link, to the dropper section of the primer, was broken in the assembled book and the EPUB although the check passed; it is fixed and book.py now rejects that form. The Appendix B excerpt caption now says it shows parts of lines 10 and 24. The Chapter 2 compiler wording needs no change.
+
+**Decisions**
+
+- Table anchors follow the printed table number; figure anchors stay stable IDs.
+- The definition of 0.13 is given once, in the Introduction, and each chapter's last section assumes it.
+
+**Checks**
+
+- make check: passes after the edits. make test: passes.
+- Structural scan of weights, titles, section, figure and table numbers, captions, images, footnotes, anchors and labels: no gaps, duplicates, missing destinations or wrong labels; no footnotes are used, so there are no return links to test; every SVG is used.
+- Assembled Markdown converted with pandoc: 3,678 internal links all resolve, no duplicate ids, 22 chapters in order, and every Section, Table and Figure label matches the heading at its destination.
+- make epub in a scratch copy: failed before the dropper link was fixed, passes the repository's EPUB check after. epubcheck was not run.
+- check_excerpts.py: every labeled excerpt matches the source. The Appendix B text listing was compared by hand with map_dm6.qc lines 10, 11 and 24.
+- check_citations.py: 71 citations, 31 entries, 0 problems. function_index.py --check: clean. partition.py: totals unchanged.
+- Text diff against the supplied ZIP, ignoring link targets, read to confirm that no number or finding changed.
+- Not done: no Hugo render and no PDF (neither tool is installed), and no engine run.
+
+**New or revised issues**
+
+- Public entry points task: README.md calls 0.12c 'the last stable release'. No source says stable; the book, and now content/docs/_index.md, say 'the last 0.12 release known'.
+- Navigation: the assembled Markdown and an EPUB built with pandoc were checked, but Hugo is not installed here, so the rendered site and its right-hand contents were not inspected after the anchor renames. External links to old table anchors on any already published copy would land at the top of the page.
+
+Removed or revised issues from previous receipt (one-based) — 37, 62
+
+## 74. [Finish the three public entry points](prompts/08_editorial/public.md)
+
+Rewrote the three entry pages with separate jobs. README.md introduces the book to a visitor to the repository, shows the parts figure (f43) and routes readers by need, then links the code, figures, results, evidence and workflow dashboard. content/_index.md is a digital title page whose first link now opens the Introduction instead of the synopsis. content/docs/_index.md is a stand-alone catalog description built on the ledge and gap jumps, with five specific questions, the method, its limits, the reader and a starting link. The unsupported phrase 'last stable release' is gone from README.md. The rendered site was inspected with Hugo for the first time since the anchor renames, and every internal link and anchor resolves. The reading site is live, so README.md links to it first, and project.md and book.json now record it.
+
+**Decisions**
+
+- README.md sends a visitor to the live reading site first; the home page and synopsis send the reader to the Introduction. What We Know stays a secondary route, because it gives the findings away and calls itself optional.
+- README.md says 'the last 0.12 release known' (C02), matching the Introduction.
+- The synopsis answers its opening question at once, from Chapter 8. It does not name the version, the counts or the draft state; the draft notice stays on README.md and the home page only.
+- The author's snapshot commands (make zip, make zip-full, make setup) left the README table. They remain in workflow/README.md, workflow/setup.md and make help.
+- README.md does not claim that all evidence is in the repository, because some archives are described but not stored (workflow/code/README.md).
+
+**Checks**
+
+- Hugo 0.173.0, the version pinned in the deploy workflow, built the site without errors: 24 pages, one H1 each, every internal link and anchor resolves.
+- make test-site and make check passed. make compare passed in a disposable copy, as README.md now offers it.
+- Every relative link and anchor in README.md and the two content index pages was checked against the files.
+- Home and synopsis were viewed in Chrome at 1100 px, the synopsis also at 390 px. README.md was not viewed as GitHub renders it.
+- Synopsis claims were compared with the openings of Chapters 2 to 6 and 8, What We Know, the Introduction and A Final Word. The source code was not reread.
+- The live home page, synopsis, Introduction and Chapter 9 each returned HTTP 200 on 23 December 2026. The companion repository could not be reached from the chat, so its link was not rechecked.
+
+**New or revised issues**
+
+- Navigation: external links to old table anchors on any already published copy would land at the top of the page.
+
+Removed or revised issues from previous receipt (one-based) — 61, 62
+

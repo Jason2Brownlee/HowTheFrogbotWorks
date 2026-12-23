@@ -39,7 +39,7 @@ The index leaves out engine builtins such as `traceline`, functions that exist o
 
 ## C.2 How the labels were measured {#sec-c-2}
 
-A program compared each function with id's QuakeC. It resolved the preprocessor branches for one build at a time, removed comments and white space, and cut each function into tokens: names, numbers, strings and operators. It then matched the function to id's function of the same name, ignoring the endings such as `_apply` that Field added, in two sources, id's QuakeC 1.06 and the QuakeWorld QuakeC that id released under the GPL in December 1999, and kept the closer match. Similarity is twice the number of tokens that match in order, divided by the length of both versions together. It is 1 for identical code and 0 for nothing in common. [Table C.2](#table-c-2) turns that number into a label.
+A program compared each function with id's QuakeC. It resolved the preprocessor branches for one build at a time, removed comments and white space, and cut each function into tokens: names, numbers, strings and operators. It then matched the function to id's function of the same name, ignoring the endings such as `_apply` that Field added, in two sources, id's QuakeC 1.06 (id Software, 1996) and the QuakeWorld QuakeC that id released under the GPL in December 1999 (id Software, 1999), and kept the closer match. Similarity is twice the number of tokens that match in order, divided by the length of both versions together. It is 1 for identical code and 0 for nothing in common. [Table C.2](#table-c-2) turns that number into a label.
 
 ###### Table C.2 — From similarity to label {#table-c-2}
 
@@ -1211,7 +1211,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `goal_NULL` and the 24 other item desires | `items.qc` 50–1586 | `EvalGoal`, through the item's `.desire` | [§4.4](04-choosing-a-goal.md#sec-4-4) |
 | `UpdateWeapons` | `botai.qc` 665–804 | the weapon-update block; `NewItems` at spawn | [weapons and ammunition, §4.4](04-choosing-a-goal.md#weapons-and-ammunition) |
 
-*All of it is Field's code, although the desire functions sit in two of id's files. [Chapter 2](02-the-waypoint-graph.md) explains the goal tables that `UpdateGoal` reads ([§2.8](02-the-waypoint-graph.md#sec-2-8)), [Chapter 1](01-one-server-frame.md) explains `NewItems`, `ResetItems` and `SetAttribs` ([Table 1.2](01-one-server-frame.md#table-1-2) and [Table 1.8](01-one-server-frame.md#table-1-7)), and `check_marker`, which every touch function calls first, belongs to [Chapter 5](05-following-a-route.md).*
+*All of it is Field's code, although the desire functions sit in two of id's files. [Chapter 2](02-the-waypoint-graph.md) explains the goal tables that `UpdateGoal` reads ([§2.8](02-the-waypoint-graph.md#sec-2-8)), [Chapter 1](01-one-server-frame.md) explains `NewItems`, `ResetItems` and `SetAttribs` ([Table 1.2](01-one-server-frame.md#table-1-2) and [Table 1.8](01-one-server-frame.md#table-1-8)), and `check_marker`, which every touch function calls first, belongs to [Chapter 5](05-following-a-route.md).*
 
 ###### Table C.36 — The functions that make an item or a player a candidate {#table-c-36}
 
@@ -1276,7 +1276,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 
 ## C.11 Who calls the aiming and firing code {#sec-c-11}
 
-[Chapter 6](06-looking-and-firing.md) explains how a bot looks, aims and fires. [Table C.41](#table-c-41) lists the functions of the think pass, and [Table C.42](#table-c-42) those that run on the fire clock, after physics or at a touch. The other three tables cover the shared weapon and damage code by contract: [Table C.43](#table-c-43) for choosing and holding a weapon, [Table C.44](#table-c-44) for the shot and [Table C.45](#table-c-45) for the hit.
+[Chapter 6](06-looking-and-firing.md) explains how a bot looks, aims and fires. [Table C.41](#table-c-41) lists the functions of the think pass, and [Table C.42](#table-c-42) those that run on the fire clock, after physics or at a touch. The other three tables cover the shared weapon and damage code by contract, that is, by what each function promises the code that calls it: [Table C.43](#table-c-43) for choosing and holding a weapon, [Table C.44](#table-c-44) for the shot and [Table C.45](#table-c-45) for the hit.
 
 ###### Table C.41 — The functions of the think pass that look, aim and choose a weapon {#table-c-41}
 
@@ -1314,7 +1314,7 @@ If you know a function's name but not its file, start here. *Explained in* is th
 | `W_BestWeapon` | `weapons.qc` 919–940 | best weapon with ammo when the current one runs dry; never a launcher | id's code as modified by Field |
 | `CycleWeaponCommand`, `CycleWeaponReverseCommand` | `weapons.qc` 1331–1408, 1417–1490 | impulses 10 and 12; a bot never sends them | id's code as modified by Field |
 
-*Tables C.43 to C.45 give the lineage for the QuakeWorld build, or for NetQuake where a function exists only there. Percentages are the share of id's tokens a replaced function keeps.*
+*[Table C.43](#table-c-43), [Table C.44](#table-c-44) and [Table C.45](#table-c-45) give the lineage for the QuakeWorld build, or for NetQuake where a function exists only there. Percentages are the share of id's tokens a replaced function keeps.*
 
 ###### Table C.44 — Firing and animation, by contract {#table-c-44}
 

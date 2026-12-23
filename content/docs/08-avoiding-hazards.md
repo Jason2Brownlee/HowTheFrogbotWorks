@@ -34,9 +34,9 @@ for each living bot, in the pre-physics pass:
 
 ### Three velocities, one of them real {#three-velocities}
 
-The pass keeps three velocities at once, with names that are easy to confuse. Only one of them moves the bot. [Table 8.1](#table-8-velocities) separates them.
+The pass keeps three velocities at once, with names that are easy to confuse. Only one of them moves the bot. [Table 8.1](#table-8-1) separates them.
 
-###### Table 8.1 — Actual and simulated velocity {#table-8-velocities}
+###### Table 8.1 — Actual and simulated velocity {#table-8-1}
 
 | Name | What it is | When it is set | Does it move the bot? |
 |---|---|---|---|
@@ -44,7 +44,7 @@ The pass keeps three velocities at once, with names that are easy to confuse. On
 | `self.velocity` | the actual velocity | by friction and by `VelocityForArrow` | yes: the engine moves the bot by it later in the frame |
 | `new_velocity` | the velocity of the simulation | copied from `self.velocity` at the start of `AvoidHazards`, then changed freely | no |
 
-*`oldvelocity_` and `new_velocity` are globals that serve one bot after another; `self.velocity` is a field of the bot being processed. `.oldvelocity`, without the final underscore, is another thing: the velocity just before the engine's move ([Table 7.2](07-moving-like-a-player.md#table-7-2b)).*
+*`oldvelocity_` and `new_velocity` are globals that serve one bot after another; `self.velocity` is a field of the bot being processed. `.oldvelocity`, without the final underscore, is another thing: the velocity just before the engine's move ([Table 7.2](07-moving-like-a-player.md#table-7-2)).*
 
 `AvoidHazards` can bend `new_velocity` along a wall, clear its downward part or add a jump to it, and the bot itself has not moved or sped up at all. A simulated jump that ends badly has cost the bot nothing.
 
@@ -69,9 +69,9 @@ The box drops and traces of this chapter therefore meet the map, doors and other
 
 The engine's `findradius` skips non-solid entities (QW `pr_cmds.c` `PF_findradius` 781–782), so `CanJumpOver` makes the clients solid again for each landing-clearance `findradius` call and then removes them again ([§8.6](#sec-8-6)).
 
-### The order of the decisions {#table-8-1}
+### The order of the decisions {#the-order-of-the-decisions}
 
-[Figure 8.1](#f39) follows the grounded branch. Rounded teal boxes are Field's code, diamonds are decisions and square orange boxes are state changes (see the [diagram key](00-diagram-key.md)).
+[Figure 8.1](#f39) follows the grounded branch. Its square orange boxes are state changes, and the [diagram key](00-diagram-key.md) explains the other shapes.
 
 ###### Figure 8.1 — Hazard decisions on the ground {#f39}
 
@@ -100,9 +100,9 @@ The tables here are for looking things up. Most of this state is global scratch 
 
 *The step retry of [§7.8](07-moving-like-a-player.md#sec-7-8) uses the global `new_velocity` too, later in the frame and for another purpose.*
 
-[Table 8.3](#table-8-2b) holds the keys, and the times until which they are held.
+[Table 8.3](#table-8-3) holds the keys, and the times until which they are held.
 
-###### Table 8.3 — Controls and timing {#table-8-2b}
+###### Table 8.3 — Controls and timing {#table-8-3}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -113,9 +113,9 @@ The tables here are for looking things up. Most of this state is global scratch 
 | `.button2` | float field | the jump button | released by `FrameAI` 1687; pressed at `AvoidHazards` 57, 160 | `PlayerPreThink_apply` |
 | `turning_speed` | global, degrees/s | this frame's air-turning rate on a `DIFFICULT` link | `VelocityForArrow` 78, 105 | `CanJumpOver` 439–446 |
 
-[Table 8.4](#table-8-2c) holds the probe's parameters and its helpers.
+[Table 8.4](#table-8-4) holds the probe's parameters and its helpers.
 
-###### Table 8.4 — Probe helpers and options {#table-8-2c}
+###### Table 8.4 — Probe helpers and options {#table-8-4}
 
 | Name | Storage | Meaning | Writer | Reader |
 |---|---|---|---|---|
@@ -298,13 +298,13 @@ Nothing is predicted in water (`.waterlevel` non-zero) or when the bot has no ho
 
 `fallheight` is the level below which a floor counts as a fall: 36 units below the bot's origin, or 36 units below the linked marker's point if that is lower, so a route that leads down permits the drop to its next marker. The 36 equals twice the step height, the depth to which the engine's monster step lets a walker step down ([§7.8](07-moving-like-a-player.md#sec-7-8)); we cannot tell whether that is why Field chose it.
 
-### One drop: `FallSpot` {#table-8-functions-5}
+### One drop: `FallSpot` {#one-drop-fallspot}
 
 `FallSpot` reports what lies below a point. It moves the helper entity `dropper`, which has a player's box (32 × 32 units, from 24 below the origin to 32 above; `botimp.qc` 124–125), to `testplace` and calls the builtin `droptofloor`. That sweeps the box down at most 256 units and sets it on the first solid surface (QW `pr_cmds.c` `PF_droptofloor` 1013–1036).
 
-After a successful drop, `pointcontents` 24 units below the landed origin, at the bottom of the box, decides between lava and a floor. [Table 8.5](#table-8-3) gives the four possible answers.
+After a successful drop, `pointcontents` 24 units below the landed origin, at the bottom of the box, decides between lava and a floor. [Table 8.5](#table-8-5) gives the four possible answers.
 
-###### Table 8.5 — What `FallSpot` reports {#table-8-3}
+###### Table 8.5 — What `FallSpot` reports {#table-8-5}
 
 | Value | Name | When |
 |---:|---|---|
@@ -408,7 +408,7 @@ In the air (lines 182–206) the probes have no lift and run in another order: 3
 
 `CanJumpOver` answers one question: if the bot moves from `new_origin` with `new_velocity` under gravity alone, does it come over ground as safe as the ground under it now?
 
-### Flying the arc in steps {#table-8-functions-6}
+### Flying the arc in steps {#flying-the-arc-in-steps}
 
 It answers by flying. The code moves an imaginary bot forward a short step at a time, drops the probe at each point, and stops at the first point over good ground.
 
@@ -501,7 +501,7 @@ With constant horizontal speed and no collision correction, the midpoint velocit
 
 From an edge at 320 units per second on flat ground, running off drops 36 units in 0.3 seconds, 96 units ahead, so the points can reach 128 units. A jump rises 45.6 units and comes back to 36 below the start after 0.79 seconds, about 252 units ahead, so the points can reach 256 units. The limit of 20 steps, 640 units, does not bind at running speed.
 
-These are maximum sample distances for the ideal near-probe example, not maximum crossable gaps; marker height and UNREACHABLE markers also influence acceptance.
+These are maximum sample distances for the ideal near-probe example, not maximum crossable gaps; marker height and `UNREACHABLE` markers also influence acceptance.
 
 ### If the arc hits a wall {#blocked-arc}
 
@@ -530,9 +530,9 @@ A refusal ends the simulation. The code does not go on to look for a second land
 
 The bot is a client too. Field's comment says the test "includes clients and self", and it does: a landing within 84 units of the bot's own center is refused.
 
-[Table 8.6](#table-8-self) shows what that means for a bot at an edge. It gives the distance from the bot's center to the first three points of each simulated flight.
+[Table 8.6](#table-8-6) shows what that means for a bot at an edge. It gives the distance from the bot's center to the first three points of each simulated flight.
 
-###### Table 8.6 — The first points of a flight and the bot's own 84 units {#table-8-self}
+###### Table 8.6 — The first points of a flight and the bot's own 84 units {#table-8-6}
 
 | Point | Units ahead | Distance, running off | Distance, jumping | A landing here is |
 |---:|---:|---:|---:|---|
@@ -548,7 +548,7 @@ So a bot can refuse a short gap for no better reason than that it is standing ne
 
 ## 8.7 Turning back and running along the edge {#sec-8-7}
 
-### Turning back: `AvoidEdge` {#table-8-functions-7}
+### Turning back: `AvoidEdge` {#turning-back-avoidedge}
 
 When a fall cannot be crossed, `AvoidEdge` sends the bot back. It takes the key nearest to the reverse of the way the bot was going, and holds it.
 
@@ -612,9 +612,9 @@ otherwise:
 
 ## 8.8 What the checks cost {#sec-8-8}
 
-Each probe uses engine builtins; the counts below are conditional on the branch taken by a damageable bot. [Table 8.7](#table-8-4) counts them from the code.
+Each probe uses engine builtins; the counts below are conditional on the branch taken by a damageable bot. [Table 8.7](#table-8-7) counts them from the code.
 
-###### Table 8.7 — Engine calls in one bot's hazard check {#table-8-4}
+###### Table 8.7 — Engine calls in one bot's hazard check {#table-8-7}
 
 | Situation | `droptofloor` box drops | `traceline` | `pointcontents` | `findradius` |
 |---|---:|---:|---:|---:|
@@ -661,9 +661,9 @@ We infer that the retry is the margin that makes early and late ledge jumps land
 
 ## 8.10 What hazard avoidance depends on {#sec-8-10}
 
-[Table 8.8](#table-8-5) gives the numbers that were tuned by hand, and [Table 8.9](#table-8-6) sorts every decisive input by where it comes from.
+[Table 8.8](#table-8-8) gives the numbers that were tuned by hand, and [Table 8.9](#table-8-9) sorts every decisive input by where it comes from.
 
-###### Table 8.8 — Tuned constants of hazard avoidance {#table-8-5}
+###### Table 8.8 — Tuned constants of hazard avoidance {#table-8-8}
 
 | Where | Constant | Value | Unit |
 |---|---|---|---|
@@ -679,7 +679,7 @@ We infer that the retry is the margin that makes early and late ledge jumps land
 
 *The fall depth equals twice the engine's step height. Field's comment on the clients' type gives the purpose of the clearance, "don't jump onto/at other clients", but not the distance.*
 
-###### Table 8.9 — Decisive inputs of hazard avoidance {#table-8-6}
+###### Table 8.9 — Decisive inputs of hazard avoidance {#table-8-9}
 
 | Where | Input | Class | Value | Rationale |
 |---|---|---|---|---|
@@ -691,7 +691,7 @@ We infer that the retry is the margin that makes early and late ledge jumps land
 | `CanJumpOver` 352, 391, 397 | gravity per simulation step | derived constant | 12800 = 800 × 16, 9600 = 800 × 12, 800 | comments |
 | `FallSpot`; `TestTopBlock`; `TestBottomBlock`; `RunAlongEdge` 250 | box and offsets: corners ±16, top 32, feet 24, 24.1 | derived constant | units | the player's box `VEC_HULL_MIN`, `VEC_HULL_MAX` |
 | `FallSpot` 189 | second drop from 256 units lower | derived constant | 256 units | the reach of the engine's `droptofloor` |
-| all of [Table 8.8](#table-8-5) | the 9 rows | tuned constant | | |
+| all of [Table 8.8](#table-8-8) | the 9 rows | tuned constant | | |
 | `AvoidHazards` 53, 157; `RunAlongEdge` 245 | jump speed | derived constant | 270 units/s | *counted in [Chapter 7](07-moving-like-a-player.md)* |
 | `FallSpot` 176–215 | floor, wall or lava below a point | general logic | | the map's geometry through the engine |
 | `AvoidHazards` 144–180, 187–205 | act only if the spot ahead is worse than here | general logic | | |
@@ -735,7 +735,7 @@ The cost is small on open floor, two box drops and two contents tests per bot pe
 
 ## 8.12 What changed in Frogbot 0.13 {#sec-8-12}
 
-In 0.13, Field's later test version, hazard avoidance moves into a new file, `bothazd.qc`, together with the explosion alerts, and `AvoidHazards` more than doubles, from 172 lines to 368 (0.13 `bothazd.qc` 137–504; 54% similar by the project's comparison).
+In 0.13 hazard avoidance moves into a new file, `bothazd.qc`, together with the explosion alerts, and `AvoidHazards` more than doubles, from 172 lines to 368 (0.13 `bothazd.qc` 137–504; 54% similar by our comparison).
 
 **The ledge jump** gains conditions: a bot moving at or below 100 units per second before the key jumps only within 80 horizontal units of the marker, a bot blocked by the ledge's face backs off after 0.15 seconds, and a jump adds `WAIT_GROUND` (142–199).
 
@@ -743,4 +743,4 @@ In 0.13, Field's later test version, hazard avoidance moves into a new file, `bo
 
 **No dodging on jumps.** `JUMP_LEDGE` now implies `NO_DODGE`: `TravelTime` adds it to every such link (0.13 `route_calc.qc` 186–187), a simulated crossing that succeeds sets it in `.path_state` (`bothazd.qc` 427, 436), and the dodge skips any link that has it (0.13 `botthink.qc` 169).
 
-Today's bots descend from 0.13 ([Appendix A §A.4](appendix-a-release-history.md#sec-a-4)); we have not traced how much of this they keep.
+Today's bots descend from 0.13 ([§A.4](appendix-a-release-history.md#sec-a-4)); we have not traced how much of this they keep.
