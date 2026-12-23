@@ -4598,3 +4598,27 @@ Red-teamed the whole book against the 0.12c source. The answer stands; no key co
 
 Removed or revised issues from previous receipt (one-based) — 50, 51, 54
 
+## 76. [Set the edition metadata](prompts/09_publication/metadata.md)
+
+Set every edition field that is confirmed. Title, subtitle, author, website, repository and the copyright page stand unchanged on Jason's note "no change, i'm happy". book.json now carries the rights wording from the copyright page and the live website as identifier. The date and version were not supplied, so both stay empty and ready stays false. The package task now asks for them before make downloads.
+
+**Decisions**
+
+- Read Jason's note "no change, i'm happy" (23 December 2026) as keeping the existing title, byline, biography, URLs and copyright page. It states no date, version or cover.
+- Rights wording in book.json condenses the copyright page: Copyright © 2026 Jason Brownlee, code excerpts excluded. No licence is granted for the text and none was added to the repository; the stored code keeps the terms in workflow/code/README.md. Reversible if Jason chooses a licence.
+- Identifier is the live website URL. No DOI or ISBN.
+- Draft notices stay on the README and home page until the package task.
+
+**Checks**
+
+- Website home, copyright page, author page and jasonbrownlee.me returned 200 on 23 December 2026; git ls-remote showed the repository public with one branch (main) and no tags. The repository's web page was refused from this environment.
+- Compared title, subtitle, author, website and repository in book.json with README, both landings, copyright page, author page and hugo.toml: no conflicts.
+- make check passed. make epub built, and its package metadata and title page show the title, author, rights and identifier, with Working draft as the date. EPUBCheck, the PDF and the Hugo site were not run.
+
+**New or revised issues**
+
+- Edition: the publication date and version tag are not supplied; book.json keeps both empty and ready false, and make downloads and make tag stop until they are filled. The cover is optional and absent.
+- Licensing: rights wording settled and no repository licence added (metadata task). Remaining limits: Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code stored in workflow/code/0.12c/; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
+
+Removed or revised issues from previous receipt (one-based) — 1
+

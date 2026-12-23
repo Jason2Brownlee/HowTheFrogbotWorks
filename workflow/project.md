@@ -11,9 +11,12 @@ These are the live, book-specific instructions. They take precedence over the ge
 | Title | How the Frogbot Works | Settled by the identity task, 18 December 2026 |
 | Subtitle | Reading the Source Code of a 1998 Quake Bot | Settled by the identity task, 18 December 2026 |
 | Project name | `HowTheFrogbotWorks` | Decided by Jason, 18 December 2026, to match his live repository. Replaces `HowFrogbotWorks`. |
-| Repository | <https://github.com/Jason2Brownlee/HowTheFrogbotWorks> | **Live and public.** Recorded live by the rename chat on 18 December 2026 (one commit, an early copy of the project); not rechecked since. Filled in book.json. |
+| Repository | <https://github.com/Jason2Brownlee/HowTheFrogbotWorks> | **Live and public.** Recorded live by the rename chat on 18 December 2026 (one commit, an early copy of the project); rechecked on 23 December 2026 (metadata task): public, one branch (`main`), no tags. Filled in book.json. |
 | Site base | <https://jasonbrownlee.me/HowTheFrogbotWorks/> | **Live.** Home, synopsis, Introduction and Chapter 9 loaded on 23 December 2026 (public task). Used as `baseURL` in hugo.toml. |
-| Author | Jason Brownlee | From the notes |
+| Author | Jason Brownlee | From the notes. Byline and biography kept by Jason, 23 December 2026 ("no change, i'm happy"). |
+| Identifier | <https://jasonbrownlee.me/HowTheFrogbotWorks/> | The live website serves as the edition identifier (metadata task). No DOI or ISBN has been supplied. |
+| Rights | Copyright © 2026 Jason Brownlee, code excerpts excluded | The wording on the copyright page stands (23 December 2026, read from Jason's "no change, i'm happy"). No licence is granted for the text and the repository has no licence file; the stored code keeps its own terms, set out in [code/README.md](code/README.md). Reversible: a licence needs Jason's explicit choice. |
+| Date, version, cover | Not supplied | Date and version stay empty and `ready` stays false until Jason states them. The cover is optional. |
 
 `book.json` gives the live repository and the live website. The website home links to the companion repository, and the README links to the website.
 
