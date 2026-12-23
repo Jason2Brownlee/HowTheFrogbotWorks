@@ -39,6 +39,8 @@ These are the words the book uses in a special sense. The first list belongs to 
 
 **Splash damage.** Damage from an explosion to things near it, or *splash* for short. The bot's code also calls it radius damage.
 
+**Telefrag.** A kill made by teleporting or spawning into the space another player occupies.
+
 **Think.** A function that an entity asks the engine to run at a set time. The bot's own *think* is a different thing ([§1.1](01-one-server-frame.md#sec-1-1)).
 
 **Touch.** A function that the engine runs when two entities meet.
@@ -46,6 +48,8 @@ These are the words the book uses in a special sense. The first list belongs to 
 **Trace.** A test of what a straight line hits, made with `traceline`. The bot uses traces to ask what it can see.
 
 **World.** The first entity, which stands for the level. In a reference it means "nothing" ([QuakeC primer](00-quakec-primer.md#entities)).
+
+**Yaw and pitch.** The two angles of a view. Yaw turns it left or right, and pitch turns it up or down.
 
 ## The Frogbot {#frogbot-terms}
 
@@ -76,5 +80,7 @@ These are the words the book uses in a special sense. The first list belongs to 
 **Waypoint.** A marker that somebody placed on the map by hand. In general talk about routes the book uses *waypoint* for any marker.
 
 **Waypoint file.** The QuakeC file that marks one map for the bot, such as `map_dm6.qc` ([Appendix B](appendix-b-waypoint-format.md)).
+
+**Weapon rating.** A number the code keeps for every player, in `.firepower`, to say how well armed that player is. It normally runs from 0 to 100 ([§4.4](04-choosing-a-goal.md#sec-4-4)). Something that is not a player, such as a waypoint, rates 0.
 
 **Zone.** A group of markers that somebody put together so that travel times can be looked up in two steps ([§2.7](02-the-waypoint-graph.md#sec-2-7)).

@@ -5,7 +5,7 @@ weight: 30
 
 *How does a Frogbot notice another player, and how does it pick whom to fight?*
 
-It picks mostly by travel time. The bot always knows the last waypoint each player touched, even behind walls, and it prefers the enemy it could reach soonest. An enemy out of its line of sight counts as farther away. Among enemies more than five seconds away, chance plays a large part. A better-armed player who hits the bot, or an enemy who steps into its aim, can also take over as its target.
+It picks mostly by travel time. The bot always knows the last waypoint each player touched, even behind walls, and it prefers the enemy it could reach soonest. An enemy out of its line of sight counts as farther away. Among enemies more than five seconds away, chance plays a large part. A player who hits the bot can also take over as its target, if better armed than whatever the bot is looking at. So can an enemy who steps into its aim.
 
 Seeing and hearing do a smaller job. They make an enemy it has already picked the thing the bot looks at, so that its view begins to turn that way and it can aim. Seeing needs a clear line from eye to eye and usually an enemy somewhere in front. Hearing works in every direction within a fixed range, but not through walls. The skill setting changes none of this, and only a server option, off by default, lets the bot see through walls.
 
@@ -646,7 +646,7 @@ Hiding does not make the bot forget you, but it helps in two ways. The bot canno
 
 Coming up behind it works only some of the time. The bot normally notices an enemy within a 120-degree view in front. It can turn on one in any direction, as long as the line is clear, if it is hunting that enemy, saw a player in the last three seconds or hears the enemy within 1000 units.
 
-Once the bot can see its enemy, it stops looking for another. Standing closer will not draw it away from a friend. Hurting it can, if your weapons rate higher than those of the player it is looking at, and so can walking into its aim. On connections marked as difficult it goes further and ignores its enemies until the next waypoint, unless one hurts it or blocks its way.
+Once the bot can see its enemy, it stops looking for another. Standing closer will not draw it away from a friend. Hurting it can, if your weapons rate higher than those of the player it is looking at, and so can walking into its aim. If it is looking at a waypoint, which has no weapons, almost any hit will do. On connections marked as difficult it goes further and ignores its enemies until the next waypoint, unless one hurts it or blocks its way.
 
 If you write QuakeC, the place to change whom a bot fights is `BestEnemy`, with the switches in `T_Damage` and SetMouse beside it. The place to change what it perceives is `Visible_360`, `Visible_infront` and `check_sound`. None of these reads skill, so perception that depends on skill would be new code.
 

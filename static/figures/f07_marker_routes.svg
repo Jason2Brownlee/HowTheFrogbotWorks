@@ -30,9 +30,8 @@
 <polyline points="278,344 302,344" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
 <polyline points="384,306 384,244 450,244" fill="none" stroke="#B75A1B" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#ahd)"/>
 <text x="392" y="298" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">yes</text>
-<rect x="540" y="320" width="152" height="48" fill="#E4E9ED" stroke="#182532" stroke-width="1"/>
-<rect x="540" y="320" width="152" height="6" fill="#182532"/>
-<text x="616" y="352.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">remove()</text>
+<rect x="540" y="320" width="152" height="48" rx="10" fill="#E0F0F0" stroke="#087F83" stroke-width="2.5"/>
+<text x="616" y="349.5" font-size="16" font-weight="normal" fill="#182532" text-anchor="middle">remove()</text>
 <polyline points="464,344 538,344" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#ah)"/>
 <text x="474" y="336" font-size="15" font-weight="bold" fill="#182532" text-anchor="start">no</text>
 <text x="572" y="294" font-size="15" font-weight="normal" fill="#3B4C5C" text-anchor="middle">then AssignVirtualGoal()</text>

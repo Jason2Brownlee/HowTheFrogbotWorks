@@ -29,6 +29,9 @@ The unmodified source builds and runs. Bots take score positions 23 and 22, whic
 | first, 8 games each | 25 of 436 goal choices | 45 of 436 |
 | second, 8 games each | 26 of 457 | 37 of 441 |
 | pooled | 51 of 893 | 82 of 877 |
+| third, 8 games each, final_review, 23 December 2026 | 22 of 456 | 37 of 451 |
+
+The third set ran the stored script unchanged, from freshly downloaded archives. It is not in the pooled row, which the chapter quotes for its 16 games.
 
 Logged desire at 100 health and no armor in the second set: 100 in 59 of 63 records, then 200 in 46 of 53. The rest are lower; `enemy_repel` is the only term added to a desire before the log line. The break-even times in the text are arithmetic: 180 x 20/15 = 240; 100(30 - t)/(t + 5) = 240 at t = 5.29; 200(30 - t)/(t + 5) = 240 at t = 10.91.
 

@@ -4570,3 +4570,31 @@ Rewrote the three entry pages with separate jobs. README.md introduces the book 
 
 Removed or revised issues from previous receipt (one-based) — 61, 62
 
+## 75. [Red-team the complete manuscript](prompts/08_editorial/final_review.md)
+
+Red-teamed the whole book against the 0.12c source. The answer stands; no key conclusion failed. Eight wording, findability and figure defects were recorded in workflow/research/reviews/014_final_review.md and then fixed. The megahealth trial was repeated with the same direction (22 of 456 to 37 of 451 choices), and the lineage comparison was recomputed with an identical result. The verdict is limited because dm4 and dm6 entity lists are missing and no game against people or between variants was played.
+
+**Checks**
+
+- Read the entry pages, Chapters 1 to 9, Appendices A and B, the bibliography and Appendix C §C.1 to §C.4 in full; Appendix C tables by script and sample.
+- Rendered and viewed all 53 SVG figures in Chrome.
+- check_excerpts.py on the front pages, chapters and Appendix B: every segment matches.
+- partition.py: 274 counted rows, 124 hand-chosen (45%), as in Chapter 9; function_index.py --check and check_citations.py: no problems.
+- waypoints.py, zone_reach.py and waypoint_library.py: Table B.3 bit counts, 77/71/29 pairs and 107 of 125 maps reproduce.
+- lineage.py run on freshly downloaded id QuakeC 1.06 and 1.01: output equals the stored lineage.json.
+- engine_trial.py run on MVDSV 0.35: 23 bot-only games of about a minute; new-map, shifted-map and megahealth results reproduce.
+- Engine line references of Chapters 7 and 8 sampled against id's GPL source: friction, acceleration, step physics, water, droptofloor, findradius, walkmove.
+- make reproduce, make compare and make test-model: pass.
+- Script over all internal links: no missing anchor. Script over the function index: every name found in its linked section, matched by a family pattern, or declared in §C.1.
+- make refresh and make check after the edits; acceptance tests of the eight findings.
+
+**New or revised issues**
+
+- Chapter 7 review 010: complete 0.13 half-step verification not completed. The engine contracts behind §7.3 to §7.8 were rechecked by review 014 against id's GPL source; the independent caller audit is still partial. No runtime test of movement.
+- Review 012: Chapter 9 independent audit of every underlying call edge and behavior incomplete. The lineage comparison was recomputed by review 014 from fresh copies of id's 1.06 and 1.01 QuakeC and equals the stored record; the KTX and FBCA evidence is inherited.
+- Engine source and id's QuakeC 1.06 are still not stored in the project; review 014 fetched them to check the lineage and the contracts used in Chapters 7 and 8. Engine contracts cited elsewhere (pr_exec.c, sv_main.c, pr_edict.c) were not rechecked there.
+- Final review (014): Appendix A, the KTX paragraphs and the 0.13 sections were read for consistency but not traced again to their sources. The site and print builds were not rendered (no Hugo or LaTeX here); figures were rendered one by one from their SVG files.
+- What decides the remaining uncertainty is evidence, not text: dm4 and dm6 entity lists from Jason's own BSP files, and games between variants or against people.
+
+Removed or revised issues from previous receipt (one-based) — 50, 51, 54
+

@@ -31,6 +31,8 @@ If you have a function's name, look it up in the alphabetical list in [§C.6](#s
 
 Six small functions belong to code that [Chapter 1](01-one-server-frame.md) covers without giving their names: `DeathBubbles`, part of dying under water, and the rune and hook code in `DropRune`, `Do_DropRune`, `RegenerationSound`, `HasteSound` and `player_chain1`.
 
+Thirteen more are named only by a pattern, so search the chapter for the pattern: `player_die*` in [§1.6](01-one-server-frame.md#sec-1-6), and `lose_artifact_*` and the weapon desires ending in *2*, such as `goal_supershotgun2`, in [§4.4](04-choosing-a-goal.md#sec-4-4).
+
 A few long functions are explained in parts. `FrameAI` is introduced in [§1.4](01-one-server-frame.md#sec-1-4), but its blocks are explained where their decisions belong: noticing an enemy in [§3.4](03-noticing-an-enemy.md#sec-3-4), the goal in [§4.1](04-choosing-a-goal.md#sec-4-1), the route and arrow in [§5.1](05-following-a-route.md#sec-5-1) and [§5.8](05-following-a-route.md#sec-5-8), aim, weapon and fire in [§6.4](06-looking-and-firing.md#sec-6-4), [§6.6](06-looking-and-firing.md#sec-6-6) and [§6.7](06-looking-and-firing.md#sec-6-7), movement in [§7.1](07-moving-like-a-player.md#sec-7-1) and hazards in [§8.1](08-avoiding-hazards.md#sec-8-1). The turning in `PlayerPostThink_apply` is in [§6.5](06-looking-and-firing.md#sec-6-5), and the turn toward an attacker in `T_Damage` is in [§3.7](03-noticing-an-enemy.md#sec-3-7).
 
 **Lineage** says whose code the function is, by the rules of [§C.2](#sec-c-2). Where the two builds differ, the row gives the QuakeWorld build's lines, stage and label, as the chapters do, and a note under the table gives the NetQuake label.

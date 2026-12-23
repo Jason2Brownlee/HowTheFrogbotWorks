@@ -1309,7 +1309,7 @@
     "claim": "Doubling the return value of goal_health2 raises the megahealth desire of a bot at 100 health without armor from 100 to 200 before any enemy repulsion, and raised its share of goal choices on ztndm3 from 51 of 893 to 82 of 877 over 16 one-minute two-bot games per build. Only goal_health2 reads .desire_health2.",
     "kind": "measurement",
     "basis": "L31; transfer.md section 4; items.qc 143-146, botai.qc 631, 633, 653",
-    "limit": "Choices within a game are not independent; no test of playing strength.",
+    "limit": "Choices within a game are not independent; no test of playing strength. Repeated by review 014 with 8 games per build: 22 of 456 to 37 of 451.",
     "home": "content/docs/09-logic-data-and-constants.md#change-priority",
     "status": "supported"
   },

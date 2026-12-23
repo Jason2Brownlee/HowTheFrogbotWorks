@@ -1,14 +1,5 @@
 [
   {
-    "id": "final_review",
-    "phase": "08_editorial",
-    "title": "Red-team the complete manuscript",
-    "task": "Independently read the entire manuscript, entry pages, appendices and figures in reading order. Reconstruct the answer before consulting earlier verdicts. Test where a programmer new to QuakeC loses the thread, whether function homes are findable and whether the short path overclaims. Challenge key conclusions, alternatives, missing qualifications, reproducibility, visual accuracy and editorial continuity. Use automated coverage checks and trace consequential claims and disputed evidence directly to sources and results.",
-    "done": "the complete book has an independent verdict and material defects take priority over publication",
-    "gate": true,
-    "attach": []
-  },
-  {
     "id": "metadata",
     "phase": "09_publication",
     "title": "Set the edition metadata",

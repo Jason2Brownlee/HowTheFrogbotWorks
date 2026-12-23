@@ -418,7 +418,7 @@ The thresholds have a visible logic, the only part of the table that the code ex
 |---|---|---|---|
 | `goal_supershotgun1`, `goal_nailgun1`, `goal_supernailgun1`, `goal_lightning1` | weapon | own + 0.5 × enemy's | 0.5 |
 | `goal_grenadelauncher1`, `goal_rocketlauncher1` | weapon | own + enemy's | 1 |
-| `goal_supershotgun2` … `goal_rocketlauncher2` | weapon, when `deathmatch` is not 1 | as the form *1*, but 0 if the bot already has the weapon | as *1* |
+| the same six names ending in *2*, `goal_supershotgun2` to `goal_rocketlauncher2` | weapon, when `deathmatch` is not 1 | as the form *1*, but 0 if the bot already has the weapon | as *1* |
 | `goal_shells`, `goal_spikes` | ammunition | own, 0 at the carrying limit (100 shells, 200 nails) | 0 |
 | `goal_rockets` | rockets | own + enemy's, 0 at 100 rockets | 1 |
 | `goal_cells` | cells | own + 0.5 × enemy's, 0 at 100 cells | 0.5 |
@@ -815,7 +815,7 @@ A goal lasts 2 to 3 seconds. These events set `.goal_refresh_time` to 0 before t
 - **The goal is taken**, by any player. Every pickup that removes the item calls `UpdateGoalEntity`, which walks the Frogbot's client list and resets every player whose `.goalentity` is the item (`botai.qc` 548–557).
 - **The bot touches its goal item** while it is there, even if it cannot take it (each touch function, for example `items.qc` 207–208).
 - **The bot loses the enemy it was going for.** The bot's goal is its enemy, the enemy stays out of sight past `.enemy_time`, and `BestEnemy` then picks another enemy or none (`botai.qc` 1873–1884).
-- **A better-armed player hits the bot.** While the bot's goal is its enemy (or it has neither), a player of another team whose `.firepower` is above that of the bot's look target hits the bot and becomes its enemy (`combat.qc` 144–152).
+- **A player better armed than the bot's look target hits the bot.** While the bot's goal is its enemy (or it has neither), a player of another team whose `.firepower` is above that of the bot's look target hits the bot and becomes its enemy (`combat.qc` 144–152).
 - **The enemy leaves the game or dies.** The bot's enemy dies, becomes an observer or disconnects while it is also the bot's goal (`ResetItems`, `client.qc` 118–127).
 - **The bot respawns** (`FrameAI` 2198).
 

@@ -710,7 +710,7 @@ The map enters through one link bit, the marker positions and the unreachable ma
 
 ## What this means in practice {#practical-meaning}
 
-When a Frogbot jumps, ask which kind of jump it was. Up to a ledge, somebody marked the spot. Across a gap, the bot worked it out. So on a new map with waypoints but no ledge marks, it can still avoid lava and jump some gaps, but it will not climb a ledge that needs a jump.
+When a Frogbot jumps, ask which kind of jump it was. Up to a ledge, somebody marked the spot. Across a gap, the bot worked it out. So on a new map with waypoints but no ledge marks, it can still avoid lava and jump some gaps, but nothing tells it to jump up a ledge.
 
 The bot's own test has limits in both directions. It can refuse a gap that a player would cross, because it rejects any landing too close to where it already is. It can also accept a long drop, because it allows for one whenever the next waypoint is low. It checks for lava but not for slime. If a bot falls or refuses to jump, check the waypoints around the spot before you change the code.
 
