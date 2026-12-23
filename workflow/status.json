@@ -2,10 +2,10 @@
   "project": "HowTheFrogbotWorks",
   "mode": "synthesis",
   "question": "How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?",
-  "completed": 76,
-  "last": "metadata",
-  "next": "ebook",
-  "remaining": 6,
+  "completed": 77,
+  "last": "ebook",
+  "next": "pdf",
+  "remaining": 5,
   "open": [
     "Edition: the publication date and version tag are not supplied; book.json keeps both empty and ready false, and make downloads and make tag stop until they are filled. The cover is optional and absent.",
     "Licensing: rights wording settled and no repository licence added (metadata task). Remaining limits: Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code stored in workflow/code/0.12c/; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.",
@@ -70,6 +70,9 @@
     "The notes promise five first changes and list four. If Jason remembers the fifth, add it to a rewrite task.",
     "Navigation: external links to old table anchors on any already published copy would land at the top of the page.",
     "Final review (014): Appendix A, the KTX paragraphs and the 0.13 sections were read for consistency but not traced again to their sources. The site and print builds were not rendered (no Hugo or LaTeX here); figures were rendered one by one from their SVG files.",
-    "What decides the remaining uncertainty is evidence, not text: dm4 and dm6 entity lists from Jason's own BSP files, and games between variants or against people."
+    "What decides the remaining uncertainty is evidence, not text: dm4 and dm6 entity lists from Jason's own BSP files, and games between variants or against people.",
+    "EPUB reader behavior untested: Apple Books, Kindle conversion, Kobo, Thorium and physical devices; dark mode, user font size and family, figure zoom, page breaks around tall figures and long tables, and external links.",
+    "EPUB figures: labels in most figures render at about 6.5-8 px on a phone-width screen (ebook proof); see that receipt's decision.",
+    "EPUB tables: at 360 px, 13 short words in table cells still wrap mid-word (21 before the proof); 3 at 390 px and 1 at 600 px."
   ]
 }

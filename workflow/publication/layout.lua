@@ -14,7 +14,37 @@ local function title_block(h)
   return pandoc.Div({pandoc.Para({pandoc.Strong(h.content)})}, pandoc.Attr(h.identifier, {'object-title'}))
 end
 
+-- Column widths follow content. Pandoc's own widths follow the Markdown
+-- separator dashes, which squeeze prose columns on a page or a narrow screen.
+local function proportional_columns(t)
+  local n = #t.colspecs
+  local weights = {}
+  -- A higher floor on screen keeps numbers and short headings on one line.
+  local floor = latex and 5 or 8
+  for j=1,n do weights[j] = 1 end
+  local function measure(rows)
+    for _, row in ipairs(rows) do
+      for j, cell in ipairs(row.cells) do
+        local s = stringify(cell.contents)
+        local longest = 0
+        for word in s:gmatch('%S+') do longest = math.max(longest, #word) end
+        local score = math.max(math.min(longest, 24), math.sqrt(math.min(#s, 180))*1.8, floor)
+        weights[j] = math.max(weights[j], score)
+      end
+    end
+  end
+  measure(t.head.rows)
+  for _, body in ipairs(t.bodies) do measure(body.body) end
+  local total = 0
+  for _, w in ipairs(weights) do total = total + w end
+  for j=1,n do t.colspecs[j] = {t.colspecs[j][1], weights[j]/total} end
+  return n
+end
+
 function Pandoc(doc)
+  -- Code stays unhighlighted. Dropping the language class does this on every
+  -- Pandoc version; the defaults-file settings for it differ between releases.
+  doc = doc:walk({CodeBlock = function(block) block.classes = {}; return block end})
   local blocks = doc.blocks
   local out = pandoc.List()
   local current = ''
@@ -61,27 +91,12 @@ function Pandoc(doc)
       i = i + 2
     elseif b.t == 'Header' and b.level == 6 then
       out:insert(title_block(b))
-    elseif b.t == 'Table' and latex then
+    elseif b.t == 'Table' and not latex then
+      proportional_columns(b)
+      out:insert(b)
+    elseif b.t == 'Table' then
       -- Explicit proportional columns enable wrapping, while longtable repeats headers.
-      local n = #b.colspecs
-      local weights = {}
-      for j=1,n do weights[j] = 1 end
-      local function measure(rows)
-        for _, row in ipairs(rows) do
-          for j, cell in ipairs(row.cells) do
-            local s = stringify(cell.contents)
-            local longest = 0
-            for word in s:gmatch('%S+') do longest = math.max(longest, #word) end
-            local score = math.max(math.min(longest, 24), math.sqrt(math.min(#s, 180))*1.8, 5)
-            weights[j] = math.max(weights[j], score)
-          end
-        end
-      end
-      measure(b.head.rows)
-      for _, body in ipairs(b.bodies) do measure(body.body) end
-      local total = 0
-      for _, w in ipairs(weights) do total = total + w end
-      for j=1,n do b.colspecs[j] = {b.colspecs[j][1], weights[j]/total} end
+      local n = proportional_columns(b)
       out:insert(tex('\\begingroup\\' .. (n >= 6 and 'footnotesize\\setlength{\\tabcolsep}{2pt}' or 'small')))
       out:insert(b)
       out:insert(tex('\\endgroup'))

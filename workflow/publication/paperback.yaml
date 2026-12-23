@@ -4,7 +4,6 @@ standalone: true
 template: workflow/publication/paperback.tex
 # All visible section numbers are already in the manuscript.
 number-sections: true
-highlight-style: null
 variables:
   documentclass: book
   fontsize: 10pt

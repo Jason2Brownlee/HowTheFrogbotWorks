@@ -5,7 +5,6 @@ css: workflow/publication/ebook.css
 toc: true
 toc-depth: 2
 split-level: 1
-highlight-style: null
 html-math-method:
   method: mathml
 metadata:

@@ -1,15 +1,5 @@
 [
   {
-    "id": "ebook",
-    "phase": "09_publication",
-    "title": "Proof the reflowable EPUB",
-    "task": "Build make epub and run make epubcheck when available. Inspect the package and reading order, linked navigation, cover or title treatment, notes and return links, bibliography, equations, image scaling and tables. Inspect representative pages on an available reader. Correct format-specific defects at their source. If tools are missing, request the exact local build and diagnostics in this chat first.",
-    "done": "the EPUB has been built and checked, with untested reader behavior explicitly recorded",
-    "attach": [
-      "If the build is local, attach build/ebook.epub and any actionable validator or device notes. Otherwise no extra file."
-    ]
-  },
-  {
     "id": "pdf",
     "phase": "09_publication",
     "title": "Proof the linked PDF",

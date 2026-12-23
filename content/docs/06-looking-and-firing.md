@@ -446,9 +446,10 @@ else if (self.yawaccel < 0)
 In yaw, away from the wrap at 180 degrees, that is
 
 $$
-\text{error} = \text{desired} - \text{view} - 0.1 \times \text{speed},
-\qquad
+\begin{gathered}
+\text{error} = \text{desired} - \text{view} - 0.1 \times \text{speed}, \\
 \text{push} = \texttt{mouse\_accel} \times \text{error} \pm 5400,
+\end{gathered}
 $$
 
 with the sign of the error on the 5400, and no push at all when the error is 0.

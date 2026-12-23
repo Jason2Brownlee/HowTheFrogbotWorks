@@ -4622,3 +4622,26 @@ Set every edition field that is confirmed. Title, subtitle, author, website, rep
 
 Removed or revised issues from previous receipt (one-based) — 1
 
+## 77. [Proof the reflowable EPUB](prompts/09_publication/ebook.md)
+
+EPUB proof. Fixed the build failure on current Pandoc (null highlight-style, in ebook.yaml and paperback.yaml) and, for the EPUB, squeezed table columns, unbroken long URLs, a wide Chapter 6 equation and uncapped figure height. Built on Pandoc 3.1.3 and 3.9; EPUBCheck 5.2.1 reports no errors or warnings on both.
+
+**Decisions**
+
+- Figure text on phones: most figures are 720 units wide, so labels render at about 6.5-8 px on a 360-390 px screen and need zooming. Accept this for the first edition, or queue a redraw for narrow screens.
+
+**Checks**
+
+- make epub and make epubcheck on Pandoc 3.1.3 and 3.9: built; EPUBCheck 5.2.1 under EPUB 3.3 rules, no messages. The original error was reproduced on 3.9.
+- Package and reading order: check_epub.py spine and internal-destination checks passed; title page, copyright, contents, then manuscript order. No cover is configured. The book has no footnotes, so no note return links.
+- Chromium at 360 and 390 px: no page scrolls sideways and no image is broken or lacks alt text; bibliography, title page, sample tables, figure, code and equation inspected by screenshot.
+- epub.js 0.3.93 paginated in Chromium at 390 px, on the final build: all 201 contents entries displayed without error; contents, a figure, Table B.2 and the equation inspected.
+- check_excerpts.py on Chapter 6 (25 segments match) and make check passed.
+- Paperback: the TeX source was generated; the only content difference is the equation (plus line-numbered heading IDs). No PDF built. Hugo not available, so the changed equation was not rendered on the site.
+
+**New or revised issues**
+
+- EPUB reader behavior untested: Apple Books, Kindle conversion, Kobo, Thorium and physical devices; dark mode, user font size and family, figure zoom, page breaks around tall figures and long tables, and external links.
+- EPUB figures: labels in most figures render at about 6.5-8 px on a phone-width screen (ebook proof); see that receipt's decision.
+- EPUB tables: at 360 px, 13 short words in table cells still wrap mid-word (21 before the proof); 3 at 390 px and 1 at 600 px.
+
