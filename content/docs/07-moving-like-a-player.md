@@ -616,7 +616,7 @@ Other rules are fixed in the engine, or differ between the two engines. [Table 7
 | jump, swim stroke, water jump | 270; 100, 80, 50; 225 (NetQuake QuakeC), 310 (QuakeWorld engine) | id's NetQuake literals (`client.qc` 862, 969–973; `JUMPSPEED`, `defs.qc` 1457) | not settings |
 | step height | `STEPSIZE` 18 | the engine's own, through `walkmove` | not a setting |
 
-*Engine values are those of id's released source (WinQuake `sv_user.c`, `sv_phys.c`, `sv_move.c`; QW `sv_phys.c`, `pmove.c`). Bold marks a copy that a server can make wrong.*
+*Engine values are those of id's released source (WinQuake `sv_user.c`, `sv_phys.c`, `sv_move.c`; QW `sv_phys.c`, `pmove.c`). In [Table 7.6](#table-7-6), bold marks a copy that a server can make wrong.*
 
 ## 7.10 The dm6 duel: one link at running speed {#sec-7-10}
 

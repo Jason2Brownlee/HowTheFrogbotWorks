@@ -6,29 +6,43 @@
 % Standard TeX Live fonts, embedded by XeLaTeX.
 \setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
 \setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
-\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+% No hyphens in code: a reader could take one for part of a name.
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase,HyphenChar=None]
 \setmathfont{latinmodern-math.otf}
 \usepackage{microtype}
 \usepackage{graphicx,booktabs,longtable,array,calc}
 \usepackage{etoolbox,footnotehyper}
 \makesavenoteenv{longtable}
+% Pandoc 3.8 and later name this counter for a table without a caption.
+\newcounter{none}
 \usepackage{titlesec,fancyhdr,needspace,emptypage,newunicodechar}
+% Latin Modern Roman lacks these signs. The math font has them.
 \newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+% Code wider than the page continues after a mark that is not in the source.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small,breaklines,breakautoindent,breakindent=1.5em,breaksymbolleft=\ensuremath{\hookrightarrow}}
 \usepackage{xcolor,xurl}
 \usepackage{hyperref}
 \hypersetup{unicode,colorlinks=true,linkcolor=$linkcolor$,urlcolor=$linkcolor$,
   pdftitle={$title$$if(subtitle)$: $subtitle$$endif$},pdfauthor={$for(author)$$author$$sep$, $endfor$},pdfdisplaydoctitle=true}
 \usepackage{bookmark}
 \urlstyle{same}
+% Most printed addresses then fit on one line.
+\renewcommand{\UrlFont}{\small}
 \setcounter{secnumdepth}{$secnumdepth$}
 \setcounter{tocdepth}{$toc-depth$}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{3em}
-\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{5em}
+\setlength{\tabcolsep}{5pt}
 \setlength{\heavyrulewidth}{0.85pt}
 \setlength{\lightrulewidth}{0.75pt}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.25}
 \raggedbottom
 \clubpenalty=10000
 \widowpenalty=10000
@@ -38,6 +52,7 @@
 \titlespacing*{\chapter}{0pt}{12pt}{22pt}
 \titleformat{\section}{\normalfont\sffamily\bfseries\Large}{\thesection}{0.5em}{}
 \titleformat{\subsection}{\normalfont\sffamily\bfseries\large}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily\bfseries}{\thesubsubsection}{0.5em}{}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE]{\small\sffamily $shorttitle$}
@@ -58,8 +73,8 @@
 \def\maxheight{\ifdim\Gin@nat@height>.67\textheight .67\textheight\else\Gin@nat@height\fi}
 \makeatother
 \setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
-\newcommand{\booklabel}[2]{\Needspace{5\baselineskip}\par\phantomsection\label{#1}\noindent\textbf{#2}\par\nobreak}
-\newenvironment{bookfigure}{\par\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\medskip}
+\newcommand{\booklabel}[2]{\Needspace{5\baselineskip}\par\addvspace{7pt}\phantomsection\label{#1}\noindent\textbf{#2}\par\nobreak}
+\newenvironment{bookfigure}{\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\medskip}
 % Pandoc-generated syntax highlighting definitions.
 $if(highlighting-macros)$
 $highlighting-macros$

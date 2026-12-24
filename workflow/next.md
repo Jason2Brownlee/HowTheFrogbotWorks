@@ -1,19 +1,20 @@
-# Proof the linked PDF
+# Prepare the release files and download links
 
 ## Attach or paste
 
 - The current build/project.zip, including workflow/.
-- If the build is local, attach build/manuscript.pdf and relevant typesetting warnings. Mention whether a separate print interior is wanted.
+- State the publication date and the version tag, such as v1.0, unless workflow/publication/book.json already has them. make downloads stops until both are filled and ready is true.
+- If built on your machine, run make downloads before make zip. Both editions then travel inside the project ZIP.
 
 ## Copy this entire block
 
 ```text
-Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names pdf. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
+Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names package. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
 
-Work just this task — Proof the linked PDF.
-Set the print edition to A4 (8.27 × 11.69 in), which KDP accepts. Update paperback.yaml, print_pdf.py (which still tests for 6 × 9) and any preview text, with KDP's gutter for the page count. Run make pdf. Check title and copyright, contents, reading order, headings, running heads, footnotes, printed URLs, internal links, table breaks, glyphs, math, vector labels, grayscale and margins on the rendered pages. Resolve warnings in source. If a print interior is wanted, include a make paperback proof here where feasible. Recheck EPUB only where the shared source changed. Long tables must continue on the next page with their header row repeated. Figures must stay beside the text that introduces them. Test the widest tables (A.1, B.4 and Chapters 5 to 7) and Appendix C first.
+Work just this task — Prepare the release files and download links.
+First fill the date and version in workflow/publication/book.json from my note, set ready true and check the year on the copyright page against the date. Use make downloads to stage the two final reader files. Link the actual artifacts from the README and Hugo home. Replace draft notices with confirmed edition and citation details. Leave an optional print interior out of the reader downloads. Do not publish anything externally. If building locally, keep the generated files in my working copy and include them in make zip.
 
-Finish when a readable A4 linked PDF has been inspected and residual print risks recorded.
+Finish when both downloads exist at the linked paths and the public pages identify the correct edition.
 
 Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip with every edit in it, small reader edits included. Ask for a manual change only when make apply cannot make it, and say why. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

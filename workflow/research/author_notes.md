@@ -12,7 +12,7 @@ Source: Jason's notes file end-to-end-notes.txt, two parts (his own notes, then 
 | Copyright page (GPL code, QuakeC 1.06, LLM line, online link and repository) | done: 00-copyright.md. Final rights wording stays with the metadata task. QuakeC 1.06 carries no license text, and the page says so. |
 | Ask readers for corrections | done: 99-about-the-author.md#feedback, with pointers in the Introduction and §A.1. The email address is not printed; the page sends readers to the website for it. |
 | Bibliography: each release on its own, direct links, no commits, add the archive | done: links use the archive's main branch. Physics 0.00 and 0.01 share a readme and an entry but have separate links. |
-| PDF: A4, table headers repeated, images where intended | queued: pdf. KDP accepts 8.27 × 11.69 in, 24 to 780 pages in black on white (KDP help G201834560, read December 2026). print_pdf.py and paperback.yaml still assume 6 × 9. |
+| PDF: A4, table headers repeated, images where intended | done in pdf. A4 with a 1 in gutter, 346 pages; KDP takes 24 to 780 pages in black on white. Headers repeat and drawings do not float. |
 | Limits of the method in the Introduction | done: #limits. The premise is narrowed: short bots-only trials and a small turning model were run, so "just reading" would be untrue. |
 | Name the QuakeC compared with | done: once, in 00-introduction.md#versions. It is 1.06 and id's QuakeWorld QuakeC of 1999, whichever is closer for each function. |
 | Diagram vocabulary to its own page; confirm use | done: 00-diagram-key.md, six kinds. Side views made it seven in rewrite_07_08. Removed two unused roles (0.13-only box, refused link). Added direction diagrams and the "position unknown" outline. |

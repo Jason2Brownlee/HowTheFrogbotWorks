@@ -4645,3 +4645,29 @@ EPUB proof. Fixed the build failure on current Pandoc (null highlight-style, in 
 - EPUB figures: labels in most figures render at about 6.5-8 px on a phone-width screen (ebook proof); see that receipt's decision.
 - EPUB tables: at 360 px, 13 short words in table cells still wrap mid-word (21 before the proof); 3 at 390 px and 1 at 600 px.
 
+## 78. [Proof the linked PDF](prompts/09_publication/pdf.md)
+
+The linked PDF builds and is A4. The build stopped because layout.lua rewrote SVG paths only for numbered figures, so the eight unnumbered drawings reached XeLaTeX as undefined \includesvg commands. All drawings now use the converted PDFs. The page is 8.27 x 11.69 in with a 1 in gutter, 0.9 in outer margin and 11 pt text, 346 pages. KDP asks for a 0.625 in gutter at that length. Table widths, title placement, code wrapping and missing glyphs were fixed in the shared print source, and two small manuscript notes were corrected.
+
+**Decisions**
+
+- Gutter 1 in: more than KDP's minimum at any length it accepts, so a change in page count cannot break it.
+- Drawings do not float. Titles, short excerpts and bibliography entries are kept with what follows, at the cost of some short pages.
+- Code wider than the page wraps after a mark that the PDF's copyright page explains; no excerpt text was changed.
+- print_pdf.py now measures page size, KDP page limits, gutter and outer margins on the rendered pages.
+
+**Checks**
+
+- Reproduced the failure in notes.txt, then built with Pandoc 3.9 and with 3.1.3 (TeX Live 2023): 346 pages, no overfull boxes, missing characters or LaTeX warnings.
+- All pages inspected as rendered sheets, in grayscale, with A.1, B.4, Chapters 5 to 7 and Appendix C first. Layout edits after pages 1 to 216 were viewed changed the text of page 8 and the bibliography only (page text compared).
+- 174 tables: each has the source's row count and a header that repeats after a page break. 2,063 internal links resolve; 200 bookmarks. All fonts embedded. The book has no footnotes.
+- make paperback passes; its new size and margin tests were shown to fail on ink in the gutter, ink at the outer edge and 6 x 9 pages.
+- EPUB rebuilt and compared with one from the original ZIP: only the two edited notes and the time stamp differ. EPUBCheck not run, no reader app used.
+- make check, make test, check_excerpts.py (Chapter 7, Appendix B), function_index.py --check and partition.py pass. Hugo site not built (layouts omitted, no Hugo here).
+
+**New or revised issues**
+
+- Print: the A4 PDF (346 pages) was read as rendered pages on screen, not on paper; no KDP previewer, physical proof or cover exists. Residual risks: about 25 pages end short because figures, excerpts and table openings are kept whole; a few long names break inside narrow table columns without a hyphen; code wider than the page wraps after a mark; three addresses in the bibliography break across lines, so they must be retyped with care; gray shades were judged on screen. Built here with TeX Live 2023, not Jason's TeX Live 2024.
+
+Removed or revised issues from previous receipt (one-based) — 60
+

@@ -77,7 +77,7 @@ git commit -m "Start {project}"
 make serve
 ```
 
-Open <http://localhost:8888/>. Check the contents and follow a chapter link. Press Control-C to stop the server.
+Open <http://localhost:8889/>. Check the contents and follow a chapter link. Press Control-C to stop the server.
 
 ## 3. Connect GitHub when ready
 

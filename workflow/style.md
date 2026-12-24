@@ -175,7 +175,7 @@ Use editable SVGs under `static/figures/` with stable lowercase IDs in filenames
 
 Declare project-specific roles once. Hold an example’s layout fixed across panels. Separate the underlying state from what an algorithm observes. Never imply that distance, area, overlap or color has a quantitative meaning unless the model defines it. Prefer discrete points for counts. Identify changed assumptions, hidden data and nonuniform weights. Captions identify conceptual schematic, exact example, analytical prediction or measurement. Give assumptions and provenance. A measurement requires its result, configuration and generator. Do not edit generator-owned output alone.
 
-Inspect actual rendering, label fit, clipping, arrow direction, contrast, grayscale and legibility at the final print text width (A4; the pdf task sets the margins, and 118 mm remains a safe test width). Check mobile and reflowable layouts. XML validity alone cannot establish visual correctness.
+Inspect actual rendering, label fit, clipping, arrow direction, contrast, grayscale and legibility at the final print text width (162 mm on A4; 118 mm remains a safe test width). Check mobile and reflowable layouts. XML validity alone cannot establish visual correctness.
 
 ## Entry pages and housekeeping
 
@@ -246,4 +246,4 @@ Use 16-unit Arial, Helvetica, sans-serif labels (15 for secondary text, never be
 - *Files.* A *level file* is the `.bsp`. A *waypoint file* is `map_dm6.qc` or its like. Do not write *map file* for either.
 - *Words.* Desire is the raw value, score is what is maximized, price is an informal synonym for desire. A goal number is a group of items and a goal is one entity. Choosing a look target is not turning the view. The fire check runs every frame and the fire decision when it is due.
 - *Links and versions.* Link to files in the Quake Bot Archive on its main branch. Give no commit numbers in the book.
-- *Page size.* The print edition is A4 (8.27 × 11.69 in), not 6 × 9. Tables that cross a page repeat their header.
+- *Page size.* The print edition is A4 (8.27 × 11.69 in), not 6 × 9. The gutter is 1 in, the outer margin 0.9 in and the text 11 pt. Tables that cross a page repeat their header. Drawings do not float: each stays where the text introduces it. `layout.lua` chooses column widths and keeps titles with their tables, so leave the Markdown separator dashes plain.

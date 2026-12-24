@@ -6,8 +6,10 @@ template: workflow/publication/paperback.tex
 number-sections: true
 variables:
   documentclass: book
-  fontsize: 10pt
-  geometry: 'paperwidth=6in,paperheight=9in,inner=0.8in,outer=0.55in,top=0.75in,bottom=0.75in,headheight=14pt,headsep=13pt,footskip=24pt'
+  fontsize: 11pt
+  # A4 as KDP lists it. The 1 in gutter exceeds KDP's minimum at every page
+  # count (0.875 in at 701 to 828 pages). print_pdf.py checks the pages.
+  geometry: 'paperwidth=8.27in,paperheight=11.69in,inner=1in,outer=0.9in,top=1in,bottom=0.95in,headheight=15pt,headsep=14pt,footskip=28pt'
   secnumdepth: 0
   toc-depth: 1
   linkcolor: 'blue!65!black'
