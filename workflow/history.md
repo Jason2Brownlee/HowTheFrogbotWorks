@@ -4671,3 +4671,51 @@ The linked PDF builds and is A4. The build stopped because layout.lua rewrote SV
 
 Removed or revised issues from previous receipt (one-based) — 60
 
+## 79. [Prepare the release files and download links](prompts/09_publication/package.md)
+
+Set the edition to v1.0, dated 24 December 2026, with ready true. make downloads built and staged static/downloads/manuscript.pdf (346 pages) and static/downloads/ebook.epub. README.md and the Hugo home link to both, state the version and date in place of the draft notices, and give a citation. The copyright page gained one line with the version and date, so the PDF and EPUB carry it too; its 2026 already matches the date. No print interior is in the downloads. Nothing was published.
+
+**Decisions**
+
+- Read "todays date" as 24 December 2026.
+- Reader pages write Version 1.0; book.json and the future tag write v1.0.
+- Added one version line to the copyright page, which Jason had approved unchanged, because it is the only place where the PDF and EPUB can state the version.
+
+**Checks**
+
+- make downloads with Pandoc 3.9 and XeLaTeX: no overfull boxes, missing characters or undefined references. Two font-shape substitution warnings for the monospaced font remain.
+- SHA-256 manuscript.pdf a055de41bb8d994d21b105f9d7db9caa5ab0475a54a0f17dc8305d08cbbc1c61; ebook.epub 4c2c07c9230127acc7e9faad54aabe89eba6c587d3c77d96b00b0b01f1753b87.
+- PDF compared page by page (text and half-scale rendering) with the build from the pdf task: 346 pages in both, and only the title and copyright pages differ. 2,063 internal links resolve, 200 bookmarks, all fonts embedded.
+- EPUBCheck 5.2.1: no errors or warnings. Package date 2026-12-24; no reader app used.
+- Hugo 0.173.0 with the layouts from the initial project ZIP: the site builds, both files are served at the linked paths from a local server with the same hashes, and the home and copyright pages were inspected in Chrome. The current local layouts were not supplied.
+- Every relative link in README.md resolves to a file. No draft or coming-soon wording remains in the public pages.
+- make refresh, make check, make test, check_citations.py and function_index.py --check pass.
+
+**New or revised issues**
+
+- Edition: v1.0, 24 December 2026, is set and both reader files are staged in static/downloads/. They must not be rebuilt without a new proof, because a rebuild changes their bytes. The cover is optional and absent.
+
+Removed or revised issues from previous receipt (one-based) — 1
+
+## 80. [Add the cover to the website and the EPUB](prompts/extra/extra_0080.md)
+
+Added Jason's cover to the website and the EPUB. content/_index.md shows static/cover_small.jpg, a 280 x 448 copy. book.json names static/HowTheFrogbotWorksKindle.jpg as the cover, and static/downloads/ebook.epub was rebuilt with it. The PDF and the text of the book are unchanged.
+
+**Decisions**
+
+- The cover goes in the EPUB and on the website only (Jason, 24 December 2026: "just the epub", "and website"). README.md, the PDF and the print interior carry none.
+- The update leaves out the full-size image, because Jason already has it at the configured path.
+
+**Checks**
+
+- make epub with Pandoc 3.9, then EPUBCheck 5.2.1: no errors or warnings. Compared with the previous EPUB file by file: only the cover image, the cover page, their package and navigation entries and the time stamp differ. No reader app used.
+- SHA-256 ebook.epub b16c29a9a0493f6d4a63fa1ad6cfcc0a0a578b07f58cd9b90bf5e28891405983; manuscript.pdf unchanged at a055de41bb8d994d21b105f9d7db9caa5ab0475a54a0f17dc8305d08cbbc1c61.
+- Hugo 0.173.0 with the layouts from the initial project ZIP: the site builds and the landing page was inspected in Chrome at 1000 px. The cover page of the EPUB was inspected in Chrome.
+- make refresh and make check pass.
+
+**New or revised issues**
+
+- Edition: v1.0, 24 December 2026, is set and both reader files are staged in static/downloads/. They must not be rebuilt without a new proof, because a rebuild changes their bytes. The EPUB cover shows the Quake logo on the soldier's armor and writes "How The", where the title elsewhere is "How the"; both are for Jason to judge before publication.
+
+Removed or revised issues from previous receipt (one-based) — 1
+

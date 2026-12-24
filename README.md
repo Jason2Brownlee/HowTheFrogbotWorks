@@ -4,7 +4,7 @@
 
 **[Read the book online](https://jasonbrownlee.me/HowTheFrogbotWorks/)** · [Introduction](content/docs/00-introduction.md) · [About the book](content/docs/_index.md) · [All chapters](content/docs/)
 
-*Working draft. The book is in active development.*
+Version 1.0, 24 December 2026. Download the [PDF](static/downloads/manuscript.pdf) or the [EPUB](static/downloads/ebook.epub).
 
 You fire a shot in Quake. Somewhere on the map a Frogbot hears it, turns toward you and sends a rocket back. This book opens up the program behind that and shows how it works.
 
@@ -25,8 +25,6 @@ It is written for programmers who are curious about Quake or about how game bots
 | to change the bot or move it into a mod | [Three worked changes, §9.8](content/docs/09-logic-data-and-constants.md#sec-9-8) |
 | to find a function by name | [Function index, Appendix C](content/docs/appendix-c-function-index.md) |
 | to run bots on another map | [Published waypoint files, §B.9](content/docs/appendix-b-waypoint-format.md#sec-b-9) |
-
-PDF and EPUB editions are coming soon.
 
 ## Check the work
 
@@ -51,5 +49,9 @@ You need Make and Python 3.11 or later. The reading site also needs Hugo ([setup
 | `make compare` | Repeat the model run and compare it with the recorded one. |
 | `make books` | Build the PDF and EPUB. |
 | `make help` | List every command. |
+
+## Cite this book
+
+Brownlee, J. (2026). *How the Frogbot Works: Reading the Source Code of a 1998 Quake Bot* (Version 1.0). <https://jasonbrownlee.me/HowTheFrogbotWorks/>
 
 The [copyright page](content/docs/00-copyright.md) explains the rights in the text and in the code excerpts.

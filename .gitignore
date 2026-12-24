@@ -10,7 +10,6 @@ __pycache__/
 .ruff_cache/
 .env
 .env.*
-/build/
 /public/
 /resources/
 .hugo_build.lock
@@ -19,3 +18,4 @@ __pycache__/
 /project.zip
 /project_full.zip
 /dev
+/build/

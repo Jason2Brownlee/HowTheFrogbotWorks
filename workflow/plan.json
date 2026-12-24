@@ -1,16 +1,5 @@
 [
   {
-    "id": "package",
-    "phase": "09_publication",
-    "title": "Prepare the release files and download links",
-    "task": "First fill the date and version in workflow/publication/book.json from my note, set ready true and check the year on the copyright page against the date. Use make downloads to stage the two final reader files. Link the actual artifacts from the README and Hugo home. Replace draft notices with confirmed edition and citation details. Leave an optional print interior out of the reader downloads. Do not publish anything externally. If building locally, keep the generated files in my working copy and include them in make zip.",
-    "done": "both downloads exist at the linked paths and the public pages identify the correct edition",
-    "attach": [
-      "State the publication date and the version tag, such as v1.0, unless workflow/publication/book.json already has them. make downloads stops until both are filled and ready is true.",
-      "If built on your machine, run make downloads before make zip. Both editions then travel inside the project ZIP."
-    ]
-  },
-  {
     "id": "release_review",
     "phase": "09_publication",
     "title": "Verify the proposed release independently",

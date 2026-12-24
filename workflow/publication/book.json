@@ -3,13 +3,13 @@
   "subtitle": "Reading the Source Code of a 1998 Quake Bot",
   "author": "Jason Brownlee",
   "short_title": "How the Frogbot Works",
-  "date": "",
+  "date": "2026-12-24",
   "rights": "Copyright © 2026 Jason Brownlee. This copyright does not cover the code excerpts.",
   "lang": "en-US",
   "identifier": "https://jasonbrownlee.me/HowTheFrogbotWorks/",
   "repository": "https://github.com/Jason2Brownlee/HowTheFrogbotWorks",
   "website": "https://jasonbrownlee.me/HowTheFrogbotWorks/",
-  "cover": "",
-  "version": "",
-  "ready": false
+  "cover": "static/HowTheFrogbotWorksKindle.jpg",
+  "version": "v1.0",
+  "ready": true
 }

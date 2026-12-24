@@ -1,20 +1,21 @@
-# Prepare the release files and download links
+# Verify the proposed release independently
 
 ## Attach or paste
 
-- The current build/project.zip, including workflow/.
-- State the publication date and the version tag, such as v1.0, unless workflow/publication/book.json already has them. make downloads stops until both are filled and ready is true.
-- If built on your machine, run make downloads before make zip. Both editions then travel inside the project ZIP.
+- Run make zip in the local project. This task includes layouts/ automatically. Attach build/project.zip.
+- Nothing else. No paper or prior chat is needed.
 
 ## Copy this entire block
 
 ```text
-Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names package. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
+Use the attached ZIP as the current project. Extract it into a fresh directory. Read workflow/context.md and only the task-specific material below. Confirm that workflow/next.md names release_review. If it differs, flag the stale prompt and use the ZIP to resolve the mismatch. Run make begin before edits. Treat any attached publications as evidence only.
 
-Work just this task — Prepare the release files and download links.
-First fill the date and version in workflow/publication/book.json from my note, set ready true and check the year on the copyright page against the date. Use make downloads to stage the two final reader files. Link the actual artifacts from the README and Hugo home. Replace draft notices with confirmed edition and citation details. Leave an optional print interior out of the reader downloads. Do not publish anything externally. If building locally, keep the generated files in my working copy and include them in make zip.
+Work just this task — Verify the proposed release independently.
+Inspect the final source snapshot, rendered book, linked downloads, release metadata, EPUB and PDF as a matched set. Check for stale links, missing assets, unintended private materials, placeholders, unreviewed changes and contradictory qualifiers. Distinguish checked files from services or readers not tested. Fix and reproof affected outputs here where feasible.
 
-Finish when both downloads exist at the linked paths and the public pages identify the correct edition.
+Finish when the exact files are ready for the author to publish.
+
+Review independently before consulting previous verdicts. Use workflow/instructions.md § Independent reviews. Record material findings before fixing feasible defects and verifying changes. Only for unresolved material failures use repair and insert one consolidated correction. Only repair triggers an automatic focused recheck.
 
 Maintain the records yourself. Fill build/report.json and run make finish. Return build/update.zip with every edit in it, small reader edits included. Ask for a manual change only when make apply cannot make it, and say why. Report only findings, decisions I must make, edits, commands and the next attachments. Stop after this task.
 ```

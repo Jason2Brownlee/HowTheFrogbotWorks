@@ -16,7 +16,8 @@ These are the live, book-specific instructions. They take precedence over the ge
 | Author | Jason Brownlee | From the notes. Byline and biography kept by Jason, 23 December 2026 ("no change, i'm happy"). |
 | Identifier | <https://jasonbrownlee.me/HowTheFrogbotWorks/> | The live website serves as the edition identifier (metadata task). No DOI or ISBN has been supplied. |
 | Rights | Copyright © 2026 Jason Brownlee, code excerpts excluded | The wording on the copyright page stands (23 December 2026, read from Jason's "no change, i'm happy"). No licence is granted for the text and the repository has no licence file; the stored code keeps its own terms, set out in [code/README.md](code/README.md). Reversible: a licence needs Jason's explicit choice. |
-| Date, version, cover | Not supplied | Date and version stay empty and `ready` stays false until Jason states them. The cover is optional. |
+| Date and version | 24 December 2026, `v1.0` | Stated by Jason in the package task ("use v1.0 and todays date"). Filled in book.json with `ready` true. The public pages write it as Version 1.0. |
+| Cover | `static/HowTheFrogbotWorksKindle.jpg` | Supplied by Jason, 24 December 2026, for the EPUB and the website only ("just the epub", "and website"). The landing page shows a 280-pixel copy, `static/cover_small.jpg`. The PDF and the print interior carry no cover. |
 
 `book.json` gives the live repository and the live website. The website home links to the companion repository, and the README links to the website.
 

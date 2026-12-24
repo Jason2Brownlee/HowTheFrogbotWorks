@@ -5,6 +5,8 @@ weight: 2
 
 **How the Frogbot Works: Reading the Source Code of a 1998 Quake Bot**
 
+Version 1.0, published 24 December 2026.
+
 Copyright © 2026 Jason Brownlee.
 
 Read it free online:
