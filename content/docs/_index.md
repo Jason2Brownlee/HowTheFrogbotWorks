@@ -1,5 +1,5 @@
 ---
-title: "How the Frogbot Works"
+title: "How The Frogbot Works"
 ---
 
 *Reading the Source Code of a 1998 Quake Bot*
