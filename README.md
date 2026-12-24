@@ -1,10 +1,8 @@
-# How the Frogbot Works
+# How The Frogbot Works
 
 *Reading the Source Code of a 1998 Quake Bot*, by Jason Brownlee
 
-**[Read the book online](https://jasonbrownlee.me/HowTheFrogbotWorks/)** · [Introduction](content/docs/00-introduction.md) · [About the book](content/docs/_index.md) · [All chapters](content/docs/)
-
-Version 1.0, 24 December 2026. Download the [PDF](static/downloads/manuscript.pdf) or the [EPUB](static/downloads/ebook.epub).
+Read the book online: https://jasonbrownlee.me/HowTheFrogbotWorks/
 
 You fire a shot in Quake. Somewhere on the map a Frogbot hears it, turns toward you and sends a rocket back. This book opens up the program behind that and shows how it works.
 
@@ -14,17 +12,7 @@ Robert Field wrote the Frogbot in 1998, in QuakeC, the language of Quake's game 
 
 *The parts of the bot, with the chapter that explains each one.*
 
-It is written for programmers who are curious about Quake or about how game bots work. You should be able to read a C-like language. You do not need to know QuakeC, because a [short primer](content/docs/00-quakec-primer.md) covers it.
-
-## Choose a way in
-
-| If you want… | Open |
-|---|---|
-| the findings in a few minutes | [What We Know](content/docs/00-summary.md) |
-| the whole explanation | [Introduction](content/docs/00-introduction.md), then [Chapter 1](content/docs/01-one-server-frame.md) |
-| to change the bot or move it into a mod | [Three worked changes, §9.8](content/docs/09-logic-data-and-constants.md#sec-9-8) |
-| to find a function by name | [Function index, Appendix C](content/docs/appendix-c-function-index.md) |
-| to run bots on another map | [Published waypoint files, §B.9](content/docs/appendix-b-waypoint-format.md#sec-b-9) |
+It is written for programmers who are curious about Quake or about how game bots work. You should be able to read a C-like language. You do not need to know QuakeC, because a short primer covers it.
 
 ## Check the work
 
