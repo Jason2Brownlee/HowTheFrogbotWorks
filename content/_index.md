@@ -8,13 +8,14 @@ title: "How the Frogbot Works"
 
 Version 1.0 · 24 December 2026
 
-![Cover of How the Frogbot Works](cover_small.jpg)
+[![Cover of How the Frogbot Works](cover_small.jpg)](docs/)
 
 **[Start reading](docs/00-introduction.md)**
 
 [About the book](docs/) · [Companion repository](https://github.com/Jason2Brownlee/HowTheFrogbotWorks)
 
-**Download the book:** [PDF](downloads/manuscript.pdf) · [EPUB](downloads/ebook.epub)
+**Download the book:** [PDF](downloads/manuscript.pdf) · [EPUB](downloads/ebook.epub)\
+**Purchase the book:** [Kindle](https://link.amazon/B01m3gPJq) · Paperback (_soon_)
 
 ## Table of Contents
 
