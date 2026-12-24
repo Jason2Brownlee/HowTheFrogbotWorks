@@ -1,14 +1,15 @@
 # How the Frogbot Works
 
-**[Next chat — Verify the proposed release independently](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
+**[Next chat — Prepare the edition commit and tag](next.md)** · [New idea](ad_hoc.md) · [Project guide](README.md)
 
 How does the Frogbot decide, on each server frame, which movement keys, jump, fire and aim a player would use, and how does its QuakeC then play out those inputs as the engine would? How much of that skill is general logic rather than hand-placed map data and tuned numbers, and which parts are Field's own rather than id Software's QuakeC?
 
-**80 finished** · 3 scheduled · synthesis
+**81 finished** · 2 scheduled · synthesis
 
 ## Open decisions and checks
 
-- Edition: v1.0, 24 December 2026, is set and both reader files are staged in static/downloads/. They must not be rebuilt without a new proof, because a rebuild changes their bytes. The EPUB cover shows the Quake logo on the soldier's armor and writes "How The", where the title elsewhere is "How the"; both are for Jason to judge before publication.
+- Edition: v1.0, 24 December 2026, is live and pushed (main at 6d214fc) but not tagged. Do not rebuild the files in static/downloads/ without a new proof, because a rebuild changes their bytes. The EPUB cover shows the Quake logo on the soldier's armor and writes "How The", where the title elsewhere is "How the"; both are for Jason to judge.
+- Artwork: static/QuakeCharacter.png and static/HowTheFrogbotWorksKindle.png are served publicly but not linked; Jason may move them out of static/ (review 015, finding 3).
 - Licensing: rights wording settled and no repository licence added (metadata task). Remaining limits: Field's 2007 grant names no GPL version and does not cover KasCam or Zoid's CTF and hook code stored in workflow/code/0.12c/; id's GPL release of the NetQuake QuakeC is 1.01, and 1.06 carries no licence, while Field's files include 1.06-only lines.
 - Lineage: the QuakeWorld progs version Field used is unidentified; qwqc150.zip (QuakeWorld QuakeC 1.50, April 1997) in the Quake Official Archive is a lead and could be diffed with workflow/tools/lineage.py.
 - Lineage: CTF attribution rests on Field's markers; Zoid's ThreeWave CTF QuakeC would allow a diff. The origin of progs106.zip is settled (L34).
@@ -78,11 +79,11 @@ How does the Frogbot decide, on each server frame, which movement keys, jump, fi
 
 ## Latest work
 
+- [Verify the proposed release independently](prompts/09_publication/release_review.md) — Independent release review (workflow/research/reviews/015_release_review.md). The PDF and EPUB match the source, the metadata and each other, and need no rebuild. The same files are already pushed and served live as v1.0, but no tag exists. Repaired make test, which had failed since the cover was configured. No manuscript, layout or download file changed.
 - [Add the cover to the website and the EPUB](prompts/extra/extra_0080.md) — Added Jason's cover to the website and the EPUB. content/_index.md shows static/cover_small.jpg, a 280 x 448 copy. book.json names static/HowTheFrogbotWorksKindle.jpg as the cover, and static/downloads/ebook.epub was rebuilt with it. The PDF and the text of the book are unchanged.
 - [Prepare the release files and download links](prompts/09_publication/package.md) — Set the edition to v1.0, dated 24 December 2026, with ready true. make downloads built and staged static/downloads/manuscript.pdf (346 pages) and static/downloads/ebook.epub. README.md and the Hugo home link to both, state the version and date in place of the draft notices, and give a citation. The copyright page gained one line with the version and date, so the PDF and EPUB carry it too; its 2026 already matches the date. No print interior is in the downloads. Nothing was published.
 - [Proof the linked PDF](prompts/09_publication/pdf.md) — The linked PDF builds and is A4. The build stopped because layout.lua rewrote SVG paths only for numbered figures, so the eight unnumbered drawings reached XeLaTeX as undefined \includesvg commands. All drawings now use the converted PDFs. The page is 8.27 x 11.69 in with a 1 in gutter, 0.9 in outer margin and 11 pt text, 346 pages. KDP asks for a 0.625 in gutter at that length. Table widths, title placement, code wrapping and missing glyphs were fixed in the shared print source, and two small manuscript notes were corrected.
 - [Proof the reflowable EPUB](prompts/09_publication/ebook.md) — EPUB proof. Fixed the build failure on current Pandoc (null highlight-style, in ebook.yaml and paperback.yaml) and, for the EPUB, squeezed table columns, unbroken long URLs, a wide Chapter 6 equation and uncapped figure height. Built on Pandoc 3.1.3 and 3.9; EPUBCheck 5.2.1 reports no errors or warnings on both.
 - [Set the edition metadata](prompts/09_publication/metadata.md) — Set every edition field that is confirmed. Title, subtitle, author, website, repository and the copyright page stand unchanged on Jason's note "no change, i'm happy". book.json now carries the rights wording from the copyright page and the live website as identifier. The date and version were not supplied, so both stay empty and ready stays false. The package task now asks for them before make downloads.
-- [Red-team the complete manuscript](prompts/08_editorial/final_review.md) — Red-teamed the whole book against the 0.12c source. The answer stands; no key conclusion failed. Eight wording, findability and figure defects were recorded in workflow/research/reviews/014_final_review.md and then fixed. The megahealth trial was repeated with the same direction (22 of 456 to 37 of 451 choices), and the lineage comparison was recomputed with an identical result. The verdict is limited because dm4 and dm6 entity lists are missing and no game against people or between variants was played.
 
 [Full history](history.md) · [Plan](plan.md)

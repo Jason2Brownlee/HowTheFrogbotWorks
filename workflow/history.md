@@ -4719,3 +4719,30 @@ Added Jason's cover to the website and the EPUB. content/_index.md shows static/
 
 Removed or revised issues from previous receipt (one-based) — 1
 
+## 81. [Verify the proposed release independently](prompts/09_publication/release_review.md)
+
+Independent release review (workflow/research/reviews/015_release_review.md). The PDF and EPUB match the source, the metadata and each other, and need no rebuild. The same files are already pushed and served live as v1.0, but no tag exists. Repaired make test, which had failed since the cover was configured. No manuscript, layout or download file changed.
+
+**Decisions**
+
+- Left static/downloads/ untouched, so the reviewed bytes stay the released bytes.
+- Left the two unlinked artwork originals in static/ for Jason to decide; nothing depends on them.
+- Reworded the release task to start from the live, untagged edition.
+
+**Checks**
+
+- Compared the project with the public main branch at 6d214fc: identical except the ignored dev/.
+- Compared a Hugo 0.173.0 build with the live site: identical, including both downloads.
+- Rebuilt the PDF: same text, 346 pages and outline as the release; every link target in the released PDF resolves.
+- EPUBCheck on the released EPUB: no errors or warnings. Its text matches a rebuild except for the style of vector letters.
+- Checked every internal link and asset on 24 site pages, and the external links.
+- Rendered sample web and EPUB pages in Chrome and scanned all PDF pages as thumbnails.
+- make check, make test-site, make compare, partition.py, check_excerpts.py, check_citations.py and function_index.py --check passed; make test failed, was repaired and passed.
+
+**New or revised issues**
+
+- Edition: v1.0, 24 December 2026, is live and pushed (main at 6d214fc) but not tagged. Do not rebuild the files in static/downloads/ without a new proof, because a rebuild changes their bytes. The EPUB cover shows the Quake logo on the soldier's armor and writes "How The", where the title elsewhere is "How the"; both are for Jason to judge.
+- Artwork: static/QuakeCharacter.png and static/HowTheFrogbotWorksKindle.png are served publicly but not linked; Jason may move them out of static/ (review 015, finding 3).
+
+Removed or revised issues from previous receipt (one-based) — 1
+

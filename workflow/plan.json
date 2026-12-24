@@ -1,19 +1,9 @@
 [
   {
-    "id": "release_review",
-    "phase": "09_publication",
-    "title": "Verify the proposed release independently",
-    "task": "Inspect the final source snapshot, rendered book, linked downloads, release metadata, EPUB and PDF as a matched set. Check for stale links, missing assets, unintended private materials, placeholders, unreviewed changes and contradictory qualifiers. Distinguish checked files from services or readers not tested. Fix and reproof affected outputs here where feasible.",
-    "done": "the exact files are ready for the author to publish",
-    "gate": true,
-    "with_layouts": true,
-    "attach": []
-  },
-  {
     "id": "release",
     "phase": "09_publication",
     "title": "Prepare the edition commit and tag",
-    "task": "Return the exact local repository commands from workflow/publication/README.md, populated with the confirmed version and branch if known. Explain how to inspect the staged file list, commit, tag, push the branch and push only this tag. Include the update ZIP in the handoff before the author commits. Never claim a remote action from a ZIP. Never push, publish or replace a tag without a direct instruction authorizing that action.",
+    "task": "The release review found v1.0 already pushed (main at 6d214fc) and served live, with no tag. Start from that state: the remaining work is to commit the review records, tag and push the tag. Return the exact local repository commands from workflow/publication/README.md, populated with the confirmed version and branch if known. Explain how to inspect the staged file list, commit, tag, push the branch and push only this tag. Include the update ZIP in the handoff before the author commits. Never claim a remote action from a ZIP. Never push, publish or replace a tag without a direct instruction authorizing that action.",
     "done": "the author has the release procedure and the next prompt requests actual publication evidence",
     "attach": []
   },

@@ -26,6 +26,9 @@ class PackTest(unittest.TestCase):
         for part in ('workflow/research','workflow/models/src','workflow/models/results',
                      'content/docs','static/figures'):
             (self.p/part).mkdir(parents=True,exist_ok=True)
+        # The fixture has no static assets beyond figures, so it uses no cover.
+        self.write('workflow/publication/book.json',
+                   self.read('workflow/publication/book.json')|dict(cover=''))
         for name in ('sources','claims'):
             self.write('workflow/research/'+name+'.json',[])
         self.write('workflow/research/brief.json',dict(project='Example',question='How?',mode='catalog'))
