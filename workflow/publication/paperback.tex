@@ -25,8 +25,10 @@
 \newunicodechar{⁻}{\ensuremath{^{-}}}
 % Code wider than the page continues after a mark that is not in the source.
 \usepackage{fvextra}
-\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small,breaklines,breakautoindent,breakindent=1.5em,breaksymbolleft=\ensuremath{\hookrightarrow}}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small,breaklines,breakautoindent,breakindent=1.5em,breaksymbolleft=\ensuremath{\hookrightarrow},frame=single,framerule=0.75pt,framesep=8pt,rulecolor=\color{codeborder}}
 \usepackage{xcolor,xurl}
+% The light gray border of code in ebook.css.
+\definecolor{codeborder}{HTML}{CCCCCC}
 \usepackage{hyperref}
 \hypersetup{unicode,colorlinks=true,linkcolor=$linkcolor$,urlcolor=$linkcolor$,
   pdftitle={$title$$if(subtitle)$: $subtitle$$endif$},pdfauthor={$for(author)$$author$$sep$, $endfor$},pdfdisplaydoctitle=true}

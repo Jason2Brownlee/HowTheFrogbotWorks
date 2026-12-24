@@ -284,10 +284,15 @@ function Pandoc(doc)
       out:insert(title_block(b))
     elseif latex and b.t == 'Para' and blocks[i+1] and blocks[i+1].t == 'CodeBlock' then
       -- Keep the line that introduces an excerpt with its first lines, and a
-      -- short excerpt whole.
+      -- short excerpt whole. The border needs one line more.
       local _, count = blocks[i+1].text:gsub('\n', '\n')
-      local lines = math.min(count + 1, 14) + math.ceil(#stringify(b.content) / 85) + 2
+      local lines = math.min(count + 1, 14) + math.ceil(#stringify(b.content) / 85) + 3
       reserve(out, lines)
+      out:insert(b)
+    elseif latex and b.t == 'Header' and b.level > 1 and blocks[i+1] and blocks[i+1].t == 'CodeBlock' then
+      -- The same for code directly under a heading.
+      local _, count = blocks[i+1].text:gsub('\n', '\n')
+      reserve(out, math.min(count + 1, 14) + 7)
       out:insert(b)
     elseif latex and b.t == 'Para' and blocks[i+1] and blocks[i+1].t == 'Para'
       and blocks[i+1].content[1].t == 'Math'
