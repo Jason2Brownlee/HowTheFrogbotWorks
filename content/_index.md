@@ -1,5 +1,5 @@
 ---
-title: "How the Frogbot Works"
+title: "How The Frogbot Works"
 ---
 
 *Reading the Source Code of a 1998 Quake Bot*
@@ -15,7 +15,7 @@ Version 1.0 · 24 December 2026
 [About the book](docs/) · [Companion repository](https://github.com/Jason2Brownlee/HowTheFrogbotWorks)
 
 **Download the book:** [PDF](downloads/manuscript.pdf) · [EPUB](downloads/ebook.epub)\
-**Purchase the book:** [Kindle](https://link.amazon/B01m3gPJq) · Paperback (_soon_)
+**Purchase the book:** [Kindle](https://link.amazon/B01m3gPJq) · [Paperback](https://link.amazon/B02DJqlR1)
 
 ## Table of Contents
 
